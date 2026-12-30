@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — GET one run with the full step trace.
+ * MAKOS AI HQ API - GET one run with the full step trace.
  */
 import { db } from '@/lib/db';
 import type { HqStep } from '@/lib/makos/hq/types';

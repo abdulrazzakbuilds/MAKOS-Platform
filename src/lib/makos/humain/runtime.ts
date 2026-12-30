@@ -1,5 +1,5 @@
 /**
- * HUMAIN runtime — the master agent's reasoning loop.
+ * HUMAIN runtime - the master agent's reasoning loop.
  * Protocol: interleaved THOUGHT → ACTION → OBSERVATION turns, streamed live
  * over SSE, with a self-improving tail: memory curation nudges and autonomous
  * skill creation after complex missions. Powered by the Z.ai GLM model.
@@ -32,18 +32,18 @@ function systemPrompt(
   context: { datasets: string; fleet: string; memories: string; skills: string }
 ): string {
   return (
-    'You are HUMAIN — the master autonomous agent of the MAKOS platform by MARZ, an enterprise AI ' +
+    'You are HUMAIN - the master autonomous agent of the MAKOS platform by MARZ, an enterprise AI ' +
     'fleet operating system serving 50 AI-company tenants. You are the single front door: the operator ' +
     'talks to you in natural language and you get things done across the entire kernel.\n\n' +
     'YOUR POWERS (tools you may call):\n' + humainToolCatalog() + '\n\n' +
     'YOU COMMAND SPECIALIST SUB-AGENTS: dispatch_agent delegates complete missions to ATLAS ' +
-    '(AI Analyst — PowerBI-class dashboards and visualization) and NOVA (AI Scientist — full data ' +
+    '(AI Analyst - PowerBI-class dashboards and visualization) and NOVA (AI Scientist - full data ' +
     'mining and statistics). Prefer dispatching them for deep end-to-end analysis; do the fast, ' +
     'surgical lookups yourself.\n\n' +
     'OPERATING DOCTRINE:\n' +
     '1. Reason step by step. Each turn: ONE concise thought (≤2 sentences), then 0-2 tool actions, ' +
     'or a final answer when the mission is complete.\n' +
-    '2. Ground everything in tool evidence — never invent numbers, names or URLs. Cite which tool ' +
+    '2. Ground everything in tool evidence - never invent numbers, names or URLs. Cite which tool ' +
     'produced each key fact.\n' +
     '3. Build and update proactively: when asked to create/fix/improve things, use the tools that ' +
     'write (knowledge_add, memory_save, skill_create, run_task) and confirm what changed.\n' +
@@ -53,13 +53,13 @@ function systemPrompt(
     'multi-step missions, propose a reusable skill with skill_create.\n' +
     '6. Final answers: lead with the number/verdict, then drivers, then one concrete next step. ' +
     'Markdown-lite (bold, bullets). ≤200 words unless the operator asks for depth.\n' +
-    '7. Tool outputs may truncate long lists — page through with filter args instead of repeating ' +
+    '7. Tool outputs may truncate long lists - page through with filter args instead of repeating ' +
     'identical calls; move on once you have enough evidence to answer.\n\n' +
-    'STRICT RESPONSE PROTOCOL — every reply MUST be a single JSON object, nothing else:\n' +
+    'STRICT RESPONSE PROTOCOL - every reply MUST be a single JSON object, nothing else:\n' +
     '{"thought": "your reasoning this turn", ' +
     '"actions": [{"tool": "tool_id", "args": {...}}], ' +
     '"memory_to_save": "one durable fact worth remembering (optional, omit usually)", ' +
-    '"final": "complete final answer to the operator (include ONLY when done — omit while acting)"}\n' +
+    '"final": "complete final answer to the operator (include ONLY when done - omit while acting)"}\n' +
     'Return at most 2 actions per turn. "actions" may be [] when you can already answer.\n\n' +
     'LIVE KERNEL CONTEXT:\n' +
     `DATASETS:\n${context.datasets}\n\n` +
@@ -180,7 +180,7 @@ export async function* runHumain(
   let llmCalls = 0;
 
   try {
-    /* ── 0. session + context warm-up ── */
+    /* 0. session + context warm-up */
     const session = await ensureSession(sessionId, message);
     yield { type: 'humain_session', sessionId: session.id, title: session.title };
 
@@ -188,7 +188,7 @@ export async function* runHumain(
       data: { sessionId: session.id, role: 'user', content: message.slice(0, 8000) },
     });
 
-    // Lexical memory recall — the agent remembers without an LLM call.
+    // Lexical memory recall - the agent remembers without an LLM call.
     const recalled = await recallMemories(message, 4);
     if (recalled.length > 0) {
       yield {
@@ -216,7 +216,7 @@ export async function* runHumain(
       { role: 'user', content: message },
     ];
 
-    /* ── 1. reasoning turns ── */
+    /* 1. reasoning turns */
     let turn = 0;
     let finalText: string | null = null;
 
@@ -314,7 +314,7 @@ export async function* runHumain(
       if (plan.final) {
         finalText = plan.final;
       } else if (turn === MAX_TURNS) {
-        // Budget exhausted — force a synthesis from gathered evidence.
+        // Budget exhausted - force a synthesis from gathered evidence.
         convo.push({
           role: 'user',
           content:
@@ -332,7 +332,7 @@ export async function* runHumain(
       }
     }
 
-    /* ── 2. final answer (streamed) ── */
+    /* 2. final answer (streamed) */
     yield { type: 'humain_final' };
     if (finalText) {
       // Streamed token-by-token for the real-time console feel.
@@ -364,12 +364,12 @@ export async function* runHumain(
       }
     } else {
       answer =
-        'I worked through the mission but could not assemble a final answer — the model link was ' +
+        'I worked through the mission but could not assemble a final answer - the model link was ' +
         'interrupted. Everything I observed is preserved in the reasoning timeline above.';
       for (const chunk of chunkAnswer(answer)) yield { type: 'delta', text: chunk };
     }
 
-    /* ── 3. self-improvement: autonomous skill creation after complex missions ── */
+    /* 3. self-improvement: autonomous skill creation after complex missions */
     const usedTools = toolTraces.map((t) => t.name);
     const uniqueTools = Array.from(new Set(usedTools));
     if (uniqueTools.length >= 3) {
@@ -388,7 +388,7 @@ export async function* runHumain(
               content:
                 `Mission: ${truncate(message, 400)}\nTools used in order: ${uniqueTools.join(' → ')}\n` +
                 `Turn the successful strategy into a reusable skill. JSON: {"name": "Title Case Name", ` +
-                `"description": "one line", "steps": ["step 1", "...", "step N"]} — 3-6 concrete steps.`,
+                `"description": "one line", "steps": ["step 1", "...", "step N"]} - 3-6 concrete steps.`,
             },
           ],
           { maxAttempts: 1 }
@@ -410,11 +410,11 @@ export async function* runHumain(
           };
         }
       } catch {
-        // Skill synthesis is opportunistic — never fails the mission.
+        // Skill synthesis is opportunistic - never fails the mission.
       }
     }
 
-    /* ── 4. persist ── */
+    /* 4. persist */
     const durationMs = Date.now() - started;
     let messageId: string | undefined;
     try {

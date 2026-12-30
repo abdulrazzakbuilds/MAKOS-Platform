@@ -1,5 +1,5 @@
 /**
- * MAKOS API — /api/makos/knowledge/docs
+ * MAKOS API - /api/makos/knowledge/docs
  * GET → KnowledgeDoc[] | POST {title, content, source?} | DELETE ?id=
  */
 import { addDoc, listDocs, removeDoc } from '@/lib/makos/venus/indexer';

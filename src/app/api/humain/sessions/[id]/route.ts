@@ -1,5 +1,5 @@
 /**
- * HUMAIN API — GET /api/humain/sessions/[id] → full replayable session
+ * HUMAIN API - GET /api/humain/sessions/[id] → full replayable session
  *               DELETE /api/humain/sessions/[id] → remove session
  */
 import { getSessionDetail, deleteSession } from '@/lib/humain/sessions';

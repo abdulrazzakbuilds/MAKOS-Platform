@@ -1,5 +1,4 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS venus/embedder.ts — The native embedding engine.
+// MAKOS venus/embedder.ts - The native embedding engine.
 // Port of the knowledge-plane's `NativeEmbedder` concept (feature-hashing embedder)
 // into a deterministic, dependency-free TypeScript engine:
 //   • word unigram + bigram hashing  → captures lexical semantics
@@ -8,7 +7,6 @@
 // The model id `makos-native-hybrid-v1` honors their chunk/query prefix
 // convention (e.g. "search_query:" style prefixes) used by their native
 // embedder for asymmetric retrieval.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { getMakosConfig } from '../core/config';
 
@@ -19,7 +17,7 @@ export const QUERY_PREFIX = 'search_query: ';
 
 const WORD_RE = /[a-z0-9à-ÿ\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]+/gi;
 
-/** FNV-1a 32-bit hash — fast, deterministic, well-distributed. */
+/** FNV-1a 32-bit hash - fast, deterministic, well-distributed. */
 function fnv1a(str: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) {

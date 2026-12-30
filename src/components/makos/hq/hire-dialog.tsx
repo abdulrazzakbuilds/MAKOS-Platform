@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * hire-dialog.tsx — hire an AI employee from the adapter catalog.
+ * hire-dialog.tsx - hire an AI employee from the adapter catalog.
  * "If it can receive a heartbeat, it's hired."
  */
 import * as React from 'react';
@@ -68,7 +68,7 @@ export function HireDialog({
         ...(model.trim() ? { model: model.trim() } : {}),
       });
       toast.success(`${name.trim()} joined the team`, {
-        description: `${adapter.label} adapter — ${title.trim() || adapter.defaultTitle}.`,
+        description: `${adapter.label} adapter - ${title.trim() || adapter.defaultTitle}.`,
       });
       onHired();
       onClose();
@@ -102,7 +102,7 @@ export function HireDialog({
             <div>
               <div className="text-[14px] font-semibold text-zinc-100">Hire an AI employee</div>
               <div className="text-[11px] text-zinc-500">
-                Pick an adapter, name them, set the role — they start working immediately.
+                Pick an adapter, name them, set the role - they start working immediately.
               </div>
             </div>
           </div>

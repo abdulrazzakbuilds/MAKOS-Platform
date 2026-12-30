@@ -1,5 +1,5 @@
 /**
- * HUMAIN memory layer — agent-curated long-term memory + procedural skills.
+ * HUMAIN memory layer - agent-curated long-term memory + procedural skills.
  * Mirrors the self-improving loop: remember facts, recall them into context,
  * and persist reusable procedures (skills) that improve with use.
  */
@@ -43,7 +43,7 @@ export async function deleteMemory(id: string): Promise<boolean> {
   return res.count > 0;
 }
 
-/** Keyword recall (the kernel's lexical lane — deterministic, no LLM). */
+/** Keyword recall (the kernel's lexical lane - deterministic, no LLM). */
 export async function recallMemories(query: string, limit = 5): Promise<HumainMemoryEntry[]> {
   const words = query
     .toLowerCase()
@@ -150,7 +150,7 @@ export async function bumpSkillUsage(slug: string): Promise<void> {
       data: { usageCount: { increment: 1 }, updatedAt: new Date() },
     });
   } catch {
-    // Skill may have been removed mid-run — usage telemetry is best-effort.
+    // Skill may have been removed mid-run - usage telemetry is best-effort.
   }
 }
 

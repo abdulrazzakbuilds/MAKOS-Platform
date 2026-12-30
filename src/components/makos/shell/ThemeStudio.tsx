@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * ThemeStudio.tsx — the deck's appearance studio (v0.9).
+ * ThemeStudio.tsx - the deck's appearance studio (v0.9).
  *
- * Two deck builds — Deep Space (the dark default) and Daylight (the
- * bright build) — plus the custom accent lever: preset swatches or any
+ * Two deck builds - Deep Space (the dark default) and Daylight (the
+ * bright build) - plus the custom accent lever: preset swatches or any
  * hex the operator wants. Every choice applies instantly across the
  * whole surface via the runtime theme tokens, and persists.
  */
@@ -26,8 +26,8 @@ const ACCENT_PRESETS: Array<{ name: string; hex: string }> = [
 ];
 
 const THEME_MODES: Array<{ id: DeckTheme; name: string; note: string }> = [
-  { id: 'bright', name: 'Daylight', note: 'Bright & readable — the recommended build for daily work' },
-  { id: 'dark', name: 'Deep Space', note: 'Calm dark deck — for focused night shifts' },
+  { id: 'bright', name: 'Daylight', note: 'Bright & readable - the recommended build for daily work' },
+  { id: 'dark', name: 'Deep Space', note: 'Calm dark deck - for focused night shifts' },
 ];
 
 export function ThemeStudio() {
@@ -63,8 +63,8 @@ export function ThemeStudio() {
           'flex h-7 w-7 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-white/10 hover:text-zinc-100',
           'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-300/50'
         )}
-        aria-label="Theme studio — deck theme and accent color"
-        title="Theme studio — deck theme and accent color"
+        aria-label="Theme studio - deck theme and accent color"
+        title="Theme studio - deck theme and accent color"
       >
         <Palette className="h-3.5 w-3.5" />
       </button>
@@ -151,7 +151,7 @@ export function ThemeStudio() {
             })}
           </div>
           <p className="mt-2 rounded-md border border-white/[0.05] bg-white/[0.02] px-2 py-1.5 text-[10px] leading-snug text-zinc-500">
-            Prefer Daylight for meetings, screenshots and shared reports — dark text on white
+            Prefer Daylight for meetings, screenshots and shared reports - dark text on white
             paper stays crisp in print and projection. Your choice applies everywhere, instantly.
           </p>
 

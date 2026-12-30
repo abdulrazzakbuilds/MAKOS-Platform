@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
 // MAKOS MCTX verifier (`mctx verify --deep`). Checks: application id, schema
 // version, PRAGMA integrity_check, foreign_key_check, active generation
 // validity, member-revision existence, FTS coverage vs chunks, metadata
 // counts vs actual counts, and (deep mode) sampled chunk-hash recomputation
 // and locator validation. Exit-code semantics belong to the caller.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { MctxDb } from './artifact';
 import { activeGeneration, readMeta } from './artifact';
 import { sha256Text } from './hashing';

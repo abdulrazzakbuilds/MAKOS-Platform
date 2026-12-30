@@ -1,5 +1,5 @@
 /**
- * MDRC policy gate — authority hierarchy, autonomy levels, risk classes.
+ * MDRC policy gate - authority hierarchy, autonomy levels, risk classes.
  * PRD §13: hard constraints filter before any scoring/optimization; no model
  * output can turn DENY into ALLOW; high-impact defaults to approval-required.
  */
@@ -85,7 +85,7 @@ export async function checkPolicy(input: PolicyCheckInput): Promise<PolicyDecisi
       explanation = rule.explanation || `matched ${rule.id}`;
       first = false;
     } else if (rule.effect === 'DENY' && effect !== 'DENY') {
-      // DENY dominates (authority hierarchy — lower level cannot override).
+      // DENY dominates (authority hierarchy - lower level cannot override).
       effect = 'DENY';
       explanation = rule.explanation || `denied by ${rule.id}`;
     }

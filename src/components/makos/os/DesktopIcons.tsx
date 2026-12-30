@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * DesktopIcons.tsx — the desktop surface shortcuts.
+ * DesktopIcons.tsx - the desktop surface shortcuts.
  *
  * Desktop mode: a quiet column of glass tiles under the system bar,
- * one per primary app — the Windows muscle-memory entry point.
+ * one per primary app - the Windows muscle-memory entry point.
  *
- * Mobile mode: this becomes the home screen — a large clock, a greeting
+ * Mobile mode: this becomes the home screen - a large clock, a greeting
  * and a two-column grid of every app tile (iPadOS muscle memory).
  */
 
@@ -59,7 +59,7 @@ export function DesktopIcons() {
   );
 }
 
-/** Mobile home screen — the desktop's other face. */
+/** Mobile home screen - the desktop's other face. */
 export function MobileHome() {
   const openApp = useOsStore((s) => s.openApp);
 
@@ -70,7 +70,7 @@ export function MobileHome() {
           <MobileClock />
         </div>
         <p className="mt-2 text-[13px] text-zinc-400">
-          Welcome to MAKOS — your agent desktop.
+          Welcome to MAKOS - your agent desktop.
         </p>
       </div>
 

@@ -1,7 +1,7 @@
 /**
- * Mission accept API — POST records the separate human acceptance decision.
+ * Mission accept API - POST records the separate human acceptance decision.
  * Only a reviewer distinct from the mission creator may accept. Acceptance
- * is the final gate before `completed` — it happens AFTER verification, and
+ * is the final gate before `completed` - it happens AFTER verification, and
  * the verdict, acceptor identity and rationale are persisted with the record.
  */
 import { db } from '@/lib/db';
@@ -26,7 +26,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   const mission = await db.makosMission.findUnique({ where: { id } });
   if (!mission) return Response.json({ error: 'mission not found' }, { status: 404 });
   if (mission.state !== 'acceptance_pending') {
-    return Response.json({ error: `mission is ${mission.state} — not awaiting acceptance` }, { status: 409 });
+    return Response.json({ error: `mission is ${mission.state} - not awaiting acceptance` }, { status: 409 });
   }
   // Role separation: creator cannot accept their own mission.
   if (decision === 'accept' && acceptor === mission.createdBy) {
@@ -49,7 +49,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
         missionId: id,
         nodeKey: '',
         kind: 'acceptance',
-        content: `Accepted by ${acceptor}${note ? ` — ${note}` : ''}`,
+        content: `Accepted by ${acceptor}${note ? ` - ${note}` : ''}`,
         refsJson: '[]',
       },
     });

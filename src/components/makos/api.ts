@@ -1,5 +1,5 @@
 /**
- * MAKOS API client — typed fetch helpers for every endpoint in the contract.
+ * MAKOS API client - typed fetch helpers for every endpoint in the contract.
  * All URLs relative. No ports, no absolute URLs, no mocks.
  */
 import type {
@@ -133,7 +133,7 @@ export interface ChatMetaEvent {
 }
 
 /**
- * POST /api/makos/chat — SSE stream.
+ * POST /api/makos/chat - SSE stream.
  * Parses `data: {...}` frames separated by blank lines into ChatStreamEvent.
  */
 export async function streamChat(
@@ -216,7 +216,7 @@ export function getAgentRuns(agentId?: 'analyst' | 'scientist'): Promise<AgentRu
 }
 
 /**
- * POST /api/makos/agents/run/stream — SSE stream of AgentStreamEvent.
+ * POST /api/makos/agents/run/stream - SSE stream of AgentStreamEvent.
  * Same `data: {json}` frame protocol as streamChat. Falls back to sync mode
  * at the call-site when the endpoint is unavailable.
  */
@@ -306,7 +306,7 @@ export function createDataSource(
   });
 }
 
-/** POST /data/sources/sync — bridge-sync an external source into Mercury. */
+/** POST /data/sources/sync - bridge-sync an external source into Mercury. */
 export function syncDataSource(id: string): Promise<SyncResult> {
   return apiFetch<SyncResult>('/data/sources/sync', {
     method: 'POST',
@@ -314,7 +314,7 @@ export function syncDataSource(id: string): Promise<SyncResult> {
   });
 }
 
-/** POST /data/sources/excel — upload a base64-encoded .xlsx workbook. */
+/** POST /data/sources/excel - upload a base64-encoded .xlsx workbook. */
 export function uploadExcelSource(name: string, fileBase64: string): Promise<DataSource> {
   return apiFetch<DataSource>('/data/sources/excel', {
     method: 'POST',
@@ -397,7 +397,7 @@ export function createTask(
 
 /* ------------------------------- viz studio -------------------------------- */
 
-/** POST /viz/query response — the live-preview payload. */
+/** POST /viz/query response - the live-preview payload. */
 export interface VizQueryResult {
   artifact: Artifact;
   rows: Record<string, unknown>[];
@@ -486,7 +486,7 @@ export function formatUptime(sec: number): string {
 }
 
 export function formatNumber(n: number): string {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return ' - ';
   if (Math.abs(n) >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (Math.abs(n) >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
   return String(n);
@@ -494,7 +494,7 @@ export function formatNumber(n: number): string {
 
 /* ------------------------------ diagnostics -------------------------------- */
 
-/** One row of GET /api/makos/diagnostics — the check manifest. */
+/** One row of GET /api/makos/diagnostics - the check manifest. */
 export interface DiagManifestCheck {
   id: string;
   name: string;
@@ -532,9 +532,9 @@ export function getDiagnosticsManifest(): Promise<{ checks: DiagManifestCheck[] 
 }
 
 /**
- * POST /api/makos/diagnostics/run — SSE stream of the end-to-end diagnostics
+ * POST /api/makos/diagnostics/run - SSE stream of the end-to-end diagnostics
  * workflow. `data: {json}` frames separated by blank lines; no [DONE]
- * sentinel — the stream simply closes after the done frame. Invokes onEvent
+ * sentinel - the stream simply closes after the done frame. Invokes onEvent
  * per frame; resolves when the stream closes.
  */
 export async function runDiagnostics(
@@ -591,7 +591,7 @@ export async function runDiagnostics(
 }
 
 /* ================================ MISSIONS ================================ */
-/* Governed mission lifecycle — Task Contract → Plan DAG → approval →
+/* Governed mission lifecycle - Task Contract → Plan DAG → approval →
  * governed execution through capabilities → verification → acceptance. */
 
 export interface MissionListItem {

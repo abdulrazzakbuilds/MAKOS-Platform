@@ -1,5 +1,5 @@
 /**
- * Organization Core API — run the security validation suite.
+ * Organization Core API - run the security validation suite.
  * POST → executes the negative-test boundary matrix and returns the report.
  */
 import { runSecurityValidation } from '@/lib/makos/org/security-validation';

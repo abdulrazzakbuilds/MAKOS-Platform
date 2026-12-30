@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MAKOS dev helper — launch real database servers for provider E2E tests.
+# MAKOS dev helper - launch real database servers for provider E2E tests.
 # Downloads .debs (no root needed), extracts to /tmp/dbsrv/root and starts:
 #   PostgreSQL 17  → 127.0.0.1:5433  (db: business, user: postgres, trust)
 #   MariaDB 11.8   → 127.0.0.1:3307  (user: root, no password)
@@ -21,7 +21,7 @@ need liburing2; need libaio1t64
 
 for f in "$DEBS"/*.deb; do dpkg-deb -x "$f" "$EXT/" 2>/dev/null; done
 
-# ── Redis ──
+# Redis
 if ! ss -tln 2>/dev/null | grep -q ':6391 '; then
   mkdir -p "$ROOT/redis-data"
   "$EXT/usr/bin/redis-server" --port 6391 --daemonize yes --dir "$ROOT/redis-data" \
@@ -31,7 +31,7 @@ else
   echo "redis: already running"
 fi
 
-# ── PostgreSQL 17 ──
+# PostgreSQL 17
 PG_BIN=$EXT/usr/lib/postgresql/17/bin
 if ! ss -tln 2>/dev/null | grep -q ':5433 '; then
   mkdir -p "$ROOT/pgdata" "$ROOT/pgsock"
@@ -50,7 +50,7 @@ SELECT * FROM (VALUES ('Vendor A', 4.6, 'EU'), ('Vendor B', 4.1, 'US'), ('Vendor
 WHERE NOT EXISTS (SELECT 1 FROM vendors);
 SQL
 
-# ── MariaDB ──
+# MariaDB
 if ! ss -tln 2>/dev/null | grep -q ':3307 '; then
   mkdir -p "$ROOT/mariadb" "$ROOT/mariadb-sock"
   [ -d "$ROOT/mariadb/mysql" ] || "$EXT/usr/bin/mariadb-install-db" --basedir="$EXT/usr" --datadir="$ROOT/mariadb" --auth-root-authentication-method=normal --skip-test-db --user="$USER" >/dev/null 2>&1

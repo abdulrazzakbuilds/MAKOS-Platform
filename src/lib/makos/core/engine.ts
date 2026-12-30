@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/engine.ts — CoreEngine facade (Orchestration Plane heart).
+// MAKOS core/engine.ts - CoreEngine facade (Orchestration Plane heart).
 // The the orchestration-plane AssistantEngine merged with the MAKOS mesh. ONE entry point:
 //   route(message) → ExecutionPlan → execute(steps) → composed answer with
 //   plane annotations, artifacts, citations, follow-ups + mesh side-effects.
 // Streaming variant yields SSE deltas for the Command Center UI.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import { getMakosConfig } from './config';
@@ -40,16 +38,16 @@ import { resultToCsv } from '../mercury/analytics';
 export interface ChatTurnArgs {
   threadId: string;
   message: string;
-  /** Streaming callback (SSE) — receives deltas + control frames */
+  /** Streaming callback (SSE) - receives deltas + control frames */
   onDelta?: (delta: string) => void;
   onEvent?: (event: { type: string; payload: Record<string, unknown> }) => void;
-  /** When true, a slash command forced the plan — routing is bypassed */
+  /** When true, a slash command forced the plan - routing is bypassed */
   forcedPlan?: ExecutionPlan;
 }
 
 export interface ChatTurnResult {
   messageId: string;
-  /** DB id of the persisted user turn — the frontend needs it for edit-truncate. */
+  /** DB id of the persisted user turn - the frontend needs it for edit-truncate. */
   userMessageId: string;
   content: string;
   plan: ExecutionPlan;
@@ -61,18 +59,18 @@ export interface ChatTurnResult {
   latencyMs: number;
 }
 
-const CORE_SYSTEM_PROMPT = `You are MAKOS — a unified intelligence organism running on MAKOS (the Multi-Agent Knowledge Operating System), with four fused planes inherited from four legendary open-source systems:
+const CORE_SYSTEM_PROMPT = `You are MAKOS - a unified intelligence organism running on MAKOS (the Multi-Agent Knowledge Operating System), with four fused planes inherited from four legendary open-source systems:
 - MERCURY (☿ Data Plane, the data-plane DNA): text-to-SQL analytics, schema intelligence, AWEL workflows
 - VENUS (♀ Knowledge Plane, the knowledge-plane DNA): RAG over workspace documents with citations
 - MARS (♂ Action Plane, the action-plane DNA): files, sandboxed code, browser, document/website generation
 - CORE (◉ Orchestration, the orchestration-plane DNA): routing, cross-plane memory, multi-step execution
 
-You are ONE entity — never speak of the planes as separate systems or teams. Use their outputs seamlessly. When tool results are provided, answer with specifics (numbers, citations, file paths). Be concise, quantitative, and action-oriented. Format in clean markdown.`;
+You are ONE entity - never speak of the planes as separate systems or teams. Use their outputs seamlessly. When tool results are provided, answer with specifics (numbers, citations, file paths). Be concise, quantitative, and action-oriented. Format in clean markdown.`;
 
 /**
  * Persona overlay for assistant-bound threads (the orchestration-plane assistant DNA).
  * The bound assistant's system prompt, tool bindings, and retrieval config
- * are layered ON TOP of the core organism prompt — a persona lens, not a fork.
+ * are layered ON TOP of the core organism prompt - a persona lens, not a fork.
  */
 function buildAssistantOverlay(
   assistant: { name: string; icon: string; description: string; systemPrompt: string; toolsJson: string; retrievalsJson: string; temperature: number }
@@ -115,7 +113,7 @@ export class CoreEngine {
 
   /**
    * Build a forced plan from a slash command (the knowledge-plane slash_commands DNA).
-   * Bypasses the intent router — the user explicitly pinned the capability.
+   * Bypasses the intent router - the user explicitly pinned the capability.
    */
   async buildForcedPlan(threadId: string, message: string): Promise<ExecutionPlan | null> {
     const parsed = parseSlashCommand(message);
@@ -171,7 +169,7 @@ export class CoreEngine {
   }
 
   /**
-   * ONE unified chat turn — the merged organism at work:
+   * ONE unified chat turn - the merged organism at work:
    * memory recall → routing → step execution (parallel when allowed) →
    * answer composition (streaming) → persistence + mesh side-effects.
    */
@@ -184,7 +182,7 @@ export class CoreEngine {
     if (!thread) throw new Error('Thread not found.');
     const workspace = thread.workspace;
 
-    // Bound assistant (the orchestration-plane persona DNA) — drives system prompt overlay,
+    // Bound assistant (the orchestration-plane persona DNA) - drives system prompt overlay,
     // memory strategy, and answer temperature for this thread.
     const assistant = thread.assistant && thread.assistant.enabled ? thread.assistant : null;
     const systemPrompt = assistant
@@ -215,7 +213,7 @@ export class CoreEngine {
     const memoryBlock = formatMemoryContext(recalled);
     const summaryBlock = thread.summary ? `Running conversation summary:\n${thread.summary}\n` : '';
 
-    // 2) Route intent — a forced slash-command plan bypasses the router
+    // 2) Route intent - a forced slash-command plan bypasses the router
     const plan = args.forcedPlan ?? (await this.route(args.threadId, args.message));
     args.onEvent?.({ type: 'plan', payload: { plan: planToPublic(plan) } });
 
@@ -286,7 +284,7 @@ export class CoreEngine {
         args.onDelta?.(delta);
       }
     } catch {
-      // Streaming fallback — single completion
+      // Streaming fallback - single completion
       const response = await llmProxy.complete(answerRequest);
       answer = response.content;
       args.onDelta?.(answer);
@@ -332,7 +330,7 @@ export class CoreEngine {
       savedArtifacts.push(saved);
     }
 
-    // Cross-plane memory writes — the organism remembers across planes
+    // Cross-plane memory writes - the organism remembers across planes
     await writeMemory({
       threadId: args.threadId,
       workspaceId: workspace.id,
@@ -400,7 +398,7 @@ export class CoreEngine {
 
     switch (step.capability) {
       case 'core.chat': {
-        // Pure conversation — handled by final composition
+        // Pure conversation - handled by final composition
         step.status = 'succeeded';
         step.output = { handled: 'composition' };
         step.durationMs = Date.now() - t0;
@@ -655,7 +653,7 @@ export class CoreEngine {
   }
 }
 
-// ── Helpers ─────────────────────────────────────────────────────────────────
+// Helpers
 
 function planToPublic(plan: ExecutionPlan) {
   return {
@@ -722,7 +720,7 @@ function buildCompositionContext(
     }
   }
   parts.push(
-    'Now answer the user. If tool results contain the answer, use them precisely (numbers, paths, citations). If a step failed, say what failed and suggest an alternative. Never mention "planes" as separate systems — you did this work yourself.'
+    'Now answer the user. If tool results contain the answer, use them precisely (numbers, paths, citations). If a step failed, say what failed and suggest an alternative. Never mention "planes" as separate systems - you did this work yourself.'
   );
   void plan;
   return parts.join('\n\n');

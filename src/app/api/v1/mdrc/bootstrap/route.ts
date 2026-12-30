@@ -1,5 +1,5 @@
 /**
- * MDRC bootstrap — POST seeds/refreshes the V1 domain (ontology, entities,
+ * MDRC bootstrap - POST seeds/refreshes the V1 domain (ontology, entities,
  * facts, rules bench-gated, methods, capabilities, policies). Idempotent.
  */
 import { bootstrapMdrc } from '@/lib/makos/mdrc/bootstrap';

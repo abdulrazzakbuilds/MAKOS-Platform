@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — POST /api/makos/hq/bootstrap → seed the ready-made team
+ * MAKOS AI HQ API - POST /api/makos/hq/bootstrap → seed the ready-made team
  * + the Super RAG registries (Key Map, graph, Spider sources, demo mission).
  */
 import { seedHq } from '@/lib/makos/hq/bootstrap';

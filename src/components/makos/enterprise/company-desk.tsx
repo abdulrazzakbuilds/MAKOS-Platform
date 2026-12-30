@@ -1,15 +1,13 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// company-desk.tsx — the Company Desk (v0.19), the administrators' view of
+// company-desk.tsx - the Company Desk (v0.19), the administrators' view of
 // the company: the workload by department, the real purchase-to-pay data
 // behind it, and the complete audit trail. The laboratory console (reset,
-// scenarios, security challenges) is here too — for the Main Admin.
+// scenarios, security challenges) is here too - for the Main Admin.
 //
 // There is no persona station in this desk: the seat comes from the system
 // bar, the same one seat everywhere. Department admins see the same honest
 // company view; the policy engine still scopes what their own tools return.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -95,7 +93,7 @@ export function CompanyDesk() {
       <div className="mk-hero-band relative overflow-hidden rounded-2xl border border-[var(--mk-border)] px-5 py-4 sm:px-6 sm:py-5">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--mk-ink-soft)]">Company Desk — the administrators' view</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--mk-ink-soft)]">Company Desk - the administrators' view</p>
             <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-[2px] text-[9px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300">
               Academic demo · simulated actions
             </span>

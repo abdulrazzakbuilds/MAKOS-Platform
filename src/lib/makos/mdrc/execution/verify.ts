@@ -1,7 +1,7 @@
 /**
- * MDRC verification engine — PRD §3.10/§12: no success by assertion. Each
+ * MDRC verification engine - PRD §3.10/§12: no success by assertion. Each
  * consequential step carries a verification contract; results are PASS, FAIL
- * or INCONCLUSIVE — never forced to complete.
+ * or INCONCLUSIVE - never forced to complete.
  */
 
 import { db } from '@/lib/db';

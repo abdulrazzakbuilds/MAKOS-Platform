@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mars/docgen.ts — Document & website generation (Action Plane).
+// MAKOS mars/docgen.ts - Document & website generation (Action Plane).
 // the action-plane flagship abilities: generate polished documents (reports, briefs,
 // SOPs) and complete websites (React/Tailwind-styled single-page apps) from
 // natural-language briefs, writing them into the Mars file workspace and
 // minting downloadable artifacts.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { llmProxy } from '../core/llm-proxy';
 import { fileOperation } from './filesystem';
@@ -37,7 +35,7 @@ const DOC_PROMPT = `You are MAKOS's document generation engine. Produce a comple
 Requirements:
 - Dense, structured content with headings, tables and lists where useful
 - Include an executive summary at the top and a next-steps section at the end
-- Output ONLY the document body — no meta commentary, no code fences around the whole output`;
+- Output ONLY the document body - no meta commentary, no code fences around the whole output`;
 
 const SITE_PROMPT = `You are MAKOS's website generation engine (the action-plane website-builder DNA). Generate a COMPLETE single-file website as valid HTML with embedded CSS.
 
@@ -45,12 +43,12 @@ Brief:
 {brief}
 
 Hard requirements:
-- Modern, responsive layout (mobile-first), warm dark theme (deep charcoal background, amber/orange/red accents — NEVER blue/indigo)
+- Modern, responsive layout (mobile-first), warm dark theme (deep charcoal background, amber/orange/red accents - NEVER blue/indigo)
 - System font stack or Google Fonts via CDN link
 - Real sections based on the brief (hero, features, content, footer)
 - Smooth CSS animations (fade-in on load, hover transitions)
 - Semantic HTML5 + accessibility (aria labels, alt text)
-- Output ONLY the raw HTML starting with <!DOCTYPE html> — no markdown fences, no commentary`;
+- Output ONLY the raw HTML starting with <!DOCTYPE html> - no markdown fences, no commentary`;
 
 export async function generateDocument(args: {
   brief: string;

@@ -1,12 +1,12 @@
 /**
- * MAKOS Core — LLM access layer.
+ * MAKOS Core - LLM access layer.
  * Single server-side gateway to the GLM model. A module-level singleton keeps
  * the SDK client warm across requests. Never surfaced to clients directly.
  */
 import ZAI from 'z-ai-web-dev-sdk';
 import { db } from '@/lib/db';
 
-/** Kernel usage meter — every GLM call writes a TokenUsage row so the
+/** Kernel usage meter - every GLM call writes a TokenUsage row so the
     telemetry chrome (calls / tokens counters) stays live. */
 async function meterUsage(
   promptChars: number,
@@ -41,7 +41,7 @@ export interface LlmMessage {
 /** Hard logical cap on any single model call (ms). */
 const CALL_TIMEOUT_MS = 90_000;
 
-/** True when the error looks like upstream rate limiting — retried with backoff. */
+/** True when the error looks like upstream rate limiting - retried with backoff. */
 function isRateLimit(err: unknown): boolean {
   const msg = err instanceof Error ? err.message : String(err);
   return /\b429\b|too many requests/i.test(msg);
@@ -62,7 +62,7 @@ async function withRateLimitRetries<T>(
       lastErr = err;
       if (!isRateLimit(err) || i === attempts - 1) throw err;
       const backoff = 4_000 * Math.pow(2, i) + Math.floor(Math.random() * 1_500);
-      console.warn(`[makos:llm] rate-limited — retrying in ${backoff}ms (attempt ${i + 2}/${attempts})`);
+      console.warn(`[makos:llm] rate-limited - retrying in ${backoff}ms (attempt ${i + 2}/${attempts})`);
       await sleep(backoff);
     }
   }
@@ -92,7 +92,7 @@ function withTimeout<T>(p: Promise<T>, ms = CALL_TIMEOUT_MS, label = 'LLM call')
   ]);
 }
 
-/** The last gateway failure message (for diagnostics — rate-limit detection). */
+/** The last gateway failure message (for diagnostics - rate-limit detection). */
 let lastLlmErrorValue: string | null = null;
 export function getLastLlmError(): string | null {
   return lastLlmErrorValue;
@@ -108,7 +108,7 @@ export async function chatComplete(
 ): Promise<string> {
   const fallback =
     opts.fallback ??
-    'The signal to the model was interrupted for a moment — the planes remain online. Please try again.';
+    'The signal to the model was interrupted for a moment - the planes remain online. Please try again.';
   try {
     const zai = await getZAI();
     const completion = await withRateLimitRetries(() =>
@@ -197,7 +197,7 @@ export async function chatStream(
             onDelta(delta);
           }
         } catch {
-          // Incomplete or keep-alive SSE line — ignore.
+          // Incomplete or keep-alive SSE line - ignore.
         }
       }
     }
@@ -212,7 +212,7 @@ export async function chatStream(
 }
 
 /**
- * Streaming completion as an async generator of deltas — lets callers await
+ * Streaming completion as an async generator of deltas - lets callers await
  * tokens incrementally (e.g. inside async generator SSE routes).
  */
 export async function* chatStreamAsync(
@@ -241,7 +241,7 @@ export async function* chatStreamAsync(
       if (!isRateLimit(err) || i === attempts - 1) throw err;
       // Long backoff: agent turns must survive sustained rate-limit storms.
       const backoff = 6_000 * Math.pow(2, i) + Math.floor(Math.random() * 2_000);
-      console.warn(`[makos:llm] stream rate-limited — retrying in ${backoff}ms (attempt ${i + 2}/${attempts})`);
+      console.warn(`[makos:llm] stream rate-limited - retrying in ${backoff}ms (attempt ${i + 2}/${attempts})`);
       await sleep(backoff);
     }
   }
@@ -277,7 +277,7 @@ export async function* chatStreamAsync(
         const delta = json?.choices?.[0]?.delta?.content;
         if (typeof delta === 'string' && delta.length > 0) yield delta;
       } catch {
-        // Incomplete or keep-alive SSE line — ignore.
+        // Incomplete or keep-alive SSE line - ignore.
       }
     }
   }
@@ -324,7 +324,7 @@ function extractJson(text: string): string | null {
       if (depth === 0) return cleaned.slice(start, i + 1);
     }
   }
-  // Fallback: unbalanced — try the greedy first-to-last slice.
+  // Fallback: unbalanced - try the greedy first-to-last slice.
   const lastClose = cleaned.lastIndexOf(close);
   if (lastClose > start) return cleaned.slice(start, lastClose + 1);
   return null;
@@ -347,7 +347,7 @@ function tryParse<T>(text: string): T | null {
 }
 
 /**
- * Structured JSON completion with the raw text alongside — lets callers
+ * Structured JSON completion with the raw text alongside - lets callers
  * salvage a prose answer when the model refuses the JSON shape.
  */
 export async function chatJSONWithRaw<T>(

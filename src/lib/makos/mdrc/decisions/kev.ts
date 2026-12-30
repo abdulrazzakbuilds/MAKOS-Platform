@@ -1,5 +1,5 @@
 /**
- * KevLocalProvider — calls a configurable OpenAI-compatible local endpoint
+ * KevLocalProvider - calls a configurable OpenAI-compatible local endpoint
  * (MAKOS_KEV_URL + optional MAKOS_KEV_MODEL). When the endpoint is unset or
  * unreachable, the provider reports PROVIDER_UNAVAILABLE and the caller falls
  * back to the deterministic provider (PRD §9.6: outage never disables the core).
@@ -203,7 +203,7 @@ export const kevLocal: DecisionProvider = {
   },
 };
 
-// ─── Deterministic fallback (PRD §9.3) ───
+// Deterministic fallback (PRD §9.3)
 
 export interface FallbackPolicy {
   /** Declared tie-break attribute, e.g. "local_first" prefers candidates with attributes.local=true. */
@@ -239,7 +239,7 @@ export const deterministicFallback = (policy: FallbackPolicy = {}): DecisionProv
     let detail: Record<string, unknown> = { tieBreak: policy.tieBreak ?? 'none' };
     if (args.candidates.length === 1) {
       selected = args.candidates[0].id;
-      detail = { note: 'single eligible candidate — no model needed' };
+      detail = { note: 'single eligible candidate - no model needed' };
     } else if (policy.tieBreak === 'local_first') {
       const local = args.candidates.find((c) => c.attributes?.local === 'true');
       if (local) {
@@ -290,7 +290,7 @@ export const deterministicFallback = (policy: FallbackPolicy = {}): DecisionProv
       probability: null,
       thresholdPolicy: 'fallback:no-declared-rule',
       traceId: reqId,
-      detail: { note: 'no deterministic yes/no rule declared — escalated, never guessed' },
+      detail: { note: 'no deterministic yes/no rule declared - escalated, never guessed' },
     };
     await persistOutcome(reqId, { status: result.status, result });
     return result;
@@ -311,7 +311,7 @@ export const deterministicFallback = (policy: FallbackPolicy = {}): DecisionProv
       score: null,
       scale: args.scale,
       traceId: reqId,
-      detail: { note: 'no deterministic scoring rule declared — escalated' },
+      detail: { note: 'no deterministic scoring rule declared - escalated' },
     };
     await persistOutcome(reqId, { status: result.status, result });
     return result;

@@ -1,4 +1,4 @@
-// MAKOS admin/audit — Enterprise audit trail.
+// MAKOS admin/audit - Enterprise audit trail.
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos } from '@/lib/makos/api-helpers';

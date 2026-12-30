@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Automations — the Mars plane.
+ * Automations - the Mars plane.
  * Run tasks, browse the file workspace, execute guarded sandbox code.
  * The automation foundation: local action, contained and observable.
  */
@@ -81,7 +81,7 @@ export function AutomationsView() {
     setRunning(true);
     try {
       await createTask(type, {
-        topic: topic.trim() || `${type} — ${new Date().toLocaleDateString()}`,
+        topic: topic.trim() || `${type} - ${new Date().toLocaleDateString()}`,
         context: 'Meridian Group operating data',
       });
       await loadTasks();
@@ -110,7 +110,7 @@ export function AutomationsView() {
       <div className="mb-5">
         <h2 className="text-[20px] font-semibold tracking-tight text-foreground">Automations</h2>
         <p className="mt-1 text-[13px] text-muted-foreground">
-          The action plane — run tasks, keep the file workspace, execute guarded code. Local, contained, observable.
+          The action plane - run tasks, keep the file workspace, execute guarded code. Local, contained, observable.
         </p>
       </div>
 
@@ -187,7 +187,7 @@ export function AutomationsView() {
         <Panel className="min-w-0">
           <PanelHeader
             title="File workspace"
-            desc="The jailed workspace — organised by the system."
+            desc="The jailed workspace - organised by the system."
             actions={
               dir && (
                 <Btn size="xs" variant="ghost" onClick={() => { setDir(''); loadFiles(''); }}>
@@ -237,7 +237,7 @@ export function AutomationsView() {
       <Panel className="mt-4">
         <PanelHeader
           title="Sandbox"
-          desc="Guarded JavaScript — no network, no filesystem, hard timeout, pure compute."
+          desc="Guarded JavaScript - no network, no filesystem, hard timeout, pure compute."
           actions={
             <Btn size="xs" variant="primary" onClick={runBox} disabled={boxBusy}>
               {boxBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}

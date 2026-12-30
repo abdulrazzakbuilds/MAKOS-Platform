@@ -1,5 +1,5 @@
 /**
- * MAKOS connector suite verification — end-to-end proof for every connector
+ * MAKOS connector suite verification - end-to-end proof for every connector
  * type: internal materialization (sqlite/csv/json/excel), external
  * registration validation, sync with bridge mirrors per engine family, and
  * regression checks on the pre-existing flows.
@@ -25,11 +25,11 @@ const failures: string[] = [];
 function check(name: string, ok: boolean, detail: string): void {
   if (ok) {
     passed++;
-    console.log(`  PASS ${name} — ${detail}`);
+    console.log(`  PASS ${name} - ${detail}`);
   } else {
     failed++;
-    failures.push(`${name} — ${detail}`);
-    console.log(`  FAIL ${name} — ${detail}`);
+    failures.push(`${name} - ${detail}`);
+    console.log(`  FAIL ${name} - ${detail}`);
   }
 }
 
@@ -110,10 +110,10 @@ const TYPE_FAMILY: Record<string, string> = {
 /* ------------------------------ main ------------------------------ */
 
 async function main() {
-  console.log('MAKOS connector suite verification — start');
+  console.log('MAKOS connector suite verification - start');
   const up = await waitForServer();
   if (!up) {
-    console.error('dev server on :3000 never became ready — aborting');
+    console.error('dev server on :3000 never became ready - aborting');
     process.exit(1);
   }
   console.log('dev server ready');
@@ -341,7 +341,7 @@ async function main() {
   );
 
   /* 6) Full lib-level sweep: every external type → bridge mirror → cleaned up. */
-  console.log('\n[6] Lib-level sweep — every external connector type');
+  console.log('\n[6] Lib-level sweep - every external connector type');
   for (const probe of EXTERNAL_PROBES) {
     const label = String(probe.type);
     try {
@@ -394,7 +394,7 @@ async function main() {
     engine: string;
   }[]) ?? [];
   const mirrorTables = dsList.filter((d) => d.table.includes('analytics_cluster'));
-  // The registry is shared with parallel agents/other sessions — assert OUR
+  // The registry is shared with parallel agents/other sessions - assert OUR
   // sources are all present and healthy rather than an exact global count.
   const expectedNames = [
     'Sales Orders', 'Customers', 'Products', 'Web Traffic', 'Marketing Spend',
@@ -419,7 +419,7 @@ async function main() {
   console.log('\n--- verification summary ---');
   console.log(`passed: ${passed}  failed: ${failed}`);
   for (const f of failures) console.log(`  FAILED: ${f}`);
-  console.log('MAKOS connector suite verification — done');
+  console.log('MAKOS connector suite verification - done');
   process.exit(failed === 0 ? 0 : 1);
 }
 

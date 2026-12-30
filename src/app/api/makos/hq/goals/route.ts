@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — company goals.
+ * MAKOS AI HQ API - company goals.
  * GET   → list with task counts
  * POST  → create
  * PATCH → update progress / status

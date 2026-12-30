@@ -1,13 +1,13 @@
 # MAKOS Product Charter
 
-**Product:** MAKOS — Multi-Agent Knowledge Operating System (by MARZ)
+**Product:** MAKOS - Multi-Agent Knowledge Operating System (by MARZ)
 **Surface:** one unified kernel console (single-surface product, no upstream branding)
 
 ## Promise
 A person enters with an objective, not a tool name. MAKOS compiles the objective
 into a governed Task Contract, reveals the demand beneath it, plans the
 capability DAG, obtains approval, executes through governed capabilities,
-verifies independently, and records evidence — acceptance stays human.
+verifies independently, and records evidence - acceptance stays human.
 
 ## North star
 Understand what exists. Discover what is needed. Connect what can help.
@@ -26,4 +26,4 @@ Analyst (Data Studio, Viz) · Knowledge steward (Venus) · Administrator (Observ
 - 14-check end-to-end diagnostics workflow
 - Mature instrument-panel UI (cosmic theme, four accents)
 Deferred honestly: device runtime, scheduling, ecosystem/economic lane,
-multi-tenant IAM — tracked in the feature-parity ledger.
+multi-tenant IAM - tracked in the feature-parity ledger.

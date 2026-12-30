@@ -1,5 +1,5 @@
 /**
- * Organization Core API — company state & registration.
+ * Organization Core API - company state & registration.
  * GET  → company state (counts, onboarding, recent setup events)
  * POST → register / update the company profile (first call = registration)
  */

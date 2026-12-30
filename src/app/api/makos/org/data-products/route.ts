@@ -1,5 +1,5 @@
 /**
- * Organization Core API — governed data products (v0.16).
+ * Organization Core API - governed data products (v0.16).
  * POST → publish a data product (policy-gated: data.product.publish).
  *        The data-steward power in the abstraction line of the demo.
  */

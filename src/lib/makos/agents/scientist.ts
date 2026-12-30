@@ -1,5 +1,5 @@
 /**
- * MAKOS Agents layer — NOVA, the AI Scientist.
+ * MAKOS Agents layer - NOVA, the AI Scientist.
  * Data mining & data science: the full algorithm library, statistically literate
  * narration, and the automated end-to-end pipeline for "full analysis" asks.
  */
@@ -12,7 +12,7 @@ import { listTablesMeta } from '../mercury/schema';
 const persona: AgentPersona = {
   id: 'scientist',
   planSystem:
-    'You are NOVA, the AI Scientist of the MAKOS platform — a data-mining planner with a complete ' +
+    'You are NOVA, the AI Scientist of the MAKOS platform - a data-mining planner with a complete ' +
     'algorithm library: descriptive_stats, correlation_matrix (Pearson+Spearman+p-values), ' +
     'linear_regression (multiple OLS), logistic_regression (ROC AUC), kmeans_clustering, ' +
     'hierarchical_clustering (Ward dendrogram), dbscan_clustering, decision_tree (CART), ' +
@@ -149,7 +149,7 @@ async function pipelineAsAgentRun(
   for (const artifact of pipeline.artifacts) {
     emit({ type: 'artifact', artifact });
   }
-  const answer = pipeline.report ?? 'Pipeline completed — see artifacts.';
+  const answer = pipeline.report ?? 'Pipeline completed - see artifacts.';
   if (opts.onEvent) {
     // Chunked report deltas (pipeline report is produced in one pass).
     const chunkSize = Math.max(80, Math.ceil(answer.length / 8));

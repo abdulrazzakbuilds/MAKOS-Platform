@@ -1,4 +1,4 @@
-// MAKOS workflows/[id] — Get / update / delete a workflow + its runs.
+// MAKOS workflows/[id] - Get / update / delete a workflow + its runs.
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';

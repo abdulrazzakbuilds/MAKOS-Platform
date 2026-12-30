@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Launchpad.tsx — the full-screen app launcher.
+ * Launchpad.tsx - the full-screen app launcher.
  *
  * Blurred deep-space overlay, live search, one calm grid of every MAKOS
  * app. Opens apps and closes itself. Esc / backdrop click dismisses.

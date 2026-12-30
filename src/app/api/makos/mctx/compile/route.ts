@@ -1,5 +1,5 @@
 /**
- * MAKOS MCTX API — POST /api/makos/mctx/compile
+ * MAKOS MCTX API - POST /api/makos/mctx/compile
  *
  * Compile (or incrementally refresh) the MAKOS workspace `.mctx` artifact
  * from the existing Super RAG corpus. Additive and idempotent: unchanged

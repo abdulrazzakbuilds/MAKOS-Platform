@@ -7,9 +7,9 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// MAKOS persistence layer — the merged organism's unified storage.
+// MAKOS persistence layer - the merged organism's unified storage.
 
-// ─── Identity & tenancy ───────────────────────────────────────────────────────
+// Identity & tenancy
 
 model User {
   id        String   @id @default(cuid())
@@ -96,7 +96,7 @@ model AuditLog {
   @@index([plane, createdAt])
 }
 
-// ─── Conversations (dual DNA: session conversations + assistant threads) ─────
+// Conversations (dual DNA: session conversations + assistant threads)
 
 model Conversation {
   id        String    @id @default(cuid())
@@ -150,7 +150,7 @@ model Thread {
   workflowRuns WorkflowRun[]
 }
 
-// ─── Assistants (orchestration-plane persona system) ─────────────────────────
+// Assistants (orchestration-plane persona system)
 
 model Assistant {
   id             String   @id @default(cuid())
@@ -173,7 +173,7 @@ model Assistant {
   threads   Thread[]
 }
 
-// ─── Cross-plane memory & artifacts ──────────────────────────────────────────
+// Cross-plane memory & artifacts
 
 model MemoryEntry {
   id          String   @id @default(cuid())
@@ -215,7 +215,7 @@ model Artifact {
   @@index([plane, createdAt])
 }
 
-// ─── Mercury (data plane) ────────────────────────────────────────────────────
+// Mercury (data plane)
 
 model DataSource {
   id          String    @id @default(cuid())
@@ -289,7 +289,7 @@ model SyncLog {
   @@index([sourceId, createdAt])
 }
 
-// ─── Venus (knowledge plane) ─────────────────────────────────────────────────
+// Venus (knowledge plane)
 
 model Document {
   id          String   @id @default(cuid())
@@ -336,19 +336,19 @@ model KnowledgeDoc {
   source       String    @default("manual")
   status       String    @default("indexed")
   metaJson     String?
-  // ── Super RAG v0.9 — Spider acquisition provenance + Hash Registry ──
+  // Super RAG v0.9 - Spider acquisition provenance + Hash Registry
   sourceUrl    String?   // original URL the content was acquired from
   canonicalUrl String?   // canonical URL after redirect resolution
-  contentHash  String?   // SHA-256 of normalized content — identity & versioning
+  contentHash  String?   // SHA-256 of normalized content - identity & versioning
   version      Int       @default(1)  // bumped when hash changes (new version)
   fetchedAt    DateTime? // when Spider last acquired this page
   visibility   String    @default("public") // public | team | private (native merger: per-node sharing)
-  liveQuery    String?   // native merger: bound SQL — the doc reads live from the workspace
+  liveQuery    String?   // native merger: bound SQL - the doc reads live from the workspace
   createdAt    DateTime  @default(now())
   chunks       KnowledgeChunk[]
 }
 
-// ─── Super RAG v0.9 — Key Map (exact identifier resolution) ────────────────
+// Super RAG v0.9 - Key Map (exact identifier resolution)
 // Resolves aliases and identifiers to canonical records BEFORE ranking runs.
 
 model KeyMapEntry {
@@ -362,7 +362,7 @@ model KeyMapEntry {
   updatedAt      DateTime @updatedAt
 }
 
-// ─── Super RAG v0.9 — Graph retrieval (typed knowledge relationships) ──────
+// Super RAG v0.9 - Graph retrieval (typed knowledge relationships)
 // The native merger's directed context graph, fused into retrieval.
 
 model KnowledgeEdge {
@@ -377,7 +377,7 @@ model KnowledgeEdge {
   @@index([toDocId])
 }
 
-// ─── Super RAG v0.9 — Spider approved external sources ─────────────────────
+// Super RAG v0.9 - Spider approved external sources
 // Only approved seeds get crawled; every acquisition is hashed + versioned.
 
 model SpiderSource {
@@ -394,7 +394,7 @@ model SpiderSource {
   updatedAt      DateTime  @updatedAt
 }
 
-// ─── Super RAG v0.9 — Memory Service proposals (approval gate) ─────────────
+// Super RAG v0.9 - Memory Service proposals (approval gate)
 // Octopus X proposes; the operator (or policy) approves; MAKOS owns memory.
 
 model MemoryProposal {
@@ -411,7 +411,7 @@ model MemoryProposal {
   @@index([status, createdAt])
 }
 
-// ─── MCTX (Context Intelligence Core) — control-plane artifact registry ────
+// MCTX (Context Intelligence Core) - control-plane artifact registry
 // The .mctx artifact itself is a self-contained SQLite file (application_id
 // 1296258136); this row registers it with the MAKOS control plane.
 
@@ -442,7 +442,7 @@ model KnowledgeChunk {
   @@index([docId])
 }
 
-// ─── Mars (action plane) ─────────────────────────────────────────────────────
+// Mars (action plane)
 
 model TaskRun {
   id            String   @id @default(cuid())
@@ -472,7 +472,7 @@ model ActionRecord {
   @@index([threadId, createdAt])
 }
 
-// ─── Agents layer ────────────────────────────────────────────────────────────
+// Agents layer
 
 model AgentRun {
   id            String        @id @default(cuid())
@@ -503,7 +503,7 @@ model AgentRunStep {
   @@index([runId, idx])
 }
 
-// ─── Skills, tools & MCP host ────────────────────────────────────────────────
+// Skills, tools & MCP host
 
 model Skill {
   id             String   @id @default(cuid())
@@ -537,7 +537,7 @@ model Tool {
   updatedAt   DateTime @updatedAt
 }
 
-// ─── Workflow engine (DAG) ───────────────────────────────────────────────────
+// Workflow engine (DAG)
 
 model Workflow {
   id          String    @id @default(cuid())
@@ -547,7 +547,7 @@ model Workflow {
   dagJson     String    @default("{}")
   status      String    @default("draft") // draft | active | archived
   version     Int       @default(1)
-  // Automation schedule: {"enabled":true,"intervalMinutes":30} — null = manual only.
+  // Automation schedule: {"enabled":true,"intervalMinutes":30} - null = manual only.
   scheduleJson String?
   nextRunAt    DateTime?
   lastRunAt    DateTime?
@@ -577,7 +577,7 @@ model WorkflowRun {
   @@index([workflowId, startedAt])
 }
 
-// ─── LLM metering ────────────────────────────────────────────────────────────
+// LLM metering
 
 model TokenUsage {
   id               String   @id @default(cuid())
@@ -594,7 +594,7 @@ model TokenUsage {
   @@index([plane, createdAt])
 }
 
-// ─── Viz Studio (analyst-grade visualization) ────────────────────────────────
+// Viz Studio (analyst-grade visualization)
 
 model ChartSpec {
   id           String   @id @default(cuid())
@@ -629,7 +629,7 @@ model Dashboard {
   @@index([createdAt])
 }
 
-// ─── Data science operations ─────────────────────────────────────────────────
+// Data science operations
 
 model MiningModel {
   id            String   @id @default(cuid())
@@ -658,7 +658,7 @@ model PipelineRun {
   @@index([createdAt])
 }
 
-// ─── Telemetry ───────────────────────────────────────────────────────────────
+// Telemetry
 
 model MetricSample {
   id    String   @id @default(cuid())
@@ -669,9 +669,9 @@ model MetricSample {
   @@index([key, at])
 }
 
-// ─── HUMAIN master agent (self-improving agent layer) ────────────────────────
+// HUMAIN master agent (self-improving agent layer)
 
-/* ───────────────────────── HUMAIN agent core (hermes-faithful) ─────────────────────────
+/* HUMAIN agent core (hermes-faithful)
  * The master agent: turn loop, curated memory, skills, delegation. */
 
 model HumainSession {
@@ -750,7 +750,7 @@ model HumainDelegation {
   @@index([sessionId, createdAt])
 }
 
-// ─── Kernel B-plane: governed mission lifecycle (Task Contract control) ──────
+// Kernel B-plane: governed mission lifecycle (Task Contract control)
 // Canonical architecture control ported from the vertical-slice reference:
 // Intent → versioned Task Contract → typed Plan DAG → approval → governed
 // execution through registered capabilities → independent verification →
@@ -819,7 +819,7 @@ model MissionEvidence {
   @@index([missionId, createdAt])
 }
 
-// ─── Runtime plane (v0.4): model gateway registry ──────────────────────────
+// Runtime plane (v0.4): model gateway registry
 // Local/self-hosted model endpoints (Z.ai collab: local models + agentic hosting)
 model ModelEndpoint {
   id            String    @id @default(cuid())
@@ -834,7 +834,7 @@ model ModelEndpoint {
   updatedAt     DateTime  @updatedAt
 }
 
-// ─── AI HQ (v0.8): the AI company — Paperclip merger ───────────────────────
+// AI HQ (v0.8): the AI company - Paperclip merger
 // Org chart of AI employees, connected providers, task tickets with atomic
 // checkout, heartbeat execution runs, company goals, budgets and a durable
 // activity trail. "If it can receive a heartbeat, it's hired."
@@ -913,7 +913,7 @@ model HqTask {
   lockedAt    DateTime?  // atomic checkout: heartbeat owner timestamp
   dueAt       DateTime?
   completedAt DateTime?
-  // ── Memory Core v0.9 — long-term task resilience (checkpoint/resume) ──
+  // Memory Core v0.9 - long-term task resilience (checkpoint/resume)
   totalSteps      Int       @default(0)   // 0 = short task; >0 = long-running mission (e.g. 50)
   progressStep    Int       @default(0)   // the Nth completed step (e.g. 44 of 50)
   stateJson       String    @default("{}") // persisted working state: transcript, findings, artifacts
@@ -963,7 +963,7 @@ model HqActivity {
   @@index([createdAt])
 }
 
-// ── Model Connections ────────────────────────────────────────────────────────
+// Model Connections
 // Real provider endpoints the operator connects (API key + base URL). A live
 // connection becomes the default lane for its provider: HQ employees hired
 // under that provider execute on the operator's own account, end to end.
@@ -987,10 +987,8 @@ model ModelConnection {
   @@index([providerId, status])
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// MDRC — MAKOS Decision & Reasoning Core (PRD v1.0)
+// MDRC - MAKOS Decision & Reasoning Core (PRD v1.0)
 // Knowledge layer: domains, ontology, entities, facts, evidence
-// ═══════════════════════════════════════════════════════════════════════
 
 model MdrcDomain {
   id                    String   @id // domain:procurement
@@ -1096,7 +1094,7 @@ model MdrcEvidence {
   @@index([sourceId])
 }
 
-// ── Expert system: rules, derivations, inference runs ──
+// Expert system: rules, derivations, inference runs
 
 model MdrcRule {
   id                  String   @id // rule:procurement.within_po_balance
@@ -1152,7 +1150,7 @@ model MdrcInferenceRun {
   @@index([domainId])
 }
 
-// ── Task/planning layer ──
+// Task/planning layer
 
 model MdrcTaskMethod {
   id                 String   @id // method:procurement.monthly_audit
@@ -1332,7 +1330,7 @@ model MdrcPolicyRule {
   @@index([status])
 }
 
-// ── Trace ledger: append-only, hash-chained ──
+// Trace ledger: append-only, hash-chained
 
 model MdrcTraceEvent {
   id             String   @id // evt:ULID
@@ -1352,11 +1350,11 @@ model MdrcTraceEvent {
 }
 
 // ╔══════════════════════════════════════════════════════════════════════╗
-// ║  ORGANIZATION CORE v0.13.0 — Company structure, Access Control,      ║
+// ║  ORGANIZATION CORE v0.13.0 - Company structure, Access Control,      ║
 // ║  Department Exchange, Data Providers (Blueprint §2, §6, §13, §14)    ║
 // ╚══════════════════════════════════════════════════════════════════════╝
 
-// ── Company / tenancy (§2.1) ──
+// Company / tenancy (§2.1)
 
 model OrgCompany {
   id            String   @id @default(cuid())
@@ -1387,7 +1385,7 @@ model OrgCompany {
 }
 
 // Governed business-level data products (Blueprint §8.4 of the Provisioning
-// architecture): employees consume business objects — never raw schemas,
+// architecture): employees consume business objects - never raw schemas,
 // credentials or infrastructure. Field-level classification drives masking.
 
 model OrgDepartment {
@@ -1430,7 +1428,7 @@ model OrgTeam {
   @@unique([departmentId, name])
 }
 
-// ── People & identity (§2.2 platform roles) ──
+// People & identity (§2.2 platform roles)
 
 model OrgEmployee {
   id           String   @id @default(cuid())
@@ -1460,7 +1458,7 @@ model OrgEmployee {
   @@index([departmentId])
 }
 
-// ── Access control: RBAC + ABAC + resource grants + delegation (§6) ──
+// Access control: RBAC + ABAC + resource grants + delegation (§6)
 
 model OrgPolicyRule {
   id          String   @id @default(cuid())
@@ -1559,7 +1557,7 @@ model OrgPolicyDecision {
   @@index([employeeId, createdAt])
 }
 
-// ── Department Exchange (§13) ──
+// Department Exchange (§13)
 
 model ExchangeRequest {
   id            String   @id @default(cuid())
@@ -1636,7 +1634,7 @@ model OrgNotification {
   @@index([employeeId, readAt])
 }
 
-// ── Organization Data Providers (DB-GPT-style real connections) ──
+// Organization Data Providers (DB-GPT-style real connections)
 
 model ProviderConnection {
   id           String   @id @default(cuid())
@@ -1679,7 +1677,7 @@ model OrgDataProduct {
   slug          String
   name          String
   description   String   @default("")
-  sourceRef     String   @default("")   // raw substrate, e.g. "PostgreSQL · erp · public.vendors" — never shown to employees
+  sourceRef     String   @default("")   // raw substrate, e.g. "PostgreSQL · erp · public.vendors" - never shown to employees
   departmentId  String?                // owning department
   classification String   @default("internal")
   fieldsJson    String   @default("[]")  // [{key,label,kind,classification,sample,sensitive}]
@@ -1704,13 +1702,11 @@ model OrgSetupEvent {
   @@index([companyId, createdAt])
 }
 
-// ══════════════════════════════════════════════════════════════════════
-// ENTERPRISE DEMO — MAKOS Procurement Intelligence (BPI 2019 workload)
+// ENTERPRISE DEMO - MAKOS Procurement Intelligence (BPI 2019 workload)
 // Tenant, company simulation, real source data, KRN proofs, CCL,
 // governance, sandbox actions and the tamper-evident audit chain.
-// ══════════════════════════════════════════════════════════════════════
 
-// ── Company simulation (all SYNTHETIC_DEMO unless noted) ──
+// Company simulation (all SYNTHETIC_DEMO unless noted)
 
 model EntTenant {
   id             String  @id @default(cuid())
@@ -1792,7 +1788,7 @@ model EntMessage {
   @@index([channelId, createdAt])
 }
 
-// ── Real source data (BPI Challenge 2019) — immutable after import ──
+// Real source data (BPI Challenge 2019) - immutable after import
 
 model EntDatasetManifest {
   id            String   @id @default(cuid())
@@ -1892,7 +1888,7 @@ model EntScenarioOverlay {
   @@index([caseId])
 }
 
-// ── Policy corpus ──
+// Policy corpus
 
 model EntPolicyDocument {
   id             String   @id @default(cuid())
@@ -1924,7 +1920,7 @@ model EntPolicyClause {
   @@unique([documentEdition, clauseCode])
 }
 
-// ── Cases, tasks, communications-as-work ──
+// Cases, tasks, communications-as-work
 
 model EntCase {
   id            String   @id @default(cuid())
@@ -1938,7 +1934,7 @@ model EntCase {
   ownerCode     String   @default("") // DEMO-EMP-001
   departmentCode String  @default("procurement")
   summaryText   String   @default("")
-  sandboxJson   String   @default("{}") // simulated invoice state (hold status etc.) — SIMULATED_ACTION
+  sandboxJson   String   @default("{}") // simulated invoice state (hold status etc.) - SIMULATED_ACTION
   originType    String   @default("DERIVED")
   openedAt      DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -1982,7 +1978,7 @@ model EntTaskEvent {
   @@index([taskId, createdAt])
 }
 
-// ── Reasoning: facts, rule results, proofs, orchestrator runs ──
+// Reasoning: facts, rule results, proofs, orchestrator runs
 
 model EntEvidence {
   id        String   @id @default(cuid())
@@ -2054,7 +2050,7 @@ model EntCclEntry {
   @@index([caseCode])
 }
 
-// ── Governance: approvals, sandbox actions, audit chain ──
+// Governance: approvals, sandbox actions, audit chain
 
 model EntApprovalRequest {
   id            String   @id @default(cuid())

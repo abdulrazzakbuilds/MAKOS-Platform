@@ -1,6 +1,6 @@
 'use client';
 
-// enterprise/my-work.tsx — My Work / Department Workbench (§6.7): the acting
+// enterprise/my-work.tsx - My Work / Department Workbench (§6.7): the acting
 // persona's assigned tasks with live accept/start/complete actions, plus the
 // approval queue for approver personas. Refreshes with the shared state.
 
@@ -28,7 +28,7 @@ export function MyWork({ state, persona, onRefresh }: { state: StateResponse; pe
     const res = await entApi.work({ action: `task.${action}`, actorCode: persona, taskId, note });
     setBusy(null);
     if (res.ok) {
-      setNotice(`Task ${action}ed — the case channel received a task card.`);
+      setNotice(`Task ${action}ed - the case channel received a task card.`);
       await load();
       onRefresh();
     } else {
@@ -45,8 +45,8 @@ export function MyWork({ state, persona, onRefresh }: { state: StateResponse; pe
       <section className="mk-surface rounded-2xl p-4">
         <SectionHead
           eyebrow={`My Work · ${activePersona?.displayName ?? ''}`}
-          title={activePersona ? `${activePersona.title} — ${deptName(activePersona.departmentCode)}` : 'Workbench'}
-          note="Assigned work, acceptance criteria and due dates. Actions append to the task history — nothing is silently rewritten."
+          title={activePersona ? `${activePersona.title} - ${deptName(activePersona.departmentCode)}` : 'Workbench'}
+          note="Assigned work, acceptance criteria and due dates. Actions append to the task history - nothing is silently rewritten."
           right={<span className="rounded-xl bg-[var(--mk-sunken)] px-3 py-1.5 font-mono text-[11px] text-[var(--mk-ink-soft)]">{myTasks.filter((t) => !['COMPLETED', 'CANCELLED', 'REJECTED'].includes(t.status)).length} open</span>}
         />
         {notice && <p className="mt-2 rounded-xl border border-[var(--mk-accent)]/30 bg-[var(--mk-accent)]/10 px-3 py-2 text-[12px] text-[var(--mk-accent)]">{notice}</p>}
@@ -56,7 +56,7 @@ export function MyWork({ state, persona, onRefresh }: { state: StateResponse; pe
           ))}
           {myTasks.length === 0 && (
             <p className="rounded-xl border border-dashed border-[var(--mk-border)] px-3 py-6 text-center text-[12.5px] text-[var(--mk-ink-soft)]">
-              No tasks for {activePersona?.displayName ?? 'this persona'} — run an assessment to create cross-department work, or switch persona.
+              No tasks for {activePersona?.displayName ?? 'this persona'} - run an assessment to create cross-department work, or switch persona.
             </p>
           )}
         </div>
@@ -67,7 +67,7 @@ export function MyWork({ state, persona, onRefresh }: { state: StateResponse; pe
           <SectionHead
             eyebrow="Approval queue"
             title="Awaiting your decision"
-            note="Approve or reject in the Case Workspace — decisions need the evidence view in front of you (and can never be your own proposal)."
+            note="Approve or reject in the Case Workspace - decisions need the evidence view in front of you (and can never be your own proposal)."
             right={<span className="rounded-xl bg-amber-500/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-amber-600 dark:text-amber-300">{myApprovals.length} pending</span>}
           />
           <div className="mt-3 space-y-2">

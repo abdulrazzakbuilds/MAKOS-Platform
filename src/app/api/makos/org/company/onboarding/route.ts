@@ -1,5 +1,5 @@
 /**
- * Organization Core API — onboarding wizard state machine.
+ * Organization Core API - onboarding wizard state machine.
  * POST → advance onboarding step (company|org|access|providers|policies|validation|complete)
  */
 import { db } from '@/lib/db';

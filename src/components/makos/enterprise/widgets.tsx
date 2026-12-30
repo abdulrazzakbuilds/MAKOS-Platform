@@ -1,6 +1,6 @@
 'use client';
 
-// enterprise/widgets.tsx — the provenance-first visual language of the
+// enterprise/widgets.tsx - the provenance-first visual language of the
 // Enterprise Demo. Every real object shows its origin; every AI output
 // shows its machine identity; every severity is readable without colour
 // alone (icons + labels, PRD §23.3).
@@ -14,7 +14,7 @@ import {
 import { cn } from '@/lib/utils';
 import type { RuleResultDto, ProofNodeDto, MessageDto, RunStepDto, CclCheckDto, Persona } from './api';
 
-/* ── origin / provenance ─────────────────────────────────────────────── */
+/* origin / provenance */
 
 export type OriginKind = 'REAL_SOURCE' | 'DERIVED' | 'SYNTHETIC_DEMO' | 'SIMULATED_ACTION';
 
@@ -35,7 +35,7 @@ export function OriginChip({ origin, className, label }: { origin: string; class
   );
 }
 
-/* ── severity ────────────────────────────────────────────────────────── */
+/* severity */
 
 const SEVERITY_STYLE: Record<string, { cls: string; icon: React.ReactNode }> = {
   none: { cls: 'text-zinc-500 bg-zinc-500/10 border-zinc-500/30', icon: <CircleDot className="h-3 w-3" /> },
@@ -56,7 +56,7 @@ export function SeverityChip({ severity, className }: { severity: string; classN
   );
 }
 
-/* ── CCL verdicts ────────────────────────────────────────────────────── */
+/* CCL verdicts */
 
 export const CCL_VERDICT_STYLE: Record<string, string> = {
   FRESH: 'text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/30',
@@ -75,7 +75,7 @@ export function CclVerdictChip({ verdict, changed, className }: { verdict: strin
   );
 }
 
-/* ── rule status ─────────────────────────────────────────────────────── */
+/* rule status */
 
 export const RULE_STATUS_STYLE: Record<string, { cls: string; icon: React.ReactNode }> = {
   FIRED: { cls: 'text-rose-600 dark:text-rose-300 bg-rose-500/10 border-rose-500/30', icon: <AlertTriangle className="h-3 w-3" /> },
@@ -94,7 +94,7 @@ export function RuleStatusChip({ status }: { status: string }) {
   );
 }
 
-/* ── persona ─────────────────────────────────────────────────────────── */
+/* persona */
 
 export function PersonaChip({ persona, size = 'sm' }: { persona: Persona | undefined; size?: 'sm' | 'md' }) {
   if (!persona) return null;
@@ -112,7 +112,7 @@ export function PersonaChip({ persona, size = 'sm' }: { persona: Persona | undef
   );
 }
 
-/* ── the orchestrator run timeline (animated) ─────────────────────────── */
+/* the orchestrator run timeline (animated) */
 
 export function RunTimeline({ steps, ccl }: { steps: RunStepDto[]; ccl?: CclCheckDto[] }) {
   return (
@@ -172,7 +172,7 @@ export function RunTimeline({ steps, ccl }: { steps: RunStepDto[]; ccl?: CclChec
   );
 }
 
-/* ── rule result card with expandable proof ──────────────────────────── */
+/* rule result card with expandable proof */
 
 export function RuleCard({ rule, defaultOpen }: { rule: RuleResultDto; defaultOpen?: boolean }) {
   const [open, setOpen] = React.useState(!!defaultOpen);
@@ -243,7 +243,7 @@ function ProofNodeRow({ node }: { node: ProofNodeDto }) {
   );
 }
 
-/* ── channel message rendering ───────────────────────────────────────── */
+/* channel message rendering */
 
 export function MessageBubble({ message, personas }: { message: MessageDto; personas: Persona[] }) {
   const isAgent = message.senderType === 'agent';
@@ -301,7 +301,7 @@ export function MessageBubble({ message, personas }: { message: MessageDto; pers
   );
 }
 
-/* ── generic panel header ────────────────────────────────────────────── */
+/* generic panel header */
 
 export function SectionHead({ eyebrow, title, note, right }: { eyebrow: string; title: string; note?: string; right?: React.ReactNode }) {
   return (
@@ -330,16 +330,16 @@ export function StatTile({ label, value, sub, tone }: { label: string; value: Re
 }
 
 export function fmtAmount(n: number | null | undefined): string {
-  if (n === null || n === undefined) return '—';
+  if (n === null || n === undefined) return ' - ';
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
 export function fmtDate(s: string | null | undefined): string {
-  if (!s) return '—';
+  if (!s) return ' - ';
   return new Date(s).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 export function fmtDateTime(s: string | null | undefined): string {
-  if (!s) return '—';
+  if (!s) return ' - ';
   return new Date(s).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 }

@@ -1,5 +1,5 @@
 /**
- * MySQL / MariaDB adapter — real live connections via `mysql2`.
+ * MySQL / MariaDB adapter - real live connections via `mysql2`.
  * Same read-only contract as postgres.
  */
 import type { ProviderAdapter, ProviderAsset, ProviderConfig, ProviderRows, ProviderTestResult } from './types';

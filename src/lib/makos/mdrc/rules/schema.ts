@@ -1,5 +1,5 @@
 /**
- * MDRC rule schema + compiler — declarative, typed, versioned rules
+ * MDRC rule schema + compiler - declarative, typed, versioned rules
  * (PRD §7.3/§7.4). Rules compile from JSON definitions into a validated
  * structure; evaluation uses only the restricted AST operator set.
  */
@@ -65,7 +65,7 @@ export interface CompiledRule extends RuleDefinition {
 
 export const RULE_COMPILER_VERSION = 'mdrc-rule-compiler/1.0';
 
-/** Compile + validate a rule (static checks only — no evaluation). */
+/** Compile + validate a rule (static checks only - no evaluation). */
 export function compileRule(def: RuleDefinition): CompiledRule {
   const errors: string[] = [];
   if (!def.id || !def.id.startsWith('rule:')) errors.push('id must start with "rule:"');
@@ -146,7 +146,7 @@ export function compileRule(def: RuleDefinition): CompiledRule {
   };
 }
 
-/** Persist a compiled rule version (immutable once published — PRD §16.4).
+/** Persist a compiled rule version (immutable once published - PRD §16.4).
  *  The existence check is domain-scoped: the same rule id/version legitimately
  *  exists in both the production domain and a scratch test domain. */
 export async function publishRule(
@@ -160,7 +160,7 @@ export async function publishRule(
   });
   if (existing) {
     if (existing.status !== 'draft' && opts.activate !== false) {
-      // Published versions are immutable — republishing identical version is a no-op.
+      // Published versions are immutable - republishing identical version is a no-op.
       return { id: rule.id, version: rule.version, domainId: domain.id };
     }
     await db.mdrcRule.updateMany({

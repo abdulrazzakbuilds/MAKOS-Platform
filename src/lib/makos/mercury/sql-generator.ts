@@ -1,11 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mercury/sql-generator.ts — Text-to-SQL engine.
+// MAKOS mercury/sql-generator.ts - Text-to-SQL engine.
 // Faithful port of the data-plane's `chat_db/auto_execute` scene: the exact 6-constraint
 // prompt template, the {thoughts, direct_response, sql, display_type} JSON
 // response contract, temperature 0.5, and the display-type selection
 // (table / bar / line …). Schema awareness comes from the connector's
 // introspection, formatted exactly like their `table_info` block.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { llmProxy, extractJson } from '../core/llm-proxy';
 import { formatSchemaForPrompt } from './connectors';
@@ -15,7 +13,7 @@ import type { ChartSpec, SchemaInfo } from '../core/types';
 export const DISPLAY_TYPES = ['Table', 'Bar Chart', 'Line Chart', 'Pie Chart', 'Scatter Chart'] as const;
 export type DisplayType = (typeof DISPLAY_TYPES)[number];
 
-/** the data-plane RESPONSE_FORMAT_SIMPLE — verbatim structure. */
+/** the data-plane RESPONSE_FORMAT_SIMPLE - verbatim structure. */
 export interface SqlGenResponse {
   thoughts: string;
   direct_response: string;
@@ -23,10 +21,10 @@ export interface SqlGenResponse {
   display_type: string;
 }
 
-/** PROMPT_SCENE_DEFINE_EN — verbatim from the data plane. */
+/** PROMPT_SCENE_DEFINE_EN - verbatim from the data plane. */
 const PROMPT_SCENE_DEFINE = 'You are a database expert. ';
 
-/** _DEFAULT_TEMPLATE_EN — verbatim port (constraints 1-6 preserved). */
+/** _DEFAULT_TEMPLATE_EN - verbatim port (constraints 1-6 preserved). */
 function buildPrompt(args: {
   dbName: string;
   tableInfo: string;
@@ -79,7 +77,7 @@ export interface GeneratedSql {
 }
 
 /**
- * Generate SQL from natural language — the data-plane's professional text-to-SQL
+ * Generate SQL from natural language - the data-plane's professional text-to-SQL
  * pipeline: schema introspection → prompt assembly → LLM → output parse.
  */
 export async function generateSql(args: GenerateSqlArgs): Promise<GeneratedSql> {
@@ -93,7 +91,7 @@ export async function generateSql(args: GenerateSqlArgs): Promise<GeneratedSql> 
     response: JSON.stringify(RESPONSE_FORMAT_SIMPLE, null, 4),
   });
 
-  // the data-plane PROMPT_TEMPERATURE = 0.5 — preserved exactly.
+  // the data-plane PROMPT_TEMPERATURE = 0.5 - preserved exactly.
   const response = await llmProxy.complete({
     plane: 'mercury',
     threadId: args.threadId,

@@ -1,23 +1,21 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mercury/awel.ts — AWEL (Agentic Workflow Expression Language) engine.
+// MAKOS mercury/awel.ts - AWEL (Agentic Workflow Expression Language) engine.
 // Port of the data-plane's `core/awel` DAG execution model:
 //   • DAG with Kahn topological ordering
 //   • Operator kinds: input / llm / sql / transform / branch / join / rag /
-//     output / webhook — each with parametric execution
+//     output / webhook - each with parametric execution
 //   • Context passing via {{nodeId}} template references between operators
 //   • Branch operators route flow along labelled edges
 //   • Join operators synchronize parallel lanes
 //   • Per-node retry with exponential backoff + skip propagation on failure
-// ═══════════════════════════════════════════════════════════════════════════
 
 import type { AwelGraph, AwelNode, AwelRunState, AwelNodeState, NodeStatus } from '../core/types';
 import { getMakosConfig } from '../core/config';
 
-// ── Graph analysis ──────────────────────────────────────────────────────────
+// Graph analysis
 
 export class CyclicGraphError extends Error {
   constructor() {
-    super('AWEL graph contains a cycle — DAG invariant violated.');
+    super('AWEL graph contains a cycle - DAG invariant violated.');
     this.name = 'CyclicGraphError';
   }
 }
@@ -75,7 +73,7 @@ export function validateGraph(graph: AwelGraph): { ok: boolean; error?: string }
   return { ok: true };
 }
 
-// ── Execution context ───────────────────────────────────────────────────────
+// Execution context
 
 class ExecutionContext {
   outputs = new Map<string, unknown>();
@@ -114,18 +112,18 @@ class ExecutionContext {
   }
 }
 
-// ── Operator implementations ────────────────────────────────────────────────
+// Operator implementations
 
 export interface AwelDependencies {
-  /** LLM completion — provided by the Core LLM proxy */
+  /** LLM completion - provided by the Core LLM proxy */
   llm: (prompt: string, system?: string) => Promise<string>;
-  /** SQL execution — provided by MercuryEngine */
+  /** SQL execution - provided by MercuryEngine */
   sql: (sourceId: string, sql: string) => Promise<{ columns: string[]; rows: Record<string, unknown>[]; rowCount: number }>;
-  /** RAG retrieval — provided by VenusEngine */
+  /** RAG retrieval - provided by VenusEngine */
   rag: (query: string, topK?: number) => Promise<{ context: string; hits: Array<{ documentTitle: string; snippet: string }> }>;
-  /** Webhook dispatch — provided by the mesh */
+  /** Webhook dispatch - provided by the mesh */
   webhook: (url: string, payload: unknown) => Promise<{ status: number }>;
-  /** Real AI employee dispatch — the workforce lane */
+  /** Real AI employee dispatch - the workforce lane */
   agent: (goal: string, employee?: string, totalSteps?: number) => Promise<{ summary: string; status: string }>;
   /** Governed HUMAIN tool dispatch */
   tool: (toolId: string, args: Record<string, unknown>) => Promise<{ summary: string; ok: boolean }>;
@@ -190,7 +188,7 @@ async function executeNode(
       return { output: { kind: 'webhook', url, status } };
     }
     case 'agent': {
-      // A real AI HQ employee runs this node — plans, uses tools, reports.
+      // A real AI HQ employee runs this node - plans, uses tools, reports.
       const goal = String(ctx.resolve(p.goal ?? p.prompt ?? '') ?? '');
       if (!goal) throw new Error('agent operator needs a goal');
       const employee = typeof p.employee === 'string' && p.employee ? (ctx.resolve(p.employee) as string) : undefined;
@@ -204,7 +202,7 @@ async function executeNode(
       if (!toolId) throw new Error('tool operator needs a tool id');
       let toolArgs = ctx.resolve(p.args ?? {}) as Record<string, unknown>;
       if (typeof toolArgs === 'string') {
-        // The inspector stores raw JSON strings while the operator types —
+        // The inspector stores raw JSON strings while the operator types -
         // parse them at dispatch; unparsable means empty args (tool defaults).
         try {
           toolArgs = JSON.parse(toolArgs) as Record<string, unknown>;
@@ -244,7 +242,7 @@ function applyTransform(expression: string, input: unknown, params: Record<strin
       return input;
     }
     case 'template': {
-      // template: { text: "Summary: {{n1.content}}" } — resolved by ctx
+      // template: { text: "Summary: {{n1.content}}" } - resolved by ctx
       return params.text ?? '';
     }
     case 'csv': {
@@ -276,7 +274,7 @@ function evaluateBranch(condition: string, input: unknown, ctx: ExecutionContext
   return 'else';
 }
 
-// ── The runner ──────────────────────────────────────────────────────────────
+// The runner
 
 export interface RunHooks {
   onNodeState?: (nodeId: string, state: AwelNodeState) => void;

@@ -1,4 +1,4 @@
-// MAKOS mercury/saved-queries/[id] — patch (rename/tags/pin) + delete.
+// MAKOS mercury/saved-queries/[id] - patch (rename/tags/pin) + delete.
 import { NextRequest } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';

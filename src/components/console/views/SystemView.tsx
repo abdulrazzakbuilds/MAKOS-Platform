@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * System — runtime, model gateway, diagnostics and the kernel event log.
+ * System - runtime, model gateway, diagnostics and the kernel event log.
  * The operator's instrument panel: everything true, nothing decorative.
  */
 import * as React from 'react';
@@ -89,7 +89,7 @@ export function SystemView() {
               desc={
                 results.length
                   ? `${passed} passed · ${results.length - passed} attention · ${results.reduce((a, r) => a + r.durationMs, 0)}ms`
-                  : `${manifest?.length ?? '…'} end-to-end checks — data pipelines, SQL, RAG, GLM link, missions.`
+                  : `${manifest?.length ?? '…'} end-to-end checks - data pipelines, SQL, RAG, GLM link, missions.`
               }
               actions={
                 <Btn size="sm" variant="primary" onClick={runDiag} disabled={runningDiag}>
@@ -138,7 +138,7 @@ export function SystemView() {
 
           {/* Event log */}
           <Panel>
-            <PanelHeader title="Kernel event log" desc="The audit trail — every plane action, newest first." />
+            <PanelHeader title="Kernel event log" desc="The audit trail - every plane action, newest first." />
             {events.length === 0 ? (
               <Loading label="Reading events" />
             ) : (
@@ -214,7 +214,7 @@ export function SystemView() {
                 {runtime.agentic && (
                   <div className="rounded-md border border-border bg-sunken px-3 py-2">
                     <div className="text-[11px] font-medium text-foreground">
-                      {runtime.agentic.master.name} — {runtime.agentic.master.tools} tools · {runtime.agentic.master.skills} skills
+                      {runtime.agentic.master.name} - {runtime.agentic.master.tools} tools · {runtime.agentic.master.skills} skills
                     </div>
                     <div className="mt-1 flex flex-wrap gap-1">
                       {(runtime.agentic.agents ?? []).map((a) => (

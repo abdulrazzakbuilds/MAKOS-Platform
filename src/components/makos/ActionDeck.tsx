@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * ActionDeck — Mars action plane. Task launcher with dynamic inputs per task
+ * ActionDeck - Mars action plane. Task launcher with dynamic inputs per task
  * type, run history with status, and output/artifact panels.
  */
 import * as React from 'react';
@@ -31,7 +31,7 @@ const TASK_META: Record<TaskType, { label: string; icon: React.ElementType; hint
   report: { label: 'Report', icon: FileText, hint: 'Generate a structured report artifact.' },
   summarize: { label: 'Summarize', icon: ScrollText, hint: 'Condense long text into a brief.' },
   fetch: { label: 'Fetch', icon: Globe, hint: 'Retrieve a URL and extract its content.' },
-  insight: { label: 'Insight', icon: Lightbulb, hint: 'Ask a question — get an analytical answer.' },
+  insight: { label: 'Insight', icon: Lightbulb, hint: 'Ask a question - get an analytical answer.' },
 };
 
 const STATUS_ACCENT: Record<TaskRun['status'], 'amber' | 'emerald' | 'vermilion'> = {
@@ -249,7 +249,7 @@ export function ActionDeck() {
                   {!activeTask.output && activeTask.status !== 'error' && (
                     <p className="mt-2 text-[13px] text-zinc-500">
                       {activeTask.status === 'done'
-                        ? 'No text output — check the artifacts below.'
+                        ? 'No text output - check the artifacts below.'
                         : 'Executing on the action plane…'}
                     </p>
                   )}

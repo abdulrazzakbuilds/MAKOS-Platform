@@ -1,8 +1,8 @@
-# MDRC Target Map — Module / Storage / API Blueprint (v1)
+# MDRC Target Map - Module / Storage / API Blueprint (v1)
 
 Implements the MDRC PRD v1.0. Adapted to the audited runtime (see current-system-map.md):
-the PRD's Python/FastAPI suggestion is superseded by ADR-0002 — MAKOS is a single
-TypeScript/Next.js runtime; MDRC is built inside it, logically modular, single-node-first.
+the PRD's Python/FastAPI suggestion is superseded by ADR-0002 - MAKOS is a single
+TypeScript/Next.js runtime, MDRC is built inside it, logically modular, single-node-first.
 
 ## 1. Module structure (actual files, `src/lib/makos/mdrc/`)
 
@@ -50,11 +50,11 @@ mdrc/
 └── api.ts           The MDRC execution function: (Task, Snapshots, State) → (Result, State', Trace)
 ```
 
-## 2. Storage (Prisma additions — reuse existing SQLite; no new database)
+## 2. Storage (Prisma additions - reuse existing SQLite, no new database)
 
-Reuse mapping (PRD §16.2 → actual): Tenant→`Workspace`; AgentResource→`HqEmployee`;
-ModelProvider→`ModelConnection`; SkillPackage→`Skill`; Artifact→`Artifact`;
-Approval→`MdrcTask.approvalsJson` + HQ approvals; EventRecord→`MdrcTraceEvent`.
+Reuse mapping (PRD §16.2 → actual): Tenant→`Workspace`, AgentResource→`HqEmployee`
+ModelProvider→`ModelConnection`, SkillPackage→`Skill`, Artifact→`Artifact`
+Approval→`MdrcTask.approvalsJson` + HQ approvals, EventRecord→`MdrcTraceEvent`.
 
 New models: `MdrcDomain`, `MdrcOntologyClass`, `MdrcOntologyProperty`, `MdrcEntity`,
 `MdrcFact`, `MdrcEvidence`, `MdrcRule`, `MdrcDerivation`, `MdrcInferenceRun`,
@@ -62,7 +62,7 @@ New models: `MdrcDomain`, `MdrcOntologyClass`, `MdrcOntologyProperty`, `MdrcEnti
 `MdrcCheckpoint`, `MdrcVerification`, `MdrcDecisionRequest`, `MdrcCapability`,
 `MdrcPolicyRule`, `MdrcTraceEvent`.
 
-Every row carries tenant/workspace scope. Knowledge objects are immutable per version;
+Every row carries tenant/workspace scope. Knowledge objects are immutable per version
 updates supersede (append + supersededBy), never overwrite.
 
 ## 3. API surface (versioned, typed)
@@ -74,6 +74,6 @@ contradictions/resolve), rules (evaluate/compile/test), reason, decisions
 
 ## 4. Desk surface
 
-New app id `reasoning` — "Reasoning Core" (cluster: know). Sub-surfaces per PRD §20.3:
+New app id `reasoning` - "Reasoning Core" (cluster: know). Sub-surfaces per PRD §20.3:
 Overview, Knowledge Explorer, Rule Studio, Planner, Executions, Decisions, Traces,
-Verification — one product surface, same design system as the rest of the deck.
+Verification - one product surface, same design system as the rest of the deck.

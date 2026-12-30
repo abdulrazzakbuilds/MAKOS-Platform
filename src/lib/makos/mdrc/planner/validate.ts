@@ -1,5 +1,5 @@
 /**
- * MDRC plan validation — PRD §10.3: cycles, missing capabilities, unsatisfied
+ * MDRC plan validation - PRD §10.3: cycles, missing capabilities, unsatisfied
  * preconditions, policy restrictions. Invalid plans are rejected before
  * execution, never "best-effort" executed.
  */

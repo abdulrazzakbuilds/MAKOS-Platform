@@ -1,4 +1,4 @@
-// MAKOS chat/threads/[id]/export — Export a conversation as markdown
+// MAKOS chat/threads/[id]/export - Export a conversation as markdown
 // (port of the knowledge-plane's `exportChatToFile` DNA).
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       if (citations.length > 0) {
         lines.push('<details><summary>Citations</summary>', '');
         for (const cite of citations) {
-          lines.push(`- **[${cite.plane}]** ${cite.label}${cite.snippet ? ` — ${String(cite.snippet).slice(0, 160)}…` : ''}`);
+          lines.push(`- **[${cite.plane}]** ${cite.label}${cite.snippet ? ` - ${String(cite.snippet).slice(0, 160)}…` : ''}`);
         }
         lines.push('', '</details>', '');
       }

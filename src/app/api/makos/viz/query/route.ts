@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/viz/query
+ * MAKOS API - POST /api/makos/viz/query
  * Body: VizRequest → { artifact, rows, columns, rowCount, durationMs, sql }.
  * Preview + build in one call (the studio calls this on every control change).
  */

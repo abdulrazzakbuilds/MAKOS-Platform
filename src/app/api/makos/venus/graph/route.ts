@@ -1,5 +1,5 @@
 /**
- * MAKOS Super RAG API — /api/makos/venus/graph
+ * MAKOS Super RAG API - /api/makos/venus/graph
  * GET          → graph stats (nodes, edges, relations).
  * GET ?query=  → one-hop expansion from semantically-matched seed docs.
  */

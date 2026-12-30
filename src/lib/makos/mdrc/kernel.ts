@@ -1,5 +1,5 @@
 /**
- * MDRC kernel — stable contracts: IDs, typed statuses, hashing, snapshots.
+ * MDRC kernel - stable contracts: IDs, typed statuses, hashing, snapshots.
  *
  * PRD §6.2: logical URIs independent of storage.
  *   makos://{tenant}/{domain}/{object-type}/{logical-id}
@@ -9,7 +9,7 @@
 
 import { createHash, randomBytes } from 'crypto';
 
-// ─── Typed enums (string unions — no magic strings at boundaries) ───
+// Typed enums (string unions - no magic strings at boundaries)
 
 export type TruthStatus = 'TRUE' | 'FALSE' | 'UNKNOWN' | 'CONFLICT';
 export type FactStatus = 'ASSERTED' | 'DERIVED' | 'RETRACTED' | 'SUPERSEDED' | 'CONFLICT';
@@ -103,7 +103,7 @@ export const TRACE_LAYERS = [
 ] as const;
 export type TraceLayer = (typeof TRACE_LAYERS)[number];
 
-// ─── Identifiers ───
+// Identifiers
 
 /** Monotonic-ish ULID-style id: time-ordered, lexicographically sortable. */
 export function ulid(prefix: string): string {
@@ -133,7 +133,7 @@ export const decisionReqId = () => ulid('decision');
 export const derivationId = () => ulid('deriv');
 export const inferenceRunId = () => ulid('infer');
 
-// ─── Integrity ───
+// Integrity
 
 export function sha256(content: string): string {
   return `sha256:${createHash('sha256').update(content, 'utf8').digest('hex')}`;
@@ -152,13 +152,13 @@ export function canonicalJson(value: unknown): string {
 
 export const contentHash = (value: unknown) => sha256(canonicalJson(value));
 
-// ─── Typed fact objects (PRD §6.3) ───
+// Typed fact objects (PRD §6.3)
 
 export type FactDatatype = 'string' | 'integer' | 'decimal' | 'boolean' | 'date' | 'enum';
 
 export interface FactObject {
   datatype: FactDatatype;
-  /** Canonical string form — integers/decimals carry exact text; money is minor units. */
+  /** Canonical string form - integers/decimals carry exact text; money is minor units. */
   value: string;
   unit?: string;
 }
@@ -168,7 +168,7 @@ export interface ValidTime {
   to: string | null;
 }
 
-// ─── Money: exact integer minor units (PRD §6.3 — never binary float) ───
+// Money: exact integer minor units (PRD §6.3 - never binary float)
 
 export function toMinorUnits(amountText: string, currency = 'INR'): { value: string; unit: string } {
   const text = String(amountText).trim().replace(/[,\s]/g, '');
@@ -194,7 +194,7 @@ export const minorToDisplay = (v: string, unit = 'INR'): string => {
   return `${neg ? '-' : ''}${unit === 'INR' ? '₹' : ''}${Number(head).toLocaleString('en-IN')}.${frac}`;
 };
 
-// ─── Snapshots (PRD §16.4 — executions pin the versions they use) ───
+// Snapshots (PRD §16.4 - executions pin the versions they use)
 
 export interface SnapshotRefs {
   knowledge: string; // e.g. "procurement-kb:12"
@@ -205,7 +205,7 @@ export interface SnapshotRefs {
 export const knowledgeVersion = (domainKey: string, version: number) =>
   `${domainKey}-kb:${version}`;
 
-// ─── Structured, classified errors (PRD §28.3) ───
+// Structured, classified errors (PRD §28.3)
 
 export class MdrcError extends Error {
   constructor(

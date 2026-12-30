@@ -1,5 +1,5 @@
 /**
- * HUMAIN API — GET /api/humain/memory → curated memory + operator profile
+ * HUMAIN API - GET /api/humain/memory → curated memory + operator profile
  */
 import { listMemories } from '@/lib/humain/memory';
 

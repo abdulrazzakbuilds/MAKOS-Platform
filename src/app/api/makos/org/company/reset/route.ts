@@ -1,5 +1,5 @@
 /**
- * Organization Core API — fresh setup reset (v0.17).
+ * Organization Core API - fresh setup reset (v0.17).
  * POST → tear the organization down and re-register the company with
  *         the wizard's input. Only the provisioning wizard calls this.
  */

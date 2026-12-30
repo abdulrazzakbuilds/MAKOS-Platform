@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/config.ts — Unified configuration.
+// MAKOS core/config.ts - Unified configuration.
 // Merge of the data-plane `_private/config.py`, the knowledge-plane env-based config and
-// the orchestration-plane settings — expressed as a single typed kernel configuration with
+// the orchestration-plane settings - expressed as a single typed kernel configuration with
 // the `MAKOS_` environment prefix convention.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import path from 'node:path';
 
@@ -45,7 +43,7 @@ export interface MakosConfig {
   };
   /** Mars action plane */
   mars: {
-    /** Sandboxed workspace root — all file ops are jailed here */
+    /** Sandboxed workspace root - all file ops are jailed here */
     workspaceRoot: string;
     sandboxTimeoutMs: number;
     maxUploadBytes: number;

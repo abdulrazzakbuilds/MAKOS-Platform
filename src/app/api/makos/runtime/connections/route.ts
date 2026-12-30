@@ -1,4 +1,4 @@
-// MAKOS model connections — the operator's real provider lanes.
+// MAKOS model connections - the operator's real provider lanes.
 // GET: provider catalog + saved connections. POST: connect / update / remove.
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       return { providerId: body.providerId, ...probe };
     }
 
-    // action: save — create or update the connection, then probe immediately.
+    // action: save - create or update the connection, then probe immediately.
     const apiKey = (body.apiKey ?? '').trim();
     const baseUrl = (body.baseUrl ?? '').trim() || def.baseUrl;
     const defaultModel = (body.defaultModel ?? '').trim() || def.defaultModel;
@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
         data: {
           kind: 'connection',
           actor: 'operator',
-          message: `${data.label} connected — live in ${probe.latencyMs}ms.`,
+          message: `${data.label} connected - live in ${probe.latencyMs}ms.`,
         },
       });
     }

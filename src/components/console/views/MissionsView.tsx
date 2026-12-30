@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Missions — governed objectives.
+ * Missions - governed objectives.
  * Every consequential request becomes a mission: intent → contract →
  * demand → typed plan → approval → execution → verification → acceptance.
  * This surface makes the governance visible without drowning the operator.
@@ -141,7 +141,7 @@ export function MissionsView() {
     }
   };
 
-  /* ── Detail drawer ── */
+  /* Detail drawer */
   if (selected && detail) {
     return (
       <div className="mx-auto w-full max-w-[1100px] px-4 py-6 md:px-8">
@@ -187,7 +187,7 @@ export function MissionsView() {
             <Panel>
               <PanelHeader
                 title="Execution plan"
-                desc="Typed capability nodes — each runs, verifies and records evidence."
+                desc="Typed capability nodes - each runs, verifies and records evidence."
                 actions={
                   !detail.planJson && detail.state !== 'draft' && (
                     <Btn size="xs" variant="outline" onClick={() => doPlan(detail.id)}>
@@ -423,7 +423,7 @@ export function MissionsView() {
     );
   }
 
-  /* ── List ── */
+  /* List */
   return (
     <div className="mx-auto w-full max-w-[1100px] px-4 py-6 md:px-8">
       {/* New mission */}
@@ -434,7 +434,7 @@ export function MissionsView() {
             value={intent}
             onChange={(e) => setIntent(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && submitIntent()}
-            placeholder="State an objective — the kernel compiles it into a governed mission…"
+            placeholder="State an objective - the kernel compiles it into a governed mission…"
             aria-label="New mission intent"
             className="console-focus h-11 min-w-0 flex-1 bg-transparent px-2.5 text-[14px] text-foreground outline-none placeholder:text-muted-foreground/70"
           />
@@ -452,7 +452,7 @@ export function MissionsView() {
           <Empty
             icon={<ListChecks className="h-4 w-4" />}
             title="No missions yet"
-            hint="A mission is a governed objective — the agent's consequential work always becomes one. State an objective above to begin."
+            hint="A mission is a governed objective - the agent's consequential work always becomes one. State an objective above to begin."
           />
         </Panel>
       ) : (

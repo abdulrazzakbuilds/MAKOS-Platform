@@ -1,5 +1,5 @@
 /**
- * Organization Core API — review an exchange request (receiving side).
+ * Organization Core API - review an exchange request (receiving side).
  * POST → received | assigned | needs_clarification | rejected | in_progress
  */
 import { reviewExchangeRequest } from '@/lib/makos/org/exchange';

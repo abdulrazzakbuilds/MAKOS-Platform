@@ -1,4 +1,4 @@
-// MAKOS chat/threads/[id]/messages/[messageId] — Single-message delete.
+// MAKOS chat/threads/[id]/messages/[messageId] - Single-message delete.
 // Unlike truncate (which forks from a point), this removes exactly one
 // message + its bound artifacts without touching sibling turns.
 import { NextRequest } from 'next/server';

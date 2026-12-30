@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * connections-panel.tsx — the model fleet, connected for real.
+ * connections-panel.tsx - the model fleet, connected for real.
  *
- * Every major provider — cloud and local — with its true brand mark.
+ * Every major provider - cloud and local - with its true brand mark.
  * The operator connects with an API key, the lane is probed live, and HQ
  * employees hired under that provider execute on the operator's own
  * account. One glance shows what's live, at what latency, with which model.
@@ -107,7 +107,7 @@ export function ConnectionsPanel() {
             Connect your fleet
           </h2>
           <p className="mt-0.5 max-w-lg text-[12.5px] leading-relaxed text-zinc-500">
-            Bring your own API keys — employees hired under a provider execute on your account,
+            Bring your own API keys - employees hired under a provider execute on your account,
             end to end. Local runtimes connect with zero keys. Everything falls back to the
             stitched house lane when a lane is down.
           </p>
@@ -202,7 +202,7 @@ export function ConnectionsPanel() {
   );
 }
 
-/* ── the connect / manage dialog ─────────────────────────────────────── */
+/* the connect / manage dialog */
 
 function ConnectDialog({
   provider,
@@ -296,7 +296,7 @@ function ConnectDialog({
           <div className="mt-4 flex items-center gap-2 rounded-lg border border-[color-mix(in_oklab,var(--mk-accent)_28%,transparent)] bg-[color-mix(in_oklab,var(--mk-accent)_8%,transparent)] px-3 py-2">
             <CheckCircle2 className="h-3.5 w-3.5 text-[var(--mk-accent)]" />
             <span className="text-[12px] text-zinc-200">
-              Live — {connection.latencyMs}ms · {connection.models.length} models discovered
+              Live - {connection.latencyMs}ms · {connection.models.length} models discovered
             </span>
           </div>
         ) : null}
@@ -310,7 +310,7 @@ function ConnectDialog({
           {!provider.keyless && !isHouse ? (
             <label className="block">
               <span className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                API key {connection?.hasKey && !apiKey ? '(saved — leave blank to keep)' : ''}
+                API key {connection?.hasKey && !apiKey ? '(saved - leave blank to keep)' : ''}
               </span>
               <div className="relative">
                 <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />

@@ -1,5 +1,5 @@
 /**
- * MAKOS Super RAG — bootstrap seeds (v0.9).
+ * MAKOS Super RAG - bootstrap seeds (v0.9).
  *
  * Idempotent boot wiring for the Super RAG architecture: Key Map entries,
  * the knowledge graph, approved Spider sources, and one seeded long-task
@@ -14,7 +14,7 @@ const SEED_SPIDER_SOURCES = [
     label: 'MAKOS platform guide',
     url: 'https://makos.local/docs/platform-guide',
     kind: 'docs',
-    notes: 'The internal platform reference — deployment, surfaces and governance.',
+    notes: 'The internal platform reference - deployment, surfaces and governance.',
   },
   {
     label: 'Procurement policy library',
@@ -32,7 +32,7 @@ const SEED_SPIDER_SOURCES = [
     label: 'Compliance wiki mirror',
     url: 'https://makos.local/docs/compliance-wiki',
     kind: 'docs',
-    notes: 'Mirrored compliance articles — hashed and versioned on every crawl.',
+    notes: 'Mirrored compliance articles - hashed and versioned on every crawl.',
   },
 ];
 
@@ -42,14 +42,14 @@ export async function seedSuperRag(): Promise<{
   spiderSources: number;
   longTaskSeeded: boolean;
 }> {
-  // 1. Key Map — exact identifier resolution.
+  // 1. Key Map - exact identifier resolution.
   const keyMapEntries = await seedKeyMap();
 
-  // 2. Knowledge graph — typed relationships.
+  // 2. Knowledge graph - typed relationships.
   const graphEdges = await seedGraph();
 
   // 3. Approved Spider sources (never crawled until the operator or an
-  //    external-route plan triggers them — no surprise web traffic).
+  //    external-route plan triggers them - no surprise web traffic).
   let spiderSources = 0;
   for (const src of SEED_SPIDER_SOURCES) {
     await db.spiderSource.upsert({
@@ -74,7 +74,7 @@ export async function seedSuperRag(): Promise<{
         description:
           'A long-running mission: research the AI agent platform landscape across multiple sessions. ' +
           'Each step should gather one fact (web search, page read, or SQL check) about a competitor or the market, ' +
-          'and record it. The Memory Core checkpoints after every step — if interrupted, a new AI resumes exactly ' +
+          'and record it. The Memory Core checkpoints after every step - if interrupted, a new AI resumes exactly ' +
           'where this one stopped. Finish with a synthesis report of everything found.',
         status: 'queued',
         priority: 'medium',

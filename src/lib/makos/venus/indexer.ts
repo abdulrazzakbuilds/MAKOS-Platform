@@ -1,5 +1,5 @@
 /**
- * MAKOS Venus (knowledge plane) — document indexing.
+ * MAKOS Venus (knowledge plane) - document indexing.
  */
 import { db } from '@/lib/db';
 import type { KnowledgeDoc } from '@/types/makos';

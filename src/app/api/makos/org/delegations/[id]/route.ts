@@ -1,5 +1,5 @@
 /**
- * Organization Core API — revoke a delegated credential.
+ * Organization Core API - revoke a delegated credential.
  * DELETE → immediate revocation
  */
 import { revokeDelegation } from '@/lib/makos/org/delegation';

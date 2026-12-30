@@ -1,6 +1,4 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// makos-client.ts — Frontend API client for the MAKOS unified surface.
-// ═══════════════════════════════════════════════════════════════════════════
+// makos-client.ts - Frontend API client for the MAKOS unified surface.
 
 import { toast } from 'sonner';
 
@@ -49,10 +47,10 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   }
   if (!res.ok || !json.ok) {
     const message = json.error ?? `Request failed (${res.status})`;
-    // Rate-limit UX: the kernel token-bucket tripped — surface it loudly once.
+    // Rate-limit UX: the kernel token-bucket tripped - surface it loudly once.
     if (res.status === 429) {
       toast.error('Rate limit reached', {
-        description: `${message} The kernel token-bucket will refill in a moment — retry shortly.`,
+        description: `${message} The kernel token-bucket will refill in a moment - retry shortly.`,
         duration: 5000,
       });
     }
@@ -181,7 +179,7 @@ export const makos = {
 
   deleteDocument: (id: string) => call<{ deleted: string }>(`/venus/documents/${id}`, { method: 'DELETE' }),
 
-  /** document-reader design — paginated chunk reader with semantic highlight. */
+  /** document-reader design - paginated chunk reader with semantic highlight. */
   readDocumentChunks: (id: string, opts?: {
     query?: string; limit?: number; offset?: number;
   }) =>
@@ -250,7 +248,7 @@ export const makos = {
       durationMs: number; truncated: boolean; sql: string; chart: ChartSpecView | null;
     }>('/mercury/query', { method: 'POST', body: JSON.stringify({ sourceId, sql, chartType }) }),
 
-  // ── Saved queries (saved-queries pattern) ─────────────────────────────
+  // Saved queries (saved-queries pattern)
 
   savedQueries: () =>
     call<{ queries: SavedQueryView[] }>('/mercury/saved-queries'),
@@ -382,7 +380,7 @@ export const makos = {
       recent: Array<{ plane: string; model: string; promptTokens: number; completionTokens: number; createdAt: string }>;
     }>('/admin/usage'),
 
-  // ── API key management (unified api-keys pattern) ────────────
+  // API key management (unified api-keys pattern)
   apiKeys: () =>
     call<{ keys: ApiKeyView[] }>('/admin/keys'),
 
@@ -398,7 +396,7 @@ export const makos = {
   revokeApiKey: (id: string) =>
     call<{ id: string; revoked: boolean }>(`/admin/keys/${id}`, { method: 'DELETE' }),
 
-  // ── Cross-plane hippocampus — MemoryEntry introspection (MAKOS mesh DNA) ─
+  // Cross-plane hippocampus - MemoryEntry introspection (MAKOS mesh DNA) ─
 
   memories: (opts?: {
     plane?: string; entryType?: string; threadId?: string;
@@ -430,7 +428,7 @@ export const makos = {
   deleteMemory: (id: string) =>
     call<{ deleted: string }>(`/admin/memories/${id}`, { method: 'DELETE' }),
 
-  // ── assistant pattern ──────────────────────────────────────────────
+  // assistant pattern
 
   assistants: () =>
     call<{ assistants: AssistantView[] }>('/assistants'),
@@ -509,13 +507,13 @@ export const makos = {
       body: JSON.stringify({ message, configA, configB }),
     }),
 
-  /** Single-message delete (no resend) — removes one message + its artifacts. */
+  /** Single-message delete (no resend) - removes one message + its artifacts. */
   deleteMessage: (threadId: string, messageId: string) =>
     call<{ deleted: string }>(`/chat/threads/${threadId}/messages/${messageId}`, {
       method: 'DELETE',
     }),
 
-  /* ── AI HQ — the AI company (Paperclip merger) ─────────────── */
+  /* AI HQ - the AI company (Paperclip merger) */
 
   hqOverview: () =>
     call<import('@/lib/makos/hq/types').HqOverview>('/hq'),
@@ -598,7 +596,7 @@ export const makos = {
       body: JSON.stringify(connection),
     }),
 
-  /* ── v0.9 — Memory Core: resume interrupted long tasks ────── */
+  /* v0.9 - Memory Core: resume interrupted long tasks */
 
   hqResumeTask: (taskId: string, employeeId?: string) =>
     call<import('@/lib/makos/hq/types').HqRunView>(`/hq/tasks/${taskId}/resume`, {
@@ -612,7 +610,7 @@ export const makos = {
       body: JSON.stringify({ action: 'checkpoint' }),
     }),
 
-  /* ── v0.9 — local runtime (Ollama / LM Studio / vLLM) ──────── */
+  /* v0.9 - local runtime (Ollama / LM Studio / vLLM) */
 
   hqLocalModels: (base?: string) =>
     call<{
@@ -625,7 +623,7 @@ export const makos = {
       fallback: string | null;
     }>(`/hq/local-models${base ? `?base=${encodeURIComponent(base)}` : ''}`),
 
-  /* ── v0.10 — model connections (real provider lanes) ─────────── */
+  /* v0.10 - model connections (real provider lanes) */
 
   runtimeConnections: () =>
     call<{
@@ -687,7 +685,7 @@ export const makos = {
       error: string;
     }>(`/runtime/connections/${id}/test`, { method: 'POST' }),
 
-  /* ── v0.9 — Super RAG pipeline + registries ──────────────────── */
+  /* v0.9 - Super RAG pipeline + registries */
 
   superRagQuery: (question: string, opts: { topK?: number } = {}) =>
     call<{
@@ -729,7 +727,7 @@ export const makos = {
       body: JSON.stringify({ question, ...opts }),
     }),
 
-  /* ── MCTX · Context Intelligence Core (.mctx) ─────────────────────── */
+  /* MCTX · Context Intelligence Core (.mctx) */
 
   mctxStatus: () =>
     call<{
@@ -876,7 +874,7 @@ export const makos = {
   graphStats: () =>
     call<{ stats: { nodes: number; edges: number; relations: string[] } }>('/venus/graph'),
 
-  /* ── v0.9.1 — the Tool/Skill Library (wshobson/agents merger) ──── */
+  /* v0.9.1 - the Tool/Skill Library (wshobson/agents merger) */
 
   libraryStats: () =>
     call<{
@@ -937,7 +935,7 @@ export const makos = {
         neighbors: Array<{ docId: string; docTitle: string; relation: string; direction: string; weight: number }>;
       };
     }>(`/venus/graph?query=${encodeURIComponent(query)}`),
-  /* ── MDRC — Decision & Reasoning Core (/api/v1/mdrc) ────────── */
+  /* MDRC - Decision & Reasoning Core (/api/v1/mdrc) */
 
   mdrcHealth: () =>
     callV1<MdrcHealthView>('/health'),
@@ -1011,7 +1009,7 @@ export const makos = {
   mdrcCapabilities: () =>
     callV1<MdrcCapabilityView[]>('/capabilities/resolve'),
 
-  /* ── Organization Core (v0.13) ─────────────────────────────────── */
+  /* Organization Core (v0.13) */
 
   orgCompany: () =>
     call<OrgCompanyState>('/org/company'),
@@ -1168,7 +1166,7 @@ export const makos = {
   orgDeleteProviderConnection: (id: string) =>
     call<{ ok: true }>(`/org/providers/connections/${id}`, { method: 'DELETE' }),
 
-  /* ── Role Experience (v0.16) ────────────────────────────────────── */
+  /* Role Experience (v0.16) */
 
   roleExperience: () =>
     call<RoleExperienceOverview>('/org/role-experience'),
@@ -1186,7 +1184,7 @@ export const makos = {
     call<{ id: string; slug: string; name: string }>('/org/data-products', { method: 'POST', body: JSON.stringify(input) }),
 };
 
-// ── View models ─────────────────────────────────────────────────────────────
+// View models
 
 export interface ThreadSummaryView {
   id: string;
@@ -1195,9 +1193,9 @@ export interface ThreadSummaryView {
   updatedAt: string;
   /** Distinct planeOrigins across the thread's messages (for plane dots) */
   planes?: string[];
-  /** Per-plane message counts — powers the proportional plane-mix bar */
+  /** Per-plane message counts - powers the proportional plane-mix bar */
   planeMix?: Array<{ plane: string; count: number }>;
-  /** Bound persona (assistant pattern) — null for unbound threads */
+  /** Bound persona (assistant pattern) - null for unbound threads */
   assistant?: { id: string; name: string; icon: string } | null;
 }
 
@@ -1322,7 +1320,7 @@ export interface DagEdgeView {
   from: string; to: string; label?: string;
 }
 
-/** MCP tool as exposed by the health endpoint — schema included for the invocation UI. */
+/** MCP tool as exposed by the health endpoint - schema included for the invocation UI. */
 export interface McpToolView {
   name: string;
   plane: string;
@@ -1341,7 +1339,7 @@ export interface ArtifactView {
 }
 
 /** API key view (unified api-keys pattern). The plaintext is
- *  only returned once on creation — every list view shows the prefix + masked. */
+ *  only returned once on creation - every list view shows the prefix + masked. */
 export interface ApiKeyView {
   id: string;
   name: string;
@@ -1368,7 +1366,7 @@ export interface SavedQueryView {
   updatedAt: string;
 }
 
-/** MemoryEntry view — the cross-plane hippocampus (MAKOS mesh DNA). */
+/** MemoryEntry view - the cross-plane hippocampus (MAKOS mesh DNA). */
 export interface MemoryEntryView {
   id: string;
   threadId: string;
@@ -1381,7 +1379,7 @@ export interface MemoryEntryView {
   createdAt: string;
 }
 
-/** assistant pattern — agent definition view. */
+/** assistant pattern - agent definition view. */
 export interface AssistantView {
   id: string;
   name: string;
@@ -1400,7 +1398,7 @@ export interface AssistantView {
   updatedAt: string;
 }
 
-// ── SSE chat streaming ──────────────────────────────────────────────────────
+// SSE chat streaming
 
 export interface ChatStreamHandlers {
   onMeta?: (meta: { threadId: string }) => void;
@@ -1476,7 +1474,7 @@ export async function streamChat(
   }
 }
 
-// ── Workflow SSE streaming ──────────────────────────────────────────────────
+// Workflow SSE streaming
 
 export interface WorkflowStreamHandlers {
   onMeta?: (meta: { runId: string; name: string }) => void;
@@ -1567,7 +1565,7 @@ export function timeAgo(iso: string): string {
   return `${Math.floor(diff / 86_400_000)}d ago`;
 }
 
-/* ── MDRC view types ─────────────────────────────────────────────── */
+/* MDRC view types */
 
 export interface MdrcFactView {
   id: string;
@@ -1682,7 +1680,7 @@ export interface MdrcCapabilityView {
 }
 
 
-/* ── Organization Core view types ──────────────────────────────── */
+/* Organization Core view types */
 
 export interface OrgCompanyState {
   company: {
@@ -1782,7 +1780,7 @@ export interface OrgPackageAccess {
   request: { id: string; title: string; status: string };
 }
 
-/* ── Role Experience (v0.16) ────────────────────────────────────── */
+/* Role Experience (v0.16) */
 
 export interface RolePersona {
   id: string; fullName: string; title: string; email: string;
@@ -1853,7 +1851,7 @@ export interface OrgProviderCatalogEntry {
   status?: 'live' | 'pack' | 'roadmap';
 }
 
-/** v0.17 — the 24+ provider showcase catalog (7 live drivers + pack + roadmap). */
+/** v0.17 - the 24+ provider showcase catalog (7 live drivers + pack + roadmap). */
 export interface OrgConnectorCatalogEntry {
   kind: string; label: string; family: string;
   brandColor: string; status: 'live' | 'pack' | 'roadmap'; note: string;

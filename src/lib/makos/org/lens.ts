@@ -1,7 +1,7 @@
 /**
- * MAKOS Role Experience — the Workspace Lens.
+ * MAKOS Role Experience - the Workspace Lens.
  *
- * The lens answers the abstraction question — "what does THIS person see?" —
+ * The lens answers the abstraction question - "what does THIS person see?" -
  * using the real engines, never a hardcoded table:
  *
  *   · Surface entitlement: every product surface is probed through the real
@@ -20,7 +20,7 @@ import { classificationRank } from './roles';
 import { quietDecide } from './probes';
 import type { PolicyLayer } from './policy-engine';
 
-/* ── Service catalogue ──────────────────────────────────────────────── */
+/* Service catalogue */
 
 interface ServiceSpec {
   surface: string;
@@ -60,7 +60,7 @@ export interface LensSurface {
   reason: string;
 }
 
-/* ── Data product field model ───────────────────────────────────────── */
+/* Data product field model */
 
 export interface DataProductField {
   key: string;
@@ -86,7 +86,7 @@ export const DATA_PRODUCT_SEEDS: DataProductSeed[] = [
     slug: 'vendor-directory',
     name: 'Vendor Directory',
     description: 'Every approved supplier with status, tax identity and payment details.',
-    sourceRef: 'PostgreSQL · erp · public.vendors (v2024.11) — substrate hidden from business roles',
+    sourceRef: 'PostgreSQL · erp · public.vendors (v2024.11) - substrate hidden from business roles',
     deptSlug: 'procurement',
     classification: 'confidential',
     fields: [
@@ -131,7 +131,7 @@ export const DATA_PRODUCT_SEEDS: DataProductSeed[] = [
   {
     slug: 'employee-directory',
     name: 'Employee Directory',
-    description: 'People, roles and contact details — with protected personal fields.',
+    description: 'People, roles and contact details - with protected personal fields.',
     sourceRef: 'PostgreSQL · hcm · public.employees (v2024.11)',
     deptSlug: 'human-resources',
     classification: 'confidential',
@@ -152,7 +152,7 @@ export const DATA_PRODUCT_SEEDS: DataProductSeed[] = [
     deptSlug: 'sales',
     classification: 'internal',
     fields: [
-      { key: 'opportunity', label: 'Opportunity', kind: 'text', classification: 'internal', sample: 'MAKOS pilot — manufacturing' },
+      { key: 'opportunity', label: 'Opportunity', kind: 'text', classification: 'internal', sample: 'MAKOS pilot - manufacturing' },
       { key: 'account', label: 'Account', kind: 'text', classification: 'internal', sample: 'Nordwerk Industries' },
       { key: 'stage', label: 'Stage', kind: 'text', classification: 'internal', sample: 'proposal' },
       { key: 'value_eur', label: 'Value (EUR)', kind: 'number', classification: 'confidential', sample: '180000' },
@@ -176,7 +176,7 @@ export const DATA_PRODUCT_SEEDS: DataProductSeed[] = [
   },
 ];
 
-/* ── The lens ───────────────────────────────────────────────────────── */
+/* The lens */
 
 export interface LensFieldView {
   key: string;
@@ -231,7 +231,7 @@ function parseFields(raw: string): DataProductField[] {
   }
 }
 
-/** Compute the full workspace lens for one person — live, engine-driven. */
+/** Compute the full workspace lens for one person - live, engine-driven. */
 export async function computeLens(companyId: string, employeeId: string): Promise<RoleLens> {
   const employee = await db.orgEmployee.findUnique({ where: { id: employeeId } });
   if (!employee || employee.companyId !== companyId) throw new Error('Employee not found in this company.');
@@ -259,7 +259,7 @@ export async function computeLens(companyId: string, employeeId: string): Promis
   for (const d of departments) deptById[d.id] = { name: d.name, slug: d.slug };
   const deptName = employee.departmentId ? deptById[employee.departmentId]?.name ?? null : null;
 
-  /* surfaces — one quiet decide each */
+  /* surfaces - one quiet decide each */
   const surfaces: LensSurface[] = [];
   for (const svc of SERVICE_CATALOG) {
     const decision = await quietDecide({
@@ -282,7 +282,7 @@ export async function computeLens(companyId: string, employeeId: string): Promis
     });
   }
 
-  /* data products — product-level decision + per-field visibility */
+  /* data products - product-level decision + per-field visibility */
   const isAdmin = employee.roleKey === 'company_admin' || employee.roleKey === 'company_owner';
   const productViews: LensProductView[] = [];
   for (const p of products) {
@@ -302,11 +302,11 @@ export async function computeLens(companyId: string, employeeId: string): Promis
     const fieldViews: LensFieldView[] = fields.map((f) => {
       if (!accessible) {
         hiddenFieldCount++;
-        return { key: f.key, label: f.label, kind: f.kind, classification: f.classification, value: null, masked: true, maskedReason: 'product not accessible — request via Exchange' };
+        return { key: f.key, label: f.label, kind: f.kind, classification: f.classification, value: null, masked: true, maskedReason: 'product not accessible - request via Exchange' };
       }
       if (classificationRank(f.classification) > classificationRank(ceiling)) {
         hiddenFieldCount++;
-        return { key: f.key, label: f.label, kind: f.kind, classification: f.classification, value: null, masked: true, maskedReason: `field is ${f.classification} — above your ${ceiling} ceiling` };
+        return { key: f.key, label: f.label, kind: f.kind, classification: f.classification, value: null, masked: true, maskedReason: `field is ${f.classification} - above your ${ceiling} ceiling` };
       }
       return { key: f.key, label: f.label, kind: f.kind, classification: f.classification, value: f.sample, masked: false };
     });
@@ -315,7 +315,7 @@ export async function computeLens(companyId: string, employeeId: string): Promis
       name: p.name,
       description: p.description,
       classification: p.classification,
-      department: p.departmentId ? deptById[p.departmentId]?.name ?? '—' : '—',
+      department: p.departmentId ? deptById[p.departmentId]?.name ?? ' - ' : ' - ',
       accessible,
       decision: decision.decision,
       reason: decision.reason,
@@ -326,7 +326,7 @@ export async function computeLens(companyId: string, employeeId: string): Promis
     });
   }
 
-  /* capability summary — quiet probes */
+  /* capability summary - quiet probes */
   const [govA, appr, delA, cross] = await Promise.all([
     quietDecide({ companyId, employeeId: employee.id, action: 'org.policy.create', resourceType: 'policy', classification: 'restricted' }),
     quietDecide({ companyId, employeeId: employee.id, action: 'org.exchange.grant', resourceType: 'exchange', classification: 'confidential' }),

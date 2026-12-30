@@ -1,5 +1,5 @@
 /**
- * MAKOS MCTX API — GET /api/makos/mctx/sources
+ * MAKOS MCTX API - GET /api/makos/mctx/sources
  * The compiled source registry: logical URIs, visibility labels, revision
  * pointers, unit/chunk counts, MAKOS doc-id mapping.
  */

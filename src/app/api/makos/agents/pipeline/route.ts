@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/agents/pipeline → PipelineRunDef (synchronous run)
+ * MAKOS API - POST /api/makos/agents/pipeline → PipelineRunDef (synchronous run)
  * GET /api/makos/agents/pipeline → recent 20 PipelineRuns
  */
 import { runDataSciencePipeline, listPipelineRuns } from '@/lib/makos/agents/pipeline';

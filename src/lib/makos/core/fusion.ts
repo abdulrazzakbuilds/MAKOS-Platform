@@ -1,5 +1,5 @@
 /**
- * MAKOS Core — Fusion Orchestrator.
+ * MAKOS Core - Fusion Orchestrator.
  * The advanced multi-agent intelligence of the unified chat: one natural-language
  * message assembles an agent team (ATLAS the AI Analyst + NOVA the AI Scientist),
  * plans a shared mission across BOTH tool catalogs, executes with per-step agent
@@ -7,7 +7,7 @@
  * a grounded answer. Iteration is first-class: prior artifacts from the
  * conversation are injected as compact memory so "make it a line chart" works.
  *
- * LLM budget: 1 planning call + 1 streamed synthesis call (≤3 with retry) —
+ * LLM budget: 1 planning call + 1 streamed synthesis call (≤3 with retry) -
  * execution is pure TypeScript against the Mercury/Venus tool layer.
  */
 import { db } from '@/lib/db';
@@ -68,7 +68,7 @@ const TOOL_OWNERS: Map<string, AgentId[]> = (() => {
 
 const UNION_TOOLS = new Set(TOOL_OWNERS.keys());
 
-/** Merged catalog with agent tags — the planner sees one unified toolbox. */
+/** Merged catalog with agent tags - the planner sees one unified toolbox. */
 function fusionCatalog(): string {
   const lines: string[] = [];
   for (const [toolId, owners] of TOOL_OWNERS) {
@@ -134,7 +134,7 @@ function compactSchema(tables: { name: string; rowCount: number; columns: { name
 /* --------------------------------- planner ---------------------------------- */
 
 const FUSION_PLAN_SYSTEM =
-  'You are the MAKOS Fusion Orchestrator — the mission planner of the unified chat. ' +
+  'You are the MAKOS Fusion Orchestrator - the mission planner of the unified chat. ' +
   'One user message arrives; you assemble the best agent team from the MAKOS mesh: ' +
   'ATLAS the AI Analyst (visualization, dashboards, BI) and NOVA the AI Scientist (data mining, ' +
   'statistics, forecasting, machine learning). Both agents share one toolbox (tagged below) and ' +
@@ -142,23 +142,23 @@ const FUSION_PLAN_SYSTEM =
   'PLANNING RULES:\n' +
   '1. Assign each step to the agent that owns that craft: chart/dashboard/BI steps → ATLAS; ' +
   'mining/statistics/modeling steps → NOVA; shared tools (run_query, search_knowledge) → either.\n' +
-  '2. Compose MULTI-AGENT missions when the request spans crafts — e.g. "cluster employees and ' +
+  '2. Compose MULTI-AGENT missions when the request spans crafts - e.g. "cluster employees and ' +
   'visualize the segments" = NOVA kmeans_clustering → ATLAS build_chart; "explain the policy and ' +
   'chart the breaches" = search_knowledge → run_query → build_chart. Single-craft requests stay ' +
   'single-agent.\n' +
   '3. CRITICAL: every metric, analysis or visualization question needs at least one data-returning ' +
   'step (run_query, build_chart, build_dashboard or a mining tool). list_datasets / profile_dataset / ' +
-  'search_knowledge alone NEVER answer a metric question — use them only as orientation alongside a real data step.\n' +
+  'search_knowledge alone NEVER answer a metric question - use them only as orientation alongside a real data step.\n' +
   '4. BATCH independent work into one plan (max ' + MAX_STEPS + ' steps). Prefer build_chart with ' +
   'dataset+measures+groupBy over hand-written SQL. When the user names a period, encode explicit filters.\n' +
-  '5. ITERATION — two mechanisms, pick the right one:\n' +
+  '5. ITERATION - two mechanisms, pick the right one:\n' +
   '   a) The message modifies a previous chart whose series/xKey ARE real dataset columns (see memory): ' +
   'plan a NEW build_chart on the remembered dataset with the requested change (chartType, extra series, filters).\n' +
   '   b) The message restyles a chart whose keys are DERIVED or the data is ad-hoc (cluster labels, scores, ' +
   'mining output): plan run_query first to materialize the underlying columns (SELECT + ORDER BY the x axis), ' +
-  'then build_chart with ONLY {"chartType","xKey","seriesKeys","title"} and NO dataset/sql/table — the ' +
+  'then build_chart with ONLY {"chartType","xKey","seriesKeys","title"} and NO dataset/sql/table - the ' +
   'executor automatically charts the preceding query result. NEVER reference derived columns (e.g. "cluster") ' +
-  'as groupBy/measures columns on a raw dataset — they do not exist there.\n' +
+  'as groupBy/measures columns on a raw dataset - they do not exist there.\n' +
   '6. For dashboards, one build_dashboard step with 2-4 tiles beats several separate charts.\n\n' +
   'Return JSON: {"team":["analyst"]|["scientist"]|["analyst","scientist"], "lead":"analyst"|"scientist", ' +
   '"mission":"≤8 word mission label", "steps":[{"agent":"analyst"|"scientist","tool":"<id>","args":{...},"reason":"<short>"}], ' +
@@ -284,7 +284,7 @@ function toolLabel(toolId: string): string {
 const SYNTHESIS_SYSTEM =
   'You are the MAKOS Fusion Orchestrator narrating a completed multi-agent mission for the unified chat. ' +
   'ATLAS (AI Analyst) handled visualization & BI; NOVA (AI Scientist) handled data mining & statistics. ' +
-  'Reference concrete numbers EXACTLY as they appear in the tool results — NEVER invent, estimate or round ' +
+  'Reference concrete numbers EXACTLY as they appear in the tool results - NEVER invent, estimate or round ' +
   'into figures that are not present. When a visual was produced, describe what it shows in one line so the ' +
   'chart panel below the answer has context. Attribute work naturally when the mission was multi-agent ' +
   '(e.g. "NOVA found 3 clusters… ATLAS charted them below"). If steps failed, acknowledge briefly. ' +
@@ -484,7 +484,7 @@ Mission: ${mission} (team: ${team.map((a) => (a === 'analyst' ? 'ATLAS' : 'NOVA'
 Tool execution results (JSON-ish):
 ${context}
 
-${failedSteps.length > 0 ? `Note: these steps failed — acknowledge briefly: ${failedSteps.join('; ')}` : ''}`,
+${failedSteps.length > 0 ? `Note: these steps failed - acknowledge briefly: ${failedSteps.join('; ')}` : ''}`,
     },
     { role: 'user' as const, content: message },
   ];
@@ -528,7 +528,7 @@ ${failedSteps.length > 0 ? `Note: these steps failed — acknowledge briefly: ${
     answer = await chatComplete(synthesisMessages, {
       fallback:
         collectedArtifacts.length > 0
-          ? 'The mission completed — the results are attached as interactive artifacts below.'
+          ? 'The mission completed - the results are attached as interactive artifacts below.'
           : 'The mission ran, but the synthesis channel glitched. Try rephrasing the request.',
     });
     for (const chunk of chunkAnswer(answer)) yield { type: 'delta', text: chunk };

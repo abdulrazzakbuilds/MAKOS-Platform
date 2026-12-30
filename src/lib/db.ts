@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client'
 
-// Singleton across every Turbopack route chunk (globalThis cache) — see
+// Singleton across every Turbopack route chunk (globalThis cache) - see
 // Next.js dev guidance. Connection resilience note: after external schema
 // operations (`prisma db push` swaps the SQLite file), stale pooled handles
 // can transiently report missing tables; a dev-server restart purges them.

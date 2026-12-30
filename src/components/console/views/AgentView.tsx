@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * The Agent console — where AI and human work end to end.
+ * The Agent console - where AI and human work end to end.
  * Every conversation is a real mission: the agent plans, calls tools,
  * reads knowledge and data, streams its answer with evidence.
  */
@@ -42,7 +42,7 @@ import type {
 import type { Artifact } from '@/types/makos';
 import { cn } from '@/lib/utils';
 
-/* ─────────────────────────── in-flight turn model ───────────────────────── */
+/* in-flight turn model */
 
 interface ToolTrace {
   callId: string;
@@ -78,7 +78,7 @@ const emptyTurn = (): TurnDraft => ({
   durationMs: 0,
 });
 
-/* ─────────────────────────────── markdown-lite ────────────────────────────── */
+/* markdown-lite */
 
 /** Minimal safe renderer: bold, code, headings, lists, tables → React. */
 function RichText({ text, className }: { text: string; className?: string }) {
@@ -143,7 +143,7 @@ function inline(s: string): React.ReactNode {
   });
 }
 
-/* ─────────────────────────────── view ────────────────────────────────────── */
+/* view */
 
 export function AgentView() {
   const handoff = useConsole((s) => s.agentHandoff);
@@ -195,7 +195,7 @@ export function AgentView() {
     });
   }, []);
 
-  /* ── the send path: one streamed turn ── */
+  /* the send path: one streamed turn */
   const send = React.useCallback(
     async (message: string, sid: string | null) => {
       if (busyRef.current || !message.trim()) return;
@@ -425,7 +425,7 @@ export function AgentView() {
                   <Brain className="h-5 w-5" />
                 </div>
                 <h2 className="mt-4 text-[19px] font-semibold tracking-tight text-foreground">
-                  HUMAIN — the master agent
+                  HUMAIN - the master agent
                 </h2>
                 <p className="mt-2 max-w-[44ch] text-[13.5px] leading-relaxed text-muted-foreground">
                   Ask anything about your company. The agent plans the mission, queries
@@ -477,7 +477,7 @@ export function AgentView() {
                 }
               }}
               rows={1}
-              placeholder="Ask anything — answers cite real data…"
+              placeholder="Ask anything - answers cite real data…"
               aria-label="Message the agent"
               className="console-focus console-scroll max-h-36 min-h-[42px] w-full resize-none rounded-md border border-border bg-background px-3 py-2.5 text-[13.5px] text-foreground outline-none placeholder:text-muted-foreground/70"
             />
@@ -562,7 +562,7 @@ export function AgentView() {
   );
 }
 
-/* ─────────────────────────── transcript message ─────────────────────────── */
+/* transcript message */
 
 function Message({ m }: { m: HumainMessageView }) {
   const [openTools, setOpenTools] = React.useState(false);
@@ -631,7 +631,7 @@ function Message({ m }: { m: HumainMessageView }) {
   );
 }
 
-/* ───────────────────────────── live turn ────────────────────────────────── */
+/* live turn */
 
 function LiveTurn({ turn, streaming }: { turn: TurnDraft; streaming: boolean }) {
   return (

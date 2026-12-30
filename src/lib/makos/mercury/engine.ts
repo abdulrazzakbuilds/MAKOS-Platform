@@ -1,5 +1,5 @@
 /**
- * MAKOS Mercury (data plane) — read-only SQL engine.
+ * MAKOS Mercury (data plane) - read-only SQL engine.
  * Every user-authored statement passes a strict guard before execution.
  */
 import Database from 'better-sqlite3';
@@ -147,18 +147,16 @@ export async function previewTable(
   return runQuery(`SELECT * FROM "${name}" LIMIT ${safeLimit}`, { ...opts, log: false });
 }
 
-// ═════════════════════════════════════════════════════════════════════════════
-// The MercuryEngine facade — the unified data-plane surface used by the core
+// The MercuryEngine facade - the unified data-plane surface used by the core
 // engine, the mesh, the MCP host and the /api/makos/mercury routes. Delegates
 // to the REAL working implementations: runQuery (internal engine), generateSql
 // (text-to-SQL port), buildChartSpec (chart engine), runDag (AWEL workflows)
 // and runSkill (skills system).
-// ═════════════════════════════════════════════════════════════════════════════
 
 /** Engine marker for attached SQLite file sources (the demo analytics DB lane). */
 const ENGINE_SQLITE_FILE = 'sqlite-file';
 
-/** Facade query result — superset of both QueryResult contracts. */
+/** Facade query result - superset of both QueryResult contracts. */
 export interface MercuryQueryResult {
   columns: string[];
   rows: Record<string, string | number | null>[];
@@ -743,7 +741,7 @@ export class MercuryEngine {
         return { status: response.status };
       },
       agent: async (goal, employee, totalSteps) => {
-        // A real AI HQ employee runs the node — the workforce lane.
+        // A real AI HQ employee runs the node - the workforce lane.
         const { dispatchTool } = await import('@/lib/humain/registry');
         await import('@/lib/humain/tools');
         const outcome = await dispatchTool({

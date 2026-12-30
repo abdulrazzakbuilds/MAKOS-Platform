@@ -1,17 +1,17 @@
 'use client';
 
 /**
- * reasoning-core.tsx — the MAKOS Decision & Reasoning Core surface (v0.18).
+ * reasoning-core.tsx - the MAKOS Decision & Reasoning Core surface (v0.18).
  *
  * The base architecture of MAKOS operations: the KEV decision model at the
- * center — every answer the system gives is formed, verified and logged
+ * center - every answer the system gives is formed, verified and logged
  * here. One product surface, the way the desk reads:
- *   Console    — run the deterministic audit end-to-end, watch steps verify
- *   Knowledge  — typed facts, truth status, contradictions, evidence refs
- *   Rules      — the expert system: rule set, regression bench, evaluation
- *   Decisions  — the KEV decision provider chain (model-optional)
- *   Trace      — the append-only, hash-chained decision ledger
- *   Capabilities — typed capability registry with risk + autonomy
+ *   Console    - run the deterministic audit end-to-end, watch steps verify
+ *   Knowledge  - typed facts, truth status, contradictions, evidence refs
+ *   Rules      - the expert system: rule set, regression bench, evaluation
+ *   Decisions  - the KEV decision provider chain (model-optional)
+ *   Trace      - the append-only, hash-chained decision ledger
+ *   Capabilities - typed capability registry with risk + autonomy
  */
 
 import * as React from 'react';
@@ -52,7 +52,7 @@ import type {
   MdrcTaskListItemView,
 } from '@/lib/makos-client';
 
-/* ── shared chip + card language (matches the deck) ───────────────── */
+/* shared chip + card language (matches the deck) */
 
 const TRUTH_COLOR: Record<string, string> = {
   ASSERTED: 'text-emerald-300 border-emerald-400/30 bg-emerald-400/10',
@@ -132,7 +132,7 @@ const TABS = [
 ] as const;
 type TabId = (typeof TABS)[number]['id'];
 
-/* ── the surface ──────────────────────────────────────────────────── */
+/* the surface */
 
 export function ReasoningCoreView() {
   const [tab, setTab] = React.useState<TabId>('console');
@@ -184,12 +184,12 @@ export function ReasoningCoreView() {
           <div className="min-w-0">
             <h1 className="text-[17px] font-semibold tracking-tight text-zinc-100">Reasoning Core</h1>
             <p className="text-[12px] text-zinc-500">
-              The Decision &amp; Reasoning Core (MDRC) — the base architecture of MAKOS operations,
+              The Decision &amp; Reasoning Core (MDRC) - the base architecture of MAKOS operations,
               running the <span className="font-semibold text-violet-300">KEV decision model</span>:
               knowledge, rules, verified decisions and a decision ledger.
               {health && (
                 <>
-                  {' '}Knowledge snapshot <span className="text-zinc-300">{health.domains[0]?.knowledgeVersion ?? '—'}</span>
+                  {' '}Knowledge snapshot <span className="text-zinc-300">{health.domains[0]?.knowledgeVersion ?? ' - '}</span>
                   {' '}· decision core{' '}
                   <span className={health.decisionProvider.available ? 'text-emerald-300' : 'text-zinc-400'}>
                     {health.decisionProvider.available ? 'KEV model online' : 'KEV deterministic core'}
@@ -201,7 +201,7 @@ export function ReasoningCoreView() {
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden items-center gap-1.5 rounded-full border border-violet-400/30 bg-violet-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-violet-300 sm:inline-flex">
               <BrainCircuit className="h-3 w-3" />
-              KEV decision model — the center of every answer
+              KEV decision model - the center of every answer
             </span>
             {loadedHealth && !domainReady && (
               <button
@@ -261,7 +261,7 @@ export function ReasoningCoreView() {
   );
 }
 
-/* ── empty state ──────────────────────────────────────────────────── */
+/* empty state */
 
 function EmptyCore({ onArm, booting }: { onArm: () => void; booting: boolean }) {
   return (
@@ -271,7 +271,7 @@ function EmptyCore({ onArm, booting }: { onArm: () => void; booting: boolean }) 
       </div>
       <h2 className="text-[15px] font-semibold text-zinc-100">The Core is not armed yet</h2>
       <p className="mx-auto mt-2 max-w-md text-[12px] leading-relaxed text-zinc-500">
-        Arm it to load the procurement compliance domain — a typed ontology, evidence-backed facts,
+        Arm it to load the procurement compliance domain - a typed ontology, evidence-backed facts,
         a bench-gated rule set, an audit method and the internal capability registry. Everything
         runs deterministically on this machine.
       </p>
@@ -281,13 +281,13 @@ function EmptyCore({ onArm, booting }: { onArm: () => void; booting: boolean }) 
         className="mk-accent-btn mt-5 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[12.5px] font-semibold"
       >
         {booting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-        {booting ? 'Arming — compiling rules, running the bench…' : 'Arm the Core'}
+        {booting ? 'Arming - compiling rules, running the bench…' : 'Arm the Core'}
       </button>
     </div>
   );
 }
 
-/* ── Console: run the deterministic audit ─────────────────────────── */
+/* Console: run the deterministic audit */
 
 function ConsoleTab({ health, onTaskActivity }: { health: MdrcHealthView | null; onTaskActivity: () => void }) {
   const [period, setPeriod] = React.useState(() => new Date().toISOString().slice(0, 7));
@@ -315,7 +315,7 @@ function ConsoleTab({ health, onTaskActivity }: { health: MdrcHealthView | null;
     setSelectedTask(null);
     try {
       const r = await makos.mdrcCreateTask({
-        title: `Vendor invoice compliance audit — ${period}`,
+        title: `Vendor invoice compliance audit - ${period}`,
         domainKey: 'procurement',
         goalPredicate: 'audit.completed',
         goalArgs: { period },
@@ -339,7 +339,7 @@ function ConsoleTab({ health, onTaskActivity }: { health: MdrcHealthView | null;
         }
       }
       if (r.task?.status === 'SUCCEEDED') {
-        toast.success('Audit complete — verified deterministically', {
+        toast.success('Audit complete - verified deterministically', {
           description: `${r.execution?.stepsDone ?? 0} steps executed and independently verified.`,
         });
       } else {
@@ -357,12 +357,12 @@ function ConsoleTab({ health, onTaskActivity }: { health: MdrcHealthView | null;
     <div className="space-y-4">
       {/* stats row */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        <Stat label="Domain" value={health?.domains[0]?.key ?? '—'} hint={health?.domains[0]?.knowledgeVersion} icon={BookOpenCheck} accent="#10b981" />
-        <Stat label="Typed facts" value={c.facts ?? '—'} hint={`${c.evidence ?? 0} evidence records`} icon={Link2} accent="#2dd4bf" />
-        <Stat label="Active rules" value={c.activeRules ?? '—'} hint="bench-gated versions" icon={BrainCircuit} accent="#a78bfa" />
-        <Stat label="Capabilities" value={c.capabilities ?? '—'} hint="typed contracts" icon={Boxes} accent="#38bdf8" />
-        <Stat label="Tasks" value={c.tasks ?? '—'} hint={`${c.executions ?? 0} executions`} icon={Activity} accent="#f59e0b" />
-        <Stat label="Trace events" value={c.traces ?? '—'} hint="hash-chained ledger" icon={ScrollText} accent="#94a3b8" />
+        <Stat label="Domain" value={health?.domains[0]?.key ?? ' - '} hint={health?.domains[0]?.knowledgeVersion} icon={BookOpenCheck} accent="#10b981" />
+        <Stat label="Typed facts" value={c.facts ?? ' - '} hint={`${c.evidence ?? 0} evidence records`} icon={Link2} accent="#2dd4bf" />
+        <Stat label="Active rules" value={c.activeRules ?? ' - '} hint="bench-gated versions" icon={BrainCircuit} accent="#a78bfa" />
+        <Stat label="Capabilities" value={c.capabilities ?? ' - '} hint="typed contracts" icon={Boxes} accent="#38bdf8" />
+        <Stat label="Tasks" value={c.tasks ?? ' - '} hint={`${c.executions ?? 0} executions`} icon={Activity} accent="#f59e0b" />
+        <Stat label="Trace events" value={c.traces ?? ' - '} hint="hash-chained ledger" icon={ScrollText} accent="#94a3b8" />
       </div>
 
       {/* audit runner */}
@@ -402,7 +402,7 @@ function ConsoleTab({ health, onTaskActivity }: { health: MdrcHealthView | null;
             {/* steps */}
             {selectedTask && (
               <div>
-                <div className="mb-2 text-[10px] uppercase tracking-[0.14em] text-zinc-500">Plan execution — {selectedTask.execution?.status ?? '—'}</div>
+                <div className="mb-2 text-[10px] uppercase tracking-[0.14em] text-zinc-500">Plan execution - {selectedTask.execution?.status ?? ' - '}</div>
                 <div className="space-y-1.5">
                   {(selectedTask.steps ?? []).map((s) => (
                     <div key={s.id} className="flex items-center gap-3 rounded-lg border border-white/5 bg-black/20 px-3 py-2">
@@ -465,7 +465,7 @@ function ConsoleTab({ health, onTaskActivity }: { health: MdrcHealthView | null;
             )}
             {result.memoryProposals.length > 0 && (
               <p className="flex items-center gap-1.5 text-[11px] text-zinc-500">
-                <Link2 className="h-3 w-3" /> A memory proposal was created from the verified conclusion — it waits for approval, never auto-learned.
+                <Link2 className="h-3 w-3" /> A memory proposal was created from the verified conclusion - it waits for approval, never auto-learned.
               </p>
             )}
           </div>
@@ -479,7 +479,7 @@ function ConsoleTab({ health, onTaskActivity }: { health: MdrcHealthView | null;
           <p className="text-[11px] text-zinc-500">Every task with its state, resume points and governance.</p>
         </div>
         {tasks.length === 0 ? (
-          <p className="px-5 py-6 text-[12px] text-zinc-500">No tasks yet — run the audit above.</p>
+          <p className="px-5 py-6 text-[12px] text-zinc-500">No tasks yet - run the audit above.</p>
         ) : (
           <div className="divide-y divide-white/5">
             {tasks.map((t) => (
@@ -487,7 +487,7 @@ function ConsoleTab({ health, onTaskActivity }: { health: MdrcHealthView | null;
                 <button onClick={() => openTask(t.id)} className="min-w-0 flex-1 text-left">
                   <div className="truncate text-[12.5px] font-medium text-zinc-200">{t.title}</div>
                   <div className="truncate font-mono text-[10.5px] text-zinc-500">
-                    {t.goalPredicate} · {Object.values(t.goalArgs).join(', ') || '—'}
+                    {t.goalPredicate} · {Object.values(t.goalArgs).join(', ') || ' - '}
                   </div>
                 </button>
                 <Chip tone={STATUS_COLOR[t.status] ?? undefined}>{t.status}</Chip>
@@ -556,9 +556,9 @@ function RunSummary({ result }: { result: MdrcRunResultView }) {
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <SummaryCard label="Invoices audited" value={verdicts.length} tone="text-zinc-100" />
-        <SummaryCard label="Compliant" value={compile?.passed ?? '—'} tone="text-emerald-300" />
-        <SummaryCard label="Violations" value={compile?.violations ?? '—'} tone="text-rose-300" />
-        <SummaryCard label="Insufficient evidence" value={compile?.insufficient ?? '—'} tone="text-amber-300" />
+        <SummaryCard label="Compliant" value={compile?.passed ?? ' - '} tone="text-emerald-300" />
+        <SummaryCard label="Violations" value={compile?.violations ?? ' - '} tone="text-rose-300" />
+        <SummaryCard label="Insufficient evidence" value={compile?.insufficient ?? ' - '} tone="text-amber-300" />
       </div>
       {verdicts.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-white/5">
@@ -594,7 +594,7 @@ function RunSummary({ result }: { result: MdrcRunResultView }) {
 
 function short(checks: Record<string, string>, key: string): string {
   const v = Object.entries(checks).find(([k]) => k.endsWith(key))?.[1];
-  if (!v) return '—';
+  if (!v) return ' - ';
   return v === 'PASS' ? 'PASS' : v === 'FAIL' ? 'FAIL' : v === 'INSUFFICIENT_EVIDENCE' ? 'NO PROOF' : v;
 }
 
@@ -607,7 +607,7 @@ function SummaryCard({ label, value, tone }: { label: string; value: React.React
   );
 }
 
-/* ── Knowledge tab ───────────────────────────────────────────────── */
+/* Knowledge tab */
 
 function KnowledgeTab() {
   const [facts, setFacts] = React.useState<MdrcFactView[]>([]);
@@ -699,7 +699,7 @@ function KnowledgeTab() {
         <div className="mk-surface rounded-2xl">
           <div className="border-b border-white/5 px-5 py-3.5">
             <h2 className="flex items-center gap-2 text-[13px] font-semibold text-zinc-100">
-              <TriangleAlert className="h-4 w-4 text-amber-300" /> Contradictions — preserved, awaiting resolution
+              <TriangleAlert className="h-4 w-4 text-amber-300" /> Contradictions - preserved, awaiting resolution
             </h2>
           </div>
           <div className="divide-y divide-white/5">
@@ -715,7 +715,7 @@ function KnowledgeTab() {
                       onClick={async () => {
                         try {
                           await makos.mdrcResolveContradiction(claim.id);
-                          toast.success('Contradiction resolved — other claims superseded, not deleted');
+                          toast.success('Contradiction resolved - other claims superseded, not deleted');
                           load();
                         } catch (err) {
                           toast.error('Resolution failed', { description: err instanceof Error ? err.message : undefined });
@@ -739,7 +739,7 @@ function KnowledgeTab() {
   );
 }
 
-/* ── Rules tab ────────────────────────────────────────────────────── */
+/* Rules tab */
 
 function RulesTab() {
   const [rules, setRules] = React.useState<MdrcRuleView[]>([]);
@@ -788,7 +788,7 @@ function RulesTab() {
           <BrainCircuit className="h-4 w-4 text-violet-300" />
           <div>
             <h2 className="text-[13px] font-semibold text-zinc-100">Expert system</h2>
-            <p className="text-[11px] text-zinc-500">Declarative, typed, versioned rules. Compiled to a restricted AST — no arbitrary code can ever run from a rule.</p>
+            <p className="text-[11px] text-zinc-500">Declarative, typed, versioned rules. Compiled to a restricted AST - no arbitrary code can ever run from a rule.</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <button onClick={runBench} disabled={benching} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] text-zinc-300 hover:bg-white/5">
@@ -888,7 +888,7 @@ function ConditionsPreview({ node }: { node: unknown }) {
   return <div className="space-y-0.5">{rec(node)}</div>;
 }
 
-/* ── Decisions tab ────────────────────────────────────────────────── */
+/* Decisions tab */
 
 function DecisionsTab() {
   const [question, setQuestion] = React.useState('Which resource should run the external vendor research?');
@@ -905,7 +905,7 @@ function DecisionsTab() {
       const r = await makos.mdrcDecide({ question, candidates });
       setResult(r);
       toast[r.status === 'ACCEPTED' ? 'success' : 'default'](`Decision: ${r.status}`, {
-        description: r.selected ? `Selected ${r.selected}` : 'No selection — escalated honestly',
+        description: r.selected ? `Selected ${r.selected}` : 'No selection - escalated honestly',
       });
     } catch (err) {
       toast.error('Decision failed', { description: err instanceof Error ? err.message : undefined });
@@ -921,7 +921,7 @@ function DecisionsTab() {
         <div>
           <h2 className="text-[13px] font-semibold text-zinc-100">Decision provider</h2>
           <p className="text-[11px] text-zinc-500">
-            A learned model may only rank pre-filtered candidates — it can never authorize. Without a local model the deterministic tie-break policy decides.
+            A learned model may only rank pre-filtered candidates - it can never authorize. Without a local model the deterministic tie-break policy decides.
           </p>
         </div>
       </div>
@@ -990,7 +990,7 @@ function DecisionsTab() {
   );
 }
 
-/* ── Trace tab ────────────────────────────────────────────────────── */
+/* Trace tab */
 
 function TraceTab() {
   const [tasks, setTasks] = React.useState<MdrcTaskListItemView[]>([]);
@@ -1070,13 +1070,13 @@ function TraceTab() {
           </div>
         </div>
       ) : (
-        <p className="px-5 py-8 text-[12px] text-zinc-500">No trace yet — run a task from the Console.</p>
+        <p className="px-5 py-8 text-[12px] text-zinc-500">No trace yet - run a task from the Console.</p>
       )}
     </div>
   );
 }
 
-/* ── Capabilities tab ─────────────────────────────────────────────── */
+/* Capabilities tab */
 
 function CapabilitiesTab() {
   const [caps, setCaps] = React.useState<MdrcCapabilityView[]>([]);
@@ -1123,7 +1123,7 @@ function CapabilitiesTab() {
               {c.sideEffects && <Chip tone="text-rose-300 border-rose-400/30 bg-rose-400/10">side effects</Chip>}
             </div>
             <div className="mt-3 flex items-center gap-1 border-t border-white/5 pt-2 text-[10px] text-zinc-500">
-              <Cpu className="h-3 w-3" /> in: {Object.keys(c.inputSchema).join(', ') || '—'}
+              <Cpu className="h-3 w-3" /> in: {Object.keys(c.inputSchema).join(', ') || ' - '}
             </div>
           </div>
         ))}

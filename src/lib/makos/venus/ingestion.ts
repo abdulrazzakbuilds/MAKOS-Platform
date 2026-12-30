@@ -1,11 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS venus/ingestion.ts — Document ingestion pipeline.
+// MAKOS venus/ingestion.ts - Document ingestion pipeline.
 // Port of the knowledge-plane's collector flow (`server/utils/files/` + collector):
 //   magic-byte sniffing → MIME mapping → text extraction → metadata
 //   extraction → TextSplitter chunking → embedding → vector persistence.
 // Adds the MAKOS mandate: a virus-scan hook (ClamAV-style) runs BEFORE any
 // parsing, and every cross-plane ingestion is tagged with its origin plane.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import { getMakosConfig } from '../core/config';
@@ -20,7 +18,7 @@ import {
   type ChunkerConfig,
 } from './chunker';
 
-// ── MIME registry (the knowledge-plane supported-formats DNA, text lane) ────────────
+// MIME registry (the knowledge-plane supported-formats DNA, text lane)
 
 export const SUPPORTED_EXTENSIONS = [
   'txt', 'md', 'markdown', 'csv', 'tsv', 'json', 'yaml', 'yml', 'xml', 'html',
@@ -42,7 +40,7 @@ const MIME_BY_EXT: Record<string, string> = {
   toml: 'text/plain', scss: 'text/css', css: 'text/css',
 };
 
-/** Magic-byte sniffing — binary rejection before any parse (security port). */
+/** Magic-byte sniffing - binary rejection before any parse (security port). */
 function sniffIsBinary(bytes: Uint8Array): boolean {
   // ELF / Mach-O / PE / PNG / JPEG / GIF / PDF / ZIP magic prefixes
   const magics: number[][] = [
@@ -53,9 +51,9 @@ function sniffIsBinary(bytes: Uint8Array): boolean {
   return magics.some((m) => m.every((b, i) => bytes[i] === b));
 }
 
-/** Virus-scan hook (ClamAV integration point — deny-by-default heuristic). */
+/** Virus-scan hook (ClamAV integration point - deny-by-default heuristic). */
 function virusScan(bytes: Uint8Array, filename: string): { clean: boolean; signature?: string } {
-  // EICAR test signature — the industry-standard scanner self-check string
+  // EICAR test signature - the industry-standard scanner self-check string
   const eicar = 'X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*';
   const head = Buffer.from(bytes.slice(0, 4096)).toString('latin1');
   if (head.includes(eicar)) return { clean: false, signature: 'EICAR-Test-File' };
@@ -95,7 +93,7 @@ export function parseFile(filename: string, content: string | Uint8Array): Parse
     );
   }
   if (sniffIsBinary(bytes)) {
-    throw new Error('Binary content detected — only text-lane files are accepted by the embedded parser.');
+    throw new Error('Binary content detected - only text-lane files are accepted by the embedded parser.');
   }
   const scan = virusScan(bytes, filename);
   if (!scan.clean) {
@@ -142,10 +140,10 @@ export function stripChunkHeader(content: string): string {
 /**
  * Reconstruct the original document text from stored chunks. The recursive
  * splitter carried `chunkOverlap` characters from the tail of chunk N into the
- * head of chunk N+1 — we detect the maximal suffix/prefix match (bounded by the
+ * head of chunk N+1 - we detect the maximal suffix/prefix match (bounded by the
  * overlap budget) and splice it out so the merged text is lossless.
  *
- * NOTE: overlap regions are SPLIT-aligned, not whitespace-aligned — the
+ * NOTE: overlap regions are SPLIT-aligned, not whitespace-aligned - the
  * separator between splits is consumed by String.split, so the carried tail
  * ends exactly at a word boundary WITHOUT a trailing whitespace char. The
  * matcher therefore accepts any exact match (≥ MIN_DEDUP chars) and never
@@ -209,7 +207,7 @@ export async function rechunkDocument(
 
   const bodies = doc.chunks.map((c) => stripChunkHeader(c.content));
   const text = reconstructTextFromChunks(bodies, workspace.chunkOverlap);
-  if (text.trim().length === 0) throw new Error('Reconstructed text is empty — cannot re-chunk.');
+  if (text.trim().length === 0) throw new Error('Reconstructed text is empty - cannot re-chunk.');
 
   const chunkSize = determineMaxChunkSize(workspace.chunkSize, 1000);
   const chunkerConfig: ChunkerConfig = {
@@ -234,7 +232,7 @@ export async function rechunkDocument(
     metadata = {};
   }
 
-  // Atomic swap: old chunks out, new chunks in — inside a transaction so a
+  // Atomic swap: old chunks out, new chunks in - inside a transaction so a
   // failure mid-flight never leaves the corpus headless.
   await db.$transaction([
     db.documentChunk.deleteMany({ where: { documentId: doc.id } }),
@@ -376,14 +374,14 @@ export async function ingestFile(args: IngestFileArgs): Promise<IngestResult> {
     );
 
     // MCTX compile-on-ingest hook (v0.12): the document is compiled into the
-    // .mctx artifact (context saved as envisioned). Error-contained — a
+    // .mctx artifact (context saved as envisioned). Error-contained - a
     // compile failure NEVER fails the ingestion itself.
     try {
       const { getArtifact } = await import('../mctx/service');
       const { compileSingleWorkspaceDocument } = await import('../mctx/makos-sync');
       const { db: mctxDb, meta } = getArtifact(true);
       void compileSingleWorkspaceDocument(mctxDb, meta, updated.id).catch(() => undefined);
-    } catch { /* MCTX unavailable — ingestion proceeds unchanged */ }
+    } catch { /* MCTX unavailable - ingestion proceeds unchanged */ }
 
     return {
       documentId: updated.id,

@@ -1,5 +1,4 @@
-// ═════════════════════════════════════════════════════════════════════════════
-// MCTX engine test suite — format / identity / security / compile / retrieval /
+// MCTX engine test suite - format / identity / security / compile / retrieval /
 // budget / expansion / verify / corpus sync / RAG bridge.
 //
 //   bun run scripts/mctx-test.ts
@@ -7,7 +6,6 @@
 // Phase A–E run against a THROWAWAY artifact (no Prisma needed).
 // Phase F exercises the real MAKOS corpus sync + Super RAG bridge.
 // Every assertion prints PASS/FAIL; the run exits 1 on any failure.
-// ═════════════════════════════════════════════════════════════════════════════
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -18,11 +16,11 @@ const failures: string[] = [];
 function check(name: string, cond: boolean, detail = ''): void {
   if (cond) {
     passed++;
-    console.log(`  PASS  ${name}${detail ? ` — ${detail}` : ''}`);
+    console.log(`  PASS  ${name}${detail ? ` - ${detail}` : ''}`);
   } else {
     failed++;
     failures.push(name);
-    console.log(`  FAIL  ${name}${detail ? ` — ${detail}` : ''}`);
+    console.log(`  FAIL  ${name}${detail ? ` - ${detail}` : ''}`);
   }
 }
 
@@ -31,7 +29,7 @@ function section(title: string): void {
 }
 
 async function main() {
-  /* ── Phase A: format + identity + tokens ─────────────────────────── */
+  /* Phase A: format + identity + tokens */
   section('A · Format & identity');
   const tmpDir = '/tmp/mctx-test';
   fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -85,7 +83,7 @@ async function main() {
   check('token estimator: CJK counted', estimateTokens('你好世界') >= 4);
   check('token estimator: floor chars/4', estimateTokens('a'.repeat(400)) >= 100);
 
-  /* ── Phase B: security gate ──────────────────────────────────────── */
+  /* Phase B: security gate */
   section('B · Security gate');
   const { gateDescriptor, scanText, shouldRedactKey } = await import('@/lib/makos/mctx/security');
   check('.env blocked', !gateDescriptor('.env', 'X=1', 4).allowed, gateDescriptor('.env', 'X=1', 4).reasonCode);
@@ -101,7 +99,7 @@ async function main() {
   check('scopes key NOT redacted (boundary)', !shouldRedactKey('scopes'));
   check('aws secret pattern detected (35+ char value)', scanText('aws_secret_access_key = "' + 'A'.repeat(40) + '"').length > 0);
 
-  /* ── Phase C: compiler ───────────────────────────────────────────── */
+  /* Phase C: compiler */
   section('C · Compiler (atomic generations, idempotence)');
   const { compileSources, describeSource } = await import('@/lib/makos/mctx/compiler');
 
@@ -173,7 +171,7 @@ async function main() {
   const revCount = (db.prepare(`SELECT count(*) AS n FROM source_revisions WHERE source_id = ?`).get(sourceId(meta.workspace_id as string, 'makos://test/auth.md'), ) as { n: number }).n;
   check('revision history retained (v1 + v2)', revCount === 2, `n=${revCount}`);
 
-  /* ── Phase D: retrieval ──────────────────────────────────────────── */
+  /* Phase D: retrieval */
   section('D · Retrieval pipeline (channels, budget, sufficiency, handles)');
   const { retrieveContext, expandContext, normalizeQuery, buildMatchExpression } = await import(
     '@/lib/makos/mctx/retrieval'
@@ -262,7 +260,7 @@ async function main() {
   }
   check('FTS MATCH operator injection does not throw', injectionSafe);
 
-  /* ── Phase E: verify ─────────────────────────────────────────────── */
+  /* Phase E: verify */
   section('E · Deep verification');
   const { verifyArtifact } = await import('@/lib/makos/mctx/verify');
   const report = verifyArtifact(db, { deep: true });
@@ -273,7 +271,7 @@ async function main() {
 
   db.close();
 
-  /* ── Phase F: MAKOS integration (real corpus + Super RAG bridge) ─── */
+  /* Phase F: MAKOS integration (real corpus + Super RAG bridge) */
   section('F · MAKOS corpus sync + Super RAG bridge');
   const { compileWorkspace, mctxStatus, queryContext, listSources, shadowBundleFromEvidence, artifactFilePath } =
     await import('@/lib/makos/mctx/service');
@@ -327,14 +325,14 @@ async function main() {
   const stat = fs.statSync(artifactFilePath());
   check('artifact file on disk (non-trivial size)', stat.size > 4096, `${Math.round(stat.size / 1024)} KB`);
 
-  /* ── Summary ─────────────────────────────────────────────────────── */
+  /* Summary */
   console.log(`\n════════════════════════════════════════════════════════════`);
   console.log(`  MCTX TEST SUITE: ${passed} passed, ${failed} failed`);
   if (failed > 0) {
     console.log(`  FAILURES: ${failures.join(' · ')}`);
     process.exit(1);
   } else {
-    console.log(`  ALL GREEN — .mctx format, identity, security gate, compiler,`);
+    console.log(`  ALL GREEN - .mctx format, identity, security gate, compiler,`);
     console.log(`  retrieval, budget packer, handles, verifier, corpus sync and`);
     console.log(`  the Super RAG bridge are working as specified.`);
   }

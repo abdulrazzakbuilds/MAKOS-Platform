@@ -1,6 +1,6 @@
 'use client';
 
-// enterprise/data-explorer.tsx — the real-data Data Explorer (§6.1):
+// enterprise/data-explorer.tsx - the real-data Data Explorer (§6.1):
 // manifest, filters, the purchase-item table, and the source event
 // timeline with origin labels for every row.
 
@@ -57,7 +57,7 @@ export function DataExplorer({ state, onOpenCase }: { state: StateResponse; onOp
         <SectionHead
           eyebrow="Real source · BPI Challenge 2019"
           title="Purchase-to-pay history"
-          note="Every row is an anonymised purchase-item case from the real event log — immutable after validated import. Counts shown are computed from the imported sample, with source-reported counts on the Company page."
+          note="Every row is an anonymised purchase-item case from the real event log - immutable after validated import. Counts shown are computed from the imported sample, with source-reported counts on the Company page."
           right={
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
@@ -131,8 +131,8 @@ export function DataExplorer({ state, onOpenCase }: { state: StateResponse; onOp
                         </span>
                       </td>
                       <td className="px-3 py-2 text-[11.5px] text-[var(--mk-ink-soft)]">{item.itemCategory}</td>
-                      <td className="px-3 py-2 font-mono text-[11.5px] text-[var(--mk-ink-soft)]">{item.vendorCode || '—'}</td>
-                      <td className="px-3 py-2 text-[11.5px] text-[var(--mk-ink-soft)]">{item.spendParent || '—'}</td>
+                      <td className="px-3 py-2 font-mono text-[11.5px] text-[var(--mk-ink-soft)]">{item.vendorCode || ' - '}</td>
+                      <td className="px-3 py-2 text-[11.5px] text-[var(--mk-ink-soft)]">{item.spendParent || ' - '}</td>
                       <td className="px-3 py-2 text-right font-mono text-[11.5px] tabular-nums text-[var(--mk-ink)]">{fmtAmount(item.amount)}</td>
                       <td className="px-3 py-2">
                         <span className="flex flex-wrap gap-1">
@@ -176,7 +176,7 @@ export function DataExplorer({ state, onOpenCase }: { state: StateResponse; onOp
               <button onClick={() => setDetail(null)} className="rounded-lg border border-[var(--mk-border)] p-1 text-[var(--mk-ink-soft)] hover:text-[var(--mk-ink)]"><X className="h-4 w-4" /></button>
             </div>
             <p className="mt-3 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[var(--mk-ink-soft)]">
-              <Clock className="h-3 w-3" /> Event timeline — {detail.events.length} source events
+              <Clock className="h-3 w-3" /> Event timeline - {detail.events.length} source events
             </p>
             <div className="makos-scroll mt-2 max-h-[380px] space-y-1.5 overflow-y-auto pr-1">
               {detail.events.map((e, i) => {

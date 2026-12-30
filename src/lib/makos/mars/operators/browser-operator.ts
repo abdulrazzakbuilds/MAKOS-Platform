@@ -1,20 +1,18 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Mars — Browser Operator (v0.9, UI-TARS / Agent TARS merger).
+ * MAKOS Mars - Browser Operator (v0.9, UI-TARS / Agent TARS merger).
  *
  * The hybrid browser agent from bytedance/UI-TARS-desktop, stitched into
  * the MAKOS runtime as the DOM-strategy lane:
  *   - OPEN     a page and build a structured PageMap (title, text,
- *              headings, links — the browser's DOM state as an agent map)
+ *              headings, links - the browser's DOM state as an agent map)
  *   - FOLLOW   a link from the current map by text (one hop)
  *   - DISCOVER the web through the search provider (site-scoped or open)
  *   - EXTRACT  readable content from any page
  *
  * Strategy note (faithful to the TARS design): the DOM strategy is
- * preferred first — it is cheaper and deterministic; the GUI/VLM strategy
+ * preferred first - it is cheaper and deterministic; the GUI/VLM strategy
  * (screenshot + visual grounding) is the escalation lane, wired through
  * the vision gateway where a display exists. Hybrid = DOM first.
- * ═══════════════════════════════════════════════════════════════════════════
  */
 import { extractPageMap, fetchPage, discoverWeb, type PageMap } from '../../venus/spider';
 
@@ -27,7 +25,7 @@ export async function openUrl(url: string): Promise<PageMap> {
 
 /**
  * FOLLOW: from a page map, resolve a link by (fuzzy) text and open it.
- * This is the browser-operator's "click" — deterministic, no coordinates.
+ * This is the browser-operator's "click" - deterministic, no coordinates.
  */
 export async function followLink(pageMap: PageMap, linkText: string): Promise<PageMap> {
   const needle = linkText.toLowerCase().trim();

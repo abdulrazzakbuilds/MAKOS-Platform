@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/data/preview → QueryResult (SELECT * LIMIT n)
+ * MAKOS API - POST /api/makos/data/preview → QueryResult (SELECT * LIMIT n)
  */
 import { previewTable, SqlGuardError } from '@/lib/makos/mercury/engine';
 

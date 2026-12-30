@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * gateway-choice.tsx — the door into the console (v0.17).
+ * gateway-choice.tsx - the door into the console (v0.17).
  *
  * Two ways in, both real:
- *   1. Provision your own company — the full setup wizard (license,
+ *   1. Provision your own company - the full setup wizard (license,
  *      company, departments, people, providers, access, communication).
- *   2. Enter the demo company — MARZ Enterprises, pre-provisioned with
+ *   2. Enter the demo company - MARZ Enterprises, pre-provisioned with
  *      real BPI 2019 procurement data and real personas; the operator
  *      walks the system as Main Admin, Department Admin and Employee.
  *
@@ -48,15 +48,15 @@ const SETUP_STEPS = [
 const SETUP_POINTS: Array<{ icon: React.ComponentType<{ className?: string }>; text: string }> = [
   { icon: KeyRound, text: 'Licensing and a local-first deployment identity' },
   { icon: Users, text: 'The hierarchy, exactly as it runs: one Main Admin who sees and controls every administrator, Department Admins for each department, then employees with their details' },
-  { icon: Database, text: 'Connect internal data and 24+ external providers — PostgreSQL, MySQL, MariaDB, MongoDB, Redis, DuckDB, SQLite live; Django, REST, Kafka, S3, ClickHouse, Snowflake, vector stores through connector packs' },
-  { icon: ShieldCheck, text: 'Access control, communication and abstraction configured before anyone logs in — each operator will see only what their role needs' },
+  { icon: Database, text: 'Connect internal data and 24+ external providers - PostgreSQL, MySQL, MariaDB, MongoDB, Redis, DuckDB, SQLite live; Django, REST, Kafka, S3, ClickHouse, Snowflake, vector stores through connector packs' },
+  { icon: ShieldCheck, text: 'Access control, communication and abstraction configured before anyone logs in - each operator will see only what their role needs' },
 ];
 
 const DEMO_POINTS: Array<{ icon: React.ComponentType<{ className?: string }>; text: string }> = [
-  { icon: Users, text: 'A working company on real BPI 2019 procurement data — vendors, purchase orders, events, approvals — carried by its own people' },
-  { icon: ShieldCheck, text: 'Feel each role: the Main Admin (Layla), a Department Admin (Omar), an employee working the procurement day (Priya), a Finance Approver (Daniel) — and a suspended account (Rana)' },
+  { icon: Users, text: 'A working company on real BPI 2019 procurement data - vendors, purchase orders, events, approvals - carried by its own people' },
+  { icon: ShieldCheck, text: 'Feel each role: the Main Admin (Layla), a Department Admin (Omar), an employee working the procurement day (Priya), a Finance Approver (Daniel) - and a suspended account (Rana)' },
   { icon: Database, text: 'The full governance plane live: the policy engine, cross-department exchange with masked fields, and the role-based abstraction that hides every surface a role does not need' },
-  { icon: Sparkles, text: 'You run the company yourself — the guided working demo takes a flagged purchase from cold start to verified action, through the employees doing the work' },
+  { icon: Sparkles, text: 'You run the company yourself - the guided working demo takes a flagged purchase from cold start to verified action, through the employees doing the work' },
 ];
 
 export function GatewayChoice() {
@@ -136,13 +136,13 @@ export function GatewayChoice() {
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--mk-line)] bg-[var(--mk-raised)] px-3 py-1 text-[11.5px] text-[var(--mk-ink-soft)]">
             <span className="mk-live-dot" aria-hidden />
-            The gateway — two ways into the console
+            The gateway - two ways into the console
           </div>
           <h1 className="text-balance text-3xl font-semibold leading-[1.14] tracking-tight sm:text-[40px]">
             How would you like to enter MAKOS?
           </h1>
           <p className="mt-4 text-pretty text-[14.5px] leading-relaxed text-[var(--mk-ink-soft)]">
-            Provision your own organization on a clean deployment — or walk a fully provisioned demo
+            Provision your own organization on a clean deployment - or walk a fully provisioned demo
             company and feel the system from every seat in the house.
           </p>
         </motion.div>
@@ -175,7 +175,7 @@ export function GatewayChoice() {
               </div>
               <div>
                 <div className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[var(--mk-accent)]">
-                  Option 1 — for your company
+                  Option 1 - for your company
                 </div>
                 <div className="text-[19px] font-semibold leading-tight">Clean, fresh setup</div>
               </div>
@@ -183,7 +183,7 @@ export function GatewayChoice() {
 
             <p className="mt-4 text-[13.5px] leading-relaxed text-[var(--mk-ink-soft)]">
               Provision MAKOS for a real organization, end to end: licensing, the company, departments,
-              every person and role — then the data and the rules. Eight guided steps; a client watches
+              every person and role - then the data and the rules. Eight guided steps; a client watches
               their company take shape inside the system.
             </p>
 
@@ -240,14 +240,14 @@ export function GatewayChoice() {
               </div>
               <div>
                 <div className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#a78bfa]">
-                  Option 2 — for the walkthrough
+                  Option 2 - for the walkthrough
                 </div>
                 <div className="text-[19px] font-semibold leading-tight">Enter the demo company</div>
               </div>
             </div>
 
             <p className="mt-4 text-[13.5px] leading-relaxed text-[var(--mk-ink-soft)]">
-              MARZ Enterprises — a fully provisioned organization on real BPI 2019 data. The operator picks a seat and the system opens exactly as that person
+              MARZ Enterprises - a fully provisioned organization on real BPI 2019 data. The operator picks a seat and the system opens exactly as that person
               would see it. No two seats see the same MAKOS.
             </p>
 
@@ -302,7 +302,7 @@ export function GatewayChoice() {
         >
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="h-3.5 w-3.5 text-[var(--mk-accent)]" />
-            Local-first — the data stays in the deployment
+            Local-first - the data stays in the deployment
           </span>
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="h-3.5 w-3.5 text-[var(--mk-accent)]" />

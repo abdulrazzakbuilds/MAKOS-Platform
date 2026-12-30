@@ -1,5 +1,5 @@
 /**
- * MDRC capabilities invoke — POST invokes one capability through the policy
+ * MDRC capabilities invoke - POST invokes one capability through the policy
  * gate with an idempotency key. Side-effecting calls require the key.
  */
 import { db } from '@/lib/db';

@@ -1,6 +1,6 @@
 'use client';
 
-// enterprise/trace-audit.tsx — the AgentOps surface (§6.3 + §6.5):
+// enterprise/trace-audit.tsx - the AgentOps surface (§6.3 + §6.5):
 // orchestrator runs with their plans and CCL verdicts, the CCL entry
 // table, and the tamper-evident audit chain with live verification.
 
@@ -30,7 +30,7 @@ export function TraceAudit({ state, onRefresh }: { state: StateResponse; onRefre
         <SectionHead
           eyebrow="Append-only audit history"
           title="Hash-chained event log"
-          note="Tamper-evident, not immutable: every entry links to its predecessor, and the live walk below re-verifies the whole chain on every load. A database administrator could theoretically rewrite it — external checkpoints are the mitigation."
+          note="Tamper-evident, not immutable: every entry links to its predecessor, and the live walk below re-verifies the whole chain on every load. A database administrator could theoretically rewrite it - external checkpoints are the mitigation."
           right={
             chain && (
               <span className={cn('flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-[11px] font-semibold',
@@ -94,7 +94,7 @@ export function TraceAudit({ state, onRefresh }: { state: StateResponse; onRefre
                 </tr>
               ))}
               {trace && trace.ccl.length === 0 && (
-                <tr><td colSpan={5} className="px-2 py-4 text-center text-[12px] text-[var(--mk-ink-soft)]">No context entries — run an assessment first.</td></tr>
+                <tr><td colSpan={5} className="px-2 py-4 text-center text-[12px] text-[var(--mk-ink-soft)]">No context entries - run an assessment first.</td></tr>
               )}
             </tbody>
           </table>
@@ -103,7 +103,7 @@ export function TraceAudit({ state, onRefresh }: { state: StateResponse; onRefre
 
       {/* orchestrator runs */}
       <section className="mk-surface rounded-2xl p-4">
-        <SectionHead eyebrow="AgentOps" title="Orchestrator runs" note="Typed plans, agent identities, tool calls and CCL decisions for every run — sensitive payloads are never stored in traces." />
+        <SectionHead eyebrow="AgentOps" title="Orchestrator runs" note="Typed plans, agent identities, tool calls and CCL decisions for every run - sensitive payloads are never stored in traces." />
         <div className="mt-3 space-y-2">
           {trace?.runs.map((r) => {
             const open = openRun === r.id;

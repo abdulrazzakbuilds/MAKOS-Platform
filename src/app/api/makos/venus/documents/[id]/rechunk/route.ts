@@ -1,4 +1,4 @@
-// MAKOS venus/documents/[id]/rechunk — Re-chunk a document with the workspace's
+// MAKOS venus/documents/[id]/rechunk - Re-chunk a document with the workspace's
 // CURRENT RAG settings (the knowledge-plane "re-embed on settings change" DNA).
 // Reconstructs the source text from stored chunks, re-runs the chunk → embed
 // pipeline atomically, and reports old→new chunk counts.

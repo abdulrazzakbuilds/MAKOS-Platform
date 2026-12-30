@@ -1,4 +1,4 @@
-// GET /api/makos/enterprise/state — the demo shell bootstrap: boot state,
+// GET /api/makos/enterprise/state - the demo shell bootstrap: boot state,
 // tenant, departments, personas, channels, dataset manifest, demo picks,
 // live company counts. One call powers the whole workspace header.
 import { NextResponse } from 'next/server';
@@ -27,7 +27,7 @@ export async function GET() {
       db.entBpiEvent.count(),
     ]);
     const tasks = await db.entTask.findMany({ where: { status: { in: ['OPEN', 'ASSIGNED', 'ACCEPTED', 'IN_PROGRESS'] } } });
-    // v0.19 — the open cases themselves: an approver (or any entitled
+    // v0.19 - the open cases themselves: an approver (or any entitled
     // person) must be able to walk straight into an existing case without
     // re-running the investigation. The working day continues where it left
     // off, not from a cold start every time.

@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/data/datasets → DatasetMeta[]
+ * MAKOS API - GET /api/makos/data/datasets → DatasetMeta[]
  */
 import type { DatasetMeta } from '@/types/makos';
 import { listTablesMeta } from '@/lib/makos/mercury/schema';

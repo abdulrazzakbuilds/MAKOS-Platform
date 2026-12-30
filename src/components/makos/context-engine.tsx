@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * context-engine.tsx — the MCTX Context Intelligence surface (v0.12).
+ * context-engine.tsx - the MCTX Context Intelligence surface (v0.12).
  *
  * The internal core as a living panel: the compiled `.mctx` artifact (a
- * standard SQLite database — application_id 1296258136, format 1.0.0), its
+ * standard SQLite database - application_id 1296258136, format 1.0.0), its
  * generations, the source registry, the query playground (token-budgeted
  * bundles with locators, sufficiency and expansion handles), integrity
  * verification, and the portable artifact download (the community format).
@@ -158,7 +158,7 @@ export function ContextEnginePanel() {
   return (
     <Section
       title="Context Engine"
-      subtitle="MCTX — the .mctx context-intelligence core compiled around Super RAG. Sources are compiled once into a portable, verifiable SQLite artifact; every task retrieves the smallest sufficient, source-traceable evidence within a strict token budget."
+      subtitle="MCTX - the .mctx context-intelligence core compiled around Super RAG. Sources are compiled once into a portable, verifiable SQLite artifact; every task retrieves the smallest sufficient, source-traceable evidence within a strict token budget."
       plane="venus"
     >
       <div className="space-y-4">
@@ -250,7 +250,7 @@ export function ContextEnginePanel() {
             <div className="mt-3 rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
               <div className="mb-1.5 flex items-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
                 <ShieldCheck className="h-3 w-3" aria-hidden />
-                Deep verification — {verifyReport.checks.filter((c) => c.status === 'pass').length}/{verifyReport.checks.length} checks passed
+                Deep verification - {verifyReport.checks.filter((c) => c.status === 'pass').length}/{verifyReport.checks.length} checks passed
               </div>
               <div className="grid gap-1 sm:grid-cols-2">
                 {verifyReport.checks.map((c) => (
@@ -271,7 +271,7 @@ export function ContextEnginePanel() {
         <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5">
           <h4 className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
             <FileSearch className="h-3 w-3 text-teal-300" aria-hidden />
-            Context query — smallest sufficient evidence within a token budget
+            Context query - smallest sufficient evidence within a token budget
           </h4>
           <div className="flex flex-wrap gap-2">
             <div className="relative min-w-0 flex-1">
@@ -368,7 +368,7 @@ export function ContextEnginePanel() {
                     'ml-auto flex h-6.5 items-center gap-1.5 rounded-md border border-violet-400/25 bg-violet-400/10 px-2.5 text-[10.5px] font-medium text-violet-300',
                     'transition-colors hover:bg-violet-400/20 disabled:opacity-50'
                   )}
-                  title="Progressive expansion — a signed, expiring integrity handle"
+                  title="Progressive expansion - a signed, expiring integrity handle"
                 >
                   {expanding ? <Loader2 className="h-3 w-3 animate-spin" aria-hidden /> : <UnfoldVertical className="h-3 w-3" aria-hidden />}
                   expand context
@@ -405,7 +405,7 @@ export function ContextEnginePanel() {
                 ))}
                 {bundle.items.length === 0 && (
                   <p className="text-[11.5px] text-zinc-600">
-                    No matching evidence — the engine says insufficient instead of padding the prompt.
+                    No matching evidence - the engine says insufficient instead of padding the prompt.
                   </p>
                 )}
               </div>
@@ -452,11 +452,11 @@ export function ContextEnginePanel() {
         <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5">
           <h4 className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
             <Database className="h-3 w-3 text-sky-300" aria-hidden />
-            Compiled sources — {sources.length} · mapped to the Super RAG corpus
+            Compiled sources - {sources.length} · mapped to the Super RAG corpus
           </h4>
           {sources.length === 0 ? (
             <p className="text-[11.5px] text-zinc-600">
-              No sources compiled yet — run <span className="text-zinc-400">Compile corpus</span> to build the artifact from the
+              No sources compiled yet - run <span className="text-zinc-400">Compile corpus</span> to build the artifact from the
               existing Super RAG knowledge index and workspace documents.
             </p>
           ) : (

@@ -1,9 +1,7 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// shortcuts-modal.tsx — Global keyboard shortcut help overlay (?).
+// shortcuts-modal.tsx - Global keyboard shortcut help overlay (?).
 // The power-user layer: palette, view switching, chat controls.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -19,7 +17,7 @@ const GROUPS: Array<{
     title: 'Global',
     plane: 'core',
     items: [
-      { keys: ['⌘', 'K'], label: 'Command palette', hint: 'fuzzy search — views + quick actions' },
+      { keys: ['⌘', 'K'], label: 'Command palette', hint: 'fuzzy search - views + quick actions' },
       { keys: ['?'], label: 'This shortcut sheet', hint: 'shift + / anywhere outside a field' },
       { keys: ['Esc'], label: 'Close overlays', hint: 'palette · modal · sidebar' },
       { keys: ['1', '…', '0'], label: 'Jump to surface', hint: '1 Command → 0 System' },
@@ -31,7 +29,7 @@ const GROUPS: Array<{
     items: [
       { keys: ['Enter'], label: 'Send message', hint: 'streams the routed answer' },
       { keys: ['Shift', 'Enter'], label: 'New line' },
-      { keys: ['/'], label: 'Slash commands', hint: '10 forced routes — /sql /rag /doc /site…' },
+      { keys: ['/'], label: 'Slash commands', hint: '10 forced routes - /sql /rag /doc /site…' },
       { keys: ['↑', '↓'], label: 'Navigate command menu', hint: 'then Tab or Enter to complete' },
       { keys: ['Alt', '↑', '↓'], label: 'Cycle persona', hint: 'Unified Core → ◇ → ◈ → ▲ ring, applies next message' },
     ],

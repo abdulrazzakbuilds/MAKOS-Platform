@@ -1,4 +1,4 @@
-// GET /api/makos/enterprise/case?code=CASE-2019-0001 — the Case Workspace
+// GET /api/makos/enterprise/case?code=CASE-2019-0001 - the Case Workspace
 // bundle: case, item, source events, overlays, rule results + proofs, tasks,
 // case-channel messages, approval + action state, CCL entries.
 import { NextResponse } from 'next/server';

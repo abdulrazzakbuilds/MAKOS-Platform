@@ -1,5 +1,5 @@
 /**
- * MAKOS Organization Core — delegated agent credentials (Blueprint §6.5).
+ * MAKOS Organization Core - delegated agent credentials (Blueprint §6.5).
  *
  * Agents never run as the company administrator or as an employee's
  * unrestricted identity. Every agent task receives a short-lived delegated
@@ -14,7 +14,7 @@ import { authorize, decide } from './policy-engine';
 
 export interface IssueDelegationInput {
   companyId: string;
-  employeeId: string; // delegating human — must be authorized to delegate
+  employeeId: string; // delegating human - must be authorized to delegate
   agentName: string;
   taskRef?: string;
   allowedTools: string[];
@@ -27,7 +27,7 @@ export interface IssueDelegationInput {
 
 export interface DelegatedCredentialView {
   id: string;
-  token: string; // capability token — bearer form of the credential id (hashed at rest)
+  token: string; // capability token - bearer form of the credential id (hashed at rest)
   agentName: string;
   employeeId: string;
   allowedTools: string[];
@@ -54,7 +54,7 @@ export async function issueDelegation(input: IssueDelegationInput): Promise<Dele
     context: { purpose: input.taskRef || 'agent task' },
   });
   if (!input.allowedActions.length && !input.allowedTools.length) {
-    throw new Error('Delegation must declare at least one allowed tool or action — no blank cheques.');
+    throw new Error('Delegation must declare at least one allowed tool or action - no blank cheques.');
   }
   const ttl = Math.min(Math.max(input.ttlMinutes ?? 30, 1), 24 * 60);
   const expiresAt = new Date(Date.now() + ttl * 60_000);
@@ -113,7 +113,7 @@ export async function resolveToken(token: string): Promise<string | null> {
   return null;
 }
 
-/** Revoke immediately — subsequent authorize() calls fail. */
+/** Revoke immediately - subsequent authorize() calls fail. */
 export async function revokeDelegation(companyId: string, employeeId: string, credentialId: string) {
   const cred = await db.orgDelegatedCredential.findFirst({ where: { id: credentialId, companyId } });
   if (!cred) throw new Error('Credential not found.');
@@ -177,7 +177,7 @@ export async function listDelegations(companyId: string, employeeId?: string) {
     id: c.id,
     agentName: c.agentName,
     taskRef: c.taskRef,
-    employee: employees.find((e) => e.id === c.employeeId)?.fullName ?? '—',
+    employee: employees.find((e) => e.id === c.employeeId)?.fullName ?? ' - ',
     allowedTools: safeArray<string>(c.allowedToolsJson),
     allowedActions: safeArray<string>(c.allowedActionsJson),
     resourceScopes: safeArray<{ type: string; key: string }>(c.resourceScopesJson),

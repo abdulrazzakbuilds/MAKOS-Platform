@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mars/filesystem.ts — Restricted workspace filesystem (Action Plane).
+// MAKOS mars/filesystem.ts - Restricted workspace filesystem (Action Plane).
 // the action-plane DNA: every file operation is JAILED inside the per-workspace Mars
 // root. Path traversal is structurally impossible (resolved prefix check).
 // Includes the intelligent File Organizer (the action-plane "file organization") that
 // categorizes files by extension/keyword into a sorted taxonomy.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
@@ -185,7 +183,7 @@ export interface OrganizeResult {
 }
 
 /**
- * The intelligent file organizer — the action-plane flagship. Sorts loose files in a
+ * The intelligent file organizer - the action-plane flagship. Sorts loose files in a
  * folder into a category taxonomy (documents/, spreadsheets/, code/ …),
  * never overwriting existing files (collision → numeric suffix).
  */

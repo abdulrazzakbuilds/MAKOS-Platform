@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/knowledge/search → {results: KnowledgeSearchResult[]}
+ * MAKOS API - POST /api/makos/knowledge/search → {results: KnowledgeSearchResult[]}
  */
 import { search } from '@/lib/makos/venus/retrieval';
 

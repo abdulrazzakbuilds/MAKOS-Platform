@@ -1,4 +1,4 @@
-/** MDRC capabilities resolve — POST matches capabilities to a needed
+/** MDRC capabilities resolve - POST matches capabilities to a needed
  *  postcondition; GET lists the registry (typed contracts + risk). */
 import { listCapabilities, matchCapabilities } from '@/lib/makos/mdrc/capabilities/registry';
 

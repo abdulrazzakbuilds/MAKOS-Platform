@@ -1,18 +1,18 @@
 'use client';
 
 /**
- * brand-logos.tsx — real vendor marks for the MAKOS model fleet.
+ * brand-logos.tsx - real vendor marks for the MAKOS model fleet.
  *
  * Every provider renders its true brand silhouette plus its official brand
  * color, so an operator spots OpenAI, Gemini or a local Ollama runtime at a
- * glance — no more generic two-letter tiles.
+ * glance - no more generic two-letter tiles.
  */
 
 import * as React from 'react';
 
 export type BrandId = 'zai' | 'openai' | 'anthropic' | 'claude' | 'claudecode' | 'gemini' | 'mistral' | 'deepseek' | 'qwen' | 'kimi' | 'moonshot' | 'xai' | 'openrouter' | 'groq' | 'perplexity' | 'together' | 'huggingface' | 'cohere' | 'copilot' | 'cursor' | 'ollama' | 'vllm' | 'lmstudio' | 'minimax' | 'baidu' | 'bytedance' | 'meta' | 'nvidia' | 'cloudflare' | 'custom';
 interface BrandDef {
-  /** Raw SVG path — the vendor's own silhouette (24×24 viewBox). */
+  /** Raw SVG path - the vendor's own silhouette (24×24 viewBox). */
   path: string;
   /** Official brand color. */
   color: string;
@@ -145,7 +145,7 @@ export function brandColor(id: string): string {
 }
 
 /**
- * BrandMark — a vendor's real logo mark, sized inline.
+ * BrandMark - a vendor's real logo mark, sized inline.
  */
 export function BrandMark({
   brand,
@@ -175,7 +175,7 @@ export function BrandMark({
 }
 
 /**
- * BrandTile — a real-logo badge inside a tinted tile. Used across the deck:
+ * BrandTile - a real-logo badge inside a tinted tile. Used across the deck:
  * connections grid, hire dialog, employee cards, model pickers.
  */
 export function BrandTile({

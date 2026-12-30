@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * mk.tsx — the MAKOS deck component kit.
+ * mk.tsx - the MAKOS deck component kit.
  *
  * One visual language for every internal surface. Panels share the same
  * glass DNA, headers share the same rhythm, stats count up, empty states
@@ -13,7 +13,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 import type { LucideIcon } from 'lucide-react';
 
-/* ── Reveal: stagger-anchored entrance ─────────────────────────────────── */
+/* Reveal: stagger-anchored entrance */
 
 export function Reveal({
   i = 0,
@@ -33,7 +33,7 @@ export function Reveal({
   );
 }
 
-/* ── MkSurface: the unified panel ──────────────────────────────────────── */
+/* MkSurface: the unified panel */
 
 export function MkSurface({
   className,
@@ -52,7 +52,7 @@ export function MkSurface({
   );
 }
 
-/* ── MkHeader: one rhythm for every surface ────────────────────────────── */
+/* MkHeader: one rhythm for every surface */
 
 export function MkHeader({
   eyebrow,
@@ -92,7 +92,7 @@ export function MkHeader({
   );
 }
 
-/* ── MkStat: the animated number ───────────────────────────────────────── */
+/* MkStat: the animated number */
 
 export function MkStat({
   icon: Icon,
@@ -135,7 +135,7 @@ export function MkStat({
   );
 }
 
-/* ── MkChip: one pill language ─────────────────────────────────────────── */
+/* MkChip: one pill language */
 
 export function MkChip({
   tone = 'neutral',
@@ -171,7 +171,7 @@ export function MkChip({
   );
 }
 
-/* ── MkButton: one button DNA ──────────────────────────────────────────── */
+/* MkButton: one button DNA */
 
 export function MkButton({
   variant = 'ghost',
@@ -196,7 +196,7 @@ export function MkButton({
   );
 }
 
-/* ── MkEmpty: guidance, not dead ends ──────────────────────────────────── */
+/* MkEmpty: guidance, not dead ends */
 
 export function MkEmpty({
   icon: Icon,
@@ -238,13 +238,13 @@ export function MkEmpty({
   );
 }
 
-/* ── MkSkeleton ────────────────────────────────────────────────────────── */
+/* MkSkeleton */
 
 export function MkSkeleton({ className }: { className?: string }) {
   return <div className={cn('mk-shimmer rounded-lg', className)} />;
 }
 
-/* ── CountUp: numbers that arrive ──────────────────────────────────────── */
+/* CountUp: numbers that arrive */
 
 export function CountUp({ to, ms = 650 }: { to: number; ms?: number }) {
   const [n, setN] = React.useState(0);
@@ -263,7 +263,7 @@ export function CountUp({ to, ms = 650 }: { to: number; ms?: number }) {
   return <>{n.toLocaleString()}</>;
 }
 
-/* ── useNow: a shared clock for live chrome ────────────────────────────── */
+/* useNow: a shared clock for live chrome */
 
 export function useNow(intervalMs = 1000): Date {
   const [now, setNow] = React.useState(() => new Date());

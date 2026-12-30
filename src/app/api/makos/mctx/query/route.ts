@@ -1,5 +1,5 @@
 /**
- * MAKOS MCTX API — POST /api/makos/mctx/query
+ * MAKOS MCTX API - POST /api/makos/mctx/query
  *
  * Build a token-budgeted, source-traceable context bundle from the compiled
  * artifact (the community `.mctx` contract): query + profile + budget →

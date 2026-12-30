@@ -1,5 +1,5 @@
 /**
- * MAKOS API — /api/makos/viz/dashboards/[id]
+ * MAKOS API - /api/makos/viz/dashboards/[id]
  * GET    → DashboardDef (single, charts hydrated)
  * DELETE → { ok }
  */

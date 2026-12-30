@@ -1,5 +1,5 @@
 /**
- * Organization Core API — run a read-only provider query (policy-gated).
+ * Organization Core API - run a read-only provider query (policy-gated).
  */
 import { runProviderQuery } from '@/lib/makos/org/providers';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';

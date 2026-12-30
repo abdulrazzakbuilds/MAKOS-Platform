@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/agents/pipelines → recent PipelineRuns (contract list)
+ * MAKOS API - GET /api/makos/agents/pipelines → recent PipelineRuns (contract list)
  * GET /api/makos/agents/pipelines?id= → a single PipelineRunDef
  */
 import { db } from '@/lib/db';

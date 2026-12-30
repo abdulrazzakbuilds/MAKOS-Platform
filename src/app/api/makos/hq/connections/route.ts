@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — AI connections.
+ * MAKOS AI HQ API - AI connections.
  * GET  → list connected providers / gateways
  * POST → connect a new provider (scoped)
  */

@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ — read layer: builds the HQ overview in one pass.
+ * MAKOS AI HQ - read layer: builds the HQ overview in one pass.
  * Stats power the analytics dashboards (tool usage, run trends, spend).
  */
 import { db } from '@/lib/db';
@@ -204,7 +204,7 @@ export async function hqOverview(): Promise<HqOverview> {
     createdAt: c.createdAt.toISOString(),
   }));
 
-  /* ── stats ─────────────────────────────────────────────── */
+  /* stats */
   const dayKey = (d: Date) => {
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     return days[d.getDay()];

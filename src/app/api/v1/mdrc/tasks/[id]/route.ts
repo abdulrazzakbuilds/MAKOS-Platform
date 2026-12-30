@@ -1,5 +1,5 @@
 /**
- * MDRC task detail — GET returns the task, its plan graph, execution steps,
+ * MDRC task detail - GET returns the task, its plan graph, execution steps,
  * checkpoints, verifications and decision records (operator inspectability).
  */
 import { db } from '@/lib/db';

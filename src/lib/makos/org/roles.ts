@@ -1,5 +1,5 @@
 /**
- * MAKOS Organization Core — platform role catalog (Blueprint §2.2).
+ * MAKOS Organization Core - platform role catalog (Blueprint §2.2).
  *
  * Eight platform roles. Role permissions are expressed as seeded ABAC policy
  * rules (subjectRole matcher) so one engine evaluates RBAC + ABAC + resource
@@ -149,7 +149,7 @@ export const ROLE_BASELINES: RoleBaseline[] = [
       { name: 'SysAdmin: provider infrastructure', action: 'provider.*', resourceType: 'provider', classification: 'confidential' },
       { name: 'SysAdmin: runtime operations', action: 'runtime.*', resourceType: 'runtime', classification: 'internal' },
       { name: 'SysAdmin: system health', action: 'system.health.read', resourceType: 'runtime', classification: 'public' },
-      // NOTE: deliberately NO document/knowledge content rules — infrastructure
+      // NOTE: deliberately NO document/knowledge content rules - infrastructure
       // administration and business-data authorization are separate powers.
     ],
   },

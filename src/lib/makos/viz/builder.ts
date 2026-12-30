@@ -1,5 +1,5 @@
 /**
- * MAKOS Viz builder — pure computation kernels for the visualization engine.
+ * MAKOS Viz builder - pure computation kernels for the visualization engine.
  *
  * Everything here is hand-rolled TypeScript: a recursive-descent expression
  * parser for calculated fields (NO eval / new Function anywhere), descriptive
@@ -350,7 +350,7 @@ export function olsFit(ys: number[]): OlsFit {
     cov += (xs[i] - mx) * (ys[i] - my);
     vx += (xs[i] - mx) ** 2;
   }
-  if (vx === 0) throw new Error('Zero-variance x — cannot fit a trendline.');
+  if (vx === 0) throw new Error('Zero-variance x - cannot fit a trendline.');
   const slope = cov / vx;
   const intercept = my - slope * mx;
   return { slope, intercept, at: (i) => intercept + slope * i };

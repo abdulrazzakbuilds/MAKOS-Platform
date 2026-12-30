@@ -1,7 +1,7 @@
 /**
- * MAKOS MCTX API — GET /api/makos/mctx/artifact
+ * MAKOS MCTX API - GET /api/makos/mctx/artifact
  *
- * Download the compiled `.mctx` artifact (the portable community format — a
+ * Download the compiled `.mctx` artifact (the portable community format - a
  * standard SQLite database with application_id 1296258136, openable by any
  * MCTX-compatible reader). Gated by the MCTX_PORTABLE_EXPORT flag.
  */
@@ -22,7 +22,7 @@ export async function GET() {
     const filePath = artifactFilePath();
     if (!fs.existsSync(filePath)) {
       return Response.json(
-        { ok: false, error: 'Artifact not compiled yet — run a compile first.' },
+        { ok: false, error: 'Artifact not compiled yet - run a compile first.' },
         { status: 404 }
       );
     }

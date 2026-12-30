@@ -1,7 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mercury/minisql.ts — The MAKOS vectorized mini SQL engine.
+// MAKOS mercury/minisql.ts - The MAKOS vectorized mini SQL engine.
 // Powers Mercury's virtual-table connectors (CSV / JSON datasources) so that
-// natural-language analytics run EVERYWHERE — even without a live database.
+// natural-language analytics run EVERYWHERE - even without a live database.
 // Full pipeline: lexer → recursive-descent parser → typed AST → logical plan
 // → row-oriented executor with hash aggregation and sort-merge ordering.
 //
@@ -12,9 +11,8 @@
 //   expr := column | literal | func(...) | expr op expr | (expr)
 //   func := COUNT/SUM/AVG/MIN/MAX (aggregates) | UPPER/LOWER/LENGTH/ROUND/ABS
 //   op   := = != <> < > <= >= LIKE IN IS [NOT] NULL AND OR NOT + - * /
-// ═══════════════════════════════════════════════════════════════════════════
 
-// ── Lexer ───────────────────────────────────────────────────────────────────
+// Lexer
 
 type TokKind = 'ident' | 'num' | 'str' | 'punct' | 'eof';
 interface Token {
@@ -100,7 +98,7 @@ export class SqlError extends Error {
   }
 }
 
-// ── AST ─────────────────────────────────────────────────────────────────────
+// AST
 
 export type Expr =
   | { t: 'col'; name: string; table?: string }
@@ -131,7 +129,7 @@ export interface SelectStmt {
 
 export type SqlValue = string | number | boolean | null;
 
-// ── Parser ──────────────────────────────────────────────────────────────────
+// Parser
 
 class Parser {
   private idx = 0;
@@ -389,7 +387,7 @@ export function parseSelect(sql: string): SelectStmt {
   return new Parser(tokenize(sql)).parseStatement();
 }
 
-// ── Virtual table model ─────────────────────────────────────────────────────
+// Virtual table model
 
 export interface VirtualTable {
   name: string;
@@ -397,7 +395,7 @@ export interface VirtualTable {
   rows: SqlValue[][];
 }
 
-// ── Executor ────────────────────────────────────────────────────────────────
+// Executor
 
 export interface MiniQueryResult {
   columns: string[];

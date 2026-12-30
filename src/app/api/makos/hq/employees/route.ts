@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — employees.
+ * MAKOS AI HQ API - employees.
  * GET  /api/makos/hq/employees → list the org
  * POST /api/makos/hq/employees → hire (from an adapter or fully custom)
  */

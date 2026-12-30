@@ -1,20 +1,18 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// makos-app.tsx — the MAKOS agent deck.
+// makos-app.tsx - the MAKOS agent deck.
 //
-// Not a computer desktop — an operating surface for AI and humans
+// Not a computer desktop - an operating surface for AI and humans
 // working end to end:
 //   · one focused surface at a time; the Overview when none
 //   · a top system bar: identity, context, Ask HUMAIN, quick switch
 //   · a command rail: surfaces grouped the way work moves
 //     (Direct, Work, Knowledge, System)
 //   · a live system line at the bottom: honest status, always on
-//   · ⌘K palette, number keys and ? shortcuts — same engines
+//   · ⌘K palette, number keys and ? shortcuts - same engines
 //
 // Every capability stays one tap away: chat, data, knowledge, agents,
 // actions, workflows, skills, missions, models, system.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import * as React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -67,13 +65,13 @@ export function MakosApp() {
   const setViewport = useOsStore((s) => s.setViewport);
   const goHome = useOsStore((s) => s.goHome);
 
-  /* ── gateway state (v0.17): demo mode, gate, acting persona ── */
+  /* gateway state (v0.17): demo mode, gate, acting persona */
   const [gateOpen, setGateOpen] = React.useState(false);
 
-  /* ── role scope (v0.17): the OS-wide abstraction layer ────── */
+  /* role scope (v0.17): the OS-wide abstraction layer */
   const { canSee } = useRoleScope();
 
-  /* ── shell tracks its own geometry ─────────────────────────── */
+  /* shell tracks its own geometry */
   React.useEffect(() => {
     const apply = () => {
       setViewport({ w: window.innerWidth, h: window.innerHeight });
@@ -84,7 +82,7 @@ export function MakosApp() {
     return () => window.removeEventListener('resize', apply);
   }, [setMode, setViewport]);
 
-  /* ── theme studio: restore persisted deck theme + accent ─── */
+  /* theme studio: restore persisted deck theme + accent */
   React.useEffect(() => {
     try {
       const savedTheme = localStorage.getItem('makos.deckTheme');
@@ -102,7 +100,7 @@ export function MakosApp() {
         demoMode: restored.demoMode,
         gateDone: restored.gateDone,
       });
-      /* v0.18 — the demo always enters through a seat: a stale session
+      /* v0.18 - the demo always enters through a seat: a stale session
          without an acting persona re-opens the gate. No seat, no console. */
       setGateOpen(restored.demoMode && (!restored.gateDone || !restored.orgPersona));
       applyDeckChrome(useOsStore.getState().deckTheme, useOsStore.getState().accentColor);
@@ -111,7 +109,7 @@ export function MakosApp() {
     }
   }, []);
 
-  /* ── kernel telemetry (quiet polling) ─────────────────────── */
+  /* kernel telemetry (quiet polling) */
   const refreshHealth = React.useCallback(async () => {
     try {
       const data = await makos.health();
@@ -134,14 +132,14 @@ export function MakosApp() {
   const allHealthy =
     !!health && health.planes.every((p) => p.healthy && !p.circuitOpen) && !healthError;
 
-  /* ── role boundary: if the acting persona loses the right to
+  /* role boundary: if the acting persona loses the right to
       a surface, the deck falls back to the Overview. The scope
-      IS the abstraction — nothing hidden ever stays reachable. */
+      IS the abstraction - nothing hidden ever stays reachable. */
   React.useEffect(() => {
     if (active && !canSee(active)) goHome();
   }, [active, canSee, goHome]);
 
-  /* ── system-wide keyboard ──────────────────────────────────── */
+  /* system-wide keyboard */
   React.useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -162,8 +160,8 @@ export function MakosApp() {
         setShortcutsOpen(true);
         return;
       }
-      /* number keys follow the registry order — the same order the rail
-       * hints show — but only inside the acting persona's scope */
+      /* number keys follow the registry order - the same order the rail
+       * hints show - but only inside the acting persona's scope */
       const idx = /^[0-9]$/.test(e.key) ? (e.key === '0' ? 9 : Number(e.key) - 1) : -1;
       const hit = idx >= 0 ? APPS[idx] : undefined;
       if (hit && canSee(hit.id)) {
@@ -175,7 +173,7 @@ export function MakosApp() {
     return () => window.removeEventListener('keydown', handler);
   }, [openApp, canSee]);
 
-  /* ── surface router (with cross-surface hand-offs) ─────────── */
+  /* surface router (with cross-surface hand-offs) */
   const pendingAsk = useOsStore((s) => s.pendingAsk);
   const setPendingAsk = useOsStore((s) => s.setPendingAsk);
   const pendingPersonaId = useOsStore((s) => s.pendingPersonaId);
@@ -183,8 +181,8 @@ export function MakosApp() {
   const pendingInsert = useOsStore((s) => s.pendingInsert);
   const setPendingInsert = useOsStore((s) => s.setPendingInsert);
 
-  /** Navigate safely — unknown ids (legacy links) fall back to the Overview.
-   *  v0.17: navigation respects the role scope — a persona cannot be
+  /** Navigate safely - unknown ids (legacy links) fall back to the Overview.
+   *  v0.17: navigation respects the role scope - a persona cannot be
    *  routed into a surface outside its abstraction. */
   const navigate = React.useCallback(
     (view: string) => {

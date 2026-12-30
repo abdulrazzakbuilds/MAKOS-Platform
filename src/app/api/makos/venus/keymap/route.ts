@@ -1,5 +1,5 @@
 /**
- * MAKOS Super RAG API — /api/makos/venus/keymap
+ * MAKOS Super RAG API - /api/makos/venus/keymap
  * GET ?q= → exact identifier resolution (the Key Map lane).
  */
 import { resolveKeys } from '@/lib/makos/venus/keymap';

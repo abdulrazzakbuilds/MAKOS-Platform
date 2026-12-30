@@ -1,5 +1,5 @@
 /**
- * MAKOS API — /api/makos/viz/charts
+ * MAKOS API - /api/makos/viz/charts
  * GET    → VizChart[] (cap 50)
  * POST   body: VizRequest (+ optional name) or { request: VizRequest, name } → VizChart
  * DELETE ?id= → { ok }

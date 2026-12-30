@@ -43,10 +43,10 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* ── MAKOS deck theme engine (v0.9) ──────────────────────────────────
+  /* MAKOS deck theme engine (v0.9)
      white + alpha utilities compile to color-mix over var(--mk-white-base),
      so the ENTIRE deck's white/zinc language flips at runtime between
-     the deep-space deck and the bright daylight deck — zero rewrites.
+     the deep-space deck and the bright daylight deck - zero rewrites.
      The teal brand scale is remapped onto the custom accent lever, so
      every teal utility in the deck follows the operator's color. */
   --color-white: var(--mk-white-base);
@@ -56,8 +56,7 @@
   --color-teal-700: color-mix(in oklab, var(--mk-accent) 55%, black);
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   MAKOS Deck — runtime theme tokens (v0.14).
+   MAKOS Deck - runtime theme tokens (v0.14).
    Daylight (bright) is the DEFAULT build for business legibility;
    [data-makos-theme='dark'] restores the deep-space deck.
    --mk-accent-user is the operator's custom color.
@@ -71,14 +70,14 @@
   --mk-panel: #0b0d15;           /* raised panels */
   --mk-panel-2: #0f111a;         /* sunken panels */
   --mk-white-base: #ffffff;      /* every white utility resolves here */
-  --mk-accent-user: #5eead4;     /* aurora mint — the custom color lever */
+  --mk-accent-user: #5eead4;     /* aurora mint - the custom color lever */
   --mk-accent: var(--mk-accent-user);
   --mk-accent-2: #fbbf24;        /* starlight amber */
   --mk-grid-line: rgba(255, 255, 255, 0.035);
   --mk-ambience-a: rgba(94, 234, 212, 0.05);
   --mk-ambience-b: rgba(251, 191, 36, 0.04);
 
-  /* ── semantic deck surfaces (v0.14) ─────────────────────────────
+  /* semantic deck surfaces (v0.14)
      Every internal surface resolves through these, so the whole
      deck flips between Deep Space and Daylight with one attribute.
      Do NOT hardcode oklch/hex surfaces in components. */
@@ -87,11 +86,11 @@
   --mk-sunken: oklch(0.13 0.012 168 / 0.95);    /* sunken panels, code wells */
   --mk-raised: oklch(0.16 0.014 168 / 0.98);    /* raised cards, popovers */
   --mk-overlay: oklch(0.21 0.014 168);         /* overlays, modals, toasts */
-  --mk-ink-soft: oklch(0.42 0.02 168);          /* secondary ink — lifted from 0.32 for dark-mode legibility (VLM audit) */
+  --mk-ink-soft: oklch(0.42 0.02 168);          /* secondary ink - lifted from 0.32 for dark-mode legibility (VLM audit) */
 }
 
 [data-makos-theme='bright'] {
-  /* The inversion — white utilities become ink, zinc text scale flips. */
+  /* The inversion - white utilities become ink, zinc text scale flips. */
   --mk-void: #f4f6f8;
   --mk-panel: #ffffff;
   --mk-panel-2: #eef0f4;
@@ -103,19 +102,19 @@
   --mk-ambience-a: rgba(20, 184, 166, 0.08);
   --mk-ambience-b: rgba(245, 158, 11, 0.06);
 
-  /* semantic deck surfaces — daylight build */
+  /* semantic deck surfaces - daylight build */
   --mk-input: #ffffff;
   --mk-input-soft: #f3f5f8;
   --mk-sunken: #f4f6f9;
   --mk-raised: #ffffff;
   --mk-overlay: #ffffff;
-  --mk-ink-soft: #64748b; /* secondary ink — must stay readable as text in Daylight (VLM contrast audit) */
+  --mk-ink-soft: #64748b; /* secondary ink - must stay readable as text in Daylight (VLM contrast audit) */
 
-  /* badge text steps — daylight-legible */
+  /* badge text steps - daylight-legible */
   --color-violet-200: #6d28d9;
   --color-violet-300: #7c3aed;
   --color-violet-400: #6d28d9;
-  /* status chip text steps — daylight-legible (v0.16 Role Experience + org chips) */
+  /* status chip text steps - daylight-legible (v0.16 Role Experience + org chips) */
   --color-emerald-300: #047857;
   --color-teal-200: #0d9488;
   --color-teal-300: #0f766e;
@@ -139,14 +138,14 @@
   --color-zinc-950: #e8ecf1;
 }
 
-/* ── deck ambience (replaces inline gradients) ── */
+/* deck ambience (replaces inline gradients) */
 .mk-ambience {
   background:
     radial-gradient(1100px 520px at 82% -12%, var(--mk-ambience-a), transparent 62%),
     radial-gradient(900px 480px at 8% 112%, var(--mk-ambience-b), transparent 60%);
 }
 
-/* ── deck background grid ── */
+/* deck background grid */
 .makos-grid {
   background-image:
     linear-gradient(to right, var(--mk-grid-line) 1px, transparent 1px),
@@ -154,7 +153,7 @@
   background-size: 44px 44px;
 }
 
-/* ── deck scrollbars ── */
+/* deck scrollbars */
 .makos-scroll {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in oklab, var(--mk-white-base) 18%, transparent) transparent;
@@ -171,7 +170,7 @@
   background: transparent;
 }
 
-/* ── the gradient wordmark ── */
+/* the gradient wordmark */
 .makos-gradient-text {
   background: linear-gradient(120deg, var(--mk-accent), var(--mk-accent-2));
   -webkit-background-clip: text;
@@ -179,7 +178,7 @@
   color: transparent;
 }
 
-/* ── deck-scoped shadcn restyle: outline buttons join the deck language ── */
+/* deck-scoped shadcn restyle: outline buttons join the deck language */
 .makos-deck button.bg-background {
   background-color: transparent;
   border-color: color-mix(in oklab, var(--mk-white-base) 14%, transparent);
@@ -190,7 +189,7 @@
   color: color-mix(in oklab, var(--mk-white-base) 92%, transparent);
 }
 
-/* ── HQ hero band — theme-aware aurora gradient ──
+/* HQ hero band - theme-aware aurora gradient
    One banner language: violet→amber glow over the deck panel.
    Daylight build reads as a soft-tinted white band; the deep-space
    build keeps the observatory gradient. */
@@ -207,7 +206,7 @@
     linear-gradient(135deg, #0d0e16 0%, #12121a 55%, #101019 100%);
 }
 
-/* ── accent button — theme-aware (SystemBar Ask HUMAIN etc.) ── */
+/* accent button - theme-aware (SystemBar Ask HUMAIN etc.) */
 .mk-accent-btn {
   color: #99f6e4;
   background: color-mix(in oklab, var(--mk-accent) 10%, transparent);
@@ -220,18 +219,17 @@
   color: #115e59;
 }
 
-/* ── bright deck hides the starfield (dark-canvas ambience) ── */
+/* bright deck hides the starfield (dark-canvas ambience) */
 [data-makos-theme='bright'] .makos-starfield {
   opacity: 0 !important;
 }
 
-/* ══════════════════════════════════════════════════════════════════════
-   MAKOS Deck v0.10 — the unified surface system.
+   MAKOS Deck v0.10 - the unified surface system.
    One visual language across every internal surface: glass panels,
    motion with intent, live indicators, one accent.
    ══════════════════════════════════════════════════════════════════════ */
 
-/* ── the unified surface: every card in the deck shares this DNA ── */
+/* the unified surface: every card in the deck shares this DNA */
 .mk-surface {
   position: relative;
   background: linear-gradient(180deg, color-mix(in oklab, var(--mk-panel) 92%, var(--mk-white-base) 2%), var(--mk-panel));
@@ -261,7 +259,7 @@
   opacity: 0.7;
 }
 
-/* ── motion with intent: stagger reveal ── */
+/* motion with intent: stagger reveal */
 .mk-reveal {
   animation: mk-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--mk-i, 0) * 45ms);
@@ -271,7 +269,7 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* ── the live indicator: a heartbeat dot for anything running ── */
+/* the live indicator: a heartbeat dot for anything running */
 .mk-live-dot {
   position: relative;
   width: 7px;
@@ -293,7 +291,7 @@
   75%, 100% { transform: scale(1.9); opacity: 0; }
 }
 
-/* ── deck skeleton shimmer ── */
+/* deck skeleton shimmer */
 .mk-shimmer {
   position: relative;
   overflow: hidden;
@@ -312,7 +310,7 @@
   100% { transform: translateX(100%); }
 }
 
-/* ── smooth interaction defaults across the deck ── */
+/* smooth interaction defaults across the deck */
 .makos-deck button, .makos-deck a, .makos-deck [role='button'] {
   transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
     opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
@@ -321,7 +319,7 @@
   transform: scale(0.985);
 }
 
-/* ── the brand orbit for empty states ── */
+/* the brand orbit for empty states */
 .mk-orbit {
   animation: mk-spin 14s linear infinite;
   transform-origin: center;
@@ -330,7 +328,7 @@
   to { transform: rotate(360deg); }
 }
 
-/* ── company report paper: system reports render as clean white documents ── */
+/* company report paper: system reports render as clean white documents */
 .mk-doc {
   background: #ffffff;
   color: #14181f;
@@ -384,8 +382,7 @@
   }
 }
 
-/* ──────────────────────────────────────────────────────────────────────────
-   MAKOS Console — design tokens.
+   MAKOS Console - design tokens.
 
    Warm paper neutrals (stone). One controlled accent: Kernel Teal.
    Light-first, honest dark. Hairlines over shadows. Small radii.
@@ -394,7 +391,7 @@
 :root {
   --radius: 0.375rem;
 
-  /* Canvas & ink — warm paper */
+  /* Canvas & ink - warm paper */
   --background: oklch(0.985 0.002 90);
   --foreground: oklch(0.216 0.006 90);
 
@@ -404,7 +401,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.216 0.006 90);
 
-  /* Primary — Kernel Teal (deep, AA on paper) */
+  /* Primary - Kernel Teal (deep, AA on paper) */
   --primary: oklch(0.44 0.093 173);
   --primary-foreground: oklch(0.99 0.002 90);
   --secondary: oklch(0.968 0.004 90);
@@ -421,14 +418,14 @@
   --input: oklch(0.922 0.004 90);
   --ring: oklch(0.44 0.093 173);
 
-  /* Charts — teal-led categorical set */
+  /* Charts - teal-led categorical set */
   --chart-1: oklch(0.513 0.096 172.5);
   --chart-2: oklch(0.646 0.146 79.4);
   --chart-3: oklch(0.424 0.18 27.3);
   --chart-4: oklch(0.664 0.128 200.4);
   --chart-5: oklch(0.561 0.107 150.9);
 
-  /* Sidebar — slightly recessed paper */
+  /* Sidebar - slightly recessed paper */
   --sidebar: oklch(0.978 0.003 90);
   --sidebar-foreground: oklch(0.216 0.006 90);
   --sidebar-primary: oklch(0.44 0.093 173);
@@ -503,7 +500,7 @@
   }
 }
 
-/* ─── Font stacks (no external downloads — system-native) ─── */
+/* Font stacks (no external downloads - system-native) */
 
 :root {
   --font-sans-stack: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -520,9 +517,9 @@ samp {
   font-family: var(--font-mono-stack);
 }
 
-/* ─── Console primitives ─────────────────────────────────────────────────── */
+/* Console primitives */
 
-/* Hairline panel — the standard console surface. */
+/* Hairline panel - the standard console surface. */
 .panel {
   @apply rounded-md border border-border bg-card;
 }
@@ -542,13 +539,13 @@ samp {
     font-mono text-[10px] font-medium tracking-wide text-muted-foreground;
 }
 
-/* Dotted underline for citation links — knowledge answers. */
+/* Dotted underline for citation links - knowledge answers. */
 .cite {
   @apply cursor-pointer border-b border-dotted border-primary/50 text-foreground/80
     no-underline transition-colors hover:border-primary hover:text-primary;
 }
 
-/* Data tables — dense, ruled, professional. */
+/* Data tables - dense, ruled, professional. */
 .datatable {
   @apply w-full border-collapse text-[13px];
 }
@@ -564,7 +561,7 @@ samp {
   @apply transition-colors hover:bg-accent/40;
 }
 
-/* Answer prose — assistant output. */
+/* Answer prose - assistant output. */
 .prose-answer {
   @apply text-[14px] leading-relaxed;
 }
@@ -619,7 +616,7 @@ samp {
 .md-block pre { @apply mb-2.5 overflow-x-auto rounded border border-border bg-sunken p-2.5 font-mono text-[12px]; }
 .md-block pre code { @apply bg-transparent p-0; }
 
-/* ─── Kernel line — the live heartbeat under the top bar ─── */
+/* Kernel line - the live heartbeat under the top bar */
 
 .kernel-line {
   position: relative;
@@ -677,7 +674,7 @@ samp {
   50% { opacity: 0; }
 }
 
-/* ─── Scrollbars — thin, unobtrusive ─── */
+/* Scrollbars - thin, unobtrusive */
 
 .console-scroll {
   scrollbar-width: thin;
@@ -713,13 +710,13 @@ samp {
   );
 }
 
-/* Focus visibility — the console keeps crisp focus. */
+/* Focus visibility - the console keeps crisp focus. */
 .console-focus:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
 
-/* Loading skeleton — subtle shimmer, never a dead dot. */
+/* Loading skeleton - subtle shimmer, never a dead dot. */
 .skeleton {
   position: relative;
   overflow: hidden;
@@ -757,7 +754,7 @@ samp {
   border-width: 0;
 }
 
-/* Reduced motion — respect the operator's preference. */
+/* Reduced motion - respect the operator's preference. */
 @media (prefers-reduced-motion: reduce) {
   .kernel-line::after,
   .pulse-dot::after,

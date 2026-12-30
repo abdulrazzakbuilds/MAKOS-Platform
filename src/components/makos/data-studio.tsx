@@ -1,11 +1,9 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// data-studio.tsx — Mercury · Data Studio (data-surface design).
+// data-studio.tsx - Mercury · Data Studio (data-surface design).
 // Source registry + schema browser · natural-language analytics · SQL editor
 // with read-only guard · result tables · chart visualization · query history
 // + favorites (localStorage persistence).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -37,7 +35,7 @@ const SAMPLE_QUESTIONS = [
   'What is the refund rate by sales channel?',
 ];
 
-// ── Query history + favorites (localStorage) ─────────────────────────────────────────
+// Query history + favorites (localStorage)
 
 interface HistoryEntry {
   sql: string;
@@ -66,7 +64,7 @@ function saveHistory(entries: HistoryEntry[]) {
   try {
     window.localStorage.setItem(HISTORY_KEY, JSON.stringify(entries.slice(0, HISTORY_LIMIT)));
   } catch {
-    /* storage unavailable — history is best-effort */
+    /* storage unavailable - history is best-effort */
   }
 }
 
@@ -89,7 +87,7 @@ function saveFavorites(entries: string[]) {
 }
 
 export function DataStudio() {
-  /* v0.18 — within-section abstraction: the SQL console, the schema
+  /* v0.18 - within-section abstraction: the SQL console, the schema
      browser and the query history are engineering surfaces for the
      administrators; every other role gets the plain-language surface. */
   const { tier } = useRoleScope();
@@ -125,7 +123,7 @@ export function DataStudio() {
   const [historyTab, setHistoryTab] = useState<'recent' | 'favorites'>('recent');
   const fileRef = useRef<HTMLInputElement>(null);
 
-  // ── Server-side saved queries (saved-queries pattern) ─────────────────
+  // Server-side saved queries (saved-queries pattern)
   const [savedQueries, setSavedQueries] = useState<SavedQueryView[]>([]);
   const [savedQueriesLoaded, setSavedQueriesLoaded] = useState(false);
   const [savedQuerySaving, setSavedQuerySaving] = useState(false);
@@ -138,7 +136,7 @@ export function DataStudio() {
   const [editSql, setEditSql] = useState('');
   const [tagFilter, setTagFilter] = useState<string | null>(null);
 
-  // Hydrate persisted query history + favorites on mount (deferred — avoids
+  // Hydrate persisted query history + favorites on mount (deferred - avoids
   // set-state-in-effect lint while keeping the first paint instant).
   useEffect(() => {
     const t = setTimeout(() => {
@@ -148,7 +146,7 @@ export function DataStudio() {
     return () => clearTimeout(t);
   }, []);
 
-  // ── Deep-link shared query parsing ─────────────────────────────────────────
+  // Deep-link shared query parsing
   // Reads #sql=ENCODED on mount and hydrates the SQL console from a shared link.
   const [sharedQuery, setSharedQuery] = useState<string | null>(null);
   useEffect(() => {
@@ -165,7 +163,7 @@ export function DataStudio() {
             toast.info('Loaded shared query', { description: 'From a deep-link in the URL' });
           }
         } catch {
-          /* bad encoding — ignore */
+          /* bad encoding - ignore */
         }
       }
     }, 50);
@@ -178,9 +176,9 @@ export function DataStudio() {
     const url = `${window.location.origin}${window.location.pathname}#sql=${encodeURIComponent(sql)}`;
     try {
       await navigator.clipboard.writeText(url);
-      toast.success('Shareable link copied', { description: 'Paste it anywhere — the SQL will load automatically.' });
+      toast.success('Shareable link copied', { description: 'Paste it anywhere - the SQL will load automatically.' });
     } catch {
-      // Clipboard unavailable — fallback to a textarea selection.
+      // Clipboard unavailable - fallback to a textarea selection.
       setSharedQuery(url);
       toast.error('Clipboard unavailable', { description: 'Copy the URL from the banner below.' });
     }
@@ -229,7 +227,7 @@ export function DataStudio() {
       const result = await makos.savedQueries();
       setSavedQueries(result.queries);
     } catch (err) {
-      // Non-fatal — saved-queries panel just stays empty
+      // Non-fatal - saved-queries panel just stays empty
       console.warn('saved-queries load failed', err);
     } finally {
       setSavedQueriesLoaded(true);
@@ -249,7 +247,7 @@ export function DataStudio() {
     try {
       const result = await makos.analyze(activeSource.id, question);
       setAnalysis(result);
-      // NL analytics also lands in query history — the generated SQL is reusable
+      // NL analytics also lands in query history - the generated SQL is reusable
       pushHistory({
         sql: result.sql,
         sourceName: activeSource.name,
@@ -314,7 +312,7 @@ export function DataStudio() {
     [refresh]
   );
 
-  // ── Saved-query handlers (saved-queries pattern) ──────────────────────
+  // Saved-query handlers (saved-queries pattern)
 
   const saveCurrentAsQuery = useCallback(async () => {
     if (!sql.trim()) {
@@ -329,7 +327,7 @@ export function DataStudio() {
         dataSourceId: activeSource?.id ?? null,
       });
       setSavedQueries((prev) => [created, ...prev.filter((q) => q.id !== created.id)]);
-      toast.success('Saved query created', { description: 'Find it in the Saved library below — edit to add tags.' });
+      toast.success('Saved query created', { description: 'Find it in the Saved library below - edit to add tags.' });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to save query');
     } finally {
@@ -438,7 +436,7 @@ export function DataStudio() {
       {/* ── Header stats ─────────────────────────────── */}
       <Section
         title="Data Studio"
-        subtitle="Ask your data questions in plain language — charts and answers, read-only by design."
+        subtitle="Ask your data questions in plain language - charts and answers, read-only by design."
         plane="mercury"
         actions={
           <>
@@ -585,7 +583,7 @@ export function DataStudio() {
         <div className="space-y-4">
           <Section
             title="Ask your data"
-            subtitle="Ask in plain language — the system frames the question, runs it safely, and explains what it found."
+            subtitle="Ask in plain language - the system frames the question, runs it safely, and explains what it found."
             plane="mercury"
           >
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -645,7 +643,7 @@ export function DataStudio() {
             {engineeringVisible && (
           <Section
             title="SQL console"
-            subtitle="For the administrator — direct, read-only execution with the guard rail. Business roles ask in plain language instead."
+            subtitle="For the administrator - direct, read-only execution with the guard rail. Business roles ask in plain language instead."
             plane="mercury"
           >
             {sharedQuery && (
@@ -744,7 +742,7 @@ ORDER BY value DESC"
           {engineeringVisible && (
           <Section
             title="Query history"
-            subtitle="Every executed statement — console + generated analytics — persisted locally. Star the useful ones."
+            subtitle="Every executed statement - console + generated analytics - persisted locally. Star the useful ones."
             plane="mercury"
             actions={
               history.length > 0 && historyTab === 'recent' ? (
@@ -786,7 +784,7 @@ ORDER BY value DESC"
             {historyTab === 'recent' ? (
               history.length === 0 ? (
                 <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 px-4 py-6 text-xs text-muted-foreground">
-                  <History className="h-3.5 w-3.5" /> No queries yet — run something in the console above.
+                  <History className="h-3.5 w-3.5" /> No queries yet - run something in the console above.
                 </div>
               ) : (
                 <div className="makos-scroll max-h-64 space-y-1.5 overflow-y-auto pr-1">
@@ -880,7 +878,7 @@ Click to load into the console`}
           {/* ── Saved queries (server-side library) ───────────── */}
           <Section
             title="Saved queries"
-            subtitle="Your saved questions — named, tagged and re-runnable from any browser."
+            subtitle="Your saved questions - named, tagged and re-runnable from any browser."
             plane="mercury"
             actions={
               savedQueries.length > 0 ? (
@@ -931,7 +929,7 @@ Click to load into the console`}
                     <LoadingRows rows={3} />
                   ) : savedQueries.length === 0 ? (
                     <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 px-4 py-8 text-xs text-muted-foreground">
-                      <Bookmark className="h-3.5 w-3.5" /> No saved questions yet — ask one above, then save it here for the whole team.
+                      <Bookmark className="h-3.5 w-3.5" /> No saved questions yet - ask one above, then save it here for the whole team.
                     </div>
                   ) : visibleQueries.length === 0 ? (
                     <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 px-4 py-8 text-xs text-muted-foreground">

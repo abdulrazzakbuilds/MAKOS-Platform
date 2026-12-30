@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/agents/models → recent MiningModels
+ * MAKOS API - GET /api/makos/agents/models → recent MiningModels
  * Every mining tool with a fit + metrics outcome (logistic, CART, k-NN, Naive
  * Bayes, k-means, PCA, hierarchical, OLS) persists a model row at execution time.
  */

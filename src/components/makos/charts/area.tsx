@@ -100,7 +100,7 @@ export function AreaChart({
     const range = yMax - yMin;
     yMin -= range * 0.06;
     yMax += range * 0.1;
-    // Counts never dip below zero — keep the axis honest.
+    // Counts never dip below zero - keep the axis honest.
     if (rawMin >= 0) yMin = Math.max(0, yMin);
     const n = data.length;
     const px = (i: number) => padLeft + (n <= 1 ? plotW / 2 : (plotW * i) / (n - 1));

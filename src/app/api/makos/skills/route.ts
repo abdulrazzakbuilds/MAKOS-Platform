@@ -1,4 +1,4 @@
-// MAKOS skills — Skill registry + execution (the data-plane skills port).
+// MAKOS skills - Skill registry + execution (the data-plane skills port).
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';

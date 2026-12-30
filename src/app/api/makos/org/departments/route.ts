@@ -1,5 +1,5 @@
 /**
- * Organization Core API — departments.
+ * Organization Core API - departments.
  * GET  → org tree (departments + teams + employees + totals)
  * POST → create a department
  */

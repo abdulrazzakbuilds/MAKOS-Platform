@@ -1,4 +1,4 @@
-// MAKOS assistants — the orchestration-plane Assistant DNA, first-class registry.
+// MAKOS assistants - the orchestration-plane Assistant DNA, first-class registry.
 // Lists, creates, and seeds builtin assistants bound to the workspace.
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';

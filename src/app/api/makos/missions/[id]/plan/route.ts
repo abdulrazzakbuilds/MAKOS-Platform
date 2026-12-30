@@ -1,5 +1,5 @@
 /**
- * Mission plan API — POST compiles the typed Plan DAG from the approved
+ * Mission plan API - POST compiles the typed Plan DAG from the approved
  * Task Contract (deterministic validation gate included), then walks
  * planned → approval_pending.
  */
@@ -19,7 +19,7 @@ export async function POST(_request: Request, ctx: { params: Promise<{ id: strin
   if (!mission) return Response.json({ error: 'mission not found' }, { status: 404 });
   if (mission.state !== 'contracted' && mission.state !== 'planned') {
     return Response.json(
-      { error: `mission is ${mission.state} — only contracted missions can be planned` },
+      { error: `mission is ${mission.state} - only contracted missions can be planned` },
       { status: 409 }
     );
   }

@@ -1,6 +1,4 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS workflows/[id]/run — Execute an AWEL DAG with live SSE node states.
-// ═══════════════════════════════════════════════════════════════════════════
+// MAKOS workflows/[id]/run - Execute an AWEL DAG with live SSE node states.
 
 import { NextRequest } from 'next/server';
 import { db } from '@/lib/db';

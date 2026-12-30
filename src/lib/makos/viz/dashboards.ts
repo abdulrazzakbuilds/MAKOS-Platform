@@ -1,5 +1,5 @@
 /**
- * MAKOS Viz dashboards — persisted charts + dashboards over the ChartSpec and
+ * MAKOS Viz dashboards - persisted charts + dashboards over the ChartSpec and
  * Dashboard Prisma models. Every saved chart materializes its artifact through
  * the viz engine at save time and stores {request, artifact} in specJson, so
  * GET responses are fully hydrated with live-shaped chart data.

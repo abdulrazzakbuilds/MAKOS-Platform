@@ -1,5 +1,5 @@
 /**
- * MDRC tasks — POST creates a task (goal compiler intake); GET lists tasks.
+ * MDRC tasks - POST creates a task (goal compiler intake); GET lists tasks.
  * POST body: { title, domainKey, goalPredicate, goalArgs, run?: boolean }
  * When run=true, immediately plans + executes + verifies the governed pipeline.
  */

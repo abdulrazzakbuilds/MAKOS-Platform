@@ -1,5 +1,5 @@
 /**
- * MAKOS Mercury — connector template catalog (frontend mirror of the connector
+ * MAKOS Mercury - connector template catalog (frontend mirror of the connector
  * types supported by the backend). Drives the "Connect Source" dialog.
  * Extended by the Viz Studio / Data Studio task: excel upload + bridge-sync
  * templates (mariadb, trino, snowflake, bigquery, elasticsearch).
@@ -25,28 +25,28 @@ export const CONNECTOR_CATALOG: ExtendedConnectorTemplate[] = [
     type: 'excel',
     label: 'Excel Upload (.xlsx)',
     category: 'internal',
-    description: 'Internal engine. Upload a .xlsx workbook — parsed and materialized into the live dataset store.',
+    description: 'Internal engine. Upload a .xlsx workbook - parsed and materialized into the live dataset store.',
     fields: [{ key: 'fileBase64', label: 'Excel File', placeholder: 'Select or drop a .xlsx file' }],
   },
   {
     type: 'sqlite',
     label: 'SQLite',
     category: 'internal',
-    description: 'Internal engine. Provide a name — MAKOS materializes a live dataset table.',
+    description: 'Internal engine. Provide a name - MAKOS materializes a live dataset table.',
     fields: [{ key: 'note', label: 'Note', placeholder: 'Optional note for this source' }],
   },
   {
     type: 'csv',
     label: 'CSV Upload',
     category: 'internal',
-    description: 'Internal engine. Paste CSV content — materialized into the live dataset store.',
+    description: 'Internal engine. Paste CSV content - materialized into the live dataset store.',
     fields: [{ key: 'csvData', label: 'CSV Content', placeholder: 'col_a,col_b\n1,2' }],
   },
   {
     type: 'json',
     label: 'JSON Dataset',
     category: 'internal',
-    description: 'Internal engine. Paste a JSON array of records — materialized live.',
+    description: 'Internal engine. Paste a JSON array of records - materialized live.',
     fields: [{ key: 'jsonData', label: 'JSON Content', placeholder: '[{"col_a": 1}]' }],
   },
   {

@@ -1,11 +1,9 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// system-observatory.tsx — Kernel observatory: plane health (w/ latency
+// system-observatory.tsx - Kernel observatory: plane health (w/ latency
 // sparklines + history chart) · the living mesh map · MCP tool registry with
 // LIVE INVOCATION UI · artifact gallery (filterable) · audit trail · usage
 // metering with CSV export.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -82,7 +80,7 @@ export function SystemObservatory({
   } | null>(null);
   const [events, setEvents] = useState<Array<{ id: string; name: string; plane?: string; payload: Record<string, unknown>; at: string }>>([]);
 
-  // ── API key management state (unified api-keys pattern) ──────
+  // API key management state (unified api-keys pattern)
   const [apiKeys, setApiKeys] = useState<ApiKeyView[]>([]);
   const [keyCreating, setKeyCreating] = useState(false);
   const [newKeyName, setNewKeyName] = useState('');
@@ -92,7 +90,7 @@ export function SystemObservatory({
   } | null>(null);
   const [revealKeyId, setRevealKeyId] = useState<string | null>(null);
 
-  // ── Cross-plane hippocampus state (MemoryEntry introspection) ──────────
+  // Cross-plane hippocampus state (MemoryEntry introspection)
   const [memories, setMemories] = useState<MemoryEntryView[]>([]);
   const [memoryByPlane, setMemoryByPlane] = useState<Array<{ plane: string; count: number }>>([]);
   const [memoryByType, setMemoryByType] = useState<Array<{ entryType: string; count: number }>>([]);
@@ -120,7 +118,7 @@ export function SystemObservatory({
     { id: 'admin:read', label: 'admin:read', hint: 'Audit + usage', plane: 'core' },
   ];
 
-  // ── Latency history (sampled on every health refresh) ─────
+  // Latency history (sampled on every health refresh)
   const [latencyHistory, setLatencyHistory] = useState<Array<Record<string, number>>>(
     () => [{}]
   );
@@ -158,7 +156,7 @@ export function SystemObservatory({
     }
   }, []);
 
-  // ── Memory hippocampus loader (applies current filters) ─────────────────
+  // Memory hippocampus loader (applies current filters)
   const refreshMemories = useCallback(async () => {
     setMemoryLoading(true);
     try {
@@ -174,7 +172,7 @@ export function SystemObservatory({
       setMemoryByType(result.byType);
       setMemoryTotal(result.total);
     } catch {
-      // best-effort — silent
+      // best-effort - silent
     } finally {
       setMemoryLoading(false);
     }
@@ -207,7 +205,7 @@ export function SystemObservatory({
     }
   }, []);
 
-  // ── API key actions ──────────────────────────────────────────────────────
+  // API key actions
   const toggleScope = (scope: string) => {
     setNewKeyScopes((prev) =>
       prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]
@@ -230,7 +228,7 @@ export function SystemObservatory({
       setNewKeyName('');
       setNewKeyScopes(['chat:write']);
       toast.success('API key minted', {
-        description: `${result.prefix}… · copy the plaintext now — it won't be shown again.`,
+        description: `${result.prefix}… · copy the plaintext now - it won't be shown again.`,
         duration: 6000,
       });
       await refresh();
@@ -289,13 +287,13 @@ export function SystemObservatory({
   );
 
   // MCP tool-invocation ledger (agent-runtime pattern): audit entries recorded by the
-  // MCP host on every tools/call — replayable history with timing + results.
+  // MCP host on every tools/call - replayable history with timing + results.
   const mcpInvocations = useMemo(
     () => audit.filter((entry) => entry.action === 'mcp.invoke').slice(0, 12),
     [audit]
   );
 
-  /** Shared CSV download helper — builds, escapes, and clicks a blob link. */
+  /** Shared CSV download helper - builds, escapes, and clicks a blob link. */
   const downloadCsv = useCallback((rows: string[][], filename: string, label: string) => {
     const escape = (cell: string) =>
       cell.includes(',') || cell.includes('"') || cell.includes('\n')
@@ -328,7 +326,7 @@ export function SystemObservatory({
     downloadCsv(rows, `makos-usage-${new Date().toISOString().slice(0, 10)}.csv`, 'Metrics exported');
   }, [usage, artifacts, downloadCsv]);
 
-  /** Export the audit ledger — enterprise compliance artifact. */
+  /** Export the audit ledger - enterprise compliance artifact. */
   const exportAuditCsv = useCallback(() => {
     const rows: string[][] = [
       ['timestamp', 'plane', 'action', 'status', 'resource_type', 'resource_id', 'details'],
@@ -369,7 +367,7 @@ export function SystemObservatory({
       {/* ── Kernel stats ─────────────────────────────── */}
       <Section
         title="System Observatory"
-        subtitle="Kernel telemetry across the whole organism — plane health, mesh traffic, MCP surface (live-invocable), usage metering."
+        subtitle="Kernel telemetry across the whole organism - plane health, mesh traffic, MCP surface (live-invocable), usage metering."
         plane="core"
         actions={
           <button
@@ -388,7 +386,7 @@ export function SystemObservatory({
           <Stat label="Threads" value={health?.activeThreads ?? 0} plane="core" />
         </div>
 
-        {/* Plane health cards — with latency sparklines */}
+        {/* Plane health cards - with latency sparklines */}
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {(health?.planes ?? []).map((plane) => (
             <motion.div
@@ -444,7 +442,7 @@ export function SystemObservatory({
       {latencySamples.length >= 2 && (
         <Section
           title="Plane latency history"
-          subtitle={`EMA latency (ms) over the last ${latencySamples.length} kernel observations — sampled on each health refresh.`}
+          subtitle={`EMA latency (ms) over the last ${latencySamples.length} kernel observations - sampled on each health refresh.`}
           plane="core"
           actions={(
             <Button
@@ -465,7 +463,7 @@ export function SystemObservatory({
       {/* ── The mesh map ─────────────────────────────── */}
       <Section
         title="The Mesh"
-        subtitle="Six bidirectional edges — the cross-plane weave that makes MAKOS one organism, not four services."
+        subtitle="Six bidirectional edges - the cross-plane weave that makes MAKOS one organism, not four services."
         plane="core"
       >
         <MeshMap edges={health?.meshEdges ?? []} />
@@ -475,7 +473,7 @@ export function SystemObservatory({
         {/* ── MCP registry w/ invocation ──────────────── */}
         <Section
           title="MCP Host"
-          subtitle="MAKOS exposes its capabilities via JSON-RPC 2.0 — external agents can drive the organism. Run any tool right here."
+          subtitle="MAKOS exposes its capabilities via JSON-RPC 2.0 - external agents can drive the organism. Run any tool right here."
           plane="core"
           actions={<Mono>POST /api/makos/mcp</Mono>}
         >
@@ -486,7 +484,7 @@ export function SystemObservatory({
         {/* ── Usage metering ──────────────────────────── */}
         <Section
           title="Usage metering"
-          subtitle="Token consumption per plane and model — the SaaS billing ledger."
+          subtitle="Token consumption per plane and model - the SaaS billing ledger."
           plane="core"
           actions={
             usage ? (
@@ -553,7 +551,7 @@ export function SystemObservatory({
       {/* ── Artifact gallery ─────────────────────────── */}
       <Section
         title="Artifact gallery"
-        subtitle="Everything the organism created — charts, datasets, reports, sites — from every plane."
+        subtitle="Everything the organism created - charts, datasets, reports, sites - from every plane."
         plane="core"
         actions={
           artifacts.length > 0 ? (
@@ -683,7 +681,7 @@ export function SystemObservatory({
       {/* ── API key management (per-plane service accounts) ─────────── */}
       <Section
         title="API keys"
-        subtitle="Per-plane service accounts — anything from a Mercury data scraper to a Mars automation agent. Keys are SHA-256 hashed at rest; the plaintext is shown ONCE on creation."
+        subtitle="Per-plane service accounts - anything from a Mercury data scraper to a Mars automation agent. Keys are SHA-256 hashed at rest; the plaintext is shown ONCE on creation."
         plane="core"
         actions={
           <span className="text-[10px] text-muted-foreground">
@@ -701,7 +699,7 @@ export function SystemObservatory({
             <div className="mb-2 flex items-center gap-2">
               <KeyRound className="h-3.5 w-3.5 text-plane-venus" />
               <span className="makos-fresh-underline text-[11px] font-semibold tracking-wide">
-                {freshlyMintedKey.name} — copy the plaintext now
+                {freshlyMintedKey.name} - copy the plaintext now
               </span>
               <span className="ml-auto rounded-full bg-plane-venus/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-plane-venus">
                 shown once
@@ -726,12 +724,12 @@ export function SystemObservatory({
                 <Copy className="h-2.5 w-2.5" /> copy
               </button>
             </div>
-            {/* Ready-to-run curl example — makes the Bearer surface tangible */}
+            {/* Ready-to-run curl example - makes the Bearer surface tangible */}
             <div className="makos-curl-example mt-2 rounded-lg border border-border/60 bg-[var(--mk-input)] px-2.5 py-2">
               <div className="mb-1 flex items-center gap-1.5">
                 <Terminal className="h-2.5 w-2.5 text-plane-core" />
                 <span className="text-[9px] font-medium uppercase tracking-wider text-muted-foreground">
-                  first call — copy & run
+                  first call - copy & run
                 </span>
                 <span className="ml-auto rounded bg-plane-core/10 px-1.5 py-0.5 font-mono text-[8px] text-plane-core">
                   {freshlyMintedKey.scopes[0] ?? 'any'}
@@ -749,7 +747,7 @@ export function SystemObservatory({
               </pre>
             </div>
             <p className="mt-1.5 text-[9px] leading-relaxed text-muted-foreground">
-              Treat this like a password — store it in a secrets manager. After dismissal, the key is unrecoverable.
+              Treat this like a password - store it in a secrets manager. After dismissal, the key is unrecoverable.
               Every <span className="font-mono text-plane-core">/api/makos/*</span> route accepts this Bearer token; scopes gate plane access.
             </p>
           </motion.div>
@@ -904,7 +902,7 @@ export function SystemObservatory({
 
       {/* ── Live events + audit ──────────────────────── */}
       <div className="grid gap-5 xl:grid-cols-2">
-        <Section title="Kernel event bus" subtitle="The living ring buffer — every event the organism emits." plane="core">
+        <Section title="Kernel event bus" subtitle="The living ring buffer - every event the organism emits." plane="core">
           <div className="makos-scroll max-h-72 space-y-1 overflow-y-auto pr-1 font-mono text-[10px]">
             {events.length === 0 ? (
               <EmptyState glyph="✺" title="Bus idle" />
@@ -933,7 +931,7 @@ export function SystemObservatory({
 
         <Section
           title="Audit trail"
-          subtitle="Enterprise ledger — security-relevant events across planes."
+          subtitle="Enterprise ledger - security-relevant events across planes."
           plane="core"
           actions={(
             <Button
@@ -972,10 +970,10 @@ export function SystemObservatory({
         </Section>
       </div>
 
-      {/* ── Cross-plane hippocampus — MemoryEntry introspection ──────────── */}
+      {/* ── Cross-plane hippocampus - MemoryEntry introspection ──────────── */}
       <Section
         title="Cross-plane memory"
-        subtitle="The unified hippocampus — every plane's salient outputs live here as recallable memories. Filter, inspect, boost importance, or prune stale entries."
+        subtitle="The unified hippocampus - every plane's salient outputs live here as recallable memories. Filter, inspect, boost importance, or prune stale entries."
         plane="core"
         actions={
           <div className="flex items-center gap-2">
@@ -1256,14 +1254,14 @@ export function SystemObservatory({
         )}
         <div className="mt-3 flex items-center gap-2 text-[10px] text-muted-foreground">
           <Brain className="h-3 w-3 text-plane-core" />
-          Memories are written by every plane's salient outputs — SQL results, chunk citations, screenshots, action records, plans. They feed recall for future turns.
+          Memories are written by every plane's salient outputs - SQL results, chunk citations, screenshots, action records, plans. They feed recall for future turns.
         </div>
       </Section>
     </div>
   );
 }
 
-// ── MCP registry with live invocation ───────────────────────────────────────
+// MCP registry with live invocation
 
 function McpRegistry({ tools, onInvoked }: { tools: McpToolView[]; onInvoked?: () => void }) {
   const [openTool, setOpenTool] = useState<string | null>(null);
@@ -1285,7 +1283,7 @@ function McpRegistry({ tools, onInvoked }: { tools: McpToolView[]; onInvoked?: (
       initial[key] = prop.type === 'number' ? '4' : '';
     });
     setArgs(initial);
-    // Mercury tools need a sourceId — lazily fetch the registry for a select.
+    // Mercury tools need a sourceId - lazily fetch the registry for a select.
     if (tool.inputSchema.properties?.sourceId && !sourcesLoaded) {
       void makos.sources().then((list) => {
         setSources(list);
@@ -1366,7 +1364,7 @@ function McpRegistry({ tools, onInvoked }: { tools: McpToolView[]; onInvoked?: (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="overflow-hidden">
                   <div className="mt-2.5 space-y-2 border-t border-border/40 pt-2.5">
                     {Object.entries(tool.inputSchema.properties ?? {}).length === 0 && (
-                      <div className="text-[10px] text-muted-foreground">No arguments — invoke directly.</div>
+                      <div className="text-[10px] text-muted-foreground">No arguments - invoke directly.</div>
                     )}
                     {Object.entries(tool.inputSchema.properties ?? {}).map(([key, prop]) => {
                       const required = tool.inputSchema.required?.includes(key);
@@ -1385,7 +1383,7 @@ function McpRegistry({ tools, onInvoked }: { tools: McpToolView[]; onInvoked?: (
                               value={args[key] ?? ''}
                               onChange={(e) => setArgs((prev) => ({ ...prev, [key]: e.target.value }))}
                             >
-                              <option value="">— pick a source —</option>
+                              <option value="">- pick a source -</option>
                               {sources.map((s) => (
                                 <option key={s.id} value={s.id}>{s.name}</option>
                               ))}
@@ -1477,7 +1475,7 @@ function McpRegistry({ tools, onInvoked }: { tools: McpToolView[]; onInvoked?: (
   );
 }
 
-// ── MCP invocation ledger (tool-usage pattern) ────────────────────────
+// MCP invocation ledger (tool-usage pattern)
 
 function McpInvocationLog({ entries }: { entries: Array<{ id: string; plane: string; action: string; status: string; details: Record<string, unknown>; createdAt: string }> }) {
   return (
@@ -1493,7 +1491,7 @@ function McpInvocationLog({ entries }: { entries: Array<{ id: string; plane: str
       </div>
       {entries.length === 0 ? (
         <p className="rounded-lg border border-dashed border-border/50 px-3 py-2.5 text-[10px] leading-relaxed text-muted-foreground">
-          No MCP tool has been invoked yet — run one above or connect Claude Desktop / any MCP client to
+          No MCP tool has been invoked yet - run one above or connect Claude Desktop / any MCP client to
           <Mono className="mx-1">POST /api/makos/mcp</Mono>and every call will land here with timing and results.
         </p>
       ) : (
@@ -1540,7 +1538,7 @@ function McpInvocationLog({ entries }: { entries: Array<{ id: string; plane: str
   );
 }
 
-// ── Latency sparkline (pure SVG, per plane) ─────────────────────────────────
+// Latency sparkline (pure SVG, per plane)
 
 function Sparkline({ values, className }: { values: number[]; className?: string }) {
   const points = values.slice(-24);
@@ -1564,7 +1562,7 @@ function Sparkline({ values, className }: { values: number[]; className?: string
   );
 }
 
-// ── Combined latency history chart (multi-line SVG) ─────────────────────────
+// Combined latency history chart (multi-line SVG)
 
 function LatencyHistoryChart({ samples }: { samples: Array<Record<string, number>> }) {
   const planes = ['core', 'mercury', 'venus', 'mars'] as const;
@@ -1630,7 +1628,7 @@ function LatencyHistoryChart({ samples }: { samples: Array<Record<string, number
         ))}
         {!hasData && (
           <text x={w / 2} y={h / 2} textAnchor="middle" fontSize="10" fill="oklch(0.55 0.015 75)">
-            All planes idle — latency appears when capabilities execute.
+            All planes idle - latency appears when capabilities execute.
           </text>
         )}
       </svg>
@@ -1638,10 +1636,10 @@ function LatencyHistoryChart({ samples }: { samples: Array<Record<string, number
   );
 }
 
-// ── Animated mesh map ───────────────────────────────────────────────────────
+// Animated mesh map
 
 function MeshMap({ edges }: { edges: Array<{ edge: string; description: string }> }) {
-  // Layout: Core center, three planes around — full mesh render
+  // Layout: Core center, three planes around - full mesh render
   const core = { x: 350, y: 118 };
   const mercury = { x: 90, y: 26 };
   const venus = { x: 610, y: 26 };

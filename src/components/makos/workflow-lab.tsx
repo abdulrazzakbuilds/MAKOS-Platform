@@ -1,11 +1,9 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// workflow-lab.tsx — AWEL Workflow Lab (workflow-surface design).
+// workflow-lab.tsx - AWEL Workflow Lab (workflow-surface design).
 // Visual DAG inspection · FULL DAG EDITOR (drag nodes, param inspector,
 // add/connect/delete, save with version bump) · live SSE node-status
 // execution · templates · run history with per-step logs.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -230,7 +228,7 @@ export function WorkflowLab() {
   const [installing, setInstalling] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // ── Editor state ──────────────────────────────────────────
+  // Editor state
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<{ nodes: DagNodeView[]; edges: DagEdgeView[] } | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
@@ -241,7 +239,7 @@ export function WorkflowLab() {
   const [zoom, setZoom] = useState(1);
   const [templateFilter, setTemplateFilter] = useState<'all' | TemplateCategory>('all');
 
-  // ── Batch "Run All" operator state ────────────────────────
+  // Batch "Run All" operator state
   // Installs every template in order, runs each, surfaces a compact
   // batch summary so QA / demo sweeps take one click instead of eight.
   const [batchState, setBatchState] = useState<{
@@ -251,7 +249,7 @@ export function WorkflowLab() {
     /** Per-template durationMs / error captured during the run */
     durations: Record<string, number>;
     errors: Record<string, string>;
-    /** Epoch of the latest batch — used to dismiss the panel */
+    /** Epoch of the latest batch - used to dismiss the panel */
     startedAt: number | null;
   }>({ running: false, statuses: {}, durations: {}, errors: {}, startedAt: null });
 
@@ -360,7 +358,7 @@ export function WorkflowLab() {
         await refresh();
         const list = await makos.workflows();
         setSelected(list.find((w) => w.id === created.id) ?? null);
-        toast.success('Workflow duplicated', { description: `${created.name} — v1 draft, ready to edit.` });
+        toast.success('Workflow duplicated', { description: `${created.name} - v1 draft, ready to edit.` });
       } catch (err) {
         toast.error('Clone failed', { description: err instanceof Error ? err.message : 'Unknown error' });
       }
@@ -368,10 +366,10 @@ export function WorkflowLab() {
     [refresh]
   );
 
-  // ── Batch "Run All" ─────────────────────────────────────────────────
+  // Batch "Run All"
   // Walks every TEMPLATES entry, installs it (resolving __DEMO__ sourceId),
   // streams its run to completion, then captures the duration + status.
-  // Sequential by design — parallel runs would race the SSE run state and
+  // Sequential by design - parallel runs would race the SSE run state and
   // overload the LLM lane. The progress panel lets the user dismiss when done.
   const runAllTemplates = useCallback(
     async () => {
@@ -383,7 +381,7 @@ export function WorkflowLab() {
       for (const t of TEMPLATES) statuses[t.name] = 'pending';
       setBatchState({ running: true, statuses, durations, errors, startedAt });
 
-      // Resolve the demo source once — every template that needs a sourceId
+      // Resolve the demo source once - every template that needs a sourceId
       // points at __DEMO__ and we swap it for the first connected Mercury source.
       let demoSource: SourceView | undefined;
       try {
@@ -398,7 +396,7 @@ export function WorkflowLab() {
       for (const template of TEMPLATES) {
         const label = template.name;
         try {
-          // ── Install ────────────────────────────────────────────
+          // Install
           setBatchState((prev) => ({ ...prev, statuses: { ...prev.statuses, [label]: 'installing' } }));
           const dag = JSON.parse(JSON.stringify(template.dag));
           for (const node of dag.nodes) {
@@ -408,13 +406,13 @@ export function WorkflowLab() {
           }
           const created = await makos.createWorkflow(template.name, template.description, dag);
 
-          // ── Run ────────────────────────────────────────────────
+          // Run
           setBatchState((prev) => ({ ...prev, statuses: { ...prev.statuses, [label]: 'running' } }));
           const t0 = performance.now();
           let runError: string | null = null;
           try {
             await streamWorkflowRun(created.id, {
-              onNode: () => { /* silent — batch view collapses per-node detail */ },
+              onNode: () => { /* silent - batch view collapses per-node detail */ },
               onLog: () => { /* silent */ },
               onError: (message) => { runError = message; },
             });
@@ -463,7 +461,7 @@ export function WorkflowLab() {
     setBatchState({ running: false, statuses: {}, durations: {}, errors: {}, startedAt: null });
   }, []);
 
-  // ── Editor mutations (operate on draft) ───────────────────
+  // Editor mutations (operate on draft)
 
   const moveNode = useCallback((id: string, x: number, y: number) => {
     setDraft((prev) =>
@@ -576,7 +574,7 @@ export function WorkflowLab() {
       return false;
     };
     for (const node of ids) if (hasCycle(node)) {
-      toast.error('Cycle detected', { description: 'AWEL DAGs must be acyclic — remove the loop before saving.' });
+      toast.error('Cycle detected', { description: 'AWEL DAGs must be acyclic - remove the loop before saving.' });
       return;
     }
     if (draft.nodes.length === 0) {
@@ -600,7 +598,7 @@ export function WorkflowLab() {
     <div className="space-y-5">
       <Section
         title="Workflow Lab"
-        subtitle="Automations that run themselves — every step in order, every branch handled, every run recorded."
+        subtitle="Automations that run themselves - every step in order, every branch handled, every run recorded."
         plane="mercury"
       >
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -622,7 +620,7 @@ export function WorkflowLab() {
         <div className="min-w-0 space-y-4">
           <Section title="Registry" plane="mercury" className="p-4">
             {workflows.length === 0 ? (
-              <EmptyState glyph="✧" title="No workflows yet" hint="Install a template below — they run against the live demo database." />
+              <EmptyState glyph="✧" title="No workflows yet" hint="Install a template below - they run against the live demo database." />
             ) : (
               <div className="makos-scroll max-h-80 space-y-2 overflow-y-auto pr-1">
                 {workflows.map((workflow) => (
@@ -668,7 +666,7 @@ export function WorkflowLab() {
                       <span>{workflow.dag.nodes.length} nodes</span>
                       <span>v{workflow.version}</span>
                       {workflow.schedule?.enabled && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-violet-400/15 px-1.5 py-0.5 font-mono text-[9px] text-violet-300" title={`Automated — next run ${workflow.nextRunAt ? new Date(workflow.nextRunAt).toLocaleTimeString() : 'pending'}`}>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-violet-400/15 px-1.5 py-0.5 font-mono text-[9px] text-violet-300" title={`Automated - next run ${workflow.nextRunAt ? new Date(workflow.nextRunAt).toLocaleTimeString() : 'pending'}`}>
                           <span className="mk-live-dot" style={{ background: 'var(--color-violet-400, #a78bfa)', width: 5, height: 5 }} />
                           {workflow.schedule.intervalMinutes >= 1440 ? `${Math.round(workflow.schedule.intervalMinutes / 1440)}d` : workflow.schedule.intervalMinutes >= 60 ? `${Math.round(workflow.schedule.intervalMinutes / 60)}h` : `${workflow.schedule.intervalMinutes}m`}
                         </span>
@@ -695,7 +693,7 @@ export function WorkflowLab() {
             title="Templates"
             plane="mercury"
             className="p-4"
-            subtitle="One click installs a live DAG — 8 presets across every plane. 'Run all' installs + executes each in sequence for QA sweeps."
+            subtitle="One click installs a live DAG - 8 presets across every plane. 'Run all' installs + executes each in sequence for QA sweeps."
             actions={
               <Button
                 size="sm"
@@ -1031,7 +1029,7 @@ export function WorkflowLab() {
                         <>
                           <Link2 className="h-3 w-3 text-plane-mars" />
                           <span>
-                            Connecting from <span className="font-mono text-plane-mars">{draft.nodes.find((n) => n.id === connectFrom)?.label ?? connectFrom}</span> — click the target node. Click it again to cancel.
+                            Connecting from <span className="font-mono text-plane-mars">{draft.nodes.find((n) => n.id === connectFrom)?.label ?? connectFrom}</span> - click the target node. Click it again to cancel.
                           </span>
                         </>
                       ) : (
@@ -1149,7 +1147,7 @@ export function WorkflowLab() {
   );
 }
 
-// ── Schedule control: the automation cadence for one workflow ───────────────
+// Schedule control: the automation cadence for one workflow
 
 const SCHEDULE_PRESETS = [
   { label: '15m', minutes: 15 },
@@ -1193,7 +1191,7 @@ function ScheduleControl({
         variant="outline"
         className={cn('h-8 gap-1.5 text-[11px]', enabled && 'border-violet-400/40 text-violet-300 hover:border-violet-400/70')}
         onClick={() => setOpen((o) => !o)}
-        title={enabled ? `Automated — every ${interval}m · next ${workflow.nextRunAt ? new Date(workflow.nextRunAt).toLocaleTimeString() : 'pending'}` : 'Automate on a cadence'}
+        title={enabled ? `Automated - every ${interval}m · next ${workflow.nextRunAt ? new Date(workflow.nextRunAt).toLocaleTimeString() : 'pending'}` : 'Automate on a cadence'}
       >
         <Clock className="h-3.5 w-3.5" />
         {enabled ? `every ${interval >= 1440 ? `${Math.round(interval / 1440)}d` : interval >= 60 ? `${Math.round(interval / 60)}h` : `${interval}m`}` : 'Automate'}
@@ -1229,7 +1227,7 @@ function ScheduleControl({
             </button>
           )}
           <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground/70">
-            The scheduler ticks every 60s — due workflows run the full DAG with real AI employees.
+            The scheduler ticks every 60s - due workflows run the full DAG with real AI employees.
           </p>
         </div>
       )}
@@ -1237,7 +1235,7 @@ function ScheduleControl({
   );
 }
 
-// ── DAG canvas (SVG edges + positioned nodes, drag in edit mode) ────────────
+// DAG canvas (SVG edges + positioned nodes, drag in edit mode)
 
 function DagCanvas({
   nodes,
@@ -1276,7 +1274,7 @@ function DagCanvas({
   const height = Math.max(...nodes.map((n) => n.y + NODE_H + margin), 200);
   const z = zoom ?? 1;
 
-  // ── Viewport tracking for the mini-map (click-to-scroll sync) ────────────
+  // Viewport tracking for the mini-map (click-to-scroll sync)
   const [viewport, setViewport] = useState({ left: 0, top: 0, width: 0, height: 0 });
 
   const syncViewport = useCallback(() => {
@@ -1508,7 +1506,7 @@ function DagCanvas({
           </div>
         </div>
       </div>
-      {/* Mini-map — pocket overview of the whole DAG (editor DNA) */}
+      {/* Mini-map - pocket overview of the whole DAG (editor DNA) */}
       <DagMiniMap
         nodes={nodes}
         edges={edges}
@@ -1528,7 +1526,7 @@ function DagCanvas({
         {editable && (
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-2 w-2 rounded-full border border-[oklch(0.5 0.02 168)] bg-[var(--mk-ink-soft)]" />
-            output port — drag from node body, edges connect via Connect tool
+            output port - drag from node body, edges connect via Connect tool
           </span>
         )}
       </div>
@@ -1536,7 +1534,7 @@ function DagCanvas({
   );
 }
 
-// ── Mini-map — pocket DAG overview (editor DNA, like an IDE minimap) ────────
+// Mini-map - pocket DAG overview (editor DNA, like an IDE minimap)
 
 function DagMiniMap({
   nodes,
@@ -1603,7 +1601,7 @@ function DagMiniMap({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.35, delay: 0.15 }}
       className="makos-minimap absolute right-3 top-3 z-10 rounded-lg border border-border/60 bg-[var(--mk-sunken)] p-1 shadow-2xl backdrop-blur-md"
-      title="DAG overview — click anywhere to jump the canvas there"
+      title="DAG overview - click anywhere to jump the canvas there"
     >
       <div className="flex items-center gap-1.5 px-1 pb-0.5 pt-0.5 text-[7px] uppercase tracking-[0.18em] text-muted-foreground">
         <span>overview · {nodes.length} ops</span>
@@ -1657,7 +1655,7 @@ function DagMiniMap({
             </rect>
           );
         })}
-        {/* viewport rectangle — the live window into the big canvas */}
+        {/* viewport rectangle - the live window into the big canvas */}
         {scrollable && (
           <rect
             className="makos-minimap-viewport"
@@ -1677,7 +1675,7 @@ function DagMiniMap({
   );
 }
 
-// ── Node inspector — kind-aware param editing ───────────────────────────────
+// Node inspector - kind-aware param editing
 
 function NodeInspector({
   node,
@@ -1730,7 +1728,7 @@ function NodeInspector({
               value={String(node.params.sourceId ?? '')}
               onChange={(e) => onParam(node.id, 'sourceId', e.target.value)}
             >
-              <option value="">— pick a source —</option>
+              <option value="">- pick a source -</option>
               {sources.map((s) => (
                 <option key={s.id} value={s.id}>{s.name} ({s.type})</option>
               ))}
@@ -1762,7 +1760,7 @@ function NodeInspector({
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase tracking-widest text-muted-foreground">
-              Prompt — reference upstream outputs as <Mono className="text-plane-mercury">{'{{nodeId}}'}</Mono>
+              Prompt - reference upstream outputs as <Mono className="text-plane-mercury">{'{{nodeId}}'}</Mono>
             </span>
             <textarea
               rows={4}
@@ -1793,7 +1791,7 @@ function NodeInspector({
         <>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase tracking-widest text-muted-foreground">
-              Goal — a real AI HQ employee runs this node (reference upstream as <Mono className="text-plane-mercury">{'{{nodeId}}'}</Mono>)
+              Goal - a real AI HQ employee runs this node (reference upstream as <Mono className="text-plane-mercury">{'{{nodeId}}'}</Mono>)
             </span>
             <textarea
               rows={4}
@@ -1832,7 +1830,7 @@ function NodeInspector({
         <>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase tracking-widest text-muted-foreground">
-              Tool id — any governed tool in the belt
+              Tool id - any governed tool in the belt
             </span>
             <input
               className="w-full rounded-lg border border-border/60 bg-[var(--mk-sunken)] px-2.5 py-1.5 font-mono text-xs text-foreground outline-none focus:border-amber-400/50"
@@ -1851,7 +1849,7 @@ function NodeInspector({
                 try {
                   onParam(node.id, 'args', JSON.parse(e.target.value || '{}'));
                 } catch {
-                  /* keep typing — store raw string, parse on save */
+                  /* keep typing - store raw string, parse on save */
                   onParam(node.id, 'args', e.target.value);
                 }
               }}
@@ -1888,7 +1886,7 @@ function NodeInspector({
       {node.kind === 'branch' && (
         <label className="block">
           <span className="mb-1 block text-[10px] uppercase tracking-widest text-muted-foreground">
-            Condition — e.g. <Mono>rowcount&gt;0</Mono>, <Mono>else</Mono>, <Mono>value:high</Mono>
+            Condition - e.g. <Mono>rowcount&gt;0</Mono>, <Mono>else</Mono>, <Mono>value:high</Mono>
           </span>
           <input
             className="w-full rounded-lg border border-border/60 bg-[var(--mk-sunken)] px-2.5 py-1.5 font-mono text-[11px] text-foreground outline-none focus:border-plane-mercury/50"
@@ -1907,11 +1905,11 @@ function NodeInspector({
               value={String(node.params.expression ?? 'identity')}
               onChange={(e) => onParam(node.id, 'expression', e.target.value)}
             >
-              <option value="identity">identity — pass through</option>
-              <option value="extract">extract — pull one field</option>
-              <option value="json">json — serialize to JSON text</option>
-              <option value="template">template — string interpolate</option>
-              <option value="csv">csv — rows to CSV</option>
+              <option value="identity">identity - pass through</option>
+              <option value="extract">extract - pull one field</option>
+              <option value="json">json - serialize to JSON text</option>
+              <option value="template">template - string interpolate</option>
+              <option value="csv">csv - rows to CSV</option>
             </select>
           </label>
           {String(node.params.expression ?? 'identity') === 'extract' && (
@@ -1976,7 +1974,7 @@ function NodeInspector({
         <div className="rounded-lg border border-dashed border-border/50 px-3 py-2.5 text-[11px] text-muted-foreground">
           <span className={cn('mr-1.5 font-mono', style.text)}>{style.glyph}</span>
           {node.kind === 'join'
-            ? 'Join merges every incoming output keyed by source node id — no parameters to tune.'
+            ? 'Join merges every incoming output keyed by source node id - no parameters to tune.'
             : 'Output is the terminal sink; the run result is whatever arrives on its first edge.'}
         </div>
       )}

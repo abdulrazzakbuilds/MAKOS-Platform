@@ -1,5 +1,5 @@
 /**
- * Organization Core API — preview rows of one asset (table/collection/keys).
+ * Organization Core API - preview rows of one asset (table/collection/keys).
  */
 import { previewAsset } from '@/lib/makos/org/providers';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';

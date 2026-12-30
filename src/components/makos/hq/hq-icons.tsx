@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * hq-icons.tsx — shared visual vocabulary for the AI HQ surface.
- * Tool glyphs, status and priority palettes — one source for the whole view.
+ * hq-icons.tsx - shared visual vocabulary for the AI HQ surface.
+ * Tool glyphs, status and priority palettes - one source for the whole view.
  */
 import {
   Globe,

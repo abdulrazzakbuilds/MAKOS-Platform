@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * WelcomeWidget.tsx — the desktop briefing card.
+ * WelcomeWidget.tsx - the desktop briefing card.
  *
  * The business first surface: a big clock, the date, a one-line system
  * verdict, three quiet stats and two one-tap actions. Dismissable and
- * remembered. Desktop only — mobile gets the home screen instead.
+ * remembered. Desktop only - mobile gets the home screen instead.
  */
 
 import * as React from 'react';
@@ -38,7 +38,7 @@ export function WelcomeWidget({ health, healthError }: { health: KernelHealth | 
     return () => clearInterval(t);
   }, []);
 
-  // Widgets yield to windows — the desktop shows its briefing only on a clear desk.
+  // Widgets yield to windows - the desktop shows its briefing only on a clear desk.
   if (mode !== 'desktop' || dismissed || windowCount > 0) return null;
 
   const allHealthy = !!health && health.planes.every((p) => p.healthy && !p.circuitOpen) && !healthError;

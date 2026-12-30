@@ -1,5 +1,5 @@
 /**
- * MAKOS cross-view store — tiny zustand slice for view routing and
+ * MAKOS cross-view store - tiny zustand slice for view routing and
  * cross-view prompt hand-offs (e.g. Data Studio → Agents).
  */
 import { create } from 'zustand';

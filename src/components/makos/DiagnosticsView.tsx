@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * DiagnosticsView — quiet test console for the 13-check
+ * DiagnosticsView - quiet test console for the 13-check
  * end-to-end diagnostics workflow (POST /api/makos/diagnostics/run).
  * Manifest-driven live checklist, per-check verdicts with expandable
  * detail, progress telemetry and a final system verdict banner.
@@ -257,7 +257,7 @@ export function DiagnosticsView() {
           </section>
 
           {/* run error */}
-          {runError && <ErrorLine>Run interrupted — {runError}</ErrorLine>}
+          {runError && <ErrorLine>Run interrupted - {runError}</ErrorLine>}
 
           {/* live checklist */}
           <section aria-label="System check list">
@@ -362,7 +362,7 @@ export function DiagnosticsView() {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.05] px-4 py-3">
                   <Check className="size-4 shrink-0 text-emerald-400" aria-hidden />
                   <p className="text-[13px] font-medium text-emerald-300">
-                    All systems nominal — {summary.passed}/{summary.total} checks passed in{' '}
+                    All systems nominal - {summary.passed}/{summary.total} checks passed in{' '}
                     <span className="font-mono tabular-nums">
                       {(summary.durationMs / 1000).toFixed(1)}s
                     </span>
@@ -373,7 +373,7 @@ export function DiagnosticsView() {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-amber-400/25 bg-amber-400/[0.05] px-4 py-3">
                   <AlertTriangle className="size-4 shrink-0 text-amber-400" aria-hidden />
                   <p className="text-[13px] font-medium text-amber-300">
-                    Operational with warnings — {summary.passed} passed · {summary.warned} warned
+                    Operational with warnings - {summary.passed} passed · {summary.warned} warned
                   </p>
                 </div>
               )}
@@ -381,7 +381,7 @@ export function DiagnosticsView() {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[#ff4d2e]/25 bg-[#ff4d2e]/[0.05] px-4 py-3">
                   <X className="size-4 shrink-0 text-[#ff4d2e]" aria-hidden />
                   <p className="text-[13px] font-medium text-[#ff8a70]">
-                    Faults detected — {summary.failed} failed
+                    Faults detected - {summary.failed} failed
                   </p>
                 </div>
               )}

@@ -1,12 +1,10 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# MAKOS — Multi-Agent Knowledge Operating System
+# MAKOS - Multi-Agent Knowledge Operating System
 # Production image: multi-stage build → lean non-root runner.
 #
-# Stage 1  deps      — install full dependencies (bun, lockfile-pinned)
-# Stage 2  builder   — next build (standalone output)
-# Stage 3  proddeps  — production-only node_modules for runtime externals
-# Stage 4  runner    — node:22-slim, standalone server, /app/data volume
-# ─────────────────────────────────────────────────────────────────────────────
+# Stage 1  deps      - install full dependencies (bun, lockfile-pinned)
+# Stage 2  builder   - next build (standalone output)
+# Stage 3  proddeps  - production-only node_modules for runtime externals
+# Stage 4  runner    - node:22-slim, standalone server, /app/data volume
 
 FROM oven/bun:1.3-slim AS deps
 WORKDIR /app

@@ -1,5 +1,5 @@
 /**
- * MDRC HTN task-method registry — PRD §10. Methods are typed, versioned and
+ * MDRC HTN task-method registry - PRD §10. Methods are typed, versioned and
  * immutable once published. A method decomposes a goal into subtasks
  * (composite methods or primitive capability steps) with dependencies,
  * preconditions, postconditions and a failure policy.

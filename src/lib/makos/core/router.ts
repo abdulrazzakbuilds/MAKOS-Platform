@@ -1,5 +1,5 @@
 /**
- * MAKOS Core — two-stage intent router.
+ * MAKOS Core - two-stage intent router.
  * Stage 1: fast keyword scoring (no LLM). Stage 2: LLM classification when the
  * fast router is inconclusive. Always resolves to a plane (default: core).
  */
@@ -90,10 +90,10 @@ export function pickAgent(message: string): AgentId {
   return 'analyst';
 }
 
-/** Stage 1 only — useful for cheap pre-checks. */
+/** Stage 1 only - useful for cheap pre-checks. */
 export function fastRoute(message: string): RouteResult | null {
   // Master-agent lane: orchestration, live web, memory, skills, and
-  // multi-step missions go straight to HUMAIN — it commands every plane.
+  // multi-step missions go straight to HUMAIN - it commands every plane.
   if (HUMAIN_INTENT_RE.test(message) && !AGENT_SUMMON_LEAD_RE.test(message)) {
     return { plane: 'humain', confidence: 0.94, router: 'fast' };
   }
@@ -154,11 +154,11 @@ async function routeIntentFromString(message: string): Promise<RouteResult> {
         role: 'system',
         content:
           'You are the intent router of the MAKOS kernel. Classify the user message into exactly one plane: ' +
-          '"humain" (autonomous multi-step missions, live web research, memory/skills, build-and-update requests spanning multiple systems — the master agent), ' +
+          '"humain" (autonomous multi-step missions, live web research, memory/skills, build-and-update requests spanning multiple systems - the master agent), ' +
           '"mercury" (a single direct SQL/data question over connected datasets), ' +
           '"venus" (knowledge base lookups, document questions, policy citations), ' +
           '"mars" (single actions: summarize pasted text, fetch one URL, generate one report), ' +
-          '"agents" (specialist analysis: visualization requests, data mining, statistics, clustering, regression, forecasting — agentId "analyst" for charts/dashboards/BI, "scientist" for mining/statistics/modeling), ' +
+          '"agents" (specialist analysis: visualization requests, data mining, statistics, clustering, regression, forecasting - agentId "analyst" for charts/dashboards/BI, "scientist" for mining/statistics/modeling), ' +
           '"core" (general questions, system status, small talk).',
       },
       {
@@ -193,7 +193,7 @@ async function routeIntentFromString(message: string): Promise<RouteResult> {
   return { plane: 'core', confidence: 0.4, router: 'llm' };
 }
 
-// ── Routing context + execution planning (the CoreEngine entry lane) ─────────
+// Routing context + execution planning (the CoreEngine entry lane)
 
 /** Everything the planner needs to bind a route to concrete resources. */
 export interface RoutingContext {
@@ -202,7 +202,7 @@ export interface RoutingContext {
   message: string;
   /** Recent conversation turns (telemetry + context for the planner). */
   history: Array<{ role: 'user' | 'assistant'; content: string }>;
-  /** First connected datasource in the workspace — bound to mercury steps. */
+  /** First connected datasource in the workspace - bound to mercury steps. */
   defaultDatasourceId: string | null;
   /** Workspace RAG settings snapshot (venus steps honor topK). */
   workspace: {
@@ -216,7 +216,7 @@ export interface RoutingContext {
 
 /**
  * Assemble the routing context for a thread: recent history, the workspace's
- * default datasource and RAG settings. Never throws — missing resources just
+ * default datasource and RAG settings. Never throws - missing resources just
  * leave the corresponding context slots empty.
  */
 export async function buildRoutingContext(args: {
@@ -299,7 +299,7 @@ function planFromRoute(ctx: RoutingContext, route: RouteResult): ExecutionPlan {
           status: 'idle',
         });
       } else {
-        rationale += ' No connected datasource in this workspace — answered conversationally.';
+        rationale += ' No connected datasource in this workspace - answered conversationally.';
         steps.push({
           id: stepId(planId, 1),
           plane: 'core',
@@ -349,7 +349,7 @@ function planFromRoute(ctx: RoutingContext, route: RouteResult): ExecutionPlan {
           status: 'idle',
         });
       } else {
-        rationale += ' Generic action intent without a URL — answered conversationally.';
+        rationale += ' Generic action intent without a URL - answered conversationally.';
         steps.push({
           id: stepId(planId, 1),
           plane: 'core',
@@ -362,7 +362,7 @@ function planFromRoute(ctx: RoutingContext, route: RouteResult): ExecutionPlan {
       break;
     }
     case 'agents': {
-      rationale += ` Specialist intent (${route.agentId ?? 'analyst'}) — composed through the core organism.`;
+      rationale += ` Specialist intent (${route.agentId ?? 'analyst'}) - composed through the core organism.`;
       steps.push({
         id: stepId(planId, 1),
         plane: 'core',

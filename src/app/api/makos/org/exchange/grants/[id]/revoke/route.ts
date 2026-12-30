@@ -1,5 +1,5 @@
 /**
- * Organization Core API — revoke an exchange grant.
+ * Organization Core API - revoke an exchange grant.
  * POST → issuing department or company admin only
  */
 import { revokeGrant } from '@/lib/makos/org/exchange';

@@ -1,5 +1,5 @@
 /**
- * HUMAIN — the skills system (procedural memory).
+ * HUMAIN - the skills system (procedural memory).
  *
  * A skill is a reusable procedure the agent distilled from a successful
  * mission: name, one-line description (the trigger class), ordered steps and

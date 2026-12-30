@@ -1,5 +1,5 @@
 /**
- * MAKOS Agents layer — agent registry.
+ * MAKOS Agents layer - agent registry.
  * ATLAS (AI Analyst) and NOVA (AI Scientist), interconnected via shared tools.
  */
 import type { AgentDefinition, AgentTool } from '@/types/makos';
@@ -82,16 +82,16 @@ export const AGENTS: AgentDefinition[] = [
     codename: 'ATLAS',
     tagline: 'Visualization & business intelligence',
     description:
-      'ATLAS is the company BI desk. Give it any connected dataset — including the full Meridian ' +
-      'Dynamics company ledgers — and it plans a short tool sequence, executes it against live data, ' +
+      'ATLAS is the company BI desk. Give it any connected dataset - including the full Meridian ' +
+      'Dynamics company ledgers - and it plans a short tool sequence, executes it against live data, ' +
       'then synthesizes findings and full dashboards for decision-makers. It grounds answers in the ' +
       'company knowledge base when policies, reports or registry context matter.',
     capabilities: [
       '19 CHART TYPES (BAR→SANKEY-CLASS RANGE): STACKED/GROUPED, TREEMAP, FUNNEL, GAUGE, WATERFALL, HEATMAP, BOXPLOT, HISTOGRAM',
       'CALCULATED MEASURES + TRENDLINES + HOLT-WINTERS FORECAST OVERLAYS',
-      'FULL DASHBOARD AUTHORING — multi-chart persisted dashboards from one natural-language ask',
+      'FULL DASHBOARD AUTHORING - multi-chart persisted dashboards from one natural-language ask',
       'Complete access to the Meridian Dynamics company ledgers: finance, workforce, inventory, service desk, expenses, projects, deals, registry',
-      'Knowledge-grounded analysis — cites company policies and reports (Venus) when relevant',
+      'Knowledge-grounded analysis - cites company policies and reports (Venus) when relevant',
       'Aggregations (sum, avg, count, count_distinct, min, max, median) with filters and slicers',
       'Dataset profiling: nulls, distincts, distributions, top values',
       'Business summaries with totals, averages and growth',
@@ -122,10 +122,10 @@ export const AGENTS: AgentDefinition[] = [
     tagline: 'Data mining & data science operations',
     description:
       'NOVA is the mining rig of the agents layer. It runs a complete data-mining library in the ' +
-      'kernel — descriptive stats, correlation matrices with p-values, multiple OLS and logistic ' +
+      'kernel - descriptive stats, correlation matrices with p-values, multiple OLS and logistic ' +
       'regression, k-means / hierarchical / DBSCAN clustering, CART decision trees, k-NN and Naive ' +
       'Bayes classifiers, Apriori association rules, PCA, outlier detection (z / IQR / LOF), ' +
-      'forecasting (trend / Holt-Winters), hypothesis testing and time-series decomposition — over ' +
+      'forecasting (trend / Holt-Winters), hypothesis testing and time-series decomposition - over ' +
       'any connected dataset including the full Meridian Dynamics company ledgers, then explains ' +
       'the numbers in plain language, grounded in company policies and reports when relevant. Ask ' +
       'for a full end-to-end analysis and NOVA runs the automated data science pipeline.',
@@ -143,7 +143,7 @@ export const AGENTS: AgentDefinition[] = [
       'Hypothesis testing: t-tests (Welch), one-way ANOVA, chi-square independence',
       'Time-series decomposition: trend / seasonal / residual (additive)',
       'End-to-end data science pipeline: profiling → cleaning → EDA → mining → evaluation → report',
-      'Knowledge-grounded science — cites company policies and reports (Venus) when relevant',
+      'Knowledge-grounded science - cites company policies and reports (Venus) when relevant',
       'Interconnected: shares chart-building and dashboard tools with ATLAS',
     ],
     tools: [...dataTools, ...miningTools, reportTool, searchTool, ...vizTools],

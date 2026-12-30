@@ -45,8 +45,8 @@ Postgres profile: `cat backups/makos.sql | docker compose exec -T postgres psql 
 
 ## Verify a restore (do this once, before you rely on backups)
 
-1. `curl -fsS http://localhost:3000/api/makos/org/company` — company state present
-2. Open **Organization → Org Chart** — departments and people intact
-3. Open **Organization → Data Providers** — connections listed; run **test**
+1. `curl -fsS http://localhost:3000/api/makos/org/company` - company state present
+2. Open **Organization → Org Chart** - departments and people intact
+3. Open **Organization → Data Providers** - connections listed, run **test**
    on one (credentials re-seal automatically if the secret matches)
-4. Run **Organization → Security → Run boundary validation** — must PASS
+4. Run **Organization → Security → Run boundary validation** - must PASS

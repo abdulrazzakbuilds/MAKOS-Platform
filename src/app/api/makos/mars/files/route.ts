@@ -1,4 +1,4 @@
-// MAKOS mars/files — Jailed file operations + listing.
+// MAKOS mars/files - Jailed file operations + listing.
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
 import { marsEngine } from '@/lib/makos/mars/engine';

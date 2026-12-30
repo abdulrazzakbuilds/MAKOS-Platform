@@ -1,20 +1,18 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Core — local LLM runtime (v0.9).
+ * MAKOS Core - local LLM runtime (v0.9).
  *
- * Bring-your-own-workers: the operator's own small models — Gemma, Llama,
- * Qwen, Mistral, DeepSeek — served by Ollama, LM Studio, vLLM or llama.cpp
+ * Bring-your-own-workers: the operator's own small models - Gemma, Llama,
+ * Qwen, Mistral, DeepSeek - served by Ollama, LM Studio, vLLM or llama.cpp
  * on the SAME machine. Any OpenAI-compatible endpoint works:
  *
- *   • probeLocalRuntime()  — real detection: GET {base}/v1/models
- *   • localChatComplete()  — POST {base}/v1/chat/completions
- *   • localChatJSON()      — tolerant JSON wrapper for the tool protocol
+ *   • probeLocalRuntime()  - real detection: GET {base}/v1/models
+ *   • localChatComplete()  - POST {base}/v1/chat/completions
+ *   • localChatJSON()      - tolerant JSON wrapper for the tool protocol
  *
  * Fallback contract: when the local runtime is offline (this sandbox, a
  * laptop with Ollama asleep), employees on local adapters execute through
  * the stitched Z.ai gateway so work never stalls. The connection card in
  * AI HQ always shows which lane is live.
- * ═══════════════════════════════════════════════════════════════════════════
  */
 import type { LlmMessage } from './llm';
 
@@ -47,7 +45,7 @@ function detectRuntime(baseUrl: string, models: LocalModel[]): string {
   return models.length > 0 ? 'OpenAI-compatible' : 'unknown';
 }
 
-/** Probe the local runtime with real HTTP — 2.5s budget, never throws. */
+/** Probe the local runtime with real HTTP - 2.5s budget, never throws. */
 export async function probeLocalRuntime(baseUrl = DEFAULT_LOCAL_BASE): Promise<LocalRuntimeStatus> {
   const base = baseUrl.replace(/\/+$/, '');
   const probedAt = new Date().toISOString();
@@ -118,7 +116,7 @@ export async function localChatComplete(
   }
 }
 
-/* ── tolerant JSON over the local runtime (same protocol as chatJSON) ── */
+/* tolerant JSON over the local runtime (same protocol as chatJSON) */
 
 function stripFences(text: string): string {
   return text.replace(/```(?:json|JSON)?/g, '').replace(/```/g, '').trim();
@@ -152,7 +150,7 @@ function extractJson(text: string): string | null {
 }
 
 /**
- * Structured JSON from a small local model — the same tolerant parsing the
+ * Structured JSON from a small local model - the same tolerant parsing the
  * gateway path uses, tuned for small-model chattiness: fences stripped,
  * first balanced object extracted, one strict retry.
  */
@@ -218,7 +216,7 @@ export async function localLaneStatus(adapter: string): Promise<{
     return {
       useLocal: false,
       status,
-      note: `local runtime offline (${status.error ?? 'no models'}) — falling back to the stitched Z.ai gateway`,
+      note: `local runtime offline (${status.error ?? 'no models'}) - falling back to the stitched Z.ai gateway`,
     };
   }
   return { useLocal: false, status, note: 'gateway execution' };

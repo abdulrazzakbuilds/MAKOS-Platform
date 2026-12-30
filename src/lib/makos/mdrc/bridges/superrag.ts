@@ -40,7 +40,7 @@ export async function evidenceForQuestion(args: {
 
 /**
  * Controlled normalization: evidence items → candidate typed facts.
- * Candidates are QUEUED unless they map onto a declared ontology predicate —
+ * Candidates are QUEUED unless they map onto a declared ontology predicate -
  * only then are they asserted (as USER-tier claims with SUPER_RAG origin
  * evidence). Nothing is asserted without predicate + shape validation.
  */
@@ -76,7 +76,7 @@ export async function candidateFactsFromEvidence(
         datatype: 'string',
         evidenceId: ev.id,
         status: 'QUEUED_AS_CANDIDATE',
-        reason: 'domain not active — evidence preserved as candidate only',
+        reason: 'domain not active - evidence preserved as candidate only',
       });
       continue;
     }
@@ -91,7 +91,7 @@ export async function candidateFactsFromEvidence(
         datatype: 'string',
         evidenceId: ev.id,
         status: 'QUEUED_AS_CANDIDATE',
-        reason: 'no declared ontology predicate matched this excerpt — needs curation',
+        reason: 'no declared ontology predicate matched this excerpt - needs curation',
       });
       continue;
     }

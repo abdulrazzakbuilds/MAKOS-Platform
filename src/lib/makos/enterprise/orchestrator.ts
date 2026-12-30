@@ -1,11 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/orchestrator.ts — the MAKOS Orchestrator for the procurement
+// enterprise/orchestrator.ts - the MAKOS Orchestrator for the procurement
 // audit workload: builds a typed plan, consults the CCL before delegating,
 // runs the Database and Knowledge agents, evaluates the KRN rules, assembles
 // the evidence-linked assessment and creates the case workspace (channel,
-// tasks, notifications). Agents never call each other — only the
+// tasks, notifications). Agents never call each other - only the
 // orchestrator delegates (PRD §8.1, §12.1).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db, appendAudit, parseJson, eventsFingerprint } from './db';
 import { canonicalRequestKey, checkPlan, storeSubtask, countReuse, SUBTASKS, CclCheck } from './ccl';
@@ -54,7 +52,7 @@ const AGENTS = {
   krn: 'agent.krn.procurement_audit.v1',
 };
 
-// ── Fact extraction from the immutable source + scenario overlay ────────────
+// Fact extraction from the immutable source + scenario overlay
 
 export async function buildCaseFacts(sourceCaseId: string): Promise<CaseFacts | null> {
   const item = await db.entPurchaseItem.findUnique({ where: { caseId: sourceCaseId } });
@@ -62,7 +60,7 @@ export async function buildCaseFacts(sourceCaseId: string): Promise<CaseFacts | 
   const events = await db.entBpiEvent.findMany({ where: { caseId: sourceCaseId }, orderBy: [{ eventTime: 'asc' }, { seq: 'asc' }] });
   if (events.length === 0) return null;
 
-  // Synthetic overlay receipts (SIMULATED — kept separate from source rows)
+  // Synthetic overlay receipts (SIMULATED - kept separate from source rows)
   const overlays = await db.entScenarioOverlay.findMany({
     where: { caseId: sourceCaseId, overlayType: 'synthetic_goods_receipt' },
     orderBy: { scenarioVersion: 'asc' },
@@ -129,7 +127,7 @@ export async function buildCaseFacts(sourceCaseId: string): Promise<CaseFacts | 
   };
 }
 
-// ── Knowledge agent: BM25 + RRF (lexical channels) over the policy corpus ──
+// Knowledge agent: BM25 + RRF (lexical channels) over the policy corpus
 
 export interface RetrievedClause {
   clauseCode: string;
@@ -203,7 +201,7 @@ function coverageScore(qTokens: string[], docTokens: string[]): number {
   return qTokens.length ? hits / qTokens.length : 0;
 }
 
-// ── The audit run ───────────────────────────────────────────────────────────
+// The audit run
 
 export async function runAudit(params: {
   actorCode: string;
@@ -229,7 +227,7 @@ export async function runAudit(params: {
         caseCode: `CASE-2019-${String(seq).padStart(4, '0')}`,
         caseType: 'procurement_audit',
         sourceCaseId: params.sourceCaseId,
-        title: `Invoice exception investigation — purchase item ${params.sourceCaseId}`,
+        title: `Invoice exception investigation - purchase item ${params.sourceCaseId}`,
         status: 'OPEN',
         severity: 'none',
         ownerCode: params.actorCode,
@@ -243,7 +241,7 @@ export async function runAudit(params: {
     });
   }
 
-  // ── CCL: consult before delegating ────────────────────────────────────
+  // CCL: consult before delegating
   const accessScope = `${persona.departmentCode}.${persona.role}`;
   const requestKey = canonicalRequestKey({
     tenantKey: 'coatings-group',
@@ -270,7 +268,7 @@ export async function runAudit(params: {
   let run: Awaited<ReturnType<typeof db.entOrchestratorRun.create>> | null = null;
 
   if (allFresh) {
-    // ── Full reuse path (Journey D / §18.5): zero recomputation ─────────
+    // Full reuse path (Journey D / §18.5): zero recomputation
     const priorRunRef = cclChecks[0].reusedResultRef ?? '';
     const priorRun = priorRunRef ? await db.entOrchestratorRun.findUnique({ where: { id: priorRunRef } }) : null;
     const priorRules = priorRun
@@ -287,10 +285,10 @@ export async function runAudit(params: {
     for (const c of cclChecks) await countReuse(requestKey, c.subtask);
     steps.push({
       key: 'ccl', agent: AGENTS.orchestrator, agentVersion: ORCH_VERSION,
-      title: 'Cross-Context Layer — dependency check', status: 'REUSED', latencyMs: 12,
+      title: 'Cross-Context Layer - dependency check', status: 'REUSED', latencyMs: 12,
       detail: {
         verdicts: Object.fromEntries(cclChecks.map((c) => [c.subtask, c.verdict])),
-        decision: 'REUSE — every dependency still matches; zero recomputation, zero tool calls',
+        decision: 'REUSE - every dependency still matches; zero recomputation, zero tool calls',
         requestKey: requestKey.slice(0, 16),
         accessScope,
       },
@@ -328,21 +326,21 @@ export async function runAudit(params: {
     };
   }
 
-  // ── Cold / partial-recompute path ────────────────────────────────────
-  await step('ccl', AGENTS.orchestrator, 'Cross-Context Layer — dependency check', async () => ({
+  // Cold / partial-recompute path
+  await step('ccl', AGENTS.orchestrator, 'Cross-Context Layer - dependency check', async () => ({
     verdicts: Object.fromEntries(cclChecks.map((c) => [c.subtask, c.verdict])),
     changed: cclChecks.filter((c) => c.verdict === 'STALE').map((c) => ({ subtask: c.subtask, deps: c.changedDependencies })),
     decision: cclChecks.every((c) => c.verdict === 'MISSING')
-      ? 'COLD START — no reusable context; full plan scheduled'
-      : 'PARTIAL RECOMPUTE — only stale/missing subtasks scheduled',
+      ? 'COLD START - no reusable context; full plan scheduled'
+      : 'PARTIAL RECOMPUTE - only stale/missing subtasks scheduled',
     requestKey: requestKey.slice(0, 16),
     accessScope,
   }));
 
-  // Database agent — only if db_facts not FRESH
+  // Database agent - only if db_facts not FRESH
   const dbCheck = cclChecks.find((c) => c.subtask === 'db_facts')!;
   if (dbCheck.verdict !== 'FRESH') {
-    await step('db_facts', AGENTS.database, 'Database Agent — retrieve purchase-item facts', async () => {
+    await step('db_facts', AGENTS.database, 'Database Agent - retrieve purchase-item facts', async () => {
       facts = await buildCaseFacts(params.sourceCaseId);
       if (!facts) throw new Error('NO_EVENTS');
       return {
@@ -367,18 +365,18 @@ export async function runAudit(params: {
     });
   } else {
     facts = await buildCaseFacts(params.sourceCaseId);
-    steps.push({ key: 'db_facts', agent: AGENTS.database, agentVersion: ORCH_VERSION, title: 'Database Agent — retrieve purchase-item facts', status: 'REUSED', latencyMs: 0, detail: { decision: 'FRESH — result reused, no tool calls', reusedResultRef: dbCheck.reusedResultRef } });
+    steps.push({ key: 'db_facts', agent: AGENTS.database, agentVersion: ORCH_VERSION, title: 'Database Agent - retrieve purchase-item facts', status: 'REUSED', latencyMs: 0, detail: { decision: 'FRESH - result reused, no tool calls', reusedResultRef: dbCheck.reusedResultRef } });
   }
 
-  // Knowledge agent — only if policy_evidence not FRESH
+  // Knowledge agent - only if policy_evidence not FRESH
   const polCheck = cclChecks.find((c) => c.subtask === 'policy_evidence')!;
   if (polCheck.verdict !== 'FRESH') {
-    await step('policy_evidence', AGENTS.knowledge, 'Knowledge Agent — retrieve policy evidence', async () => {
+    await step('policy_evidence', AGENTS.knowledge, 'Knowledge Agent - retrieve policy evidence', async () => {
       const query = `three-way match goods receipt invoice before receipt value tolerance duplicate invoice approval authority ${item.itemCategory}`;
       evidence = await retrievePolicyEvidence(query, 4);
       return {
         tool: 'policy_search',
-        profile: 'B — MARZ Procurement & Payment Policy (SYNTHETIC DEMONSTRATION POLICY)',
+        profile: 'B - MARZ Procurement & Payment Policy (SYNTHETIC DEMONSTRATION POLICY)',
         edition: '2024-1 (effective 2024-01-01)',
         method: 'bm25+coverage → reciprocal rank fusion (k=60); dense channel disabled in demo profile',
         clauses: evidence.map((e) => ({ code: e.clauseCode, page: e.pageNo, score: e.score, method: e.method })),
@@ -390,14 +388,14 @@ export async function runAudit(params: {
       currentManifest: polCheck.currentManifest,
     });
   } else {
-    steps.push({ key: 'policy_evidence', agent: AGENTS.knowledge, agentVersion: ORCH_VERSION, title: 'Knowledge Agent — retrieve policy evidence', status: 'REUSED', latencyMs: 0, detail: { decision: 'FRESH — policy retrieval reused', reusedResultRef: polCheck.reusedResultRef } });
+    steps.push({ key: 'policy_evidence', agent: AGENTS.knowledge, agentVersion: ORCH_VERSION, title: 'Knowledge Agent - retrieve policy evidence', status: 'REUSED', latencyMs: 0, detail: { decision: 'FRESH - policy retrieval reused', reusedResultRef: polCheck.reusedResultRef } });
     evidence = await retrievePolicyEvidence('three-way match goods receipt invoice tolerance approval', 4);
   }
 
-  // KRN — only if krn_eval not FRESH
+  // KRN - only if krn_eval not FRESH
   const krnCheck = cclChecks.find((c) => c.subtask === 'krn_eval')!;
   if (krnCheck.verdict !== 'FRESH' && facts) {
-    await step('krn_eval', AGENTS.krn, 'KRN Engine — evaluate rules R1–R10', async () => {
+    await step('krn_eval', AGENTS.krn, 'KRN Engine - evaluate rules R1–R10', async () => {
       rules = evaluateRules(facts!);
       return {
         tool: 'eval_rules',
@@ -421,10 +419,10 @@ export async function runAudit(params: {
       proof: parseJson<RuleResultOut['proof']>(r.proofJson, []), explanation: r.explanation,
       limitations: parseJson<string[]>(r.limitations, []),
     }));
-    steps.push({ key: 'krn_eval', agent: AGENTS.krn, agentVersion: ORCH_VERSION, title: 'KRN Engine — evaluate rules R1–R10', status: 'REUSED', latencyMs: 0, detail: { decision: 'FRESH — rule results reused', reusedResultRef: krnCheck.reusedResultRef } });
+    steps.push({ key: 'krn_eval', agent: AGENTS.krn, agentVersion: ORCH_VERSION, title: 'KRN Engine - evaluate rules R1–R10', status: 'REUSED', latencyMs: 0, detail: { decision: 'FRESH - rule results reused', reusedResultRef: krnCheck.reusedResultRef } });
   }
 
-  // Assessment — always (cheap assembly)
+  // Assessment - always (cheap assembly)
   severity = rules
     .filter((r) => r.status === 'FIRED' && !['R8', 'R9'].includes(r.ruleId))
     .reduce((acc, r) => severityMax(acc, r.severity), 'none');
@@ -478,7 +476,7 @@ export async function runAudit(params: {
     }
   }
 
-  // ── Case workspace effects ───────────────────────────────────────────
+  // Case workspace effects
   const assessment = buildAssessment(entCase.caseCode, item, facts, rules, severity, false);
   const firstAudit = entCase.status === 'OPEN';
   await db.entCase.update({
@@ -500,7 +498,7 @@ export async function runAudit(params: {
         fired: rules.filter((r) => r.status === 'FIRED').map((r) => ({ rule: r.ruleId, severity: r.severity, title: r.explanation.slice(0, 140) })),
         evidence: evidence.slice(0, 3).map((e) => ({ code: e.clauseCode, heading: e.heading, page: e.pageNo })),
         ccl: Object.fromEntries(cclChecks.map((c) => [c.subtask, c.verdict])),
-        statusLabel: 'POLICY-BASED RESEARCH ASSESSMENT — NOT A LEGAL COMPLIANCE RULING',
+        statusLabel: 'POLICY-BASED RESEARCH ASSESSMENT - NOT A LEGAL COMPLIANCE RULING',
       },
     },
   });
@@ -509,7 +507,7 @@ export async function runAudit(params: {
     senderType: 'system',
     senderName: 'MAKOS Runtime',
     messageType: 'SYSTEM_EVENT',
-    body: `Orchestrator run ${run.id.slice(-8)} completed for ${entCase.caseCode} — ${rules.filter((r) => r.status === 'FIRED').length} rule(s) fired, severity ${severity.toUpperCase()}, ${latencyMs} ms.`,
+    body: `Orchestrator run ${run.id.slice(-8)} completed for ${entCase.caseCode} - ${rules.filter((r) => r.status === 'FIRED').length} rule(s) fired, severity ${severity.toUpperCase()}, ${latencyMs} ms.`,
     meta: { runId: run.id, severity, latencyMs },
   });
 
@@ -534,7 +532,7 @@ export async function runAudit(params: {
     await createTask({
       caseCode: entCase.caseCode,
       stepKey: 'review_invoice',
-      title: `Review invoice facts and payment readiness — ${params.sourceCaseId}`,
+      title: `Review invoice facts and payment readiness - ${params.sourceCaseId}`,
       description: 'Review the invoice receipts recorded for this item against the goods receipts and order value. If the evidence supports a hold, prepare a proposed action with evidence references.',
       requesterCode: 'DEMO-EMP-002',
       requestDeptCode: 'procurement',
@@ -550,7 +548,7 @@ export async function runAudit(params: {
       await createTask({
         caseCode: entCase.caseCode,
         stepKey: 'review_proof',
-        title: `Review policy clause and KRN proof — ${params.sourceCaseId}`,
+        title: `Review policy clause and KRN proof - ${params.sourceCaseId}`,
         description: 'Inspect the clause mapping (CG-PUR-02/CG-PUR-03) and the KRN proof chain for the fired exceptions. Record a review note for the approval file.',
         requesterCode: 'DEMO-EMP-002',
         requestDeptCode: 'procurement',
@@ -599,7 +597,7 @@ export async function runAudit(params: {
   };
 }
 
-// ── Deterministic assessment assembly (template, no LLM) ────────────────────
+// Deterministic assessment assembly (template, no LLM)
 
 function buildAssessment(
   caseCode: string,
@@ -611,7 +609,7 @@ function buildAssessment(
 ): AuditRunResult['assessment'] {
   const fired = rules.filter((r) => r.status === 'FIRED' && !['R8', 'R9'].includes(r.ruleId));
   const headline = fired.length
-    ? `${caseCode}: ${fired.length} policy exception${fired.length === 1 ? '' : 's'} detected on ${item.itemCategory} item ${item.vendorCode ? `from ${item.vendorCode}` : ''} — aggregated severity ${severity.toUpperCase()}.`
+    ? `${caseCode}: ${fired.length} policy exception${fired.length === 1 ? '' : 's'} detected on ${item.itemCategory} item ${item.vendorCode ? `from ${item.vendorCode}` : ''} - aggregated severity ${severity.toUpperCase()}.`
     : `${caseCode}: no policy exceptions detected on ${item.itemCategory} item; process history is consistent with the internal procurement policy.`;
   const body: string[] = [];
   body.push(`Source case ${facts?.sourceCaseId ?? ''} is a ${item.itemCategory} item${item.companyCode ? ` in subsidiary ${item.companyCode}` : ''}${item.amount ? ` with an order value of ${item.amount.toLocaleString('en-US')} anonymised dataset units` : ''}.`);
@@ -626,25 +624,25 @@ function buildAssessment(
       ? `Fired rules: ${fired.map((r) => `${r.ruleId} (${r.severity})`).join(', ')}. Each conclusion links to its typed facts, source events, policy clause and proof chain.`
       : 'All applicable rules evaluated to NOT_FIRED or NOT_APPLICABLE against the recorded event history.'
   );
-  if (reused) body.push('This assessment was served from the Cross-Context Layer with zero recomputation — every dependency still matches.');
+  if (reused) body.push('This assessment was served from the Cross-Context Layer with zero recomputation - every dependency still matches.');
   return {
     headline,
     body,
     evidenceCount: fired.length + 1,
-    policyProfile: 'B — MARZ Procurement & Payment Policy, edition 2024-1 (SYNTHETIC DEMONSTRATION POLICY)',
-    jurisdictionNote: 'Policy-based research assessment — not a legal compliance ruling. The government reference library (Profile A) is not applied to the BPI source company.',
-    statusLabel: reused ? 'REUSED FROM CONTEXT — DEPENDENCIES UNCHANGED' : 'POLICY-BASED RESEARCH ASSESSMENT — NOT A LEGAL COMPLIANCE RULING',
+    policyProfile: 'B - MARZ Procurement & Payment Policy, edition 2024-1 (SYNTHETIC DEMONSTRATION POLICY)',
+    jurisdictionNote: 'Policy-based research assessment - not a legal compliance ruling. The government reference library (Profile A) is not applied to the BPI source company.',
+    statusLabel: reused ? 'REUSED FROM CONTEXT - DEPENDENCIES UNCHANGED' : 'POLICY-BASED RESEARCH ASSESSMENT - NOT A LEGAL COMPLIANCE RULING',
   };
 }
 
 function buildOriginLedger(rules: RuleResultOut[], facts: CaseFacts | null): Record<string, string> {
   const fired = rules.filter((r) => r.status === 'FIRED');
   return {
-    sourceEvents: 'REAL_SOURCE — immutable BPI 2019 import (read-only views)',
-    derivedFacts: `DERIVED — ${rules.length} typed facts computed from source rows${facts?.syntheticGr ? ' + scenario overlays' : ''}`,
-    policyEvidence: 'SYNTHETIC_DEMO — Profile B clause pack (edition 2024-1)',
-    ruleResults: `DERIVED — deterministic KRN evaluation (${fired.length} fired, ${rules.length - fired.length} not fired / n.a.)`,
-    scenarioOverlays: facts?.syntheticGr ? 'SIMULATED_ACTION — synthetic receipt injected via facilitator overlay (kept separate from source rows)' : 'none',
-    assessment: 'DERIVED — deterministic template assembly from rule results',
+    sourceEvents: 'REAL_SOURCE - immutable BPI 2019 import (read-only views)',
+    derivedFacts: `DERIVED - ${rules.length} typed facts computed from source rows${facts?.syntheticGr ? ' + scenario overlays' : ''}`,
+    policyEvidence: 'SYNTHETIC_DEMO - Profile B clause pack (edition 2024-1)',
+    ruleResults: `DERIVED - deterministic KRN evaluation (${fired.length} fired, ${rules.length - fired.length} not fired / n.a.)`,
+    scenarioOverlays: facts?.syntheticGr ? 'SIMULATED_ACTION - synthetic receipt injected via facilitator overlay (kept separate from source rows)' : 'none',
+    assessment: 'DERIVED - deterministic template assembly from rule results',
   };
 }

@@ -1,22 +1,20 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS AI HQ — the Tool/Skill Library (wshobson/agents merger, v0.9.1).
+ * MAKOS AI HQ - the Tool/Skill Library (wshobson/agents merger, v0.9.1).
  *
  * The stitched-skill raw extraction behind the professional library:
- * 488 entries — 199 professional agent personas, 186 skill playbooks and
- * 103 command workflows, across 91 domain plugins — every one carrying
+ * 488 entries - 199 professional agent personas, 186 skill playbooks and
+ * 103 command workflows, across 91 domain plugins - every one carrying
  * its original system prompt, parsed from the repo's markdown
  * definitions (YAML frontmatter + body).
  *
  * The library plugs into AI HQ two ways:
- *   • HIRE — an agent template becomes a real employee with the raw
+ *   • HIRE - an agent template becomes a real employee with the raw
  *     persona as its job description, permission- and tool-mapped.
- *   • ATTACH — a skill/command playbook briefs an existing employee
+ *   • ATTACH - a skill/command playbook briefs an existing employee
  *     (appended to their persona), exactly like handing them the SOP.
  *
- * Server-only: the data file is ~2.6MB and never reaches the client —
+ * Server-only: the data file is ~2.6MB and never reaches the client -
  * the API returns search-filtered summaries, full content on demand.
- * ═══════════════════════════════════════════════════════════════════════════
  */
 import { db } from '@/lib/db';
 import libraryData from './agent-library.data.json';
@@ -45,7 +43,7 @@ export interface LibrarySummary {
 
 const ENTRIES = libraryData as LibraryEntry[];
 
-/* ── category → MAKOS mapping (permission + tools + adapter) ────────── */
+/* category → MAKOS mapping (permission + tools + adapter) */
 
 interface CategoryProfile {
   permissions: { computer: boolean; web: boolean; files: boolean; data: boolean; knowledge: boolean; images: boolean };
@@ -143,7 +141,7 @@ function mapModel(model: string): string {
   return 'glm-4-plus';
 }
 
-/* ── queries ───────────────────────────────────────────────────────── */
+/* queries */
 
 export function libraryStats(): {
   total: number;
@@ -209,7 +207,7 @@ export function getEntry(id: string): LibraryEntry | null {
   return ENTRIES.find((e) => e.id === id) ?? null;
 }
 
-/* ── actions ───────────────────────────────────────────────────────── */
+/* actions */
 
 function prettyName(name: string): string {
   return name
@@ -240,7 +238,7 @@ export async function hireFromLibrary(args: {
 }): Promise<{ employeeId: string; name: string; personaChars: number }> {
   const entry = getEntry(args.id);
   if (!entry) throw new Error('Library entry not found.');
-  if (entry.type !== 'agent') throw new Error('Only agent templates can be hired — skills attach to existing employees.');
+  if (entry.type !== 'agent') throw new Error('Only agent templates can be hired - skills attach to existing employees.');
 
   const profile = profileFor(entry);
   const name = await uniqueName(
@@ -267,7 +265,7 @@ export async function hireFromLibrary(args: {
       kind: 'hire',
       actor: 'operator',
       color: avatarFor(entry),
-      message: `Hired ${name} from the library — ${entry.name} (${entry.category}).`,
+      message: `Hired ${name} from the library - ${entry.name} (${entry.category}).`,
     },
   });
 
@@ -275,7 +273,7 @@ export async function hireFromLibrary(args: {
 }
 
 /**
- * ATTACH: a skill or command playbook briefs an existing employee —
+ * ATTACH: a skill or command playbook briefs an existing employee -
  * the playbook is appended to their persona like handing over the SOP.
  */
 export async function attachToEmployee(args: {

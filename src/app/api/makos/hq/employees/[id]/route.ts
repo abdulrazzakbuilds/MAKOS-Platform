@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — PATCH (status, persona, budget, permissions) /
+ * MAKOS AI HQ API - PATCH (status, persona, budget, permissions) /
  * DELETE (offboard) one employee.
  */
 import { db } from '@/lib/db';
@@ -73,7 +73,7 @@ export async function DELETE(_request: Request, ctx: { params: Promise<{ id: str
       kind: 'hire',
       actor: 'operator',
       color: '#f43f5e',
-      message: `Offboarded ${existing.name} — tasks returned to backlog.`,
+      message: `Offboarded ${existing.name} - tasks returned to backlog.`,
     },
   });
   return Response.json({ ok: true, data: { id } });

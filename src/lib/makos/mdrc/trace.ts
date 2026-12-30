@@ -1,5 +1,5 @@
 /**
- * MDRC trace ledger — append-only, hash-chained event records.
+ * MDRC trace ledger - append-only, hash-chained event records.
  * PRD §16.5: events are immutable; corrections are new events.
  * PRD §20.1: one trace spans intake → knowledge → rules → planner →
  * policy → capability → execution → verification.
@@ -120,12 +120,12 @@ export function deserializeEvent(e: {
   };
 }
 
-/** Cached workspace id — the single MAKOS workspace is the MDRC tenant. */
+/** Cached workspace id - the single MAKOS workspace is the MDRC tenant. */
 let cachedWorkspaceId: string | null = null;
 export async function defaultWorkspaceId(): Promise<string> {
   if (cachedWorkspaceId) return cachedWorkspaceId;
   const ws = await db.workspace.findFirst({ select: { id: true } });
-  if (!ws) throw new Error('MDRC: no workspace exists — bootstrap MAKOS first');
+  if (!ws) throw new Error('MDRC: no workspace exists - bootstrap MAKOS first');
   cachedWorkspaceId = ws.id;
   return cachedWorkspaceId;
 }

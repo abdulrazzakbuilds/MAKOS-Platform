@@ -1,6 +1,5 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/mesh.ts — The Cross-Plane Mesh.
-// THE MAKOS SIGNATURE. Not pairwise adapters — a fully connected weave where
+// MAKOS core/mesh.ts - The Cross-Plane Mesh.
+// THE MAKOS SIGNATURE. Not pairwise adapters - a fully connected weave where
 // every plane can invoke every other plane's capabilities. Six bidirectional
 // edges, each implemented as a concrete, observable mesh operation:
 //
@@ -10,7 +9,6 @@
 //   Mars→Mercury  : detected CSV/JSON files become queryable data sources
 //   Venus→Mars    : SOP documents compile into executable action sequences
 //   Mars→Venus    : generated artifacts ingested as visual knowledge
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import { kernelBus } from './events';
@@ -32,7 +30,7 @@ async function logEdge(edge: string, summary: string, details?: Record<string, u
   return { edge, ok: true, summary, details };
 }
 
-/** EDGE 1 — Mercury→Venus: query results & charts become knowledge. */
+/** EDGE 1 - Mercury→Venus: query results & charts become knowledge. */
 export async function meshMercuryToVenus(args: {
   workspaceId: string;
   question: string;
@@ -50,7 +48,7 @@ export async function meshMercuryToVenus(args: {
     '',
     args.result.rows
       .slice(0, 40)
-      .map((r) => `| ${args.result.columns.join(' | ')} |\n| ${args.result.columns.map(() => '---').join(' | ')} |\n| ${args.result.columns.map((c) => String(r[c] ?? '—')).join(' | ')} |`)
+      .map((r) => `| ${args.result.columns.join(' | ')} |\n| ${args.result.columns.map(() => '---').join(' | ')} |\n| ${args.result.columns.map((c) => String(r[c] ?? ' - ')).join(' | ')} |`)
       .join('\n\n'),
   ].join('\n');
 
@@ -67,7 +65,7 @@ export async function meshMercuryToVenus(args: {
   });
 }
 
-/** EDGE 2 — Venus→Mercury: enrich RAG context with live data. */
+/** EDGE 2 - Venus→Mercury: enrich RAG context with live data. */
 export async function meshVenusToMercury(args: {
   workspaceId: string;
   question: string;
@@ -78,7 +76,7 @@ export async function meshVenusToMercury(args: {
     orderBy: { createdAt: 'asc' },
   });
   if (!source) {
-    return { edge: 'venus→mercury', ok: false, summary: 'No live data source connected — enrichment skipped.' };
+    return { edge: 'venus→mercury', ok: false, summary: 'No live data source connected - enrichment skipped.' };
   }
   const analysis = await mercuryEngine.analyze({
     sourceId: source.id,
@@ -91,7 +89,7 @@ export async function meshVenusToMercury(args: {
   });
 }
 
-/** EDGE 3 — Mercury→Mars: persist reports/datasets into the file workspace. */
+/** EDGE 3 - Mercury→Mars: persist reports/datasets into the file workspace. */
 export async function meshMercuryToMars(args: {
   question: string;
   sql: string;
@@ -117,7 +115,7 @@ export async function meshMercuryToMars(args: {
   });
 }
 
-/** EDGE 4 — Mars→Mercury: a workspace CSV/JSON file becomes a data source. */
+/** EDGE 4 - Mars→Mercury: a workspace CSV/JSON file becomes a data source. */
 export async function meshMarsToMercury(args: {
   workspaceId: string;
   filePath: string;
@@ -143,7 +141,7 @@ export async function meshMarsToMercury(args: {
   });
 }
 
-/** EDGE 5 — Venus→Mars: SOP document compiles into an executable action plan. */
+/** EDGE 5 - Venus→Mars: SOP document compiles into an executable action plan. */
 export async function meshVenusToMars(args: {
   workspaceId: string;
   sopText: string;
@@ -170,7 +168,7 @@ export async function meshVenusToMars(args: {
   });
 }
 
-/** EDGE 6 — Mars→Venus: generated artifacts become visual knowledge. */
+/** EDGE 6 - Mars→Venus: generated artifacts become visual knowledge. */
 export async function meshMarsToVenus(args: {
   workspaceId: string;
   title: string;

@@ -1,5 +1,5 @@
 /**
- * MDRC reason — POST dispatches to the reasoner portfolio via the
+ * MDRC reason - POST dispatches to the reasoner portfolio via the
  * meta-reasoner (proof | rule-compliance | calculation | temporal-window |
  * relationships | bounded-choice). PRD §8.
  */

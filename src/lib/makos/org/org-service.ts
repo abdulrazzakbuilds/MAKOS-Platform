@@ -1,5 +1,5 @@
 /**
- * MAKOS Organization Core — company registration, org structure, onboarding.
+ * MAKOS Organization Core - company registration, org structure, onboarding.
  *
  * Implements the uplift/onboarding sequence: register company → create admin →
  * departments → managers/employees → providers → policies → security
@@ -93,7 +93,7 @@ export async function seedExperienceAssets(companyId: string): Promise<number> {
     created++;
   }
 
-  // 2. Suspended contractor — the lifecycle-state persona.
+  // 2. Suspended contractor - the lifecycle-state persona.
   const suspendedEmail = 'rana.sabbagh@marz.makos';
   const suspended = await db.orgEmployee.findFirst({ where: { companyId, email: suspendedEmail }, select: { id: true } });
   if (!suspended) {
@@ -113,7 +113,7 @@ export async function seedExperienceAssets(companyId: string): Promise<number> {
     created++;
   }
 
-  // 3. Demo Atlas delegation — Dana's scoped agent credential.
+  // 3. Demo Atlas delegation - Dana's scoped agent credential.
   const dana = await db.orgEmployee.findFirst({ where: { companyId, email: 'dana.vendor@marz.makos' }, select: { id: true } });
   const atlas = await db.orgDelegatedCredential.findFirst({
     where: { companyId, agentName: 'Atlas', taskRef: 'role-experience-demo' },
@@ -138,7 +138,7 @@ export async function seedExperienceAssets(companyId: string): Promise<number> {
     created++;
   }
 
-  // 4. Expired grant — a past-due temporary access that must no longer work.
+  // 4. Expired grant - a past-due temporary access that must no longer work.
   const expiredKey = 'market-brief-q2';
   const expired = await db.orgResourceGrant.findFirst({
     where: { companyId, resourceKey: expiredKey, expiresAt: { lt: new Date() } },
@@ -154,14 +154,14 @@ export async function seedExperienceAssets(companyId: string): Promise<number> {
         actions: 'read',
         effect: 'allow',
         grantedByEmployeeId: null,
-        purpose: 'Q2 market brief — temporary access (now expired)',
+        purpose: 'Q2 market brief - temporary access (now expired)',
         expiresAt: new Date(Date.now() - 24 * 3600 * 1000),
       },
     });
     created++;
   }
 
-  // 5. Company-admin oversight grant — cross-department product reads for the
+  // 5. Company-admin oversight grant - cross-department product reads for the
   //    administrator happen through an EXPLICIT, visible, revocable grant
   //    (never a silent role power). This is the architecture teaching itself.
   const admin = await db.orgEmployee.findFirst({
@@ -184,7 +184,7 @@ export async function seedExperienceAssets(companyId: string): Promise<number> {
         resourceKey: '*',
         actions: 'read',
         effect: 'allow',
-        purpose: 'Governance oversight — all governed products (seeded company policy)',
+        purpose: 'Governance oversight - all governed products (seeded company policy)',
       },
     });
     created++;
@@ -225,7 +225,7 @@ export async function seedRolePolicies(companyId: string): Promise<number> {
 }
 
 /** Starter departments with manager/employee structure (uplift §3/§5).
- *  v0.19 — the company's working departments are seeded alongside the
+ *  v0.19 - the company's working departments are seeded alongside the
  *  operational ones, so the organization core and the workload engine
  *  describe one and the same company. */
 export const STARTER_DEPARTMENTS = [
@@ -253,7 +253,7 @@ export async function ensureStarterDepartments(companyId: string): Promise<numbe
 }
 
 /**
- * Starter org people — a company administrator, one manager and one employee
+ * Starter org people - a company administrator, one manager and one employee
  * per starter department. Idempotent by email. The onboarding wizard can edit
  * or extend this structure; it exists so the product is operable out of the
  * box (Blueprint Phase 1: admin can initialize an organization locally).
@@ -273,7 +273,7 @@ export async function seedStarterPeople(companyId: string): Promise<number> {
     { email: 'tarek.leads@marz.makos', fullName: 'Tarek Fadel', title: 'Account Executive', roleKey: 'employee', deptSlug: 'sales' },
     { email: 'hiba.people@marz.makos', fullName: 'Hiba Nasser', title: 'HR Manager', roleKey: 'dept_manager', deptSlug: 'human-resources', asManager: true },
     { email: 'yara.talent@marz.makos', fullName: 'Yara Aoun', title: 'Talent Partner', roleKey: 'employee', deptSlug: 'human-resources' },
-    // v0.19 — the company's working people. One company, one people list:
+    // v0.19 - the company's working people. One company, one people list:
     // these are the same seats the workload engine knows (see
     // enterprise/persona-bridge.ts), so a seat switched once at the system
     // bar carries the same person into every surface.

@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * run-drawer.tsx — the heartbeat run viewer.
+ * run-drawer.tsx - the heartbeat run viewer.
  *
  * The tool trace, presented like a mission log: every real tool call as a
  * colored node on the timeline, with its arguments, live output, duration
- * bar and artifact links — then the operator-ready result.
+ * bar and artifact links - then the operator-ready result.
  */
 import * as React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -174,7 +174,7 @@ export function RunDrawer({ run, onClose }: { run: HqRunView | null; onClose: ()
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
             className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col border-l border-white/[0.08] bg-[var(--mk-panel)]"
             role="dialog"
-            aria-label={`Run detail — ${run.taskTitle}`}
+            aria-label={`Run detail - ${run.taskTitle}`}
           >
             {/* header */}
             <div className="flex items-start gap-3 border-b border-white/[0.06] p-5">
@@ -224,13 +224,13 @@ export function RunDrawer({ run, onClose }: { run: HqRunView | null; onClose: ()
             <div className="makos-scroll flex-1 overflow-y-auto p-5">
               {run.steps.length === 0 ? (
                 <p className="text-[13px] text-zinc-500">
-                  No tool calls in this run — the employee answered directly.
+                  No tool calls in this run - the employee answered directly.
                 </p>
               ) : (
                 <>
                   <div className="mb-3 flex items-center justify-between">
                     <h3 className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-zinc-500">
-                      Tool trace — {run.steps.length} call{run.steps.length === 1 ? '' : 's'}
+                      Tool trace - {run.steps.length} call{run.steps.length === 1 ? '' : 's'}
                     </h3>
                     <span className="flex items-center gap-2 font-mono text-[10px] text-zinc-600">
                       {run.fromStep > 0 && (

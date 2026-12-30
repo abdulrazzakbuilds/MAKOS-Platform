@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Final v0.14 audit tour — visit every surface in BOTH themes, screenshot,
+# Final v0.14 audit tour - visit every surface in BOTH themes, screenshot,
 # then flag near-black anomalies in bright mode (light surfaces must be light).
 set -u
 cd /home/z/my-project

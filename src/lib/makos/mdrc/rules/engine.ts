@@ -1,9 +1,9 @@
 /**
- * MDRC Expert System — forward chainer over typed facts.
+ * MDRC Expert System - forward chainer over typed facts.
  *
  * PRD §7.5: match rules against working memory, deterministic agenda
  * (priority → specificity → rule id), fire derivations, persist proof traces.
- * PRD §3.3: inference never performs external side effects — derives facts and
+ * PRD §3.3: inference never performs external side effects - derives facts and
  * emits events only. Actual actions go through the capability path.
  */
 
@@ -108,7 +108,7 @@ async function buildFrames(
   for (const binding of rule.bindings ?? []) {
     const expanded: Frame[] = [];
     for (const frame of frames) {
-      // `through` is the full role.predicate path — query it as-is.
+      // `through` is the full role.predicate path - query it as-is.
       const res = await wm.resolve(rule.domainKey, frame.bindings[binding.through.split('.')[0]] ?? '', binding.through);
       if (!res) continue; // unbound → frame dropped (open-world: no join)
       // The object property value is the target entity URI.
@@ -328,7 +328,7 @@ async function fireRule(
   return derived;
 }
 
-/** Eval-status view of a predicate for an entity — the rule-level read API. */
+/** Eval-status view of a predicate for an entity - the rule-level read API. */
 export async function evaluatePredicateForSubject(
   domainKey: string,
   subject: string,

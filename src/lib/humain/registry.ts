@@ -1,5 +1,5 @@
 /**
- * HUMAIN — tool registry.
+ * HUMAIN - tool registry.
  *
  * Ports the registry pattern of the source agent design: every tool is an
  * entry with an id, a JSON-schema-ish argument description, a category, and
@@ -40,7 +40,7 @@ export function renderToolCatalog(): string {
   return names
     .map((name) => {
       const t = HUMAIN_TOOLS[name];
-      return `- ${name} — ${t.description} | args: ${t.schema}`;
+      return `- ${name} - ${t.description} | args: ${t.schema}`;
     })
     .join('\n');
 }
@@ -105,7 +105,7 @@ function looksLikeToolName(token: string): boolean {
   const t = token.trim().toLowerCase();
   if (!t) return false;
   if (HUMAIN_TOOLS[t]) return true;
-  // The model may write "TOOL" or "tool_call" markers — not tool names.
+  // The model may write "TOOL" or "tool_call" markers - not tool names.
   if (t === 'tool' || t === 'tool_call') return false;
   return Object.keys(HUMAIN_TOOLS).some((k) => k === t);
 }
@@ -153,7 +153,7 @@ function scavengeBlockBody(inner: string): ScavengedCall | null {
       if (tailParsed && typeof tailParsed === 'object' && !Array.isArray(tailParsed)) {
         const tobj = tailParsed as { name?: unknown; args?: unknown; arguments?: unknown; parameters?: unknown };
         if (typeof tobj.name === 'string' && looksLikeToolName(tobj.name)) {
-          // Payload itself carries the name — trust the payload.
+          // Payload itself carries the name - trust the payload.
           const nested = tobj.args ?? tobj.arguments ?? tobj.parameters;
           const args =
             nested && typeof nested === 'object' && !Array.isArray(nested)
@@ -202,7 +202,7 @@ export function parseToolCalls(raw: string): ToolCallRequest[] {
         args: found.args,
       });
     }
-    // Unparseable blocks are silently dropped — the model sees the round continue.
+    // Unparseable blocks are silently dropped - the model sees the round continue.
   }
   // Also accept fenced ```tool ... ``` variants the model may fall back to.
   if (calls.length === 0) {
@@ -223,7 +223,7 @@ export function parseToolCalls(raw: string): ToolCallRequest[] {
   return dedupeCalls(calls);
 }
 
-/** Canonicalized-args dedup (first wins) — the source's round hygiene. */
+/** Canonicalized-args dedup (first wins) - the source's round hygiene. */
 function dedupeCalls(calls: ToolCallRequest[]): ToolCallRequest[] {
   const seen = new Set<string>();
   const out: ToolCallRequest[] = [];

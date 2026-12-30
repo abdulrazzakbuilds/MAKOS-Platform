@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/humain/skills
+ * MAKOS API - GET /api/makos/humain/skills
  * The master agent's procedural memory (self-improving skills registry).
  */
 import { listSkills } from '@/lib/makos/humain/memory';

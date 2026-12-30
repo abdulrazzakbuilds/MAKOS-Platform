@@ -1,5 +1,5 @@
 /**
- * HUMAIN — the tool belt.
+ * HUMAIN - the tool belt.
  *
  * Every plane of the MAKOS kernel becomes a tool the master agent can call,
  * plus the agent-native capabilities ported from the source design: live web
@@ -119,7 +119,7 @@ async function invokeWebSearch(query: string, limit: number, recency: number): P
     raw = (await zai.functions.invoke('web_search', { query, num: limit, recency_days: recency })) as WebSearchResponse;
     let items = normalizeSearchItems(raw);
     if (items.length > 0) return items;
-    // Recency filter too tight — fall through to the unfiltered call.
+    // Recency filter too tight - fall through to the unfiltered call.
   }
   raw = (await zai.functions.invoke('web_search', { query, num: limit })) as WebSearchResponse;
   return normalizeSearchItems(raw);
@@ -218,7 +218,7 @@ registerTool({
         ...(mem.length > 0 ? ['MEMORY:'] : []),
         ...mem.map((m) => `- ${m.content}`),
       ];
-      return { summary: view.length > 0 ? view.join('\n') : '(memory is empty — add with operations)' };
+      return { summary: view.length > 0 ? view.join('\n') : '(memory is empty - add with operations)' };
     }
     const ops = raw
       .filter((o): o is Record<string, unknown> => !!o && typeof o === 'object')
@@ -259,7 +259,7 @@ registerTool({
   run: async (args) => {
     const rawList = args.todos;
     if (!Array.isArray(rawList) || rawList.length === 0) {
-      if (currentTodos.length === 0) return { summary: '(no active plan — create one for multi-step tasks)' };
+      if (currentTodos.length === 0) return { summary: '(no active plan - create one for multi-step tasks)' };
       return { summary: renderTodos(currentTodos) };
     }
     const incoming = rawList
@@ -299,11 +299,11 @@ registerTool({
   schema: '{}',
   run: async () => {
     const skills = await listAllSkills();
-    if (skills.length === 0) return { summary: '(no skills yet — they are created after complex missions)' };
+    if (skills.length === 0) return { summary: '(no skills yet - they are created after complex missions)' };
     return {
       summary: skills
         .slice(0, 30)
-        .map((s) => `- ${s.name} [${s.status}] used ${s.usageCount}× — ${s.description.slice(0, 90)}`)
+        .map((s) => `- ${s.name} [${s.status}] used ${s.usageCount}× - ${s.description.slice(0, 90)}`)
         .join('\n'),
     };
   },
@@ -319,7 +319,7 @@ registerTool({
     const name = argString(args, 'name');
     if (!name) throw new Error('name required');
     const skill = await getSkill(name);
-    if (!skill) return { summary: `[TOOL_ERROR] skill "${name}" not found — call skills_list first` };
+    if (!skill) return { summary: `[TOOL_ERROR] skill "${name}" not found - call skills_list first` };
     void bumpSkillUsage(name).catch(() => undefined);
     return { summary: renderSkillBody(skill) };
   },
@@ -347,7 +347,7 @@ registerTool({
         tools: argStringList(args, 'tools'),
         origin: 'self',
       });
-      return { summary: `skill created: ${created.name} (v${created.version}) — ${created.description}` };
+      return { summary: `skill created: ${created.name} (v${created.version}) - ${created.description}` };
     }
     if (action === 'patch') {
       const steps = argStringList(args, 'steps');
@@ -405,7 +405,7 @@ registerTool({
     const lines = head.map((r) => result.columns.map((c) => String(r[c] ?? '∅')).join(' | '));
     return {
       summary:
-        `${result.rowCount} rows in ${result.durationMs}ms — columns: ${result.columns.join(', ')}\n` +
+        `${result.rowCount} rows in ${result.durationMs}ms - columns: ${result.columns.join(', ')}\n` +
         `${lines.join('\n')}${result.rowCount > 12 ? `\n…(+${result.rowCount - 12} more)` : ''}`,
       artifacts: [tableArtifact('SQL result', result)],
     };
@@ -451,10 +451,10 @@ registerTool({
     const routes = pack.routes.routes.join('+');
     return {
       summary:
-        `ROUTES ${routes} — ${pack.routes.reason}\n\n${synth.answer}\n\n` +
+        `ROUTES ${routes} - ${pack.routes.reason}\n\n${synth.answer}\n\n` +
         `EVIDENCE (${pack.items.length} items, fresh ${pack.freshAsOf.slice(0, 19)}Z):\n` +
         pack.items
-          .map((it, i) => `  [E${i + 1}] ${it.source} (${it.method ?? it.kind}) — ${it.text.slice(0, 140)}`)
+          .map((it, i) => `  [E${i + 1}] ${it.source} (${it.method ?? it.kind}) - ${it.text.slice(0, 140)}`)
           .join('\n'),
     };
   },
@@ -569,7 +569,7 @@ registerTool({
   category: 'delegate',
   emoji: '🤖',
   description:
-    'Dispatch a complete mission to a specialist: ATLAS (AI Analyst — dashboards, visualization, BI narrative) or NOVA (AI Scientist — full mining pipeline, statistics, modeling).',
+    'Dispatch a complete mission to a specialist: ATLAS (AI Analyst - dashboards, visualization, BI narrative) or NOVA (AI Scientist - full mining pipeline, statistics, modeling).',
   schema: '{"agent": "atlas|nova", "goal": "full natural-language mission"}',
   run: async (args) => {
     const agent = argString(args, 'agent').toLowerCase();
@@ -629,7 +629,7 @@ registerTool({
 
 /* ------------------------------ the workforce bridge --------------------------- */
 /**
- * run_employee — the universal bridge between every MAKOS surface (command
+ * run_employee - the universal bridge between every MAKOS surface (command
  * center, missions, workflows, actions, the master agent itself) and the AI
  * HQ workforce. A real employee is assigned the goal, runs the full governed
  * tool loop with checkpoints, and returns a self-contained result.
@@ -641,7 +641,7 @@ registerTool({
   description:
     'Dispatch real work to an AI HQ employee. The employee plans, uses their permitted tools (data, knowledge, web, files, browser, reports), and returns a complete result with any artifacts.',
   schema:
-    '{"goal": "the objective in natural language", "employee": "employee name or title (optional — auto-picks the best active employee)", "totalSteps": 8} // totalSteps for long multi-step work',
+    '{"goal": "the objective in natural language", "employee": "employee name or title (optional - auto-picks the best active employee)", "totalSteps": 8} // totalSteps for long multi-step work',
   run: async (args) => {
     const goal = argString(args, 'goal') || argString(args, 'task') || argString(args, 'message');
     if (!goal) throw new Error('goal required');
@@ -689,7 +689,7 @@ registerTool({
       }
     }
     if (!employee) {
-      // No workforce yet — hire a general operator on the spot.
+      // No workforce yet - hire a general operator on the spot.
       const created = await db.hqEmployee.create({
         data: {
           name: 'Field Operator',
@@ -838,7 +838,7 @@ registerTool({
         }
       }
     } else if (typeof rawSections === 'string' && rawSections.trim()) {
-      // Whole report as markdown — split on ## headings.
+      // Whole report as markdown - split on ## headings.
       for (const part of rawSections.split(/\n(?=##\s)/)) {
         const m = /^##\s+(.+)\n?([\s\S]*)$/.exec(part.trim());
         if (m) sections.push({ heading: m[1].trim(), body: m[2].trim() });
@@ -872,7 +872,7 @@ registerTool({
     if (metrics.length > 0) {
       artifacts.push({ type: 'metrics', title, items: metrics });
     }
-    artifacts.push({ type: 'report', title: subtitle ? `${title} — ${subtitle}` : title, sections });
+    artifacts.push({ type: 'report', title: subtitle ? `${title} - ${subtitle}` : title, sections });
 
     // Persist a markdown copy into the sandboxed workspace.
     let saved = '';
@@ -884,7 +884,7 @@ registerTool({
           subtitle ? `*${subtitle}*` : '',
           '',
           metrics.length > 0
-            ? ['## Key metrics', ...metrics.map((m) => `- **${m.label}**: ${m.value}${m.delta ? ` (${m.delta})` : ''}${m.hint ? ` — ${m.hint}` : ''}`), '']
+            ? ['## Key metrics', ...metrics.map((m) => `- **${m.label}**: ${m.value}${m.delta ? ` (${m.delta})` : ''}${m.hint ? ` - ${m.hint}` : ''}`), '']
             : [],
           ...sections.flatMap((s) => [`## ${s.heading}`, '', s.body, '']),
         ]
@@ -902,7 +902,7 @@ registerTool({
 
     return {
       summary:
-        `Report "${title}" delivered — ${sections.length} sections${metrics.length > 0 ? `, ${metrics.length} key metrics` : ''}.${saved}` +
+        `Report "${title}" delivered - ${sections.length} sections${metrics.length > 0 ? `, ${metrics.length} key metrics` : ''}.${saved}` +
         `\nSections: ${sections.map((s) => s.heading).join(' · ')}`,
       artifacts,
     };

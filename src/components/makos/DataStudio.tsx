@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * DataStudio — Mercury data plane. Sources, SQL console (internal engine,
+ * DataStudio - Mercury data plane. Sources, SQL console (internal engine,
  * read-only SELECT), datasets browser with schema + preview.
  */
 import * as React from 'react';
@@ -55,7 +55,7 @@ const SOURCE_STATUS_ACCENT: Record<string, 'emerald' | 'amber' | 'vermilion' | '
   synced: 'amber',
 };
 
-/** Read a File as a raw base64 string (chunked btoa — no data-url prefix). */
+/** Read a File as a raw base64 string (chunked btoa - no data-url prefix). */
 async function fileToBase64(file: File): Promise<string> {
   const buf = await file.arrayBuffer();
   const bytes = new Uint8Array(buf);
@@ -231,11 +231,11 @@ function SourcesTab() {
                   )}
                 </div>
                 <div className="mt-auto grid grid-cols-2 gap-x-3 gap-y-1 pt-3 text-[12px] text-zinc-500">
-                  <span>Tables <span className="font-mono tabular-nums text-zinc-300">{src.tables?.length ?? '—'}</span></span>
-                  <span>Rows <span className="font-mono tabular-nums text-zinc-300">{src.rowCount?.toLocaleString() ?? '—'}</span></span>
-                  <span>Size <span className="font-mono tabular-nums text-zinc-300">{src.sizeKb ? `${src.sizeKb} KB` : '—'}</span></span>
+                  <span>Tables <span className="font-mono tabular-nums text-zinc-300">{src.tables?.length ?? ' - '}</span></span>
+                  <span>Rows <span className="font-mono tabular-nums text-zinc-300">{src.rowCount?.toLocaleString() ?? ' - '}</span></span>
+                  <span>Size <span className="font-mono tabular-nums text-zinc-300">{src.sizeKb ? `${src.sizeKb} KB` : ' - '}</span></span>
                   <span className="truncate" title={src.lastSyncAt ?? ''}>
-                    Sync <span className="font-mono tabular-nums text-zinc-300">{src.lastSyncAt ? new Date(src.lastSyncAt).toLocaleTimeString() : '—'}</span>
+                    Sync <span className="font-mono tabular-nums text-zinc-300">{src.lastSyncAt ? new Date(src.lastSyncAt).toLocaleTimeString() : ' - '}</span>
                   </span>
                 </div>
                 {src.message && (
@@ -268,7 +268,7 @@ function SourcesTab() {
           <EmptyState
             icon={HardDriveDownload}
             title="No sources connected"
-            description="Connect a database or upload a workbook — its data becomes queryable in Mercury."
+            description="Connect a database or upload a workbook - its data becomes queryable in Mercury."
             action={
               <button
                 type="button"
@@ -486,7 +486,7 @@ function ExcelDropZone({
     const f = files?.[0];
     if (!f) return;
     if (!/\.(xlsx|xls)$/i.test(f.name)) {
-      setReject(`${f.name} — .xlsx/.xls workbooks only`);
+      setReject(`${f.name} - .xlsx/.xls workbooks only`);
       onFile(null);
       return;
     }
@@ -675,7 +675,7 @@ function SqlConsole() {
                               )}
                               title={v === null || v === undefined ? '' : String(v)}
                             >
-                              {v === null || v === undefined || v === '' ? '—' : String(v)}
+                              {v === null || v === undefined || v === '' ? ' - ' : String(v)}
                             </td>
                           );
                         })}
@@ -749,7 +749,7 @@ function DatasetsTab() {
         <div className="flex items-center justify-between gap-2">
           <KernelLabel>{datasets ? `${datasets.length} datasets` : 'Loading datasets…'}</KernelLabel>
           <span className="shrink-0 font-mono text-[11px] tabular-nums text-zinc-600">
-            {sources ? `${totalKb.toLocaleString()} KB · ${sources.length} sources` : '—'}
+            {sources ? `${totalKb.toLocaleString()} KB · ${sources.length} sources` : ' - '}
           </span>
         </div>
         {error && <ErrorLine>{error}</ErrorLine>}
@@ -790,7 +790,7 @@ function DatasetsTab() {
               <EmptyState
                 icon={Table2}
                 title="No datasets yet"
-                description="Connect a source and sync it — its tables become queryable datasets."
+                description="Connect a source and sync it - its tables become queryable datasets."
                 className="py-10"
               />
             )}
@@ -908,7 +908,7 @@ function DatasetsTab() {
                                   )}
                                   title={v === null || v === undefined ? '' : String(v)}
                                 >
-                                  {v === null || v === undefined || v === '' ? '—' : String(v)}
+                                  {v === null || v === undefined || v === '' ? ' - ' : String(v)}
                                 </td>
                               );
                             })}

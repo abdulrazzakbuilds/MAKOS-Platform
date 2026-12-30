@@ -1,5 +1,5 @@
 /**
- * HUMAIN — session persistence and cross-session recall.
+ * HUMAIN - session persistence and cross-session recall.
  *
  * Sessions and messages live in SQLite via Prisma. Every assistant message
  * stores its full event timeline (tool calls/results, todos, memory ops,

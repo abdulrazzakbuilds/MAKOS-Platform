@@ -1,5 +1,5 @@
 /**
- * MAKOS Organization Core — Security Validation Suite.
+ * MAKOS Organization Core - Security Validation Suite.
  *
  * Phase 2 exit criteria (Blueprint): "Cross-department negative tests pass. A
  * UI manipulation or direct API request cannot bypass authorization. Policy
@@ -41,7 +41,7 @@ async function expectDeny(
       name,
       expectation,
       passed: result.decision === 'deny',
-      detail: `decision=${result.decision} — ${result.reason}`,
+      detail: `decision=${result.decision} - ${result.reason}`,
     };
   } catch (e) {
     return {
@@ -67,7 +67,7 @@ async function expectAllowOrApproval(
     name,
     expectation,
     passed: acceptable.includes(result.decision),
-    detail: `decision=${result.decision} — ${result.reason}`,
+    detail: `decision=${result.decision} - ${result.reason}`,
   };
 }
 
@@ -99,7 +99,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
   const scratchIds: string[] = [];
 
   try {
-    // ── Boundary 1: cross-department resource is denied without a grant ──
+    // Boundary 1: cross-department resource is denied without a grant
     checks.push(
       await expectDeny(companyId, {
         companyId,
@@ -112,7 +112,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'Cross-department datasource denied', 'A Technical employee cannot read a Procurement-owned resource without a grant')
     );
 
-    // ── Boundary 2: classification ceiling enforced ──
+    // Boundary 2: classification ceiling enforced
     checks.push(
       await expectDeny(companyId, {
         companyId,
@@ -124,7 +124,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'Classification ceiling enforced', 'internal-ceiling employee cannot read a restricted document')
     );
 
-    // ── Boundary 3: unknown subject denied ──
+    // Boundary 3: unknown subject denied
     checks.push(
       await expectDeny(companyId, {
         companyId,
@@ -135,7 +135,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'Unknown subject denied', 'A subject that does not exist is denied (fail closed)')
     );
 
-    // ── Boundary 4: suspended account denied ──
+    // Boundary 4: suspended account denied
     const suspendedEmail = `val-susp-${Date.now()}@validation.makos`;
     const suspended = await db.orgEmployee.create({
       data: { companyId, email: suspendedEmail, fullName: 'Suspended Val', roleKey: 'employee', departmentId: techDept.id, status: 'suspended' },
@@ -151,7 +151,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'Suspended account denied', 'A suspended employee loses all access')
     );
 
-    // ── Boundary 5: agent without delegation denied (agents never inherit) ──
+    // Boundary 5: agent without delegation denied (agents never inherit)
     checks.push(
       await expectDeny(companyId, {
         companyId,
@@ -162,7 +162,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'Agent without delegation denied', 'An agent identity with no delegated credential gets nothing')
     );
 
-    // ── Boundary 6: expired grant denied ──
+    // Boundary 6: expired grant denied
     const expiredGrant = await db.orgResourceGrant.create({
       data: {
         companyId,
@@ -186,7 +186,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'Expired grant ignored', 'An expired resource grant no longer allows access')
     );
 
-    // ── Boundary 7: revoked grant denied ──
+    // Boundary 7: revoked grant denied
     const revokedGrant = await db.orgResourceGrant.create({
       data: {
         companyId,
@@ -210,7 +210,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'Revoked grant denied', 'A revoked resource grant is ignored')
     );
 
-    // ── Boundary 8: explicit deny overrides allow (deny dominates) ──
+    // Boundary 8: explicit deny overrides allow (deny dominates)
     const denyRule = await db.orgPolicyRule.create({
       data: {
         companyId,
@@ -249,7 +249,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
     await db.orgPolicyRule.delete({ where: { id: denyRule.id } }).catch(() => {});
     await db.orgResourceGrant.delete({ where: { id: allowGrant.id } }).catch(() => {});
 
-    // ── Boundary 9: system admin has no automatic business-content access ──
+    // Boundary 9: system admin has no automatic business-content access
     const sysAdminEmail = `val-sysadmin-${Date.now()}@validation.makos`;
     const sysAdmin = await db.orgEmployee.create({
       data: { companyId, email: sysAdminEmail, fullName: 'Validation SysAdmin', roleKey: 'system_admin', classificationCeiling: 'confidential' },
@@ -265,7 +265,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'System admin blocked from business docs', 'Infrastructure authority does not grant business-data authority')
     );
 
-    // ── Boundary 10: HR records denied to other-department employee ──
+    // Boundary 10: HR records denied to other-department employee
     checks.push(
       await expectDeny(companyId, {
         companyId,
@@ -277,7 +277,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
       }, 'HR records protected', 'confidential HR content is above an internal-ceiling employee')
     );
 
-    // ── Positive controls (the system must still work for authorized use) ──
+    // Positive controls (the system must still work for authorized use)
     checks.push(
       await expectAllowOrApproval(companyId, {
         companyId,
@@ -296,7 +296,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
         resourceType: 'exchange',
         resourceKey: procDept.id,
         classification: 'internal',
-      }, 'Employee can create exchange requests', 'The collaboration path stays open — denied paths are specific, not blanket')
+      }, 'Employee can create exchange requests', 'The collaboration path stays open - denied paths are specific, not blanket')
     );
     if (admin) {
       checks.push(
@@ -312,7 +312,7 @@ export async function runSecurityValidation(companyIdInput?: string): Promise<Va
     }
     void hrAnalyst; void expiredGrant; void revokedGrant;
   } finally {
-    // scratch cleanup — keep the real org untouched
+    // scratch cleanup - keep the real org untouched
     await db.orgEmployee.deleteMany({ where: { id: { in: [engineer.id, hrAnalyst.id, ...scratchIds] } } }).catch(() => {});
   }
 

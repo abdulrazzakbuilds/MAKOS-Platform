@@ -1,6 +1,6 @@
 /**
  * MDRC → memory bridge. PRD §31/§15: verified conclusions become memory
- * PROPOSALS (approval-gated) — never autonomous knowledge mutation.
+ * PROPOSALS (approval-gated) - never autonomous knowledge mutation.
  */
 
 import { db } from '@/lib/db';

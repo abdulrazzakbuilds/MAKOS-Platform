@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mercury/skills.ts — The Skill system.
+// MAKOS mercury/skills.ts - The Skill system.
 // Port of the data-plane's `kernel_skill` concept: reusable domain-specific analysis
 // packages defined as declarative definitions (prompt + parameter schema +
 // steps), dynamically loaded from the database, versioned and usage-tracked.
 // Built-in skills ship with the kernel (the data-plane "community skills" DNA).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import { llmProxy } from '../core/llm-proxy';

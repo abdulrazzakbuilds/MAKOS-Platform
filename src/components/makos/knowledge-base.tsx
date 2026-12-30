@@ -1,10 +1,8 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// knowledge-base.tsx — Venus · Knowledge Base (knowledge-surface design).
+// knowledge-base.tsx - Venus · Knowledge Base (knowledge-surface design).
 // Document corpus · upload/URL/text ingestion · chunk & vector inspector ·
 // hybrid retrieval playground with per-lane scores and citations.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -39,7 +37,7 @@ import { SuperRagPanel } from './super-rag-panel';
 import { useRoleScope } from './os/role-scope';
 import { useOsStore } from './os/os-store';
 
-/** Display helper — content passages are stored with light structural
+/** Display helper - content passages are stored with light structural
  *  markup; on screen we show clean prose, never the markup symbols. */
 export function displayPlain(raw: string): string {
   return raw
@@ -52,12 +50,12 @@ export function displayPlain(raw: string): string {
     .replace(/^-{2,}\s*$/gm, '');
 }
 
-/** The unified intelligence band — the base architecture of the Knowledge
+/** The unified intelligence band - the base architecture of the Knowledge
  *  surface (v0.19). One intelligence, one base: the company's knowledge,
  *  its knowledge map and its expert rules all resolve through the KEV
  *  decision model at the center, with retrieval, document context and the
  *  data pipelines working simultaneously behind it. Business language
- *  throughout — the engineering runs at the back and is never shown in
+ *  throughout - the engineering runs at the back and is never shown in
  *  front. Administrators may step behind it; everyone else simply receives
  *  the verified answer. */
 function KevCoreBand({ onOpenArchitecture }: { onOpenArchitecture?: () => void }) {
@@ -78,7 +76,7 @@ function KevCoreBand({ onOpenArchitecture }: { onOpenArchitecture?: () => void }
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-plane-venus">
           <BrainCircuit className="h-4 w-4" />
-          One intelligence — the KEV decision model at the center of every answer
+          One intelligence - the KEV decision model at the center of every answer
         </div>
         {onOpenArchitecture && (
           <button
@@ -175,7 +173,7 @@ export function KnowledgeBase() {
   const [corpusSearch, setCorpusSearch] = useState('');
   const [corpusStatus, setCorpusStatus] = useState<'all' | 'ready' | 'failed'>('all');
 
-  // ── Document Reader state (document-reader design) ─────────────────
+  // Document Reader state (document-reader design)
   const [readerOpen, setReaderOpen] = useState(false);
   const [readerDoc, setReaderDoc] = useState<{
     id: string; title: string; status: string; sourceType: string;
@@ -194,7 +192,7 @@ export function KnowledgeBase() {
   const [readerTotalMatches, setReaderTotalMatches] = useState(0);
   const [readerLoading, setReaderLoading] = useState(false);
   const [readerActiveChunkId, setReaderActiveChunkId] = useState<string | null>(null);
-  // RAG settings state (re-chunk on change — knowledge-plane conventions)
+  // RAG settings state (re-chunk on change - knowledge-plane conventions)
   const [settings, setSettings] = useState<VenusSettingsView | null>(null);
   const [settingsDirty, setSettingsDirty] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
@@ -253,7 +251,7 @@ export function KnowledgeBase() {
         setSettingsDirty(false);
         if (rechunk) {
           const totalNew = result.rechunked.reduce((a, r) => a + r.newChunkCount, 0);
-          toast.success('Settings applied — corpus re-chunked', {
+          toast.success('Settings applied - corpus re-chunked', {
             description: `${result.rechunked.length} document${result.rechunked.length === 1 ? '' : 's'} re-embedded · ${totalNew} chunks on the new ${result.chunkStrategy} profile${result.rechunkFailed > 0 ? ` · ${result.rechunkFailed} failed` : ''}`,
           });
           await refresh();
@@ -382,7 +380,7 @@ export function KnowledgeBase() {
     [refresh, selected, readerDoc]
   );
 
-  // ── Document Reader handlers (document-reader design) ──────────────
+  // Document Reader handlers (document-reader design)
 
   const loadReaderPage = useCallback(async (
     docId: string,
@@ -485,7 +483,7 @@ export function KnowledgeBase() {
 
   /** Highlight matches inside a chunk's content using the queryTokens. */
   const highlightContent = useCallback((content: string, tokens?: string[]) => {
-    // Clean prose first — structural markup never reaches the reader.
+    // Clean prose first - structural markup never reaches the reader.
     const plain = displayPlain(content);
     if (!tokens || tokens.length === 0) return plain;
     // Build a single combined regex of all query tokens (case-insensitive)
@@ -503,7 +501,7 @@ export function KnowledgeBase() {
   const readyDocs = documents.filter((d) => d.status === 'ready').length;
   const failedDocs = documents.filter((d) => d.status === 'failed').length;
 
-  // Corpus filter — search over title/extension/source + status chips
+  // Corpus filter - search over title/extension/source + status chips
   const visibleDocuments = useMemo(() => {
     const q = corpusSearch.trim().toLowerCase();
     return documents.filter((doc) => {
@@ -517,11 +515,11 @@ export function KnowledgeBase() {
     });
   }, [documents, corpusSearch, corpusStatus]);
 
-  /* v0.18 — within-section abstraction: engineering panels (retrieval
+  /* v0.18 - within-section abstraction: engineering panels (retrieval
      tuning, the playground, the passage inspector) are administrator
      surfaces. Every other role sees the business view: documents, grounded
-     answers, citations — the engineering stays under the hood.
-     v0.19 — the architecture door is admin-only too: the base intelligence
+     answers, citations - the engineering stays under the hood.
+     v0.19 - the architecture door is admin-only too: the base intelligence
      (the reasoning core) stays behind the business view for everyone else. */
   const { tier } = useRoleScope();
   const engineeringVisible = tier === 'admin' || tier === 'owner';
@@ -538,7 +536,7 @@ export function KnowledgeBase() {
       {engineeringVisible && <SuperRagPanel />}
       <Section
         title="Knowledge Base"
-        subtitle="Answers drawn straight from your company documents — every claim cited, nothing invented."
+        subtitle="Answers drawn straight from your company documents - every claim cited, nothing invented."
         plane="venus"
         actions={
           <>
@@ -599,7 +597,7 @@ export function KnowledgeBase() {
                     <Textarea
                       value={textValue}
                       onChange={(e) => setTextValue(e.target.value)}
-                      placeholder="Paste any text — policies, meeting notes, research…"
+                      placeholder="Paste any text - policies, meeting notes, research…"
                       className="min-h-[140px] border-border/70 bg-[var(--mk-input)]"
                     />
                     <Button size="sm" onClick={() => void ingestText()} disabled={!textValue.trim() || ingesting} className="gap-1.5">
@@ -619,7 +617,7 @@ export function KnowledgeBase() {
           <Stat label="Embedder" value={settings?.embeddingModel ?? 'hybrid-v1'} plane="venus" hint="384-dim hashed TF" />
           <Stat
             label="Chunk profile"
-            value={settings ? `${settings.chunkSize}/${settings.chunkOverlap}` : '—'}
+            value={settings ? `${settings.chunkSize}/${settings.chunkOverlap}` : ' - '}
             plane="venus"
             hint={settings ? `${settings.chunkStrategy} · top-${settings.topK}${settings.reranking ? ' · RRF' : ''}` : 'loading…'}
           />
@@ -629,13 +627,13 @@ export function KnowledgeBase() {
         )}
       </Section>
 
-      {/* ── RAG engine settings (administrator surface — v0.18 abstraction) ── */}
+      {/* ── RAG engine settings (administrator surface - v0.18 abstraction) ── */}
       {engineeringVisible && settings && (
         <Section
           title="RAG engine settings"
           plane="venus"
           className="makos-hud"
-          subtitle={`The retrieval profile — ${settings.readyDocuments} ready document${settings.readyDocuments === 1 ? '' : 's'} follow the active strategy. Save and re-chunk to migrate the corpus.`}
+          subtitle={`The retrieval profile - ${settings.readyDocuments} ready document${settings.readyDocuments === 1 ? '' : 's'} follow the active strategy. Save and re-chunk to migrate the corpus.`}
           actions={
             <div className="flex items-center gap-2">
               {settingsDirty && (
@@ -653,7 +651,7 @@ export function KnowledgeBase() {
                 className="gap-1.5"
                 onClick={() => void saveSettings(false)}
                 disabled={!settingsDirty || savingSettings}
-                title="Save without touching existing chunks — new documents will use this profile"
+                title="Save without touching existing chunks - new documents will use this profile"
               >
                 {savingSettings ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                 Save only
@@ -827,7 +825,7 @@ export function KnowledgeBase() {
           {!loaded ? (
             <LoadingRows rows={4} />
           ) : documents.length === 0 ? (
-            <EmptyState glyph="◈" title="Knowledge base is empty" hint="Upload documents, ingest a URL, or just chat — the mesh auto-ingests analyses and generated artifacts." />
+            <EmptyState glyph="◈" title="Knowledge base is empty" hint="Upload documents, ingest a URL, or just chat - the mesh auto-ingests analyses and generated artifacts." />
           ) : visibleDocuments.length === 0 ? (
             <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 px-4 py-8 text-xs text-muted-foreground">
               <Search className="h-3.5 w-3.5" />
@@ -892,7 +890,7 @@ export function KnowledgeBase() {
 
         {/* ── Retrieval playground (administrator surface) ────────── */}
         {engineeringVisible && (
-        <Section title="Retrieval playground" plane="venus" subtitle="Hybrid search with per-lane telemetry — the same pipeline chat uses.">
+        <Section title="Retrieval playground" plane="venus" subtitle="Hybrid search with per-lane telemetry - the same pipeline chat uses.">
           <div className="flex gap-2">
             <Input
               value={query}
@@ -941,7 +939,7 @@ export function KnowledgeBase() {
               ))}
               {playground.hits.length === 0 && (
                 <div className="rounded-xl border border-dashed border-border/60 px-4 py-8 text-center text-xs text-muted-foreground">
-                  No relevant passages found — the system says so rather than guessing.
+                  No relevant passages found - the system says so rather than guessing.
                 </div>
               )}
             </motion.div>
@@ -964,7 +962,7 @@ export function KnowledgeBase() {
                 className="gap-1.5 hover:border-plane-venus/50 hover:text-plane-venus"
                 onClick={() => void openReader(selected.id)}
                 disabled={selected.chunkCount === 0}
-                title="Open the document reader — page through the full chunks with semantic highlight"
+                title="Open the document reader - page through the full chunks with semantic highlight"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 Read full
@@ -1018,7 +1016,7 @@ export function KnowledgeBase() {
           </div>
           <div className="mt-3 flex items-center gap-2 text-[10px] text-muted-foreground">
             <Sparkles className="h-3 w-3 text-plane-venus" />
-            Every passage carries its document header — source, location and revision — so any answer can be traced back to where it came from.
+            Every passage carries its document header - source, location and revision - so any answer can be traced back to where it came from.
           </div>
         </Section>
       )}
@@ -1091,13 +1089,13 @@ export function KnowledgeBase() {
                 {readerTotalMatches > 0 ? (
                   <span className="text-plane-venus">{readerTotalMatches} match{readerTotalMatches === 1 ? '' : 'es'} across this page</span>
                 ) : (
-                  <span>No matches on this page — try another query.</span>
+                  <span>No matches on this page - try another query.</span>
                 )}
               </div>
             )}
           </div>
 
-          {/* Chunk reader — scrollable */}
+          {/* Chunk reader - scrollable */}
           <div className="makos-scroll makos-reader-body flex-1 space-y-3 overflow-y-auto px-5 py-4">
             {readerLoading ? (
               <LoadingRows rows={4} />
@@ -1156,7 +1154,7 @@ export function KnowledgeBase() {
             )}
           </div>
 
-          {/* Footer — pagination + prev/next */}
+          {/* Footer - pagination + prev/next */}
           <SheetFooter className="border-t border-plane-venus/20 bg-[var(--mk-input)] px-5 py-3">
             <div className="flex items-center justify-between gap-2">
               <div className="text-[10px] text-muted-foreground">

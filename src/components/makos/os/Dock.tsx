@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * Dock.tsx — the MAKOS dock.
+ * Dock.tsx - the MAKOS dock.
  *
  * Desktop: a centered glass pill, macOS-grade. Launchpad button on the
  * left, then every app with a running indicator dot under open windows.
- * Tap a focused app to minimize it — the taskbar contract.
+ * Tap a focused app to minimize it - the taskbar contract.
  *
  * Mobile: a full-width bottom nav strip (scrollable, edge-faded) with a
  * Home button that returns to the mobile home screen.

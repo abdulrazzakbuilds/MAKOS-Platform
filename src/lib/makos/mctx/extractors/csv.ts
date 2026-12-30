@@ -1,7 +1,5 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MCTX extractor — CSV (P0). Streaming tabular parser: header row, typed
+// MCTX extractor - CSV (P0). Streaming tabular parser: header row, typed
 // column list, bounded row ranges with csv_range locators.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { ExtractionOutput, IRUnit, SourceDescriptor } from '../ir';
 
 export const CSV_EXTRACTOR_ID = 'csv-v1';
@@ -20,7 +18,7 @@ export function extractCsv(source: SourceDescriptor, delimiter = ','): Extractio
 
   units.push({
     unitKind: 'table',
-    title: `${source.displayName} — header`,
+    title: `${source.displayName} - header`,
     key: 'csv:header',
     locator: { type: 'csv_range', path: source.logicalUri, start_row: 0, end_row: 0, columns: header },
     attributes: { columns: header, column_count: header.length },
@@ -57,7 +55,7 @@ export function extractCsv(source: SourceDescriptor, delimiter = ','): Extractio
     };
     units.push({
       unitKind: 'record',
-      title: `${source.displayName} — rows ${start + 1}-${end}`,
+      title: `${source.displayName} - rows ${start + 1}-${end}`,
       key: `csv:rows:${start + 1}-${end}`,
       locator,
       attributes: { row_start: start + 1, row_end: end },

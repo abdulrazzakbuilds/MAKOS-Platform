@@ -1,8 +1,8 @@
 /**
- * MAKOS AI HQ — shared types.
+ * MAKOS AI HQ - shared types.
  * The AI company: connected models as employees, tasks with atomic checkout,
  * heartbeat runs that execute real tools, company goals and a live activity
- * trail. (Paperclip merger — org-chart orchestration for AI workforces.)
+ * trail. (Paperclip merger - org-chart orchestration for AI workforces.)
  */
 
 export type HqPermissions = {
@@ -31,7 +31,7 @@ export interface HqStep {
   color: string;
   args: Record<string, unknown>;
   summary: string;
-  /** Full tool output (clipped) — feeds the model and the UI trace viewer. */
+  /** Full tool output (clipped) - feeds the model and the UI trace viewer. */
   detail?: string;
   ok: boolean;
   ms: number;
@@ -80,7 +80,7 @@ export interface HqTaskView {
   completedAt: string | null;
   createdAt: string;
   updatedAt: string;
-  /** Memory Core v0.9 — checkpoint state for long-term tasks */
+  /** Memory Core v0.9 - checkpoint state for long-term tasks */
   totalSteps: number;
   progressStep: number;
   resumeCount: number;
@@ -106,7 +106,7 @@ export interface HqRunView {
   finishedAt: string | null;
 }
 
-/* ── Memory Core v0.9 — the durable checkpoint state ────────────────────
+/* Memory Core v0.9 - the durable checkpoint state
  * A long task's ENTIRE working state, persisted after EVERY step so any
  * interruption (crash, budget, protocol break, offboarding) loses nothing:
  * a NEW AI resumes from exactly this point (step N of M, full transcript,
@@ -193,7 +193,7 @@ export interface HqAdapterMeta {
   description: string;
   color: string;
   glyph: string;
-  /** Real brand mark id (brand-logos.tsx) — renders the vendor's true logo. */
+  /** Real brand mark id (brand-logos.tsx) - renders the vendor's true logo. */
   brand?: string;
   model: string;
   defaultTitle: string;

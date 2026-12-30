@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * HomeDeck.tsx — the Overview: the start page of MAKOS.
+ * HomeDeck.tsx - the Overview: the start page of MAKOS.
  *
  * A blend that is ours: Claude's warm editorial greeting, ChatGPT's
  * centered ask, Z.ai's deep-space glow, the workspace feel,
- * Google AI's colorful cards and Kimi's quiet chrome — organized as a
+ * Google AI's colorful cards and Kimi's quiet chrome - organized as a
  * mission control for an AI-first company. The AI HQ company card leads,
  * the live work reads honestly, every surface stays one tap away.
  */
@@ -43,7 +43,7 @@ function greeting(): { hello: string; accent: string } {
   return { hello: 'Good night', accent: 'the agents stand watch' };
 }
 
-/* ── the honest number: counts up to its target on first read ────────── */
+/* the honest number: counts up to its target on first read */
 
 const fmtInt = (n: number) => String(Math.round(n));
 
@@ -65,7 +65,7 @@ function CountUp({ value, format }: { value: number | null; format: (n: number) 
 
   React.useEffect(() => mv.on('change', (v) => setText(format(v))), [mv, format]);
 
-  if (value == null) return <>—</>;
+  if (value == null) return <> - </>;
   return <>{text}</>;
 }
 
@@ -78,7 +78,7 @@ export function HomeDeck({
 }) {
   const openApp = useOsStore((s) => s.openApp);
   const setPendingAsk = useOsStore((s) => s.setPendingAsk);
-  /* v0.17 — the overview map offers only the persona's entitled
+  /* v0.17 - the overview map offers only the persona's entitled
      surfaces: the abstraction, visible at a glance. */
   const { apps: scopedApps, meta: scopeMeta, persona } = useRoleScope();
   const [ask, setAsk] = React.useState('');
@@ -86,8 +86,8 @@ export function HomeDeck({
   const [counts, setCounts] = React.useState<{ docs: number; agents: number } | null>(null);
   const [hq, setHq] = React.useState<HqOverview | null>(null);
 
-  /* ── the working demo (v0.19): in demo mode the Overview carries the
-     guided run — the operator works the company themselves. ── */
+  /* the working demo (v0.19): in demo mode the Overview carries the
+     guided run - the operator works the company themselves. ── */
   const demoMode = useOsStore((s) => s.demoMode);
   const [entState, setEntState] = React.useState<StateResponse | null>(null);
   const [demoLocal, setDemoLocal] = React.useState<Record<string, boolean>>({});
@@ -191,7 +191,7 @@ export function HomeDeck({
 
   return (
     <div className="makos-scroll h-full overflow-y-auto">
-      {/* theme-aware stat ink — the HQ violet stays legible on every deck */}
+      {/* theme-aware stat ink - the HQ violet stays legible on every deck */}
       <style>{`
         :root { --mk-stat-hq: #a78bfa; }
         [data-makos-theme='bright'] { --mk-stat-hq: #7c3aed; }
@@ -205,7 +205,7 @@ export function HomeDeck({
           aria-label="MAKOS"
           className="relative text-center"
         >
-          {/* the sheen — one soft aurora breath behind the greeting */}
+          {/* the sheen - one soft aurora breath behind the greeting */}
           <motion.span
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-[-56px] h-72 w-[42rem] max-w-[120%] -translate-x-1/2 rounded-full blur-3xl"
@@ -243,24 +243,24 @@ export function HomeDeck({
             <span className="makos-gradient-text italic">{g.accent}.</span>
           </h2>
           <p className="relative mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-zinc-400">
-            A company of AI employees on your knowledge base — ask in plain
+            A company of AI employees on your knowledge base - ask in plain
             language, delegate real work, and watch it get done with tools.
           </p>
 
-          {/* v0.17 — the seat line: whose MAKOS this is right now */}
+          {/* v0.17 - the seat line: whose MAKOS this is right now */}
           <div className="relative mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 text-[11px] text-zinc-500">
             <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1">
               {persona ? (
                 <>
                   Working as{' '}
                   <strong className="font-semibold text-zinc-200">{persona.fullName}</strong>
-                  {' — '}
+                  {' - '}
                   <span className="text-[var(--mk-accent)]">{scopeMeta.label}</span>
                   {persona.departmentName ? ` · ${persona.departmentName}` : ''}
                 </>
               ) : (
                 <>
-                  Default seat — <span className="text-[var(--mk-accent)]">Main Administrator</span>
+                  Default seat - <span className="text-[var(--mk-accent)]">Main Administrator</span>
                 </>
               )}
             </span>
@@ -270,7 +270,7 @@ export function HomeDeck({
           </div>
         </motion.section>
 
-        {/* ── the ask — centered, glowing (ChatGPT × Z.ai) ─────── */}
+        {/* ── the ask - centered, glowing (ChatGPT × Z.ai) ─────── */}
         <motion.form
           onSubmit={submit}
           initial={{ opacity: 0, y: 10 }}
@@ -299,7 +299,7 @@ export function HomeDeck({
                 : 'border-white/[0.09]'
             )}
           >
-            {/* the glint — one light sweep across the bar on arrival */}
+            {/* the glint - one light sweep across the bar on arrival */}
             <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
               <motion.span
                 className="absolute inset-y-0 left-0 w-2/5"
@@ -318,8 +318,8 @@ export function HomeDeck({
               onChange={(e) => setAsk(e.target.value)}
               onFocus={() => setAskFocused(true)}
               onBlur={() => setAskFocused(false)}
-              placeholder="Ask HUMAIN anything — data, documents, missions…"
-              aria-label="Ask HUMAIN anything — your data, documents, missions"
+              placeholder="Ask HUMAIN anything - data, documents, missions…"
+              aria-label="Ask HUMAIN anything - your data, documents, missions"
               className="h-11 min-w-0 flex-1 bg-transparent text-[13.5px] text-zinc-100 outline-none placeholder:text-zinc-500"
             />
             <button
@@ -355,7 +355,7 @@ export function HomeDeck({
           ))}
         </motion.div>
 
-        {/* ── the working demo run — the operator drives the company ── */}
+        {/* ── the working demo run - the operator drives the company ── */}
         {demoMode && entState && (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -367,7 +367,7 @@ export function HomeDeck({
           </motion.div>
         )}
 
-        {/* ── AI HQ — the company card (the flagship) ─────────── */}
+        {/* ── AI HQ - the company card (the flagship) ─────────── */}
         <motion.button
           type="button"
           onClick={() => openApp('hq')}
@@ -375,9 +375,9 @@ export function HomeDeck({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.55, ease: EASE }}
           className="group relative mt-9 block w-full overflow-hidden rounded-3xl border border-white/[0.06] bg-gradient-to-br from-violet-500/[0.14] via-[var(--mk-panel)] to-amber-500/[0.07] p-5 text-left transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_44px_-16px_rgba(13,17,23,0.28)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-violet-300/50 sm:p-6 dark:hover:shadow-[0_0_40px_-12px_rgba(167,139,250,0.45)]"
-          aria-label="Open AI HQ — your company of AI employees"
+          aria-label="Open AI HQ - your company of AI employees"
         >
-          {/* the signature edge — an animated gradient ring, theme-true */}
+          {/* the signature edge - an animated gradient ring, theme-true */}
           <motion.span
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-3xl"
@@ -403,7 +403,7 @@ export function HomeDeck({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="rounded-full bg-violet-400/15 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-violet-300 ring-1 ring-violet-400/25">
-                  New — the model fleet is live
+                  New - the model fleet is live
                 </span>
               </div>
               <div className="mt-2.5 flex items-baseline gap-2.5">
@@ -411,7 +411,7 @@ export function HomeDeck({
                   AI HQ
                 </span>
                 <span className="text-[12.5px] text-zinc-400">
-                  hire agents as employees — they work with real tools
+                  hire agents as employees - they work with real tools
                 </span>
               </div>
               <div className="mt-3.5 flex items-center gap-2.5">
@@ -421,7 +421,7 @@ export function HomeDeck({
                       {hqEmployees.map((e) => (
                         <span
                           key={e.id}
-                          title={`${e.name} — ${e.title}`}
+                          title={`${e.name} - ${e.title}`}
                           className="flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-bold text-black/80 ring-2 ring-[var(--mk-panel)]"
                           style={{ background: e.avatarColor }}
                         >
@@ -436,7 +436,7 @@ export function HomeDeck({
                   </>
                 ) : (
                   <span className="text-[11.5px] text-zinc-500">
-                    Install the ready-made team — a CEO, engineer, analyst and curator.
+                    Install the ready-made team - a CEO, engineer, analyst and curator.
                   </span>
                 )}
               </div>
@@ -458,7 +458,7 @@ export function HomeDeck({
           </div>
         </motion.button>
 
-        {/* ── the live work — colorful honest numbers (Z.ai) ──── */}
+        {/* ── the live work - colorful honest numbers (Z.ai) ──── */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {stats.map((s, i) => (
             <motion.div
@@ -541,7 +541,7 @@ export function HomeDeck({
         >
           <p className="max-w-md text-[11.5px] leading-relaxed text-zinc-500">
             The world&apos;s first agent operating system, built on its own
-            knowledge base — local, on-premise, and powered by Z.ai.
+            knowledge base - local, on-premise, and powered by Z.ai.
           </p>
         </motion.div>
       </div>
@@ -549,7 +549,7 @@ export function HomeDeck({
   );
 }
 
-/* ── a surface tile — colorful, Google-AI-calm ─────────────────── */
+/* a surface tile - colorful, Google-AI-calm */
 
 function SurfaceTile({
   app,
@@ -569,9 +569,9 @@ function SurfaceTile({
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3 + index * 0.035, duration: 0.4, ease: EASE }}
       className="mk-surface mk-surface-hover group relative flex items-center gap-3 overflow-hidden rounded-2xl p-3.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/25"
-      aria-label={`${app.name} — ${app.tagline}`}
+      aria-label={`${app.name} - ${app.tagline}`}
     >
-      {/* the accent hairline — lights up along the top edge on hover */}
+      {/* the accent hairline - lights up along the top edge on hover */}
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-4 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"

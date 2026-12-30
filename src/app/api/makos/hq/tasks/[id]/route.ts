@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — PATCH one task (assign, status, priority) / DELETE.
+ * MAKOS AI HQ API - PATCH one task (assign, status, priority) / DELETE.
  * PATCH status=done runs the acceptance gate (goal progress + activity).
  */
 import { db } from '@/lib/db';

@@ -1,5 +1,5 @@
 /**
- * HUMAIN tool registry — the master agent's hands.
+ * HUMAIN tool registry - the master agent's hands.
  * Every plane of the MAKOS kernel is exposed as a tool: Mercury (data/SQL),
  * Venus (knowledge), Mars (actions), the ATLAS/NOVA specialist mesh, the
  * enterprise fleet, live web intelligence, and HUMAIN's own memory + skills.
@@ -109,18 +109,18 @@ function tenantLine(t: FleetTenant): string {
 /* -------------------------------- registry ---------------------------------- */
 
 export const HUMAIN_TOOLS: Record<string, HumainTool> = {
-  /* ── system ── */
+  /* system */
   system_status: {
     id: 'system_status',
     category: 'system',
     description: 'Live kernel telemetry: plane statuses, loads, totals, uptime.',
     schema: NO_ARGS,
     run: async () => {
-      // Lazy import: the kernel imports this module — avoid a static cycle.
+      // Lazy import: the kernel imports this module - avoid a static cycle.
       const { getSystemStatus } = await import('@/lib/makos/core/kernel');
       const status = await getSystemStatus();
       const lines = status.planes.map(
-        (p) => `- ${p.name}: ${p.status} (load ${Math.round(p.load * 100)}%) — ${p.metrics
+        (p) => `- ${p.name}: ${p.status} (load ${Math.round(p.load * 100)}%) - ${p.metrics
           .map((m) => `${m.label} ${m.value}`)
           .join(', ')}`
       );
@@ -129,7 +129,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
     },
   },
 
-  /* ── Mercury: data ── */
+  /* Mercury: data */
   list_datasets: {
     id: 'list_datasets',
     category: 'data',
@@ -150,7 +150,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
         const guarded = guardSql(sql);
         const result = await runQuery(guarded, { sourceName: 'humain' });
         return {
-          summary: `${result.rowCount} rows in ${result.durationMs}ms — columns: ${result.columns.join(', ')}\nFirst rows: ${truncate(
+          summary: `${result.rowCount} rows in ${result.durationMs}ms - columns: ${result.columns.join(', ')}\nFirst rows: ${truncate(
             JSON.stringify(result.rows.slice(0, 12)),
             1600
           )}`,
@@ -170,7 +170,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
     run: (args) => delegate('profile_dataset', args),
   },
 
-  /* ── ATLAS: visualization ── */
+  /* ATLAS: visualization */
   create_visualization: {
     id: 'create_visualization',
     category: 'viz',
@@ -187,7 +187,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
     run: (args) => delegate('build_dashboard', args),
   },
 
-  /* ── NOVA: mining ── */
+  /* NOVA: mining */
   data_mining: {
     id: 'data_mining',
     category: 'mining',
@@ -205,7 +205,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
     },
   },
 
-  /* ── Venus: knowledge ── */
+  /* Venus: knowledge */
   knowledge_search: {
     id: 'knowledge_search',
     category: 'knowledge',
@@ -231,11 +231,11 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
       const content = argString(args, 'content').trim();
       if (!title || !content) return { summary: 'error: title and content required' };
       const doc = await addDoc(title, content.slice(0, 40_000), 'humain');
-      return { summary: `Indexed "${doc.title}" — ${doc.chunkCount} chunks now searchable.` };
+      return { summary: `Indexed "${doc.title}" - ${doc.chunkCount} chunks now searchable.` };
     },
   },
 
-  /* ── live web ── */
+  /* live web */
   web_search: {
     id: 'web_search',
     category: 'web',
@@ -252,7 +252,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
         })) as unknown as SearchItem[];
         if (!Array.isArray(results) || results.length === 0) return { summary: 'No results.' };
         const summary = results
-          .map((r, i) => `[${i + 1}] ${r.name} — ${r.host_name}${r.date ? ` (${r.date.slice(0, 10)})` : ''}\n${r.snippet}\n${r.url}`)
+          .map((r, i) => `[${i + 1}] ${r.name} - ${r.host_name}${r.date ? ` (${r.date.slice(0, 10)})` : ''}\n${r.snippet}\n${r.url}`)
           .join('\n\n');
         return { summary: truncate(summary, 4000) };
       } catch (err) {
@@ -285,7 +285,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
     },
   },
 
-  /* ── Mars: actions ── */
+  /* Mars: actions */
   run_task: {
     id: 'run_task',
     category: 'action',
@@ -308,7 +308,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
     },
   },
 
-  /* ── memory & skills ── */
+  /* memory & skills */
   memory_save: {
     id: 'memory_save',
     category: 'memory',
@@ -362,7 +362,7 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
         tools: Array.isArray(args.tools) ? (args.tools as unknown[]).map(String) : [],
         origin: 'self',
       });
-      return { summary: `Skill "${skill.name}" created (/${skill.slug}) — ${skill.steps.length} steps.` };
+      return { summary: `Skill "${skill.name}" created (/${skill.slug}) - ${skill.steps.length} steps.` };
     },
   },
   skill_list: {
@@ -381,12 +381,12 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
     },
   },
 
-  /* ── enterprise fleet ── */
+  /* enterprise fleet */
   fleet_status: {
     id: 'fleet_status',
     category: 'fleet',
     description:
-      'Live status of the 50 enterprise AI company tenants MAKOS operates — health, agents, spend, incidents. Optional sector/tier/status filters.',
+      'Live status of the 50 enterprise AI company tenants MAKOS operates - health, agents, spend, incidents. Optional sector/tier/status filters.',
     schema: '{sector?: string, tier?: "flagship"|"scale"|"growth"|"pilot", status?: "active"|"deploying"|"pausing"|"incident"}',
     run: async (args) => {
       const { kpis, tenants } = await getFleetOverview();
@@ -400,25 +400,25 @@ export const HUMAIN_TOOLS: Record<string, HumainTool> = {
           (!status || t.status === status)
       );
       const kpiLine =
-        `Fleet KPIs — ${kpis.tenants} tenants · ${kpis.active} active · ${kpis.incidents} incidents · ` +
+        `Fleet KPIs - ${kpis.tenants} tenants · ${kpis.active} active · ${kpis.incidents} incidents · ` +
         `avg health ${kpis.avgHealth} · $${Math.round(kpis.totalSpend / 1000)}K/mo spend · $${Math.round(kpis.totalMrr / 1000)}K MRR · ` +
         `${kpis.totalAgents} agents · ${kpis.totalModels} models · ${kpis.totalDataGb.toLocaleString('en-US')}GB`;
       const list = filtered.length > 0 ? filtered.map(tenantLine).join('\n') : '(no tenants match filters)';
       const full = `${kpiLine}\n${list}`;
       const hint =
         filtered.length > 12
-          ? '\n(long list truncated — page through with sector/tier/status filters; the KPIs above already cover the fleet totals)'
+          ? '\n(long list truncated - page through with sector/tier/status filters; the KPIs above already cover the fleet totals)'
           : '';
       return { summary: truncate(full, 5000) + hint };
     },
   },
 
-  /* ── specialist sub-agents ── */
+  /* specialist sub-agents */
   dispatch_agent: {
     id: 'dispatch_agent',
     category: 'action',
     description:
-      'Delegate a complete mission to a specialist sub-agent and get its full result (answer + artifacts): agent "atlas" (AI Analyst — dashboards, BI narratives) or "nova" (AI Scientist — full mining pipeline, statistical rigor). Use for deep end-to-end analysis.',
+      'Delegate a complete mission to a specialist sub-agent and get its full result (answer + artifacts): agent "atlas" (AI Analyst - dashboards, BI narratives) or "nova" (AI Scientist - full mining pipeline, statistical rigor). Use for deep end-to-end analysis.',
     schema: '{agent: "atlas"|"nova", message: string}',
     run: async (args) => {
       const agent = argString(args, 'agent').toLowerCase();

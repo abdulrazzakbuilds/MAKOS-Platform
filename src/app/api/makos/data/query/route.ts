@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/data/query → QueryResult
+ * MAKOS API - POST /api/makos/data/query → QueryResult
  * Read-only enforced by the Mercury SQL guard; access control enforced by the
  * Organization Core policy engine (every datasource query passes decide()).
  */
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   if (!sql.trim()) return Response.json({ error: 'Field "sql" is required' }, { status: 400 });
   const sourceId = typeof body.sourceId === 'string' ? body.sourceId : undefined;
 
-  // ── Organization Core access gate ──
+  // Organization Core access gate
   try {
     const acting = await getActingEmployee(request);
     const decision = await decide({

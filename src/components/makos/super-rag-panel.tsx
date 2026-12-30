@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * super-rag-panel.tsx — the MAKOS Super RAG control surface (v0.9).
+ * super-rag-panel.tsx - the MAKOS Super RAG control surface (v0.9).
  *
  * The architecture as a living panel:
  *   Octopus X plans → five retrieval lanes (Key Map / BM25 / SQL / graph /
@@ -33,7 +33,7 @@ import { makos } from '@/lib/makos-client';
 import { Section } from './legacy-shared';
 import { useRoleScope } from './os/role-scope';
 
-/* ── lane colors (the five retrieval routes) ───────────────────────── */
+/* lane colors (the five retrieval routes) */
 
 const LANE_META: Record<string, { label: string; color: string }> = {
   exact: { label: 'Key Map', color: '#2dd4bf' },
@@ -53,7 +53,7 @@ const KIND_COLOR: Record<string, string> = {
 
 type RagResult = Awaited<ReturnType<typeof makos.superRagQuery>>;
 
-/* ── the panel ──────────────────────────────────────────────────────── */
+/* the panel */
 
 export function SuperRagPanel() {
   const [question, setQuestion] = React.useState('');
@@ -80,7 +80,7 @@ export function SuperRagPanel() {
     Array<{ id: string; kind: string; content: string; sourceRefs: string[]; status: string }>
   >([]);
 
-  /* v0.18 — within-section abstraction: business roles get the clean ask
+  /* v0.18 - within-section abstraction: business roles get the clean ask
      surface (question, grounded answer, sources); the engineering panels
      (retrieval lanes, source crawling, memory governance) are for the
      administrators who run the machinery. */
@@ -132,7 +132,7 @@ export function SuperRagPanel() {
     try {
       const d = await makos.spiderCrawl(sourceId);
       toast.success('Spider crawl complete', {
-        description: `${d.report.page.title.slice(0, 52)} — v${d.report.version}, ${d.report.chunkCount} chunks, hash ${d.report.hash.slice(0, 8)}…`,
+        description: `${d.report.page.title.slice(0, 52)} - v${d.report.version}, ${d.report.chunkCount} chunks, hash ${d.report.hash.slice(0, 8)}…`,
       });
       loadSources();
     } catch (err) {
@@ -167,7 +167,7 @@ export function SuperRagPanel() {
   const decide = async (id: string, decision: 'approve' | 'reject') => {
     try {
       await makos.superRagDecide(id, decision);
-      toast.success(decision === 'approve' ? 'Memory approved — persisted' : 'Memory rejected');
+      toast.success(decision === 'approve' ? 'Memory approved - persisted' : 'Memory rejected');
       loadProposals();
     } catch {
       toast.error('Decision failed');
@@ -180,7 +180,7 @@ export function SuperRagPanel() {
       subtitle={
         engineeringVisible
           ? 'Octopus X plans · five retrieval lanes · fusion and rerank · citation verifier · approval-gated memory. Spider brings knowledge in, MAKOS organises it, Octopus X reasons over it, Memory preserves it.'
-          : 'Ask a question and get the grounded answer — every source the answer came from is listed, and when the documents do not contain the answer, the system says so.'
+          : 'Ask a question and get the grounded answer - every source the answer came from is listed, and when the documents do not contain the answer, the system says so.'
       }
       plane="venus"
     >
@@ -195,8 +195,8 @@ export function SuperRagPanel() {
               onKeyDown={(e) => e.key === 'Enter' && !running && void runPipeline()}
               placeholder={
                 engineeringVisible
-                  ? 'Ask across key map, documents, SQL, graph and the live web — e.g. did Acme change its API rate limit?'
-                  : 'Ask your documents — e.g. what is our retention period for audit logs?'
+                  ? 'Ask across key map, documents, SQL, graph and the live web - e.g. did Acme change its API rate limit?'
+                  : 'Ask your documents - e.g. what is our retention period for audit logs?'
               }
               className={cn(
                 'h-10 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] pl-9 pr-3',
@@ -300,7 +300,7 @@ export function SuperRagPanel() {
             <div>
               <h4 className="mb-2 flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
                 <Network className="h-3 w-3" aria-hidden />
-                Evidence pack — {result.evidence.length} item(s)
+                Evidence pack - {result.evidence.length} item(s)
               </h4>
               <div className="space-y-1.5">
                 {result.evidence.map((it, i) => (
@@ -394,7 +394,7 @@ export function SuperRagPanel() {
           <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5">
             <h4 className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
               <Globe className="h-3 w-3 text-sky-300" aria-hidden />
-              Spider sources — approved external knowledge
+              Spider sources - approved external knowledge
             </h4>
             <div className="space-y-1.5">
               {sources.map((src) => (
@@ -470,11 +470,11 @@ export function SuperRagPanel() {
           <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5">
             <h4 className="mb-2.5 flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
               <AlertTriangle className="h-3 w-3 text-amber-300" aria-hidden />
-              Memory proposals — Octopus X proposes, the operator governs
+              Memory proposals - Octopus X proposes, the operator governs
             </h4>
             {proposals.length === 0 ? (
               <p className="text-[11.5px] text-zinc-600">
-                No pending proposals. Run the pipeline — grounded answers propose reusable memories here.
+                No pending proposals. Run the pipeline - grounded answers propose reusable memories here.
               </p>
             ) : (
               <div className="space-y-1.5">
@@ -492,7 +492,7 @@ export function SuperRagPanel() {
                         type="button"
                         onClick={() => void decide(p.id, 'approve')}
                         className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-400/15 text-emerald-300 transition-colors hover:bg-emerald-400/30"
-                        title="Approve — persist to memory"
+                        title="Approve - persist to memory"
                         aria-label="Approve memory"
                       >
                         <Check className="h-3 w-3" aria-hidden />

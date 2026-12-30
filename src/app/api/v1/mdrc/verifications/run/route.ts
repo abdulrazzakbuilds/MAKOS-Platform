@@ -1,4 +1,4 @@
-/** MDRC verifications run — POST runs a task's required verification entries
+/** MDRC verifications run - POST runs a task's required verification entries
  *  against recorded outputs; GET lists verification records. */
 import { db } from '@/lib/db';
 import { runTaskVerification } from '@/lib/makos/mdrc/execution/verify';

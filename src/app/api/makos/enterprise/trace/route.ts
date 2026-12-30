@@ -1,4 +1,4 @@
-// GET /api/makos/enterprise/trace — AgentOps surface: orchestrator runs,
+// GET /api/makos/enterprise/trace - AgentOps surface: orchestrator runs,
 // CCL entries with dependency manifests, and the tamper-evident audit chain
 // (with live integrity verification).
 //   ?caseCode=CASE-2019-0001  → scoped to one case
@@ -21,7 +21,7 @@ export async function GET(req: Request) {
       db.entTask.findMany({ orderBy: { createdAt: 'desc' }, take: 60 }),
       db.entApprovalRequest.findMany({ orderBy: { createdAt: 'desc' }, take: 30 }),
     ]);
-    // CCL entries are keyed by source case id — resolve via the case
+    // CCL entries are keyed by source case id - resolve via the case
     const cclEntries = caseCode
       ? await (async () => {
           const entCase = await db.entCase.findUnique({ where: { caseCode } });

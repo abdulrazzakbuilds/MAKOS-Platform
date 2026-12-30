@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * EarthMark — the MAKOS brand mark. A cute kawaii Earth on a tilted orbit
+ * EarthMark - the MAKOS brand mark. A cute kawaii Earth on a tilted orbit
  * with a revolving amber satellite and twinkling stars. Pure SVG + CSS.
  * `active` → gentle bob + fast satellite + soft amber glow ring (agent running).
  */
@@ -59,7 +59,7 @@ export function EarthMark({
           </clipPath>
         </defs>
 
-        {/* soft amber glow ring — only while the agent works */}
+        {/* soft amber glow ring - only while the agent works */}
         {active && (
           <circle cx="32" cy="33" r="20.5" fill="none" stroke="rgba(245,158,11,0.3)" strokeWidth="1.4" className="em-glow" />
         )}
@@ -68,7 +68,7 @@ export function EarthMark({
         <g className={active ? 'em-bob' : undefined}>
           <circle cx="32" cy="33" r="17" fill={`url(#${ocean})`} stroke="rgba(255,255,255,0.16)" strokeWidth="0.8" />
           <g clipPath={`url(#${clip})`}>
-            {/* continents — soft emerald blobs */}
+            {/* continents - soft emerald blobs */}
             <path d="M18 24 C17 20 21 16.5 25.5 17.5 C28.5 18.5 27.5 21.5 25.5 24 C23 27.5 19 27.5 18 24 Z" fill="#10b981" opacity="0.78" />
             <path d="M33 16.5 C39 14.5 45.5 18.5 44.5 24 C43.5 28.5 37 29.5 34 26.5 C31 23.5 30 18.5 33 16.5 Z" fill="#059669" opacity="0.85" />
             <path d="M24 38 C28 34.5 34 35.5 36 39.5 C37 44 33 48.5 28 47.5 C23.5 46.5 21.5 41 24 38 Z" fill="#059669" opacity="0.8" />

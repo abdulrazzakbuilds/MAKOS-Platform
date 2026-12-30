@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * MAKOS Runtime — the Z.ai collaboration surface (v0.4).
+ * MAKOS Runtime - the Z.ai collaboration surface (v0.4).
  * Model gateway (primary GLM-4 + connectable local models), agentic
  * runtime (HUMAIN + mesh + planes) and hosting & servers. Everything
- * here reflects live system truth — no fabricated health.
+ * here reflects live system truth - no fabricated health.
  */
 import * as React from 'react';
 import { motion } from 'framer-motion';
@@ -40,7 +40,7 @@ import { cn } from '@/lib/utils';
 /* --------------------------------- helpers -------------------------------- */
 
 function fmtUptime(sec: number): string {
-  if (!Number.isFinite(sec) || sec <= 0) return '—';
+  if (!Number.isFinite(sec) || sec <= 0) return ' - ';
   const d = Math.floor(sec / 86400);
   const h = Math.floor((sec % 86400) / 3600);
   const m = Math.floor((sec % 3600) / 60);
@@ -161,7 +161,7 @@ export function RuntimeView() {
         toast({
           title: res.reachable ? 'Model reachable' : 'Model unreachable',
           description: res.reachable
-            ? `${ep.name} responded in ${res.endpoint.lastLatencyMs ?? '—'} ms.`
+            ? `${ep.name} responded in ${res.endpoint.lastLatencyMs ?? ' - '} ms.`
             : `${ep.name} did not respond within 3 seconds.`,
         });
         await load(true);
@@ -206,9 +206,9 @@ export function RuntimeView() {
       try {
         const res = await addLocalModelEndpoint({ name, baseUrl, model });
         toast({
-          title: res.reachable ? 'Model connected' : 'Registered — endpoint offline',
+          title: res.reachable ? 'Model connected' : 'Registered - endpoint offline',
           description: res.reachable
-            ? `${name} responded in ${res.endpoint.lastLatencyMs ?? '—'} ms.`
+            ? `${name} responded in ${res.endpoint.lastLatencyMs ?? ' - '} ms.`
             : `${name} is registered but did not respond. Check the base URL and try again.`,
         });
         setName('');
@@ -270,7 +270,7 @@ export function RuntimeView() {
         <ViewHeader
           icon={Cpu}
           title="Runtime"
-          subtitle="Models, connections and hosting — in collaboration with Z.ai"
+          subtitle="Models, connections and hosting - in collaboration with Z.ai"
           right={
             <button
               type="button"
@@ -285,7 +285,7 @@ export function RuntimeView() {
         />
       </FadeIn>
 
-      {/* ─────────────────────── Model connections — the real fleet ─────────────────────── */}
+      {/* ─────────────────────── Model connections - the real fleet ─────────────────────── */}
       <FadeIn index={1}>
         <ConnectionsPanel />
       </FadeIn>
@@ -329,7 +329,7 @@ export function RuntimeView() {
                 <EmptyState
                   icon={Boxes}
                   title="No local models connected"
-                  description="Bring your own local models — an Ollama, LM Studio or OpenAI-compatible endpoint on this machine. MAKOS probes it and tracks its health."
+                  description="Bring your own local models - an Ollama, LM Studio or OpenAI-compatible endpoint on this machine. MAKOS probes it and tracks its health."
                   action={
                     <button
                       type="button"
@@ -583,7 +583,7 @@ export function RuntimeView() {
       <FadeIn index={3}>
         <Section
           title="Hosting & servers"
-          description="Where this MAKOS instance runs — everything on this machine."
+          description="Where this MAKOS instance runs - everything on this machine."
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="quiet-card flex items-start gap-3.5 p-4">

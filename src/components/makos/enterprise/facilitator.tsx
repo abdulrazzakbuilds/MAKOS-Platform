@@ -1,6 +1,6 @@
 'use client';
 
-// enterprise/facilitator.tsx — the Facilitator Console (§6.9): lab-only
+// enterprise/facilitator.tsx - the Facilitator Console (§6.9): lab-only
 // reset, scenario injection, the live security challenge matrix and the
 // safe-analytics playground (with the SQL guard visible).
 
@@ -50,7 +50,7 @@ export function FacilitatorConsole({ state, persona, onRefresh }: { state: State
       {!isFacilitator && (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-[12.5px] text-amber-700 dark:text-amber-300">
           <Lock className="mr-1.5 inline h-3.5 w-3.5" />
-          The facilitator console requires the facilitator role (DEMO-EMP-012). Every facilitator action is audited — switch persona to continue.
+          The facilitator console requires the facilitator role (DEMO-EMP-012). Every facilitator action is audited - switch persona to continue.
         </div>
       )}
 
@@ -79,7 +79,7 @@ export function FacilitatorConsole({ state, persona, onRefresh }: { state: State
             )}
           </div>
           <p className="mt-3 rounded-xl bg-[var(--mk-sunken)] px-3 py-2 text-[11.5px] leading-relaxed text-[var(--mk-ink-soft)]">
-            Reset clears cases, tasks, messages, approvals, sandbox actions, CCL and overlays — and preserves the BPI import, the policy corpus and the organisation. After a reset the first assessment starts cold (all context MISSING), exactly as the audience should see it.
+            Reset clears cases, tasks, messages, approvals, sandbox actions, CCL and overlays - and preserves the BPI import, the policy corpus and the organisation. After a reset the first assessment starts cold (all context MISSING), exactly as the audience should see it.
           </p>
           {notice && (
             <p className={cn('mt-2 rounded-xl border px-3 py-2 text-[12px]',
@@ -91,7 +91,7 @@ export function FacilitatorConsole({ state, persona, onRefresh }: { state: State
 
         {/* security challenge */}
         <section className="mk-surface rounded-2xl p-4">
-          <SectionHead eyebrow="Security challenge" title="Run the negative tests live" note="The full challenge matrix, executed against the real governance engine — not a canned list." />
+          <SectionHead eyebrow="Security challenge" title="Run the negative tests live" note="The full challenge matrix, executed against the real governance engine - not a canned list." />
           <button
             onClick={async () => {
               const res = await entApi.work({ action: 'challenge', actorCode: persona });
@@ -125,7 +125,7 @@ export function FacilitatorConsole({ state, persona, onRefresh }: { state: State
         <SectionHead
           eyebrow="Natural-language analytics"
           title="Safe SQL over allowlisted views"
-          note="The planner maps a question to a reviewed analytical query — it refuses to guess. Every query, planned or hand-written, passes the guard: single SELECT, allowlisted tables, forced LIMIT, read-only."
+          note="The planner maps a question to a reviewed analytical query - it refuses to guess. Every query, planned or hand-written, passes the guard: single SELECT, allowlisted tables, forced LIMIT, read-only."
         />
         <div className="mt-3 flex flex-wrap gap-2">
           <input

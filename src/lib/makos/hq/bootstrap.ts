@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ — bootstrap: the ready-made team.
+ * MAKOS AI HQ - bootstrap: the ready-made team.
  *
  * Paperclip ships team templates ("hire the team, approve and run"). MAKOS
  * seeds one connected org on first boot: a CEO, specialists per plane, a
@@ -11,7 +11,7 @@ const SEED_CONNECTIONS = [
   {
     kind: 'zai',
     label: 'Z.ai GLM Gateway',
-    detail: 'The house backbone — GLM models with web, data, files and full tool access.',
+    detail: 'The house backbone - GLM models with web, data, files and full tool access.',
     status: 'connected',
     scopesJson: JSON.stringify(['llm', 'web_search', 'page_reader', 'images', 'skills']),
   },
@@ -24,7 +24,7 @@ const SEED_EMPLOYEES = [
     adapter: 'openclaw',
     avatarColor: '#fb923c',
     persona:
-      'You are Atlas, the CEO of the AI company. You own outcomes end to end: break objectives into work, gather facts with tools, verify claims, and report like an owner — crisp, honest, numeric.',
+      'You are Atlas, the CEO of the AI company. You own outcomes end to end: break objectives into work, gather facts with tools, verify claims, and report like an owner - crisp, honest, numeric.',
     skillsJson: JSON.stringify(['web_search', 'web_read', 'sql_query', 'report_write', 'delegate_task']),
     budgetCents: 50000,
   },
@@ -74,7 +74,7 @@ export async function seedHq(): Promise<{ seeded: boolean }> {
     data: {
       title: 'Make MAKOS the default AI company HQ',
       description:
-        'Every AI employee delivers verified, grounded work with real tool usage — measurable in tasks completed and artifacts produced.',
+        'Every AI employee delivers verified, grounded work with real tool usage - measurable in tasks completed and artifacts produced.',
       metric: 'tasks completed',
       target: 100,
       current: 0,
@@ -140,7 +140,7 @@ export async function seedHq(): Promise<{ seeded: boolean }> {
       kind: 'hire',
       actor: 'operator',
       color: '#5eead4',
-      message: 'Ready-made team installed — Atlas, Nova, Vega and Lyra are on the payroll.',
+      message: 'Ready-made team installed - Atlas, Nova, Vega and Lyra are on the payroll.',
     },
   });
 

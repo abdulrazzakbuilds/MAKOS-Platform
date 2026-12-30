@@ -1,5 +1,5 @@
 /**
- * Organization Core API — update / archive a department.
+ * Organization Core API - update / archive a department.
  */
 import { db } from '@/lib/db';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';

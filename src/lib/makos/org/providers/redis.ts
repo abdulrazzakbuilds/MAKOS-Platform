@@ -1,5 +1,5 @@
 /**
- * Redis adapter — real live connections via `ioredis`. Read-only command
+ * Redis adapter - real live connections via `ioredis`. Read-only command
  * allowlist; results render as key/value rows.
  */
 import type { ProviderAdapter, ProviderAsset, ProviderConfig, ProviderRows, ProviderTestResult } from './types';
@@ -129,7 +129,7 @@ export const redisAdapter: ProviderAdapter = {
       const args = parts.slice(1);
       let result = await withTimeout(redis.call(cmd, ...args), 15_000, cmd);
       // redis.call returns raw replies: HGETALL arrives as a flat [k,v,k,v]
-      // array — normalize to row pairs before rendering.
+      // array - normalize to row pairs before rendering.
       if (cmd === 'HGETALL' && Array.isArray(result)) {
         const pairs: any[][] = [];
         for (let i = 0; i + 1 < result.length; i += 2) pairs.push([result[i], result[i + 1]]);

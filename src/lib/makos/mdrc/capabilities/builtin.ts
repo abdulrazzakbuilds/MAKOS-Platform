@@ -1,5 +1,5 @@
 /**
- * MDRC built-in internal capabilities — deterministic, typed, verified.
+ * MDRC built-in internal capabilities - deterministic, typed, verified.
  * These are the primitive MAKOS functions the planner binds to (PRD §10.5).
  * Every capability declares input/output schema, preconditions, postconditions,
  * permissions and risk class; none executes arbitrary code.
@@ -17,7 +17,7 @@ import { superRagAnswer } from '../../venus/superrag';
 import { delegateResearch as hqDelegate } from '../bridges/hq';
 import { candidateFactsFromEvidence } from '../bridges/superrag';
 
-// ─── Procurement domain capabilities (the seeded V1 family) ───
+// Procurement domain capabilities (the seeded V1 family)
 
 const collectInvoices: CapabilityContract = {
   key: 'procurement.collect_invoices',
@@ -231,7 +231,7 @@ const compileAuditReport: CapabilityContract = {
         workspaceId: ctx.workspaceId,
         plane: 'mdrc',
         type: 'report',
-        title: `Vendor Invoice Compliance Audit — ${period}`,
+        title: `Vendor Invoice Compliance Audit - ${period}`,
         format: 'html',
         content: reportHtml,
         specJson: JSON.stringify({
@@ -317,7 +317,7 @@ const verifyAuditReport: CapabilityContract = {
   },
 };
 
-// ─── Knowledge + delegation capabilities (bridges) ───
+// Knowledge + delegation capabilities (bridges)
 
 const knowledgeQuery: CapabilityContract = {
   key: 'knowledge.grounded_query',
@@ -379,7 +379,7 @@ const agentDelegate: CapabilityContract = {
   },
 };
 
-/** Register every built-in capability (idempotent — map overwrite). */
+/** Register every built-in capability (idempotent - map overwrite). */
 export function registerBuiltinCapabilities(): void {
   registerCapability(collectInvoices);
   registerCapability(collectPurchaseOrders);
@@ -390,7 +390,7 @@ export function registerBuiltinCapabilities(): void {
   registerCapability(agentDelegate);
 }
 
-// ─── White-paper report builder (company-grade, pure white) ───
+// White-paper report builder (company-grade, pure white)
 
 function buildWhitePaperReport(args: {
   period: string;
@@ -415,8 +415,8 @@ function buildWhitePaperReport(args: {
     .map((v) => {
       const inv = args.invoices.find((i) => i.label === v.invoice);
       const amt = inv?.facts?.['invoice.amount_minor'];
-      const supplier = inv?.facts?.['invoice.supplier_name'] ?? '—';
-      const amount = amt && /^-?\d+$/.test(amt) ? money(amt) : '—';
+      const supplier = inv?.facts?.['invoice.supplier_name'] ?? ' - ';
+      const amount = amt && /^-?\d+$/.test(amt) ? money(amt) : ' - ';
       const badge =
         v.status === 'PASS'
           ? '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#ecfdf5;color:#047857;font-weight:600;font-size:11px;">PASS</span>'
@@ -440,13 +440,13 @@ function buildWhitePaperReport(args: {
     .join('');
 
   return `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Vendor Invoice Compliance Audit — ${args.period}</title></head>
+<html><head><meta charset="utf-8"><title>Vendor Invoice Compliance Audit - ${args.period}</title></head>
 <body style="margin:0;background:#ffffff;color:#0f172a;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
 <div style="max-width:860px;margin:0 auto;padding:56px 48px;">
   <div style="border-bottom:3px solid #0f172a;padding-bottom:20px;margin-bottom:28px;">
     <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#64748b;font-weight:700;">MAKOS · Decision &amp; Reasoning Core</div>
     <div style="font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-top:8px;">Vendor Invoice Compliance Audit</div>
-    <div style="font-size:13px;color:#475569;margin-top:4px;">Reporting period: <b>${args.period}</b> &nbsp;·&nbsp; Domain: <b>${args.domainKey}</b> &nbsp;·&nbsp; Deterministic evaluation — zero model calls</div>
+    <div style="font-size:13px;color:#475569;margin-top:4px;">Reporting period: <b>${args.period}</b> &nbsp;·&nbsp; Domain: <b>${args.domainKey}</b> &nbsp;·&nbsp; Deterministic evaluation - zero model calls</div>
   </div>
 
   <div style="display:flex;gap:14px;margin-bottom:30px;">

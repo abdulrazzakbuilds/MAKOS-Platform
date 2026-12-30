@@ -1,37 +1,35 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS Enterprise Demo — the MARZ Enterprises workload on real BPI 2019
-// procurement data. types.ts — the company simulation catalog: departments,
+// MAKOS Enterprise Demo - the MARZ Enterprises workload on real BPI 2019
+// procurement data. types.ts - the company simulation catalog: departments,
 // personas, channels, capabilities, policy corpus and the KRN rule catalog.
 //
 // Provenance contract (PRD §0 / §3.6): every object in the demo carries one
-// of four origin labels — REAL_SOURCE, DERIVED, SYNTHETIC_DEMO,
+// of four origin labels - REAL_SOURCE, DERIVED, SYNTHETIC_DEMO,
 // SIMULATED_ACTION. The UI renders these labels persistently, never as
 // tiny footnotes.
-// ═══════════════════════════════════════════════════════════════════════════
 
 export type OriginType = 'REAL_SOURCE' | 'DERIVED' | 'SYNTHETIC_DEMO' | 'SIMULATED_ACTION';
 
 export const ORIGIN_LABEL: Record<OriginType, string> = {
-  REAL_SOURCE: 'REAL SOURCE — BPI 2019',
+  REAL_SOURCE: 'REAL SOURCE - BPI 2019',
   DERIVED: 'DERIVED FROM REAL EVENTS',
   SYNTHETIC_DEMO: 'SYNTHETIC DEMO CONTEXT',
-  SIMULATED_ACTION: 'SIMULATED ACTION — NO LIVE ERP WRITE',
+  SIMULATED_ACTION: 'SIMULATED ACTION - NO LIVE ERP WRITE',
 };
 
-// ── Tenant identity (PRD §3.2) ─────────────────────────────────────────────
+// Tenant identity (PRD §3.2)
 
 export const TENANT = {
-  // NOTE: the key is a stable storage identifier — display identity lives in
+  // NOTE: the key is a stable storage identifier - display identity lives in
   // `name`. One company everywhere: this is the same MARZ Enterprises the
   // gateway promises, the organization core seeds, and the gate seats.
   key: 'coatings-group',
   name: 'MARZ Enterprises',
   subtitle: 'MAKOS Demonstration Company',
-  tagline: 'A working company environment on anonymised BPI Challenge 2019 procurement data — governed departments, deterministic reasoning, human approvals.',
+  tagline: 'A working company environment on anonymised BPI Challenge 2019 procurement data - governed departments, deterministic reasoning, human approvals.',
   profileVersion: '1.0.0',
 } as const;
 
-// ── Departments (PRD §3.3) ──────────────────────────────────────────────────
+// Departments (PRD §3.3)
 
 export interface DepartmentSpec {
   code: string;
@@ -50,7 +48,7 @@ export const DEPARTMENTS: DepartmentSpec[] = [
   { code: 'it', name: 'IT & MAKOS Administration', description: 'User setup, services, system configuration, demo support', mission: 'Keep the environment trusted, governed and running.' },
 ];
 
-// ── Personas (PRD §3.4) — synthetic demo employees ─────────────────────────
+// Personas (PRD §3.4) - synthetic demo employees
 
 export interface PersonaSpec {
   demoCode: string;
@@ -102,7 +100,7 @@ export function hasCapability(code: string, cap: string): boolean {
   return !!p && p.capabilities.includes(cap);
 }
 
-// ── Channels (PRD §4.2) ─────────────────────────────────────────────────────
+// Channels (PRD §4.2)
 
 export interface ChannelSpec {
   name: string;
@@ -124,7 +122,7 @@ export const CHANNELS: ChannelSpec[] = [
   { name: '#makos-system', channelType: 'system', description: 'Agent run status, service availability, demo notices', memberDepartments: ['exec', 'procurement', 'finance', 'receiving', 'supplier', 'compliance', 'it'], visibility: 'open' },
 ];
 
-// ── Policy corpus ──────────────────────────────────────────────────────────
+// Policy corpus
 
 export interface PolicyDocSpec {
   profile: 'A' | 'B';
@@ -140,13 +138,13 @@ export interface PolicyDocSpec {
 }
 
 export const POLICY_DOCUMENTS: PolicyDocSpec[] = [
-  // Profile A — Government Procurement Reference Library (REAL_SOURCE)
-  { profile: 'A', title: 'Manual for Procurement of Goods', edition: '2017', jurisdiction: 'India — Department of Expenditure', publicationDate: '2017', effectiveFrom: '2017-07-01', sourceUrl: 'https://doe.gov.in/en/manuals', caveat: 'Reference library — Indian public procurement manuals are not binding on the BPI source company. Entries are navigational summaries, not verbatim clause text.', originType: 'REAL_SOURCE', sortOrder: 1 },
-  { profile: 'A', title: 'Manual for Procurement of Goods (Updated)', edition: '2022', jurisdiction: 'India — Department of Expenditure', publicationDate: '2022-06', effectiveFrom: '2022-07-01', sourceUrl: 'https://doe.gov.in/en/manuals', caveat: 'Reference library — Indian public procurement manuals are not binding on the BPI source company. Entries are navigational summaries, not verbatim clause text.', originType: 'REAL_SOURCE', sortOrder: 2 },
-  { profile: 'A', title: 'Manual for Procurement of Goods (Second Edition)', edition: '2024', jurisdiction: 'India — Department of Expenditure', publicationDate: '2024-08-16', effectiveFrom: '2024-08-16', sourceUrl: 'https://doe.gov.in/en/manual-procurement-goods-second-edition-2024', caveat: 'Reference library — Indian public procurement manuals are not binding on the BPI source company. Entries are navigational summaries, not verbatim clause text.', originType: 'REAL_SOURCE', sortOrder: 3 },
-  { profile: 'A', title: 'General Financial Rules 2017 (updated through 31 January 2026)', edition: 'GFR-2026', jurisdiction: 'India — Department of Expenditure', publicationDate: '2026-01-31', effectiveFrom: '2026-01-31', sourceUrl: 'https://doe.gov.in/files/acts_rules_documents/GFRupdatedupto31012026.pdf', caveat: 'Reference library — Indian public procurement manuals are not binding on the BPI source company. Entries are navigational summaries, not verbatim clause text.', originType: 'REAL_SOURCE', sortOrder: 4 },
-  // Profile B — MARZ Enterprises internal demonstration policy (SYNTHETIC)
-  { profile: 'B', title: 'MARZ Procurement & Payment Policy', edition: '2024-1', jurisdiction: 'Synthetic — demonstration company', publicationDate: '2024-01-15', effectiveFrom: '2024-01-01', sourceUrl: '', caveat: 'SYNTHETIC DEMONSTRATION POLICY — NOT A REAL COMPANY POLICY. Created by the MAKOS team to drive the simulated departmental workflow with transparent, configurable thresholds.', originType: 'SYNTHETIC_DEMO', sortOrder: 1 },
+  // Profile A - Government Procurement Reference Library (REAL_SOURCE)
+  { profile: 'A', title: 'Manual for Procurement of Goods', edition: '2017', jurisdiction: 'India - Department of Expenditure', publicationDate: '2017', effectiveFrom: '2017-07-01', sourceUrl: 'https://doe.gov.in/en/manuals', caveat: 'Reference library - Indian public procurement manuals are not binding on the BPI source company. Entries are navigational summaries, not verbatim clause text.', originType: 'REAL_SOURCE', sortOrder: 1 },
+  { profile: 'A', title: 'Manual for Procurement of Goods (Updated)', edition: '2022', jurisdiction: 'India - Department of Expenditure', publicationDate: '2022-06', effectiveFrom: '2022-07-01', sourceUrl: 'https://doe.gov.in/en/manuals', caveat: 'Reference library - Indian public procurement manuals are not binding on the BPI source company. Entries are navigational summaries, not verbatim clause text.', originType: 'REAL_SOURCE', sortOrder: 2 },
+  { profile: 'A', title: 'Manual for Procurement of Goods (Second Edition)', edition: '2024', jurisdiction: 'India - Department of Expenditure', publicationDate: '2024-08-16', effectiveFrom: '2024-08-16', sourceUrl: 'https://doe.gov.in/en/manual-procurement-goods-second-edition-2024', caveat: 'Reference library - Indian public procurement manuals are not binding on the BPI source company. Entries are navigational summaries, not verbatim clause text.', originType: 'REAL_SOURCE', sortOrder: 3 },
+  { profile: 'A', title: 'General Financial Rules 2017 (updated through 31 January 2026)', edition: 'GFR-2026', jurisdiction: 'India - Department of Expenditure', publicationDate: '2026-01-31', effectiveFrom: '2026-01-31', sourceUrl: 'https://doe.gov.in/files/acts_rules_documents/GFRupdatedupto31012026.pdf', caveat: 'Reference library - Indian public procurement manuals are not binding on the BPI source company. Entries are navigational summaries, not verbatim clause text.', originType: 'REAL_SOURCE', sortOrder: 4 },
+  // Profile B - MARZ Enterprises internal demonstration policy (SYNTHETIC)
+  { profile: 'B', title: 'MARZ Procurement & Payment Policy', edition: '2024-1', jurisdiction: 'Synthetic - demonstration company', publicationDate: '2024-01-15', effectiveFrom: '2024-01-01', sourceUrl: '', caveat: 'SYNTHETIC DEMONSTRATION POLICY - NOT A REAL COMPANY POLICY. Created by the MAKOS team to drive the simulated departmental workflow with transparent, configurable thresholds.', originType: 'SYNTHETIC_DEMO', sortOrder: 1 },
 ];
 
 export interface ClauseSpec {
@@ -183,7 +181,7 @@ export const INTERNAL_CLAUSES: ClauseSpec[] = [
   },
   {
     documentEdition: '2024-1', clauseCode: 'CG-PUR-06', heading: 'Duplicate invoice handling', pageNo: 19, sectionPath: '§4.7 Duplicate detection', originType: 'SYNTHETIC_DEMO',
-    text: 'Two or more invoice receipts for the same purchase item with identical cumulative amounts recorded within seven calendar days are treated as duplicate-invoice candidates. A candidate is a review lead only — it is not by itself evidence of duplicate payment and must be confirmed against the payment ledger before any action is proposed.',
+    text: 'Two or more invoice receipts for the same purchase item with identical cumulative amounts recorded within seven calendar days are treated as duplicate-invoice candidates. A candidate is a review lead only - it is not by itself evidence of duplicate payment and must be confirmed against the payment ledger before any action is proposed.',
   },
   {
     documentEdition: '2024-1', clauseCode: 'CG-PUR-07', heading: 'Approval authority bands', pageNo: 26, sectionPath: '§7.1 Delegation of authority', originType: 'SYNTHETIC_DEMO',
@@ -203,21 +201,21 @@ export const INTERNAL_CLAUSES: ClauseSpec[] = [
   },
 ];
 
-/** Profile A reference entries — navigational summaries of the India
+/** Profile A reference entries - navigational summaries of the India
  *  procurement manuals (topic + location), used for the edition-comparison
  *  journey. Clearly NOT verbatim clause text. */
 export const REFERENCE_CLAUSES: ClauseSpec[] = [
-  { documentEdition: '2017', clauseCode: 'GOI-MAN-01', heading: 'Receipt and inspection of goods', pageNo: 0, sectionPath: 'Inspection & Quality', originType: 'REAL_SOURCE', text: 'The 2017 Goods Manual sets out receipt and inspection obligations for government purchases, including recording of receipt before payment stages. Topic reference — see the official manual PDF for binding text.' },
-  { documentEdition: '2017', clauseCode: 'GOI-MAN-02', heading: 'Certification and payment', pageNo: 0, sectionPath: 'Payment', originType: 'REAL_SOURCE', text: 'The 2017 manual describes certification of bills against receipted quantities before payment. Topic reference — see the official manual PDF for binding text.' },
-  { documentEdition: '2022', clauseCode: 'GOI-MAN-2022-01', heading: 'Receipt verification and three-way matching', pageNo: 0, sectionPath: 'Inspection', originType: 'REAL_SOURCE', text: 'The June 2022 update restates and tightens receipt-verification duties for goods procurement. Topic reference — see the official manual page for binding text.' },
-  { documentEdition: '2022', clauseCode: 'GOI-MAN-2022-02', heading: 'Digital processes and e-procurement', pageNo: 0, sectionPath: 'e-Procurement', originType: 'REAL_SOURCE', text: 'The 2022 update expands digital-process provisions for tendering and payment workflows. Topic reference — see the official manual page for binding text.' },
-  { documentEdition: '2024', clauseCode: 'GOI-MAN-2024-01', heading: 'Receipt verification and inspection duties', pageNo: 0, sectionPath: 'Chapter 5 — Inspection', originType: 'REAL_SOURCE', text: 'The Second Edition 2024 manual (OM dated 16 August 2024) consolidates receipt-verification and inspection duties. Topic reference — see the official manual PDF for binding text.' },
-  { documentEdition: '2024', clauseCode: 'GOI-MAN-2024-02', heading: 'Payment certification', pageNo: 0, sectionPath: 'Chapter 7 — Payment', originType: 'REAL_SOURCE', text: 'The 2024 Second Edition restates bill certification against receipted goods before payment. Topic reference — see the official manual PDF for binding text.' },
-  { documentEdition: 'GFR-2026', clauseCode: 'GOI-GFR-01', heading: 'General financial principles', pageNo: 0, sectionPath: 'General Rules', originType: 'REAL_SOURCE', text: 'GFR 2017 as updated through 31 January 2026 contains the general financial rules for procurement and payment certification. Topic reference — see the official compiled PDF for binding text.' },
-  { documentEdition: 'GFR-2026', clauseCode: 'GOI-GFR-02', heading: 'Maintenance of records', pageNo: 0, sectionPath: 'Records', originType: 'REAL_SOURCE', text: 'GFR requires maintenance of procurement and payment records for audit. Topic reference — see the official compiled PDF for binding text.' },
+  { documentEdition: '2017', clauseCode: 'GOI-MAN-01', heading: 'Receipt and inspection of goods', pageNo: 0, sectionPath: 'Inspection & Quality', originType: 'REAL_SOURCE', text: 'The 2017 Goods Manual sets out receipt and inspection obligations for government purchases, including recording of receipt before payment stages. Topic reference - see the official manual PDF for binding text.' },
+  { documentEdition: '2017', clauseCode: 'GOI-MAN-02', heading: 'Certification and payment', pageNo: 0, sectionPath: 'Payment', originType: 'REAL_SOURCE', text: 'The 2017 manual describes certification of bills against receipted quantities before payment. Topic reference - see the official manual PDF for binding text.' },
+  { documentEdition: '2022', clauseCode: 'GOI-MAN-2022-01', heading: 'Receipt verification and three-way matching', pageNo: 0, sectionPath: 'Inspection', originType: 'REAL_SOURCE', text: 'The June 2022 update restates and tightens receipt-verification duties for goods procurement. Topic reference - see the official manual page for binding text.' },
+  { documentEdition: '2022', clauseCode: 'GOI-MAN-2022-02', heading: 'Digital processes and e-procurement', pageNo: 0, sectionPath: 'e-Procurement', originType: 'REAL_SOURCE', text: 'The 2022 update expands digital-process provisions for tendering and payment workflows. Topic reference - see the official manual page for binding text.' },
+  { documentEdition: '2024', clauseCode: 'GOI-MAN-2024-01', heading: 'Receipt verification and inspection duties', pageNo: 0, sectionPath: 'Chapter 5 - Inspection', originType: 'REAL_SOURCE', text: 'The Second Edition 2024 manual (OM dated 16 August 2024) consolidates receipt-verification and inspection duties. Topic reference - see the official manual PDF for binding text.' },
+  { documentEdition: '2024', clauseCode: 'GOI-MAN-2024-02', heading: 'Payment certification', pageNo: 0, sectionPath: 'Chapter 7 - Payment', originType: 'REAL_SOURCE', text: 'The 2024 Second Edition restates bill certification against receipted goods before payment. Topic reference - see the official manual PDF for binding text.' },
+  { documentEdition: 'GFR-2026', clauseCode: 'GOI-GFR-01', heading: 'General financial principles', pageNo: 0, sectionPath: 'General Rules', originType: 'REAL_SOURCE', text: 'GFR 2017 as updated through 31 January 2026 contains the general financial rules for procurement and payment certification. Topic reference - see the official compiled PDF for binding text.' },
+  { documentEdition: 'GFR-2026', clauseCode: 'GOI-GFR-02', heading: 'Maintenance of records', pageNo: 0, sectionPath: 'Records', originType: 'REAL_SOURCE', text: 'GFR requires maintenance of procurement and payment records for audit. Topic reference - see the official compiled PDF for binding text.' },
 ];
 
-// ── KRN rule catalog (PRD §11.3) ────────────────────────────────────────────
+// KRN rule catalog (PRD §11.3)
 
 export interface RuleSpec {
   id: string;
@@ -229,22 +227,22 @@ export interface RuleSpec {
 }
 
 export const RULE_CATALOG: RuleSpec[] = [
-  { id: 'R1', title: 'Invoice vs goods-receipt value', check: 'Cumulative invoice value deviates from cumulative goods-receipt value beyond the 1% policy tolerance', clause: 'CG-PUR-01', severityOnFire: 'high', notes: 'Compares cumulative event amounts; respects partial receipts — never assumes one invoice per receipt.' },
+  { id: 'R1', title: 'Invoice vs goods-receipt value', check: 'Cumulative invoice value deviates from cumulative goods-receipt value beyond the 1% policy tolerance', clause: 'CG-PUR-01', severityOnFire: 'high', notes: 'Compares cumulative event amounts; respects partial receipts - never assumes one invoice per receipt.' },
   { id: 'R2', title: 'Over-invoicing against order value', check: 'Cumulative invoiced amount exceeds the purchase order item value beyond tolerance', clause: 'CG-PUR-04', severityOnFire: 'high', notes: 'Cumulative consumption semantics; amounts are anonymised dataset units.' },
   { id: 'R3', title: 'Invoice booked before goods receipt', check: 'First invoice receipt precedes first goods receipt on a goods-receipt-verified item', clause: 'CG-PUR-02', severityOnFire: 'medium', notes: 'GR-based invoice verification required (source item flags); clearing before receipt raises severity to HIGH.' },
   { id: 'R4', title: 'Goods receipt missing for three-way item', check: 'No goods receipt recorded for an item that requires three-way matching', clause: 'CG-PUR-03', severityOnFire: 'high', notes: 'Distinguishes a missing source record from a delayed event; synthetic scenario overlays are visible separately.' },
   { id: 'R5', title: 'Invoice without order linkage', check: 'Invoice events exist but no purchasing document is linked', clause: 'CG-PUR-05', severityOnFire: 'medium', notes: 'BPI items are order-linked by construction; N/A unless linkage data is absent.' },
-  { id: 'R6', title: 'Duplicate invoice candidate', check: 'Multiple invoice receipts with identical cumulative amounts within 7 days', clause: 'CG-PUR-06', severityOnFire: 'low', notes: 'Candidate lead only — never treated as proof of duplicate payment.' },
-  { id: 'R7', title: 'Supplier debarment screening', check: 'Track B benchmark — not joined to BPI company records', clause: 'CG-PUR-10', severityOnFire: 'info', notes: 'Runs in the separate screening laboratory only; anonymised vendors are never screened in this flow.' },
+  { id: 'R6', title: 'Duplicate invoice candidate', check: 'Multiple invoice receipts with identical cumulative amounts within 7 days', clause: 'CG-PUR-06', severityOnFire: 'low', notes: 'Candidate lead only - never treated as proof of duplicate payment.' },
+  { id: 'R7', title: 'Supplier debarment screening', check: 'Track B benchmark - not joined to BPI company records', clause: 'CG-PUR-10', severityOnFire: 'info', notes: 'Runs in the separate screening laboratory only; anonymised vendors are never screened in this flow.' },
   { id: 'R8', title: 'Policy edition in force', check: 'Resolves the applicable policy edition for the assessment date', clause: 'CG-PUR-08', severityOnFire: 'info', notes: 'Edition-aware retrieval; no clause borrowing across editions.' },
-  { id: 'R9', title: 'Exception aggregation and severity', check: 'Aggregates fired exceptions and computes case severity', clause: 'CG-PUR-09', severityOnFire: 'info', notes: 'Versioned MAKOS aggregation rule — case severity = highest fired severity.' },
+  { id: 'R9', title: 'Exception aggregation and severity', check: 'Aggregates fired exceptions and computes case severity', clause: 'CG-PUR-09', severityOnFire: 'info', notes: 'Versioned MAKOS aggregation rule - case severity = highest fired severity.' },
   { id: 'R10', title: 'Approver delegated authority', check: 'Approver holds synthetic delegation for the amount band', clause: 'CG-PUR-07', severityOnFire: 'info', notes: 'Evaluated at approval time in the governance engine, with separation of duties.' },
 ];
 
 export const SEVERITY_ORDER = ['none', 'info', 'low', 'medium', 'high'] as const;
 export type Severity = (typeof SEVERITY_ORDER)[number] | 'critical';
 
-// ── Message types (PRD §4.3) ────────────────────────────────────────────────
+// Message types (PRD §4.3)
 
 export const MESSAGE_TYPE_META: Record<string, { label: string; hint: string }> = {
   TEXT: { label: 'Message', hint: 'Employee-written conversation' },
@@ -256,7 +254,7 @@ export const MESSAGE_TYPE_META: Record<string, { label: string; hint: string }> 
   SCENARIO_EVENT: { label: 'Scenario change', hint: 'Facilitator-injected synthetic change' },
 };
 
-// ── Dataset manifest: published source counts (BPI Challenge 2019 docs) ────
+// Dataset manifest: published source counts (BPI Challenge 2019 docs)
 
 export const BPI_SOURCE_REPORTED = {
   publisher: 'B.F. van Dongen, Eindhoven University of Technology',
@@ -273,5 +271,5 @@ export const BPI_SOURCE_REPORTED = {
   batchActors: 20,
   subsidiaries: 60,
   originCompany: 'Anonymised multinational coatings & paints company, Netherlands',
-  amountNote: 'Monetary values are anonymised through a linear transformation and are displayed as anonymised dataset units — never as real currency.',
+  amountNote: 'Monetary values are anonymised through a linear transformation and are displayed as anonymised dataset units - never as real currency.',
 };

@@ -1,9 +1,7 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// command-palette.tsx — ⌘K quick switcher.
+// command-palette.tsx - ⌘K quick switcher.
 // Jump between plane views, start actions, and trigger slash commands.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -41,7 +39,7 @@ export function CommandPalette({
   const [index, setIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  /* v0.17 — the abstraction applies to the palette too: a persona is
+  /* v0.17 - the abstraction applies to the palette too: a persona is
      only offered the surfaces their role is entitled to. */
   const { canSee } = useRoleScope();
 
@@ -83,7 +81,7 @@ export function CommandPalette({
         hint: 'website generation',
         glyph: '▲',
         plane: 'mars',
-        perform: () => { onNavigate('command'); onAsk('/site A landing page for MAKOS, the agent operating system — hero, features, the four clusters, footer'); },
+        perform: () => { onNavigate('command'); onAsk('/site A landing page for MAKOS, the agent operating system - hero, features, the four clusters, footer'); },
       },
       {
         id: 'ask-files',

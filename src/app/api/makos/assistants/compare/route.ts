@@ -1,4 +1,4 @@
-// MAKOS assistants/compare — A/B prompt comparison for the Atelier.
+// MAKOS assistants/compare - A/B prompt comparison for the Atelier.
 // Runs the SAME test message through two arbitrary assistant configs
 // (system prompt + model + temperature) in parallel and returns both
 // replies with latency/token telemetry. Configs are passed inline so

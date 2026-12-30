@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MCTX extractor — structured data (JSON exact; TOML/YAML pragmatic subset
+// MCTX extractor - structured data (JSON exact; TOML/YAML pragmatic subset
 // parsers labeled parser_heuristic). Values under sensitive keys are
 // REDACTED to [REDACTED] at extraction time (security gate stage), never
 // silently kept. Locators are json_path / toml_path / yaml_path pointers.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { ExtractionOutput, IRUnit, SourceDescriptor } from '../ir';
 import { shouldRedactKey } from '../security';
 
@@ -13,7 +11,7 @@ export const YAML_EXTRACTOR_ID = 'yaml-v1';
 
 const MAX_UNITS = 400;
 
-/* ───────────────────────── JSON (exact) ───────────────────────── */
+/* JSON (exact) */
 
 export function extractJson(source: SourceDescriptor): ExtractionOutput {
   const warnings: ExtractionOutput['warnings'] = [];
@@ -30,7 +28,7 @@ export function extractJson(source: SourceDescriptor): ExtractionOutput {
   const units: IRUnit[] = [];
   const walk = (node: unknown, pointer: string, title: string, depth: number) => {
     if (units.length >= MAX_UNITS) {
-      warnings.push({ code: 'truncated', message: 'unit budget reached — deep object truncated' });
+      warnings.push({ code: 'truncated', message: 'unit budget reached - deep object truncated' });
       return;
     }
     if (Array.isArray(node)) {
@@ -114,7 +112,7 @@ function escapePointer(key: string): string {
   return key.replace(/~/g, '~0').replace(/\//g, '~1');
 }
 
-/* ───────────────────────── TOML (pragmatic subset) ───────────────────────── */
+/* TOML (pragmatic subset) */
 
 export function extractToml(source: SourceDescriptor): ExtractionOutput {
   const warnings: ExtractionOutput['warnings'] = [];
@@ -161,7 +159,7 @@ export function extractToml(source: SourceDescriptor): ExtractionOutput {
   return { units, warnings, fidelity: 'parser_heuristic' };
 }
 
-/* ───────────────────────── YAML (pragmatic subset) ───────────────────────── */
+/* YAML (pragmatic subset) */
 
 export function extractYaml(source: SourceDescriptor): ExtractionOutput {
   const warnings: ExtractionOutput['warnings'] = [];
@@ -204,7 +202,7 @@ export function extractYaml(source: SourceDescriptor): ExtractionOutput {
   return { units, warnings, fidelity: 'parser_heuristic' };
 }
 
-/* ───────────────────────── shared fallback ───────────────────────── */
+/* shared fallback */
 
 export function fallbackWholeFile(
   source: SourceDescriptor,

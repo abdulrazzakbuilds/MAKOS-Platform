@@ -1,4 +1,4 @@
-// MAKOS system/health — Kernel metrics + plane health dashboard feed.
+// MAKOS system/health - Kernel metrics + plane health dashboard feed.
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos } from '@/lib/makos/api-helpers';
 import { coreEngine } from '@/lib/makos/core/engine';

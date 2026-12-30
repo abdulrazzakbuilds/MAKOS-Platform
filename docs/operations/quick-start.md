@@ -10,11 +10,11 @@ Get MAKOS running on a clean machine in about five minutes.
 ## Install
 
 ```bash
-# 1 — get the package
+# 1 - get the package
 git clone https://github.com/marz-enterprises/makos.git
 cd makos
 
-# 2 — one-command install (generates your unique secret, starts the stack)
+# 2 - one-command install (generates your unique secret, starts the stack)
 curl -fsSL scripts/install.sh | bash          # Linux / macOS
 pwsh scripts/install.ps1                       # Windows
 ```
@@ -29,7 +29,7 @@ Manual equivalent:
 
 ```bash
 cp .env.example .env
-# edit .env — set MAKOS_SECRET to a long random string (openssl rand -hex 32)
+# edit .env - set MAKOS_SECRET to a long random string (openssl rand -hex 32)
 docker compose up -d --wait
 ```
 
@@ -37,14 +37,14 @@ docker compose up -d --wait
 
 1. Open **http://localhost:3000**.
 2. Open the **Organization** app (rail → Organization).
-3. **Company** tab — your deployment is pre-registered as a company; update
+3. **Company** tab - your deployment is pre-registered as a company, update
    the name, legal entity and industry to match your organization.
-4. **Org Chart** tab — create your departments and onboard people with their
+4. **Org Chart** tab - create your departments and onboard people with their
    roles (Company Administrator, Department Manager, Employee…).
-5. **Data Providers** tab — connect the databases your company already runs
+5. **Data Providers** tab - connect the databases your company already runs
    on (PostgreSQL, MySQL/MariaDB, MongoDB, Redis, DuckDB, SQLite). Credentials
-   are sealed at rest; queries are read-only and policy-gated.
-6. **Security** tab — run the boundary validation. It must report **PASS**
+   are sealed at rest, queries are read-only and policy-gated.
+6. **Security** tab - run the boundary validation. It must report **PASS**
    before you roll out to employees.
 
 ## Verify persistence
@@ -71,7 +71,7 @@ restart (they live in the `makos-data` volume).
 
 ## Where to go next
 
-- [Self-hosting guide](self-hosting.md) — deployment topologies and hardening
-- [Configuration reference](configuration-reference.md) — every environment variable
-- [Backup & restore](backup-restore.md) — what each volume stores
+- [Self-hosting guide](self-hosting.md) - deployment topologies and hardening
+- [Configuration reference](configuration-reference.md) - every environment variable
+- [Backup & restore](backup-restore.md) - what each volume stores
 - [Troubleshooting](troubleshooting.md)

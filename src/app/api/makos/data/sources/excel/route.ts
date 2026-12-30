@@ -1,7 +1,7 @@
 /**
- * MAKOS API — POST /api/makos/data/sources/excel
+ * MAKOS API - POST /api/makos/data/sources/excel
  * Body {name, fileBase64, sheet?} → DataSource (201). Delegates to
- * registerSource with type 'excel' — the workbook is parsed and every sheet
+ * registerSource with type 'excel' - the workbook is parsed and every sheet
  * (up to 3) is materialized as a live, queryable table.
  */
 import { registerSource } from '@/lib/makos/mercury/connectors';

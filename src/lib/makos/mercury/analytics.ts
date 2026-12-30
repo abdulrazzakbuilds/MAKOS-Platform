@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mercury/analytics.ts — Analytics & visualization engine.
+// MAKOS mercury/analytics.ts - Analytics & visualization engine.
 // Port of the data-plane's `chat_dashboard` scene: turning query results into chart
 // specifications (their ECharts payload → MAKOS chart spec) with automatic
 // dimension/measure detection and display-type-aware rendering.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import type { ChartSpec, QueryResult } from '../core/types';
 import { displayTypeToChartType, type DisplayType } from './sql-generator';
@@ -42,7 +40,7 @@ export function buildChartSpec(
         return card >= 1 && card <= Math.max(8, sample.length);
       }) ?? textCols[0];
   } else if (result.columns.length >= 2) {
-    // All numeric — use the lowest-cardinality column as the dimension
+    // All numeric - use the lowest-cardinality column as the dimension
     xKey = [...result.columns].sort(
       (a, b) => (cardinality.get(a) ?? 0) - (cardinality.get(b) ?? 0)
     )[0];
@@ -51,7 +49,7 @@ export function buildChartSpec(
 
   let yKeys = numericCols.filter((c) => c !== xKey).slice(0, 3);
   if (yKeys.length === 0) {
-    // No measures — count occurrences per dimension (bar of frequencies)
+    // No measures - count occurrences per dimension (bar of frequencies)
     const counts = new Map<string, number>();
     for (const row of result.rows) {
       const key = String(row[xKey]);
@@ -107,7 +105,7 @@ export function resultToMarkdownTable(result: QueryResult, title: string): strin
 }
 
 function formatCell(v: unknown): string {
-  if (v === null || v === undefined) return '—';
+  if (v === null || v === undefined) return ' - ';
   if (typeof v === 'number') {
     return Number.isInteger(v) ? String(v) : v.toFixed(2);
   }

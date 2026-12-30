@@ -1,8 +1,8 @@
 /**
- * MAKOS AI HQ API — POST /api/makos/hq/tasks/[id]/resume
+ * MAKOS AI HQ API - POST /api/makos/hq/tasks/[id]/resume
  *
  * Memory Core: resume an interrupted long task from its durable checkpoint
- * with the same employee — or hand it to a NEW AI (any employeeId) — and
+ * with the same employee - or hand it to a NEW AI (any employeeId) - and
  * continue from exactly step N without loss.
  */
 import { resumeTask, forceCheckpoint } from '@/lib/makos/hq/engine';

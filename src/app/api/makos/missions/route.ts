@@ -1,5 +1,5 @@
 /**
- * Missions API — POST create (intent → contract → demand graph), GET list.
+ * Missions API - POST create (intent → contract → demand graph), GET list.
  * The governed mission lifecycle entry point.
  */
 import { db } from '@/lib/db';

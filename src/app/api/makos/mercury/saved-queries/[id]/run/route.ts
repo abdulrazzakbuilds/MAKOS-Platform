@@ -1,4 +1,4 @@
-// MAKOS mercury/saved-queries/[id]/run — re-execute a saved query, bumping
+// MAKOS mercury/saved-queries/[id]/run - re-execute a saved query, bumping
 // runCount + lastRunAt. Returns the same shape as `mercury/query` so the
 // Data Studio can drop the result straight into its existing renderer.
 import { NextRequest } from 'next/server';

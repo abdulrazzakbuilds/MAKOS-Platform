@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS venus/engine.ts — VenusEngine facade (Knowledge Plane heart).
+// MAKOS venus/engine.ts - VenusEngine facade (Knowledge Plane heart).
 // The clean interface the whole organism uses to talk to Venus:
-//   ingest / query / chat / summarize — the knowledge-plane's capability surface.
+//   ingest / query / chat / summarize - the knowledge-plane's capability surface.
 // Every method flows through the plane registry (retries + circuit breaker).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import { llmProxy } from '../core/llm-proxy';
@@ -51,7 +49,7 @@ export class VenusEngine {
     );
   }
 
-  /** Pure retrieval — hybrid search + backfill + assembled context. */
+  /** Pure retrieval - hybrid search + backfill + assembled context. */
   async query(args: {
     workspaceSlug: string;
     workspaceId: string;
@@ -68,7 +66,7 @@ export class VenusEngine {
 
   /**
    * Conversational RAG (the knowledge-plane stream.js port): query mode refuses when
-   * no context exists — no hallucination. Chat mode answers with context.
+   * no context exists - no hallucination. Chat mode answers with context.
    */
   async chat(args: {
     workspaceSlug: string;
@@ -96,7 +94,7 @@ export class VenusEngine {
     );
 
     if (args.chatMode === 'query' && retrieval.hits.length === 0) {
-      // the knowledge-plane queryRefusalResponse behaviour — refuse, never hallucinate
+      // the knowledge-plane queryRefusalResponse behaviour - refuse, never hallucinate
       return {
         answer:
           'There is no relevant information in this workspace to answer your query.',
@@ -172,7 +170,7 @@ export class VenusEngine {
     return { summary: response.content, documentCount: docs.length };
   }
 
-  /** Workspace isolation check — the multi-tenant boundary (the knowledge-plane DNA). */
+  /** Workspace isolation check - the multi-tenant boundary (the knowledge-plane DNA). */
   async assertDocumentAccess(workspaceId: string, documentId: string): Promise<void> {
     const doc = await db.document.findUnique({ where: { id: documentId } });
     if (!doc || doc.workspaceId !== workspaceId) {

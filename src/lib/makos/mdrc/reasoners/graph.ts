@@ -1,5 +1,5 @@
 /**
- * MDRC graph reasoner — typed relation traversal (PRD §8.2: "find all invoices
+ * MDRC graph reasoner - typed relation traversal (PRD §8.2: "find all invoices
  * linked to a supplier"). Bounded n-hop over object-property facts.
  */
 

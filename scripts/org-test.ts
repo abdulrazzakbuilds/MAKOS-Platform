@@ -1,5 +1,4 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// Organization Core E2E test — v0.13.0
+// Organization Core E2E test - v0.13.0
 //
 //   npx tsx scripts/org-test.ts
 //
@@ -10,7 +9,6 @@
 // (launch with scripts/dev-db-servers.sh first; provider checks that need a
 // server are skipped with a warning if it is not listening).
 // Exits 1 on any failure.
-// ═══════════════════════════════════════════════════════════════════════════
 import net from 'node:net';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,11 +22,11 @@ const failures: string[] = [];
 function check(name: string, cond: boolean, detail = ''): void {
   if (cond) {
     passed++;
-    console.log(`  PASS  ${name}${detail ? ` — ${detail}` : ''}`);
+    console.log(`  PASS  ${name}${detail ? ` - ${detail}` : ''}`);
   } else {
     failed++;
     failures.push(name);
-    console.log(`  FAIL  ${name}${detail ? ` — ${detail}` : ''}`);
+    console.log(`  FAIL  ${name}${detail ? ` - ${detail}` : ''}`);
   }
 }
 
@@ -46,7 +44,7 @@ async function portOpen(port: number, host = '127.0.0.1'): Promise<boolean> {
 }
 
 async function main() {
-  // ── dynamic imports of the product runtime ──
+  // dynamic imports of the product runtime
   const { db } = await import('../src/lib/db');
   const { ensureOrgBoot, ensureStarterDepartments, createEmployee, setDepartmentManager, registerCompany, getPrimaryCompany } =
     await import('../src/lib/makos/org/org-service');
@@ -59,7 +57,7 @@ async function main() {
   const crypto = await import('../src/lib/makos/org/crypto');
   const duckdbAdapter = (await import('../src/lib/makos/org/providers/duckdb')).duckdbAdapter;
 
-  // ═══════════ 1. ORG BOOT ═══════════
+  // 1. ORG BOOT
   section('1 · Organization boot');
   const boot = await ensureOrgBoot();
   check('ensureOrgBoot returns company', Boolean(boot.companyId));
@@ -69,7 +67,7 @@ async function main() {
   const seededDepts = await ensureStarterDepartments(company!.id);
   check('starter departments exist', (await db.orgDepartment.count({ where: { companyId: company!.id } })) >= 4, `+${seededDepts}`);
 
-  // ═══════════ 2. PEOPLE & STRUCTURE ═══════════
+  // 2. PEOPLE & STRUCTURE
   section('2 · People & structure');
   const stamp = Date.now();
   const techDept = (await db.orgDepartment.findFirst({ where: { companyId: company!.id, slug: 'technical' } }))!;
@@ -94,8 +92,8 @@ async function main() {
   await setDepartmentManager(company!.id, procDept.id, procManager.id);
   check('department manager set', (await db.orgDepartment.findUnique({ where: { id: procDept.id } }))?.managerEmployeeId === procManager.id);
 
-  // ═══════════ 3. POLICY ENGINE — ALLOW PATHS ═══════════
-  section('3 · Policy engine — authorized operations');
+  // 3. POLICY ENGINE - ALLOW PATHS
+  section('3 · Policy engine - authorized operations');
   const allowKnowledge = await decide({ companyId: company!.id, employeeId: engineer.id, action: 'knowledge.query', resourceType: 'knowledge', resourceKey: '*' });
   check('employee can query internal knowledge', allowKnowledge.decision.startsWith('allow'), allowKnowledge.reason);
   const allowExchange = await decide({ companyId: company!.id, employeeId: engineer.id, action: 'org.exchange.request', resourceType: 'exchange', resourceKey: procDept.id });
@@ -105,8 +103,8 @@ async function main() {
   const allowMgrReview = await decide({ companyId: company!.id, employeeId: procManager.id, action: 'org.exchange.review', resourceType: 'exchange', resourceKey: '*' });
   check('dept manager can review requests', allowMgrReview.decision.startsWith('allow'), allowMgrReview.reason);
 
-  // ═══════════ 4. POLICY ENGINE — DENY PATHS ═══════════
-  section('4 · Policy engine — boundaries (fail closed)');
+  // 4. POLICY ENGINE - DENY PATHS
+  section('4 · Policy engine - boundaries (fail closed)');
   const denyCrossDept = await decide({ companyId: company!.id, employeeId: engineer.id, action: 'data.source.read', resourceType: 'datasource', resourceKey: 'procurement-vendor-db', classification: 'internal', resourceDepartmentId: procDept.id });
   check('cross-department datasource DENIED', denyCrossDept.decision === 'deny', denyCrossDept.reason);
   const denyClass = await decide({ companyId: company!.id, employeeId: engineer.id, action: 'doc.read', resourceType: 'document', resourceKey: 'board-notes', classification: 'restricted' });
@@ -124,7 +122,7 @@ async function main() {
   const logged = await db.orgPolicyDecision.count({ where: { companyId: company!.id } });
   check('decisions are audit-logged', logged >= 8, `${logged} decisions logged`);
 
-  // ═══════════ 5. DELEGATED AGENT CREDENTIALS ═══════════
+  // 5. DELEGATED AGENT CREDENTIALS
   section('5 · Delegated agent authority');
   const delegation = await issueDelegation({
     companyId: company!.id, employeeId: engineer.id, agentName: 'vendor-research-agent',
@@ -167,8 +165,8 @@ async function main() {
   } catch (e) { revokedDenied = (e as Error).message.startsWith('DELEGATION_DENIED'); }
   check('revoked delegation immediately DENIED', revokedDenied);
 
-  // ═══════════ 6. DEPARTMENT EXCHANGE — §24 GPU SCENARIO ═══════════
-  section('6 · Department Exchange — GPU procurement scenario');
+  // 6. DEPARTMENT EXCHANGE - §24 GPU SCENARIO
+  section('6 · Department Exchange - GPU procurement scenario');
   const gpuRequest = await createExchangeRequest(company!.id, engineer.id, {
     fromDepartmentId: techDept.id,
     toDepartmentId: procDept.id,
@@ -217,7 +215,7 @@ async function main() {
     await reviewExchangeRequest(company!.id, procManager.id, gpuRequest.id, { status: 'package_prepared' });
   } catch { badTransition = true; }
   check('invalid lifecycle transition rejected', badTransition);
-  // approve package — information response mode with masking
+  // approve package - information response mode with masking
   const grant = await approveExchangeRequest(company!.id, procManager.id, gpuRequest.id, {
     mode: 'information_response',
     scope: { resourceType: 'datasource', resourceKey: 'procurement-vendor-db', fields: ['vendor_name', 'price', 'delivery_estimate', 'warranty_summary'], masking: ['contact_email', 'internal_margin'] },
@@ -273,7 +271,7 @@ async function main() {
   check('revocation removes the grant (back to deny)', afterRevoke.decision === 'deny', afterRevoke.reason);
   check('exchange audit trail recorded', (await db.auditLog.count({ where: { plane: 'org', action: { contains: 'exchange' } } })) >= 3);
 
-  // ═══════════ 7. SECRETS VAULT ═══════════
+  // 7. SECRETS VAULT
   section('7 · Secrets vault');
   const blob = { password: 's3cr3t-password' };
   const sealed = crypto.sealSecret(blob);
@@ -283,9 +281,9 @@ async function main() {
   const maskedVal = crypto.maskSecret('superlongsecret');
   check('maskSecret hides value', maskedVal.startsWith('su') && maskedVal.endsWith('et') && !maskedVal.includes('superlongsecret'), maskedVal);
 
-  // ═══════════ 8. REAL DATA PROVIDERS ═══════════
-  section('8 · Data providers — adapters in isolation');
-  // DuckDB (embedded — always available)
+  // 8. REAL DATA PROVIDERS
+  section('8 · Data providers - adapters in isolation');
+  // DuckDB (embedded - always available)
   const duckFile = '/tmp/makos-duck-test.duckdb';
   try { fs.unlinkSync(duckFile); } catch { /* fresh */ }
   {
@@ -320,7 +318,7 @@ async function main() {
     try { await providers.PROVIDER_ADAPTERS.postgres.query({ host: '127.0.0.1', port: 5433, database: 'business', username: 'postgres', password: '' }, 'DELETE FROM vendors', 10); } catch { pgWriteBlocked = true; }
     check('postgres: DELETE blocked (read-only)', pgWriteBlocked);
   } else {
-    console.log('  SKIP  postgres (server not listening on :5433 — run scripts/dev-db-servers.sh)');
+    console.log('  SKIP  postgres (server not listening on :5433 - run scripts/dev-db-servers.sh)');
   }
   // MariaDB via mysql2
   if (await portOpen(3307)) {
@@ -334,7 +332,7 @@ async function main() {
     try { await providers.PROVIDER_ADAPTERS.mysql.query({ host: '127.0.0.1', port: 3307, database: 'crm', username: 'root', password: '' }, 'DROP TABLE leads', 10); } catch { myWriteBlocked = true; }
     check('mariadb: DROP blocked (read-only)', myWriteBlocked);
   } else {
-    console.log('  SKIP  mariadb (server not listening on :3307 — run scripts/dev-db-servers.sh)');
+    console.log('  SKIP  mariadb (server not listening on :3307 - run scripts/dev-db-servers.sh)');
   }
   // Redis
   if (await portOpen(6391)) {
@@ -350,15 +348,15 @@ async function main() {
     const rHget = await providers.PROVIDER_ADAPTERS.redis.query({ host: '127.0.0.1', port: 6391 }, 'HGETALL makos:vendor:ratings', 10);
     check('redis: HGETALL renders field/value', rHget.rows.length === 2, JSON.stringify(rHget.rows));
   } else {
-    console.log('  SKIP  redis (server not listening on :6391 — run scripts/dev-db-servers.sh)');
+    console.log('  SKIP  redis (server not listening on :6391 - run scripts/dev-db-servers.sh)');
   }
 
-  // ═══════════ 9. PROVIDER SERVICE (policy-gated, dept-scoped) ═══════════
-  section('9 · Provider service — governed connections');
+  // 9. PROVIDER SERVICE (policy-gated, dept-scoped)
+  section('9 · Provider service - governed connections');
   const pgConn = await providers.createConnection(company!.id, sysAdmin.id, {
     kind: 'postgres', name: `Procurement Vendor DB (${stamp})`, departmentId: procDept.id,
     host: '127.0.0.1', port: 5433, database: 'business', username: 'postgres', password: '',
-    description: 'Vendor ratings — Procurement owned.', classification: 'internal',
+    description: 'Vendor ratings - Procurement owned.', classification: 'internal',
   });
   check('connection created by system admin', Boolean(pgConn.id));
   check('secret sealed at rest', !(await db.providerConnection.findUnique({ where: { id: pgConn.id } }))!.secretEnc.includes('password'));
@@ -378,10 +376,10 @@ async function main() {
     try { await providers.runProviderQuery(company!.id, sysAdmin.id, pgConn.id, "UPDATE vendors SET rating = 1", 5); } catch { employeeWriteBlocked = true; }
     check('write via provider service BLOCKED', employeeWriteBlocked);
   } else {
-    console.log('  SKIP  live postgres provider-service checks (server not listening on :5433 — run scripts/dev-db-servers.sh)');
+    console.log('  SKIP  live postgres provider-service checks (server not listening on :5433 - run scripts/dev-db-servers.sh)');
   }
 
-  // ═══════════ 10. SECURITY VALIDATION SUITE ═══════════
+  // 10. SECURITY VALIDATION SUITE
   section('10 · Security validation suite (negative tests)');
   const report = await runSecurityValidation(company!.id);
   for (const c of report.checks) {
@@ -389,7 +387,7 @@ async function main() {
   }
   check('validation verdict PASS', report.verdict === 'PASS', `${report.summary.passed}/${report.summary.total}`);
 
-  // ═══════════ 11. ONBOARDING STATE ═══════════
+  // 11. ONBOARDING STATE
   section('11 · Onboarding wizard state');
   const state = await import('../src/lib/makos/org/org-service');
   const companyState = await state.getCompanyState(company!.id);
@@ -398,7 +396,7 @@ async function main() {
   const reg = await registerCompany({ name: company!.name, industry: 'AI' }); // idempotent update
   check('re-registration updates, does not duplicate', (await db.orgCompany.count()) === 1, reg.name);
 
-  // ── cleanup scratch artifacts (keep the seeded org) ──
+  // cleanup scratch artifacts (keep the seeded org)
   await db.orgEmployee.deleteMany({ where: { email: { contains: `${stamp}@makos.test` } } }).catch(() => {});
   await db.exchangeRequest.deleteMany({ where: { companyId: company!.id, title: { contains: String(stamp) } } }).catch(() => {});
   await db.exchangeRequest.deleteMany({ where: { id: { in: [gpuRequest.id, gpu2.id] } } }).catch(() => {});

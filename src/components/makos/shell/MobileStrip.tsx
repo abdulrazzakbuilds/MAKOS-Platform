@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * MobileStrip.tsx — the surface strip under the system bar (mobile).
+ * MobileStrip.tsx - the surface strip under the system bar (mobile).
  *
  * One quiet horizontal line of every surface, Overview first. The
  * active pill stays centered with a soft edge fade on both sides.
@@ -17,13 +17,13 @@ export function MobileStrip() {
   const openApp = useOsStore((s) => s.openApp);
   const goHome = useOsStore((s) => s.goHome);
 
-  /* v0.17 — the strip offers only the persona's entitled surfaces. */
+  /* v0.17 - the strip offers only the persona's entitled surfaces. */
   const { apps: scopedApps } = useRoleScope();
 
   const homeRef = React.useRef<HTMLButtonElement>(null);
   const pillRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
 
-  // keep the focused surface in view — centered like an instrument dial
+  // keep the focused surface in view - centered like an instrument dial
   React.useEffect(() => {
     const el =
       active === null ? homeRef.current : pillRefs.current[active] ?? null;

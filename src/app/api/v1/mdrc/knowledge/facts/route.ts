@@ -1,5 +1,5 @@
 /**
- * MDRC knowledge facts — POST asserts a typed fact (ontology-validated,
+ * MDRC knowledge facts - POST asserts a typed fact (ontology-validated,
  * conflict-detecting); GET lists facts per domain with filters.
  */
 import { db } from '@/lib/db';

@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * MAKOS v0.4 — quiet product primitives.
+ * MAKOS v0.4 - quiet product primitives.
  * Calm surfaces, purposeful motion, honest states. Mono type is reserved
- * for numbers, IDs, code and timestamps — never for ordinary labels.
+ * for numbers, IDs, code and timestamps - never for ordinary labels.
  */
 import * as React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -14,7 +14,7 @@ import { accent } from './theme';
 
 /* ------------------------------ shared motion ------------------------------ */
 
-/** Quiet entrance spec — the one product-wide arrival motion. */
+/** Quiet entrance spec - the one product-wide arrival motion. */
 export const QUIET_EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 export const QUIET_VARIANTS = {
   hidden: { opacity: 0, y: 8 },
@@ -22,7 +22,7 @@ export const QUIET_VARIANTS = {
 } as const;
 
 /**
- * FadeIn — staggered arrival for lists and grid children.
+ * FadeIn - staggered arrival for lists and grid children.
  * Motion explains arrival only; honors prefers-reduced-motion.
  */
 export function FadeIn({
@@ -54,7 +54,7 @@ export function FadeIn({
 /* ------------------------------- mono label -------------------------------- */
 
 /**
- * Quiet eyebrow — small caps section label. Kept the historical export
+ * Quiet eyebrow - small caps section label. Kept the historical export
  * name (KernelLabel) so existing imports keep working.
  */
 export function KernelLabel({
@@ -76,7 +76,7 @@ export function KernelLabel({
   );
 }
 
-/** Eyebrow alias — the product name for the same primitive. */
+/** Eyebrow alias - the product name for the same primitive. */
 export const Eyebrow = KernelLabel;
 
 /* ------------------------------- status dot -------------------------------- */
@@ -120,7 +120,7 @@ export function Corners({ className }: { className?: string }) {
 /* -------------------------------- glass panel ------------------------------ */
 
 /**
- * Panel — the quiet card. Border brightens on hover; nothing lifts,
+ * Panel - the quiet card. Border brightens on hover; nothing lifts,
  * nothing glows. Brackets are opt-in for terminal-style contexts.
  */
 export function Panel({
@@ -210,7 +210,7 @@ export function CountUp({
 
 /* --------------------------------- skeleton -------------------------------- */
 
-/** Quiet loading block — shimmer at rest, never animating under reduced motion. */
+/** Quiet loading block - shimmer at rest, never animating under reduced motion. */
 export function Skeleton({ className }: { className?: string }) {
   return <div aria-hidden className={cn('quiet-shimmer rounded-lg', className)} />;
 }
@@ -218,7 +218,7 @@ export function Skeleton({ className }: { className?: string }) {
 /* -------------------------------- empty state ------------------------------- */
 
 /**
- * EmptyState — every list and surface gets one: icon, one-line title,
+ * EmptyState - every list and surface gets one: icon, one-line title,
  * calm guidance, optional action. No dead ends in the product.
  */
 export function EmptyState({
@@ -251,7 +251,7 @@ export function EmptyState({
 /* ------------------------------- section header ---------------------------- */
 
 /**
- * ViewHeader — quiet page heading: icon chip, title, one calm subtitle,
+ * ViewHeader - quiet page heading: icon chip, title, one calm subtitle,
  * actions right. No boxed mono tags, no engineering jargon.
  */
 export function ViewHeader({
@@ -298,7 +298,7 @@ export function ViewHeader({
 /* --------------------------------- stat card -------------------------------- */
 
 /**
- * StatCard — compact metric with quiet count-up. Numbers in mono tabular.
+ * StatCard - compact metric with quiet count-up. Numbers in mono tabular.
  */
 export function StatCard({
   label,

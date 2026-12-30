@@ -1,5 +1,4 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/commands.ts — Slash command system.
+// MAKOS core/commands.ts - Slash command system.
 // Port of the knowledge-plane's `slash_commands` DNA: typed commands that force a
 // specific plane capability, bypassing the intent router entirely.
 //   /sql <question>   → mercury.analyze
@@ -12,7 +11,6 @@
 //   /summarize        → venus.summarize
 //   /organize         → mars.organize
 //   /files            → mars.file (list)
-// ═══════════════════════════════════════════════════════════════════════════
 
 export interface SlashCommandDef {
   command: string;
@@ -31,7 +29,7 @@ export interface SlashCommandDef {
 export const SLASH_COMMANDS: SlashCommandDef[] = [
   {
     command: '/sql',
-    description: 'Force Mercury — natural-language analytics over the default data source',
+    description: 'Force Mercury - natural-language analytics over the default data source',
     args: 'question',
     plane: 'mercury',
     capability: 'mercury.analyze',
@@ -40,7 +38,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/query',
-    description: 'Force Mercury — execute raw SQL (read-only enforced)',
+    description: 'Force Mercury - execute raw SQL (read-only enforced)',
     args: 'SELECT …',
     plane: 'mercury',
     capability: 'mercury.query',
@@ -49,7 +47,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/rag',
-    description: 'Force Venus — RAG retrieval over workspace documents',
+    description: 'Force Venus - RAG retrieval over workspace documents',
     args: 'question',
     plane: 'venus',
     capability: 'venus.chat',
@@ -58,7 +56,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/summarize',
-    description: 'Force Venus — summarize all workspace documents',
+    description: 'Force Venus - summarize all workspace documents',
     args: null,
     plane: 'venus',
     capability: 'venus.summarize',
@@ -67,7 +65,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/doc',
-    description: 'Force Mars — generate a markdown report into the workspace',
+    description: 'Force Mars - generate a markdown report into the workspace',
     args: 'brief',
     plane: 'mars',
     capability: 'mars.generate',
@@ -76,7 +74,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/site',
-    description: 'Force Mars — generate a complete website (single-file HTML)',
+    description: 'Force Mars - generate a complete website (single-file HTML)',
     args: 'brief',
     plane: 'mars',
     capability: 'mars.generate',
@@ -85,7 +83,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/run',
-    description: 'Force Mars — execute JavaScript in the guarded sandbox',
+    description: 'Force Mars - execute JavaScript in the guarded sandbox',
     args: 'code',
     plane: 'mars',
     capability: 'mars.sandbox',
@@ -94,7 +92,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/url',
-    description: 'Force Mars — navigate a URL and extract structured content',
+    description: 'Force Mars - navigate a URL and extract structured content',
     args: 'https://…',
     plane: 'mars',
     capability: 'mars.browser',
@@ -103,7 +101,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/organize',
-    description: 'Force Mars — organize the file workspace into a taxonomy',
+    description: 'Force Mars - organize the file workspace into a taxonomy',
     args: null,
     plane: 'mars',
     capability: 'mars.organize',
@@ -112,7 +110,7 @@ export const SLASH_COMMANDS: SlashCommandDef[] = [
   },
   {
     command: '/files',
-    description: 'Force Mars — list the jailed file workspace',
+    description: 'Force Mars - list the jailed file workspace',
     args: null,
     plane: 'mars',
     capability: 'mars.file',

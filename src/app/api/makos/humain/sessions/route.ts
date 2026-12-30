@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET/DELETE /api/makos/humain/sessions
+ * MAKOS API - GET/DELETE /api/makos/humain/sessions
  * GET (no id): session summaries. GET ?id=: full session with messages.
  * DELETE ?id=: remove a session (cascades messages).
  */

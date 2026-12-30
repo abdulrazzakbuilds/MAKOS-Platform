@@ -1,4 +1,4 @@
-// MAKOS mars/perceive — VLM perception of uploaded screenshots.
+// MAKOS mars/perceive - VLM perception of uploaded screenshots.
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
 import { marsEngine } from '@/lib/makos/mars/engine';

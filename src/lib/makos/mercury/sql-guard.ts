@@ -1,11 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mercury/sql-guard.ts — Read-only SQL validation.
+// MAKOS mercury/sql-guard.ts - Read-only SQL validation.
 // Port of the data-plane's sqlparse-based safety layer: every generated SQL statement
 // must pass this guard before execution. DML/DDL/PRAGMA and multi-statement
 // injections are rejected unless explicitly allow-listed by an admin.
-// ═══════════════════════════════════════════════════════════════════════════
 
-/** Statements that mutate state — rejected in read-only mode. */
+/** Statements that mutate state - rejected in read-only mode. */
 const FORBIDDEN_KEYWORDS = [
   'insert', 'update', 'delete', 'drop', 'alter', 'create', 'replace',
   'truncate', 'merge', 'grant', 'revoke', 'attach', 'detach', 'pragma',
@@ -38,7 +36,7 @@ export function guardSql(rawSql: string, readOnly = true): SqlGuardResult {
     return { allowed: false, reason: 'Empty SQL statement.', normalized };
   }
 
-  // Multi-statement guard — exactly one statement permitted
+  // Multi-statement guard - exactly one statement permitted
   const literalStripped = stripStringLiterals(normalized);
   const statementCount = (literalStripped.match(/;/g) ?? []).length;
   const endsWithSemicolon = literalStripped.trimEnd().endsWith(';');

@@ -1,5 +1,4 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — deterministic identity for sources, revisions, units, chunks.
+// MAKOS MCTX - deterministic identity for sources, revisions, units, chunks.
 //
 // Exact port of the reference identity recipes (ids.py):
 //   source_id          = v5("source", workspace + "\0" + logical_uri)
@@ -14,7 +13,6 @@
 // with the same extractor and configuration twice yields identical IDs, so
 // the second run is a no-op. UUIDv5 uses SHA-1 for *identity*, not security.
 // Content integrity always uses SHA-256.
-// ═══════════════════════════════════════════════════════════════════════════
 import { createHash, randomUUID } from 'crypto';
 import { MCTX_V1_NAMESPACE } from './constants';
 import { canonicalJson, sha256HexDigestOfParts } from './hashing';
@@ -125,7 +123,7 @@ export function runId(sourceRevisionId: string, extractorId: string, startedAt: 
   return v5('run', sha256HexDigestOfParts(sourceRevisionId, extractorId, startedAt));
 }
 
-/** Random (non-deterministic) artifact identity — artifacts are unique objects. */
+/** Random (non-deterministic) artifact identity - artifacts are unique objects. */
 export function randomArtifactId(): string {
   return `mctx_${randomUUID().replace(/-/g, '')}`;
 }

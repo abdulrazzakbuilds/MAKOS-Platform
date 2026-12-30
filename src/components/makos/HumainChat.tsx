@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * HumainChat — the HUMAIN agent console. The primary surface of MAKOS.
+ * HumainChat - the HUMAIN agent console. The primary surface of MAKOS.
  * Mature document-flow UX: right-aligned user rows, instrument-style tool
  * cards, live working panel with tool chips, replayable session timelines,
  * artifacts. Consumes the SSE stream of POST /api/humain/chat directly.
@@ -151,7 +151,7 @@ function fmtTime(iso: string): string {
 }
 
 function fmtSecs(ms: number): string {
-  if (!Number.isFinite(ms) || ms < 0) return '—';
+  if (!Number.isFinite(ms) || ms < 0) return ' - ';
   if (ms < 10_000) return `${(ms / 1000).toFixed(1)}s`;
   return `${Math.round(ms / 1000)}s`;
 }
@@ -586,7 +586,7 @@ function EmptyState({ onPick }: { onPick: (prompt: string) => void }) {
       </FadeIn>
       <FadeIn index={3}>
         <p className="mt-1.5 max-w-[34ch] text-[13px] leading-relaxed text-zinc-500">
-          Autonomous operations agent — data, research, reporting, execution.
+          Autonomous operations agent - data, research, reporting, execution.
         </p>
       </FadeIn>
       <div className="mt-6 w-full max-w-md space-y-1.5 text-left">
@@ -849,7 +849,7 @@ export function HumainChat({ sessionId, onSessionCreated, onSessionActivity }: H
           reader.releaseLock();
         }
 
-        /* stream ended without a done event — keep whatever we have */
+        /* stream ended without a done event - keep whatever we have */
         const r = runRef.current;
         if (r) {
           setMessages((m) => [

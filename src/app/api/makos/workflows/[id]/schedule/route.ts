@@ -1,4 +1,4 @@
-// MAKOS workflows — schedule automation (set / clear a workflow's cadence).
+// MAKOS workflows - schedule automation (set / clear a workflow's cadence).
 import { NextRequest } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';

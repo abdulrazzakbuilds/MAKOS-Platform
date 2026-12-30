@@ -1,5 +1,5 @@
 /**
- * Organization Core API — Data Exchange Broker read path.
+ * Organization Core API - Data Exchange Broker read path.
  * POST → validate grant (status/expiry/recipient/digest) and deliver package
  */
 import { accessExchangePackage } from '@/lib/makos/org/exchange';

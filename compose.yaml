@@ -1,5 +1,4 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# MAKOS — canonical self-hosted deployment (Docker Compose).
+# MAKOS - canonical self-hosted deployment (Docker Compose).
 #
 #   Quick start:
 #     cp .env.example .env   # edit: set MAKOS_SECRET (long random string)
@@ -9,7 +8,6 @@
 #   With a managed Postgres instead of the built-in SQLite file:
 #     docker compose --profile postgres up -d
 #     (then set DATABASE_URL in .env to the postgres service URL)
-# ─────────────────────────────────────────────────────────────────────────────
 
 name: makos
 
@@ -26,7 +24,7 @@ services:
       - .env
     environment:
       DATABASE_URL: ${DATABASE_URL:-file:/app/data/makos.db}
-      MAKOS_SECRET: ${MAKOS_SECRET:?Set MAKOS_SECRET in .env — generate a unique value}
+      MAKOS_SECRET: ${MAKOS_SECRET:?Set MAKOS_SECRET in .env - generate a unique value}
     volumes:
       - makos-data:/app/data        # SQLite database, secrets vault key
       - makos-storage:/app/storage  # artifacts, compiled context, uploads

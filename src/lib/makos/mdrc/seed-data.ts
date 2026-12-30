@@ -1,5 +1,5 @@
 /**
- * The seeded V1 domain definition — procurement / vendor compliance (PRD §26).
+ * The seeded V1 domain definition - procurement / vendor compliance (PRD §26).
  * Bounded OWL-2-RL-style subset: classes, subclassing, disjointness, object/data
  * properties with domain/range, cardinality, enums, inverses.
  */

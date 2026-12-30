@@ -1,5 +1,5 @@
 /**
- * MDRC durable execution runtime — PRD §11/§12: step scheduling with
+ * MDRC durable execution runtime - PRD §11/§12: step scheduling with
  * checkpoints, idempotency keys (task+node+attempt), restart-safe resume,
  * retries with bounded attempts, verification after each consequential step.
  */

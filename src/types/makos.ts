@@ -1,5 +1,5 @@
 /**
- * MAKOS — Shared Type Contract
+ * MAKOS - Shared Type Contract
  * Single source of truth for API ↔ frontend interfaces.
  * Brand rule: only MAKOS / MAKOS naming ever surfaces to users.
  */

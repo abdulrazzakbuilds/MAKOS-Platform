@@ -1,16 +1,14 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/krn.ts — the deterministic Knowledge Reasoning Network.
+// enterprise/krn.ts - the deterministic Knowledge Reasoning Network.
 // Facts in, rule results + proof chains out. No LLM in this module: the
 // engine evaluates typed predicates with Decimal-safe comparisons and
 // explicit tolerances (PRD §11). A conclusion without a verifiable
 // evidence chain is labelled INSUFFICIENT_DATA, never presented as a
 // confident finding.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { shortHash } from './db';
 import { RULE_CATALOG } from './types';
 
-// ── Typed facts (PRD §11.2) ────────────────────────────────────────────────
+// Typed facts (PRD §11.2)
 
 export interface KFact {
   factId: string;
@@ -35,7 +33,7 @@ export interface CaseFacts {
   grCount: number;
   clearCount: number;
   firstClearAt: Date | null;
-  /** Synthetic (overlay) receipts exist — SIMULATED, shown separately. */
+  /** Synthetic (overlay) receipts exist - SIMULATED, shown separately. */
   syntheticGr: boolean;
   /** Duplicate-candidate evidence: IR events with identical cum within 7d. */
   duplicateIrWindows: { from: string; to: string; amount: number | null; events: string[] }[];
@@ -73,7 +71,7 @@ export function severityMax(a: string, b: string): string {
   return order.indexOf(a) >= order.indexOf(b) ? a : b;
 }
 
-/** Amount comparison with explicit tolerance — never raw float equality. */
+/** Amount comparison with explicit tolerance - never raw float equality. */
 function exceedsTolerance(a: number, b: number, tolPct: number): { exceeded: boolean; ratio: number } {
   const base = Math.abs(b) > 0.000001 ? Math.abs(b) : Math.max(Math.abs(a), 0.000001);
   const ratio = (a - b) / base;
@@ -94,7 +92,7 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
     confidence: origin === 'REAL_SOURCE' ? 1 : 0.99,
   });
 
-  // ── R1: invoice vs goods-receipt value ───────────────────────────────
+  // R1: invoice vs goods-receipt value
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R1')!;
     if (f.lastIrCum === null || f.lastGrCum === null) {
@@ -116,7 +114,7 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
     }
   }
 
-  // ── R2: over-invoicing against order value ────────────────────────────
+  // R2: over-invoicing against order value
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R2')!;
     if (f.lastIrCum === null || f.poAmount === null || f.poAmount <= 0) {
@@ -138,7 +136,7 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
     }
   }
 
-  // ── R3: invoice booked before goods receipt (flagship) ───────────────
+  // R3: invoice booked before goods receipt (flagship)
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R3')!;
     const applicable = grVerifiedFlow;
@@ -167,7 +165,7 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
         ...(clearedBeforeGr ? [{ nodeType: 'expression' as const, label: 'Invoice cleared before receipt', expression: `clear ${f.firstClearAt!.toISOString().slice(0, 10)} < receipt ${f.firstGrAt.toISOString().slice(0, 10)}`, value: true, ruleRef: 'R3' }] : []),
         { nodeType: 'conclusion', label: fired ? (clearedBeforeGr ? 'Invoice recorded AND cleared before goods receipt (policy exception)' : 'Invoice recorded before goods receipt (blocked state expected)') : 'Invoice follows goods receipt', value: fired },
       ], fired
-        ? `The first invoice receipt (${f.firstIrAt.toISOString().slice(0, 10)}) precedes the first goods receipt (${f.firstGrAt.toISOString().slice(0, 10)}) by ${lagDays} days on a goods-receipt-verified item${clearedBeforeGr ? ', and the invoice was cleared before receipt was confirmed — clause CG-PUR-02 requires the blocked state until confirmation' : ''}. Clause CG-PUR-02 permits early recording only as a blocked state.`
+        ? `The first invoice receipt (${f.firstIrAt.toISOString().slice(0, 10)}) precedes the first goods receipt (${f.firstGrAt.toISOString().slice(0, 10)}) by ${lagDays} days on a goods-receipt-verified item${clearedBeforeGr ? ', and the invoice was cleared before receipt was confirmed - clause CG-PUR-02 requires the blocked state until confirmation' : ''}. Clause CG-PUR-02 permits early recording only as a blocked state.`
         : `The invoice was recorded after the goods receipt, consistent with clause CG-PUR-02.`,
         fired && f.itemCategory === '3-way match, invoice before GR'
           ? ['This item category allows invoice-before-receipt recording, but the invoice must stay blocked until receipt.']
@@ -175,7 +173,7 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
     }
   }
 
-  // ── R4: missing goods receipt for a three-way item ────────────────────
+  // R4: missing goods receipt for a three-way item
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R4')!;
     if (!threeWay) {
@@ -197,7 +195,7 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
     }
   }
 
-  // ── R5: invoice without order linkage ─────────────────────────────────
+  // R5: invoice without order linkage
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R5')!;
     const args = { case: f.sourceCaseId, ir_events: f.irCount };
@@ -205,10 +203,10 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
     out.push(mkResult(spec, 'NOT_APPLICABLE', 'info', kfs, 'clause:CG-PUR-05', [
       { nodeType: 'fact', label: 'Item linked to purchasing document', value: true, factRef: kfs[0].factId, evidenceRef: 'BPI2019:doc' },
       { nodeType: 'conclusion', label: 'Order linkage present by construction', value: true },
-    ], 'Every BPI 2019 purchase-item case is constructed from a purchasing document line, so invoice-to-order linkage is present by construction. Unmatched invoices are evaluated in the separate invoice laboratory.', ['R5 fires only when linkage data is absent — not the case in this dataset.']));
+    ], 'Every BPI 2019 purchase-item case is constructed from a purchasing document line, so invoice-to-order linkage is present by construction. Unmatched invoices are evaluated in the separate invoice laboratory.', ['R5 fires only when linkage data is absent - not the case in this dataset.']));
   }
 
-  // ── R6: duplicate invoice candidate ───────────────────────────────────
+  // R6: duplicate invoice candidate
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R6')!;
     const fired = f.duplicateIrWindows.length > 0;
@@ -217,12 +215,12 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
       { nodeType: 'expression', label: '≥2 invoice receipts, identical cumulative amount, ≤7 days', expression: `windows=${f.duplicateIrWindows.length}`, value: fired, ruleRef: 'R6' },
       { nodeType: 'conclusion', label: fired ? 'Duplicate-invoice candidate (review lead)' : 'No duplicate pattern', value: fired },
     ], fired
-      ? `${f.duplicateIrWindows.length} invoice-receipt window${f.duplicateIrWindows.length === 1 ? '' : 's'} show identical cumulative amounts recorded within seven days — a review lead, not proof of duplicate payment.`
+      ? `${f.duplicateIrWindows.length} invoice-receipt window${f.duplicateIrWindows.length === 1 ? '' : 's'} show identical cumulative amounts recorded within seven days - a review lead, not proof of duplicate payment.`
       : 'No two invoice receipts with identical cumulative amounts appear within a seven-day window.',
       ['A candidate is a lead only; payment-ledger confirmation is required before action.']));
   }
 
-  // ── R7: debarment screening (Track B only) ─────────────────────────────
+  // R7: debarment screening (Track B only)
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R7')!;
     out.push(mkResult(spec, 'NOT_APPLICABLE', 'info', [], 'clause:CG-PUR-10', [
@@ -230,7 +228,7 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
     ], 'Supplier debarment screening runs in the separate benchmark laboratory against a dated World Bank list snapshot. It is deliberately not joined to anonymised BPI vendor identifiers.', ['No cross-dataset identity join is permitted between the BPI company records and the screening list.']));
   }
 
-  // ── R8: policy edition in force ───────────────────────────────────────
+  // R8: policy edition in force
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R8')!;
     const args = { profile: 'B', edition: '2024-1', effective: '2024-01-01' };
@@ -241,15 +239,15 @@ export function evaluateRules(f: CaseFacts): RuleResultOut[] {
     ], 'The active policy profile is B (MARZ internal demonstration policy), edition 2024-1, effective 2024-01-01. The government reference library (Profile A) is available for edition comparison and is not applied to the BPI source company.', ['Profile A carries a jurisdiction caveat and is never treated as binding on the source company.']));
   }
 
-  // ── R10: delegation (evaluated at approval time) ──────────────────────
+  // R10: delegation (evaluated at approval time)
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R10')!;
     out.push(mkResult(spec, 'NOT_APPLICABLE', 'info', [], 'clause:CG-PUR-07', [
       { nodeType: 'conclusion', label: 'Evaluated at approval time by the governance engine', value: true },
-    ], 'R10 (approver delegated authority, separation of duties) is evaluated by the governance engine when a proposed action is decided — not during the audit run.', []));
+    ], 'R10 (approver delegated authority, separation of duties) is evaluated by the governance engine when a proposed action is decided - not during the audit run.', []));
   }
 
-  // ── R9: aggregation (always last) ──────────────────────────────────────
+  // R9: aggregation (always last)
   {
     const spec = RULE_CATALOG.find((r) => r.id === 'R9')!;
     const fired = out.filter((r) => r.status === 'FIRED' && r.ruleId !== 'R8');

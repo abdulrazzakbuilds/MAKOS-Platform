@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * setup-wizard.tsx — the Clean Fresh Setup (v0.17).
+ * setup-wizard.tsx - the Clean Fresh Setup (v0.17).
  *
  * The provisioning flow a real company walks: license → company →
  * departments → people & roles → data providers → access & abstraction →
@@ -56,7 +56,7 @@ import { MakosMark } from '../MakosLogo';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/* ── the step map ─────────────────────────────────────────────── */
+/* the step map */
 
 interface StepMeta {
   key: string;
@@ -94,29 +94,29 @@ const DEPT_TEMPLATES: Array<{ name: string; moduleKind: string; color: string; b
 ];
 
 const ROLE_OPTIONS: Array<{ key: string; label: string; blurb: string; needsDept: boolean }> = [
-  { key: 'company_admin', label: 'Main Administrator', blurb: 'Sees and controls everything — all departments, all Department Admins, models and system health.', needsDept: false },
+  { key: 'company_admin', label: 'Main Administrator', blurb: 'Sees and controls everything - all departments, all Department Admins, models and system health.', needsDept: false },
   { key: 'system_admin', label: 'System Administrator', blurb: 'Infrastructure seat: models, runtime, system observatory. No business content by default.', needsDept: false },
   { key: 'dept_admin', label: 'Department Administrator', blurb: 'Governs one department: its people, policies, approvals and data products.', needsDept: true },
-  { key: 'dept_manager', label: 'Department Manager', blurb: 'Head of a department — approves exchanges and leads the team.', needsDept: true },
+  { key: 'dept_manager', label: 'Department Manager', blurb: 'Head of a department - approves exchanges and leads the team.', needsDept: true },
   { key: 'employee', label: 'Employee', blurb: 'The working surface: ask, work missions, request what the role needs.', needsDept: true },
 ];
 
 const COMM_MODEL: Array<{ title: string; body: string }> = [
   {
-    title: 'Inside a department — always on',
-    body: 'Every department has its channels: messages, shared missions, its knowledge and its data. Members talk freely inside the boundary — no approvals needed for what the department already owns.',
+    title: 'Inside a department - always on',
+    body: 'Every department has its channels: messages, shared missions, its knowledge and its data. Members talk freely inside the boundary - no approvals needed for what the department already owns.',
   },
   {
-    title: 'Across departments — the governed exchange',
+    title: 'Across departments - the governed exchange',
     body: 'Cross-department work travels through exchange requests: a stated purpose, a receiving department, an approver. Approved packages can mask restricted fields and expire on schedule; every grant is visible and revocable.',
   },
   {
     title: 'Operators feel it, not see it',
-    body: 'An employee asks, a manager approves, an admin oversees. The communication channel is the workflow itself — with a notification trail instead of a chat nobody audits.',
+    body: 'An employee asks, a manager approves, an admin oversees. The communication channel is the workflow itself - with a notification trail instead of a chat nobody audits.',
   },
 ];
 
-/* ── shared bits ──────────────────────────────────────────────── */
+/* shared bits */
 
 function Field({
   label,
@@ -139,7 +139,7 @@ function Field({
 const inputCls =
   'w-full rounded-lg border border-[var(--mk-line)] bg-[var(--mk-input)] px-3 py-2 text-[13.5px] text-[var(--mk-ink)] placeholder:text-[var(--mk-ink-soft)] outline-none transition-colors focus:border-[color-mix(in_oklab,var(--mk-accent)_50%,var(--mk-line))]';
 
-/* ── the wizard ────────────────────────────────────────────────── */
+/* the wizard */
 
 export function SetupWizard() {
   const router = useRouter();
@@ -263,7 +263,7 @@ export function SetupWizard() {
 
   const meta = STEPS[step];
 
-  /* ── actions ─────────────────────────────────────────────────── */
+  /* actions */
 
   const applyCompany = async () => {
     if (!cName.trim()) {
@@ -389,13 +389,13 @@ export function SetupWizard() {
         file: v.file?.trim() || undefined,
         uri: v.uri?.trim() || undefined,
         ssl: v.ssl === 'true',
-        description: `${connForm.meta.label} — connected during setup`,
+        description: `${connForm.meta.label} - connected during setup`,
       });
       const tested = await makos.orgTestProviderConnection(created.id).catch(() => null);
       await refreshConnections();
       setConnForm(null);
-      if (tested?.ok) toast.success(`${connForm.meta.label} connected — ${tested.message}`);
-      else toast.message(`${connForm.meta.label} saved as draft${tested ? ` — ${tested.message}` : ' (test pending)'}`);
+      if (tested?.ok) toast.success(`${connForm.meta.label} connected - ${tested.message}`);
+      else toast.message(`${connForm.meta.label} saved as draft${tested ? ` - ${tested.message}` : ' (test pending)'}`);
     } catch (e) {
       toast.error((e as Error).message);
     } finally {
@@ -410,7 +410,7 @@ export function SetupWizard() {
     } finally {
       setBusy(false);
     }
-    /* enter the console on the default administrator seat — the wizard's
+    /* enter the console on the default administrator seat - the wizard's
        organization, not a persona left over from an earlier session */
     const store = useOsStore.getState();
     store.setDemoMode(false);
@@ -427,7 +427,7 @@ export function SetupWizard() {
     router.push('/os');
   };
 
-  /* ── render ─────────────────────────────────────────────────── */
+  /* render */
 
   const employeesByTier = React.useMemo(() => {
     const byTier = new Map<RoleTier, OrgEmployeeRow[]>();
@@ -580,7 +580,7 @@ export function SetupWizard() {
                     ))}
                   </div>
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    <Field label="License key" hint="Optional during evaluation — the deployment runs in trial mode until a key is entered.">
+                    <Field label="License key" hint="Optional during evaluation - the deployment runs in trial mode until a key is entered.">
                       <input
                         className={cn(inputCls, 'font-mono')}
                         placeholder="MAK-ENT-XXXX-XXXX-XXXX"
@@ -650,8 +650,8 @@ export function SetupWizard() {
                         <span className="block text-[12.5px] font-medium">Clean slate</span>
                         <span className="mt-0.5 block text-[11px] leading-snug text-[var(--mk-ink-soft)]">
                           {companyState && companyState.company.name
-                            ? `Replace the existing organization (${companyState.company.name}) — departments, people and demo data are removed.`
-                            : 'Start from an empty organization — no demo data carried over.'}
+                            ? `Replace the existing organization (${companyState.company.name}) - departments, people and demo data are removed.`
+                            : 'Start from an empty organization - no demo data carried over.'}
                         </span>
                       </span>
                     </button>
@@ -664,7 +664,7 @@ export function SetupWizard() {
                 <div className="mt-7">
                   <p className="text-[13px] leading-relaxed text-[var(--mk-ink-soft)]">
                     Departments are the first wall of the abstraction: each one owns its people, its data
-                    products and its approvals. A standard company starts with these six — add your own, or
+                    products and its approvals. A standard company starts with these six - add your own, or
                     skip what you don&apos;t run.
                   </p>
                   <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -795,7 +795,7 @@ export function SetupWizard() {
                       <div className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[var(--mk-accent)]">Tier 1</div>
                       <div className="mt-1 text-[14px] font-semibold">The Main Admin</div>
                       <div className="mt-1 text-[11.5px] leading-snug text-[var(--mk-ink-soft)]">
-                        One seat that sees and controls everything — every department, every Department Admin, the models and the system itself.
+                        One seat that sees and controls everything - every department, every Department Admin, the models and the system itself.
                       </div>
                     </div>
                     <div className="rounded-xl border border-[color-mix(in_oklab,#38bdf8_40%,transparent)] bg-[color-mix(in_oklab,#38bdf8_7%,transparent)] p-4">
@@ -809,7 +809,7 @@ export function SetupWizard() {
                       <div className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#a78bfa]">Tier 3</div>
                       <div className="mt-1 text-[14px] font-semibold">Employees</div>
                       <div className="mt-1 text-[11.5px] leading-snug text-[var(--mk-ink-soft)]">
-                        The working majority — the working surface, nothing more.
+                        The working majority - the working surface, nothing more.
                       </div>
                     </div>
                   </div>
@@ -840,7 +840,7 @@ export function SetupWizard() {
                     })}
                     {!employees.length && (
                       <div className="rounded-xl border border-dashed border-[var(--mk-line)] p-5 text-center text-[12.5px] text-[var(--mk-ink-soft)]">
-                        No people yet — add the Main Admin first.
+                        No people yet - add the Main Admin first.
                       </div>
                     )}
                   </div>
@@ -884,7 +884,7 @@ export function SetupWizard() {
                             value={personForm.departmentId}
                             onChange={(e) => setPersonForm({ ...personForm, departmentId: e.target.value })}
                           >
-                            <option value="">— none —</option>
+                            <option value="">- none -</option>
                             {departments.map((d) => (
                               <option key={d.id} value={d.id}>{d.name}</option>
                             ))}
@@ -930,7 +930,7 @@ export function SetupWizard() {
                         Internal knowledge
                       </div>
                       <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--mk-ink-soft)]">
-                        Documents, manuals, contracts and wikis the company uploads into the knowledge base —
+                        Documents, manuals, contracts and wikis the company uploads into the knowledge base -
                         chunked, embedded and fused by Super RAG so every answer is grounded and cited.
                         The Knowledge workspace handles ingestion after launch.
                       </p>
@@ -973,7 +973,7 @@ export function SetupWizard() {
                     <div className="mt-5">
                       <div className="mb-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--mk-ink-soft)]">
-                          The catalog — {connectors.length} providers
+                          The catalog - {connectors.length} providers
                         </span>
                         <span className="flex items-center gap-3 text-[10.5px] text-[var(--mk-ink-soft)]">
                           <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> live driver</span>
@@ -1016,7 +1016,7 @@ export function SetupWizard() {
                 <div className="mt-7">
                   <p className="text-[13px] leading-relaxed text-[var(--mk-ink-soft)]">
                     The baseline is <strong className="text-[var(--mk-ink)]">default-deny</strong> and it is already
-                    enforced by the 8-layer policy engine. This step reviews the abstraction — the part
+                    enforced by the 8-layer policy engine. This step reviews the abstraction - the part
                     clients feel: each seat sees a different MAKOS. Nothing below is decoration; it is the
                     exact surface matrix the console applies.
                   </p>
@@ -1073,7 +1073,7 @@ export function SetupWizard() {
                   ))}
                   <p className="rounded-xl border border-[color-mix(in_oklab,var(--mk-accent)_35%,transparent)] bg-[color-mix(in_oklab,var(--mk-accent)_7%,transparent)] p-3.5 text-[12px] leading-relaxed text-[var(--mk-ink-soft)]">
                     Walk it live after launch: the Communication journey inside Role Experience runs the whole
-                    governed exchange — request, deny, approve with masking, deliver, revoke — on real data.
+                    governed exchange - request, deny, approve with masking, deliver, revoke - on real data.
                   </p>
                 </div>
               )}
@@ -1083,7 +1083,7 @@ export function SetupWizard() {
                 <div className="mt-7">
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     {[
-                      { label: 'Company', value: cName.trim() || companyState?.company.name || '—' },
+                      { label: 'Company', value: cName.trim() || companyState?.company.name || ' - ' },
                       { label: 'Edition', value: `${tier[0].toUpperCase()}${tier.slice(1)} · ${seats} seats` },
                       { label: 'Departments', value: String(departments.length) },
                       { label: 'People', value: `${employees.length} across ${new Set(employees.map((e) => e.roleKey)).size} roles` },
@@ -1098,7 +1098,7 @@ export function SetupWizard() {
                   </div>
                   {stepComplete(3) ? (
                     <p className="mt-4 text-[12.5px] leading-relaxed text-[var(--mk-ink-soft)]">
-                      The organization is provisioned. The console opens on the Main Admin seat — switch
+                      The organization is provisioned. The console opens on the Main Admin seat - switch
                       personas anytime from the bar to feel each role.
                     </p>
                   ) : (
@@ -1205,13 +1205,13 @@ export function SetupWizard() {
                     <Field label="Connection name" hint="How this governed source appears to the company.">
                       <input
                         className={inputCls}
-                        placeholder={`${connForm.meta.label} — primary`}
+                        placeholder={`${connForm.meta.label} - primary`}
                         value={connForm.values.name ?? ''}
                         onChange={(e) => setConnForm({ ...connForm, values: { ...connForm.values, name: e.target.value } })}
                       />
                     </Field>
                     {(provCatalog?.find((p) => p.kind === connForm.meta.kind)?.fields ?? []).map((f) => (
-                      <Field key={f.key} label={f.label} hint={f.secret ? 'Sealed with AES-256-GCM at rest — never returned by APIs.' : undefined}>
+                      <Field key={f.key} label={f.label} hint={f.secret ? 'Sealed with AES-256-GCM at rest - never returned by APIs.' : undefined}>
                         <input
                           className={cn(inputCls, f.secret && 'font-mono')}
                           type={f.secret ? 'password' : f.key === 'port' ? 'number' : 'text'}
@@ -1223,7 +1223,7 @@ export function SetupWizard() {
                     ))}
                     <p className="rounded-lg border border-[var(--mk-line)] bg-[var(--mk-input-soft)] p-3 text-[11px] leading-relaxed text-[var(--mk-ink-soft)]">
                       Read-only by design: every query is policy-gated, capped and timed out. Credentials are
-                      sealed — even the administrator cannot read them back.
+                      sealed - even the administrator cannot read them back.
                     </p>
                   </div>
                   <div className="mt-4 flex justify-end gap-2">

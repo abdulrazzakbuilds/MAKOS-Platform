@@ -1,5 +1,5 @@
 /**
- * HUMAIN — live dataset digest for the system prompt context tier.
+ * HUMAIN - live dataset digest for the system prompt context tier.
  * Compact schema of every Mercury table so the model can write SQL blind.
  */
 import { listTablesMeta } from '@/lib/makos/mercury/schema';

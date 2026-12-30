@@ -1,5 +1,5 @@
 /**
- * MAKOS Venus (knowledge plane) — retrieval-augmented answering.
+ * MAKOS Venus (knowledge plane) - retrieval-augmented answering.
  */
 import type { KnowledgeSearchResult } from '@/types/makos';
 import { chatComplete, chatStream } from '../core/llm';
@@ -46,7 +46,7 @@ export async function answerWithKnowledge(
   if (onDelta) {
     answer = await chatStream(messages, onDelta);
     if (!answer) {
-      // Stream failed — fall back to a single completion so users still get text.
+      // Stream failed - fall back to a single completion so users still get text.
       answer = await chatComplete(messages);
       if (answer) onDelta(answer);
     }
@@ -57,7 +57,7 @@ export async function answerWithKnowledge(
   if (!answer) {
     answer =
       results.length > 0
-        ? 'The knowledge plane could not reach the model just now, but relevant documents were found — try searching the knowledge base directly.'
+        ? 'The knowledge plane could not reach the model just now, but relevant documents were found - try searching the knowledge base directly.'
         : 'No indexed knowledge matches this question yet. Add documents to the Venus knowledge plane first.';
   }
 

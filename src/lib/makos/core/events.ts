@@ -1,8 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/events.ts — Kernel event bus with a ring-buffer history.
+// MAKOS core/events.ts - Kernel event bus with a ring-buffer history.
 // Replaces the data-plane's hook system + the knowledge-plane's event emitter with one
 // synchronous bus that also feeds SSE streams and the metrics dashboard.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import type { MakosEvent, MakosEventName, Plane } from './types';
 
@@ -49,7 +47,7 @@ class MakosEventBus {
       try {
         l(event);
       } catch {
-        /* listener isolation — the bus never dies */
+        /* listener isolation - the bus never dies */
       }
     }
     for (const l of this.wildcard) {
@@ -63,7 +61,7 @@ class MakosEventBus {
     return event;
   }
 
-  /** Recent events (newest last) — powers the activity feed. */
+  /** Recent events (newest last) - powers the activity feed. */
   recent(limit = 40, name?: MakosEventName): MakosEvent[] {
     const slice = name ? this.ring.filter((e) => e.name === name) : this.ring;
     return slice.slice(-limit);

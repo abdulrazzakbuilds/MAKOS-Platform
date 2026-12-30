@@ -1,5 +1,5 @@
 /**
- * HUMAIN seed — the master agent's bootstrap universe:
+ * HUMAIN seed - the master agent's bootstrap universe:
  *  - 50 enterprise AI company tenants for the fleet console
  *  - starter curated memories (operator + company + fleet scopes)
  *  - builtin skills (procedural memory the agent reuses and self-improves)
@@ -26,7 +26,7 @@ interface TenantSeed {
   use: string;
 }
 
-/** Deterministic pseudo-random in [min, max) — stable across reseeds. */
+/** Deterministic pseudo-random in [min, max) - stable across reseeds. */
 function rng(seed: number): () => number {
   let s = seed >>> 0;
   return () => {
@@ -182,7 +182,7 @@ const MEMORIES: {
     scope: 'operator',
     kind: 'preference',
     content:
-      'Charts should use the MAKOS four-accent palette (amber, emerald, vermilion, rose) — never blue.',
+      'Charts should use the MAKOS four-accent palette (amber, emerald, vermilion, rose) - never blue.',
     tags: ['style', 'charts'],
     importance: 0.7,
   },

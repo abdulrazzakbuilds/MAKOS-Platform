@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — deterministic hashing helpers (port of reference hashing.py).
+// MAKOS MCTX - deterministic hashing helpers (port of reference hashing.py).
 // All content hashes are SHA-256 over exact bytes. Canonical JSON is used
 // when hashing structured data so the same logical value always produces
 // the same hash regardless of key ordering.
-// ═══════════════════════════════════════════════════════════════════════════
 import { createHash, randomUUID } from 'crypto';
 
 export function sha256Bytes(data: Buffer | Uint8Array): string {

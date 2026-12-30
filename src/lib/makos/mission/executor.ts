@@ -1,5 +1,5 @@
 /**
- * Mission executor — governed DAG execution with evidence recording.
+ * Mission executor - governed DAG execution with evidence recording.
  *
  * Executes waves of independent nodes in parallel, dependent nodes in order.
  * Every node result becomes a MissionEvidence record (tool_call), every
@@ -51,7 +51,7 @@ export async function* executeMission(missionId: string): AsyncGenerator<Mission
   const mission = await db.makosMission.findUnique({ where: { id: missionId } });
   if (!mission) throw new Error(`mission ${missionId} not found`);
   if (mission.state !== 'scheduled')
-    throw new Error(`mission is ${mission.state}, not scheduled — approve the plan first`);
+    throw new Error(`mission is ${mission.state}, not scheduled - approve the plan first`);
 
   const plan = JSON.parse(mission.planJson || '{}') as { nodes?: PlanNode[] };
   const nodes = Array.isArray(plan.nodes) ? plan.nodes : [];
@@ -124,7 +124,7 @@ export async function* executeMission(missionId: string): AsyncGenerator<Mission
               missionId,
               nodeKey,
               'artifact',
-              `${art.type} — ${art.title}`,
+              `${art.type} - ${art.title}`,
               [`capability:${r.node.capabilityId}`]
             );
           }
@@ -174,7 +174,7 @@ export async function* executeMission(missionId: string): AsyncGenerator<Mission
     await transition(missionId, 'failed', {
       patch: {
         durationMs,
-        summary: `Execution failed — see evidence timeline. (${Math.round(durationMs / 100) / 10}s)`,
+        summary: `Execution failed - see evidence timeline. (${Math.round(durationMs / 100) / 10}s)`,
       },
     });
     yield { type: 'mission_state', state: 'failed' };
@@ -200,7 +200,7 @@ export async function* executeMission(missionId: string): AsyncGenerator<Mission
   await transition(missionId, 'acceptance_pending', {
     patch: {
       durationMs,
-      summary: `Executed ${nodes.length} nodes in ${Math.round(durationMs / 100) / 10}s — ${verificationDetail}.`,
+      summary: `Executed ${nodes.length} nodes in ${Math.round(durationMs / 100) / 10}s - ${verificationDetail}.`,
     },
   });
   yield { type: 'mission_state', state: 'acceptance_pending' };

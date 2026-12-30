@@ -1,5 +1,5 @@
 /**
- * Organization Core API — employees.
+ * Organization Core API - employees.
  * GET  → list employees
  * POST → create an employee (role, department, classification ceiling)
  */

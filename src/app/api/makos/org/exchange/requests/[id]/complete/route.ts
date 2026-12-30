@@ -1,5 +1,5 @@
 /**
- * Organization Core API — requester marks the exchange complete.
+ * Organization Core API - requester marks the exchange complete.
  */
 import { completeExchangeRequest } from '@/lib/makos/org/exchange';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';

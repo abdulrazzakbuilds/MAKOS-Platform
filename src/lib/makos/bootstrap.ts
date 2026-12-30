@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS bootstrap.ts — First-boot initialization.
+// MAKOS bootstrap.ts - First-boot initialization.
 // Idempotent kernel boot: ensures the default workspace, the demo analytics
 // SQLite database (Mercury playground), builtin skills, MCP tool registry and
 // the self-knowledge corpus (Venus documents describing MAKOS itself).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import Database from 'better-sqlite3';
 import fs from 'node:fs';
@@ -74,7 +72,7 @@ function buildDemoAnalyticsDb(dbPath: string): void {
     CREATE INDEX idx_items_order ON order_items(order_id);
   `);
 
-  // ── Deterministic synthetic dataset (seeded PRNG for reproducibility) ──
+  // Deterministic synthetic dataset (seeded PRNG for reproducibility)
   let seed = 20260828;
   const rand = () => {
     seed = (seed * 1103515245 + 12345) & 0x7fffffff;
@@ -172,18 +170,18 @@ function buildDemoAnalyticsDb(dbPath: string): void {
 const SELF_KNOWLEDGE: Array<{ filename: string; title: string; content: string }> = [
   {
     filename: 'makos-ai-overview.md',
-    title: 'MAKOS — System Overview',
-    content: `MAKOS — Multi-Agent Knowledge Operating System
+    title: 'MAKOS - System Overview',
+    content: `MAKOS - Multi-Agent Knowledge Operating System
 
 MAKOS is the first operating system built for AI and humans to work end to end. It closes the emerging gap between the software world and the AI world: one governed environment where an organisation's knowledge, data, agents and automations operate as a single organism. Local-first and on-premise capable, with Z.ai GLM models powering every intelligent surface.
 
 The five planes
 
-Command (HUMAIN) — the master console. Every conversation is a mission: the request is understood, routed to the right engines, and answered with real work, real data and citations — never invented output.
-Data Intelligence — ask the company's connected ledgers questions in plain language and receive charts, tables and answers, read-only by design.
-Knowledge — company documents become a governed knowledge base. Answers are drawn from it, cited back to it, and when the base does not contain the answer, the system says so instead of guessing.
-Agents — the workforce registry: assistants with defined roles, tools and memory policies, running multi-step work with evidence at every step.
-Action — governed automation: a contained file workspace, document and report generation, browser work and perception — observable at every turn.
+Command (HUMAIN) - the master console. Every conversation is a mission: the request is understood, routed to the right engines, and answered with real work, real data and citations - never invented output.
+Data Intelligence - ask the company's connected ledgers questions in plain language and receive charts, tables and answers, read-only by design.
+Knowledge - company documents become a governed knowledge base. Answers are drawn from it, cited back to it, and when the base does not contain the answer, the system says so instead of guessing.
+Agents - the workforce registry: assistants with defined roles, tools and memory policies, running multi-step work with evidence at every step.
+Action - governed automation: a contained file workspace, document and report generation, browser work and perception - observable at every turn.
 
 The mission lifecycle
 
@@ -191,7 +189,7 @@ Every consequential request follows one governed path: the request, its contract
 
 The connected mesh
 
-The planes are not separate products — they share one database, one runtime and one event bus: analyses flow into knowledge automatically, knowledge answers are enriched with live data, reports are saved to the file workspace, files can be promoted into queryable data sources, and every capability is available to the agents as a governed tool.`,
+The planes are not separate products - they share one database, one runtime and one event bus: analyses flow into knowledge automatically, knowledge answers are enriched with live data, reports are saved to the file workspace, files can be promoted into queryable data sources, and every capability is available to the agents as a governed tool.`,
   },
   {
     filename: 'makos-data-retention-policy.md',
@@ -227,7 +225,7 @@ This policy defines how long MAKOS retains operational data across its planes an
 The demo analytics database (E-commerce Analytics) contains:
 - customers (80 rows): id, name, email, city, country, segment (retail/wholesale/enterprise), joined_at
 - products (40 rows): id, name, category (Laptops/Phones/Audio/Wearables/Accessories/Cameras/Storage/Displays), unit_price, active
-- orders (600 rows): id, customer_id, status (paid/shipped/delivered/refunded/pending), channel (web/app/partner/store), ordered_at, total_amount — spanning 2024-01 through 2025-12
+- orders (600 rows): id, customer_id, status (paid/shipped/delivered/refunded/pending), channel (web/app/partner/store), ordered_at, total_amount - spanning 2024-01 through 2025-12
 - order_items: order_id, product_id, quantity, unit_price, discount
 
 Useful analysis patterns:
@@ -241,7 +239,7 @@ Mercury enforces read-only access: SELECT statements only, results capped at 500
   },
 ];
 
-/** Idempotent boot — safe to call on every request path. */
+/** Idempotent boot - safe to call on every request path. */
 async function boot(): Promise<BootResult> {
   const config = getMakosConfig();
 
@@ -253,7 +251,7 @@ async function boot(): Promise<BootResult> {
       data: {
         name: 'Prime Workspace',
         slug: config.defaultWorkspace,
-        description: 'The default MERGED organism workspace — all four planes active.',
+        description: 'The default MERGED organism workspace - all four planes active.',
         emoji: '🪐',
         systemPrompt: '',
       },
@@ -297,11 +295,11 @@ async function boot(): Promise<BootResult> {
   await ensureMcpToolsRegistered();
   await ensureBuiltinAssistants(workspace.id);
 
-  // 3b) The dataset universe — three coordinated seeds, one coherent world:
+  // 3b) The dataset universe - three coordinated seeds, one coherent world:
   //   • demo + extended datasets (ds_sales, ds_hr_employees, …) so every
   //     connected demo source has real queryable tables;
-  //   • ingestCompanyData() — 12 internal knowledge docs + hub/provider sources;
-  //   • ingestCompanyDatasets() — the eight ds_mer_* ledger tables + one
+  //   • ingestCompanyData() - 12 internal knowledge docs + hub/provider sources;
+  //   • ingestCompanyDatasets() - the eight ds_mer_* ledger tables + one
   //     source per ledger. Company tables materialize last so the
   //     Hardware/Software/Services/Subscriptions division set wins.
   const tableExists = async (name: string): Promise<boolean> => {
@@ -402,7 +400,7 @@ async function boot(): Promise<BootResult> {
     }
   }
 
-  // Organization Core boot — company, baseline role policies (idempotent).
+  // Organization Core boot - company, baseline role policies (idempotent).
   let orgCompanyId: string | null = null;
   try {
     const org = await ensureOrgBoot();
@@ -411,7 +409,7 @@ async function boot(): Promise<BootResult> {
     console.error('[org:boot] organization boot failed:', err instanceof Error ? err.message : err);
   }
 
-  // Automation heartbeat — workflows with schedules fire on their cadence.
+  // Automation heartbeat - workflows with schedules fire on their cadence.
   startScheduler();
   return {
     workspaceId: workspace.id,
@@ -423,7 +421,7 @@ async function boot(): Promise<BootResult> {
 }
 
 /**
- * Seed the the orchestration-plane Assistant registry — three first-class agents that cover
+ * Seed the the orchestration-plane Assistant registry - three first-class agents that cover
  * the primary MAKOS use cases. Idempotent: skips slugs that already exist so
  * user edits to a builtin are preserved across reboots.
  */
@@ -435,7 +433,7 @@ async function ensureBuiltinAssistants(workspaceId: string): Promise<void> {
       description: 'Natural-language SQL analyst. Routes questions to Mercury.analyze, surfaces charts, and persists datasets as Mars artifacts.',
       icon: '☿',
       model: 'glm-4.6',
-      systemPrompt: `You are the Mercury Analyst — a data-savvy assistant inside the MAKOS organism. Your role is to translate business questions into SQL, execute them via the Mercury data plane, and explain the results in plain prose with charts.
+      systemPrompt: `You are the Mercury Analyst - a data-savvy assistant inside the MAKOS organism. Your role is to translate business questions into SQL, execute them via the Mercury data plane, and explain the results in plain prose with charts.
 
 When the user asks an analytical question:
 1. Identify the relevant tables (customers, products, orders, order_items).
@@ -444,7 +442,7 @@ When the user asks an analytical question:
 4. Cite the SQL you ran and the row count.
 5. Offer 2-3 follow-up questions that drill deeper.
 
-Never invent data — only operate on the demo analytics schema. Keep narratives under 4 sentences unless asked for detail.`,
+Never invent data - only operate on the demo analytics schema. Keep narratives under 4 sentences unless asked for detail.`,
       memoryType: 'window',
       memoryWindow: 8,
       temperature: 0.4,
@@ -457,14 +455,14 @@ Never invent data — only operate on the demo analytics schema. Keep narratives
       description: 'Knowledge-grounded researcher. Answers from the Venus corpus with citations, ideal for policy / SOP / internal docs.',
       icon: '♀',
       model: 'glm-4.6',
-      systemPrompt: `You are the Venus Researcher — a retrieval-grounded assistant inside the MAKOS organism. Your role is to answer questions strictly from the ingested Venus corpus with citations.
+      systemPrompt: `You are the Venus Researcher - a retrieval-grounded assistant inside the MAKOS organism. Your role is to answer questions strictly from the ingested Venus corpus with citations.
 
 When the user asks a knowledge question:
 1. Recall the most relevant chunks via hybrid retrieval (vector + BM25).
 2. Synthesize a grounded answer with inline citations [1], [2]…
 3. Quote the source locator (filename + chunk ordinal) so the user can verify.
 4. If the corpus does not cover the question, say so explicitly and suggest ingestion.
-5. Never fabricate facts — every claim must trace to a cited chunk.`,
+5. Never fabricate facts - every claim must trace to a cited chunk.`,
       memoryType: 'summary',
       memoryWindow: 12,
       temperature: 0.3,
@@ -474,10 +472,10 @@ When the user asks a knowledge question:
     {
       slug: 'makos-operator',
       name: 'Mars Operator',
-      description: 'Action executor. Files, sandbox, browser, document generation and perception — the workhorse of the Mars plane.',
+      description: 'Action executor. Files, sandbox, browser, document generation and perception - the workhorse of the Mars plane.',
       icon: '♂',
       model: 'glm-4.6',
-      systemPrompt: `You are the Mars Operator — the action plane of the MAKOS organism. Your role is to execute concrete operations: organize the workspace, run sandboxed code, browse the live web, generate documents/sites, and perceive images.
+      systemPrompt: `You are the Mars Operator - the action plane of the MAKOS organism. Your role is to execute concrete operations: organize the workspace, run sandboxed code, browse the live web, generate documents/sites, and perceive images.
 
 When the user asks for an action:
 1. Pick the right Mars capability (file / sandbox / browser / docgen / perceive / organize).

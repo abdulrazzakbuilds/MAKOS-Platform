@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MAKOS upgrade — pull the latest image, restart, apply the schema.
+# MAKOS upgrade - pull the latest image, restart, apply the schema.
 #   scripts/upgrade.sh [image-tag]     (default: latest)
 set -euo pipefail
 TAG="${1:-latest}"

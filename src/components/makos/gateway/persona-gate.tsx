@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * persona-gate.tsx — the demo front door (v0.17).
+ * persona-gate.tsx - the demo front door (v0.17).
  *
  * When the operator enters through the gateway as the demo company,
  * the console opens behind this gate: MARZ Enterprises, the real
  * personas, and the choice of seat. The choice is the abstraction
- * story told in one screen — every card states exactly what that
+ * story told in one screen - every card states exactly what that
  * person will see of the system, because that is what the system
  * will actually show (role-scope.ts, the OS-wide matrix).
  */
@@ -36,15 +36,15 @@ const TIER_ACCENT: Record<RoleTier, string> = {
 };
 
 /** The personas worth fronting on the gate (the curated demo seats).
- *  v0.19 — one company, one people list: the employee seat is Priya Nair,
+ *  v0.19 - one company, one people list: the employee seat is Priya Nair,
  *  the procurement analyst whose working day carries the demo workload. */
 const GATE_ORDER = [
-  'admin@marz.makos', // Layla Rahal — Main Admin
-  'sami.ops@marz.makos', // Sami Baraka — System Admin
-  'omar.haddad@marz.makos', // Omar Haddad — Department Admin (Procurement)
-  'priya.nair@marz.makos', // Priya Nair — Employee (Procurement Analyst)
-  'daniel.okafor@marz.makos', // Daniel Okafor — Finance Approver
-  'rana.sabbagh@marz.makos', // Rana Sabbagh — Suspended
+  'admin@marz.makos', // Layla Rahal - Main Admin
+  'sami.ops@marz.makos', // Sami Baraka - System Admin
+  'omar.haddad@marz.makos', // Omar Haddad - Department Admin (Procurement)
+  'priya.nair@marz.makos', // Priya Nair - Employee (Procurement Analyst)
+  'daniel.okafor@marz.makos', // Daniel Okafor - Finance Approver
+  'rana.sabbagh@marz.makos', // Rana Sabbagh - Suspended
 ] as const;
 
 function toPersona(e: OrgEmployeeRow): PersonaInfo {
@@ -107,7 +107,7 @@ export function PersonaGate({ onDone }: { onDone: () => void }) {
       const e = byEmail.get(email);
       if (e) picked.push(e);
     }
-    // Any persona not in the curated list (e.g. a fresh setup's people) — one per tier.
+    // Any persona not in the curated list (e.g. a fresh setup's people) - one per tier.
     const seenTiers = new Set(picked.map((e) => tierForPersona(toPersona(e))));
     for (const tier of TIER_ORDER) {
       if (seenTiers.has(tier)) continue;
@@ -167,7 +167,7 @@ export function PersonaGate({ onDone }: { onDone: () => void }) {
                 {company ? company.company.name : 'The demo company'}
               </h1>
               <p className="mx-auto mt-3 max-w-xl text-pretty text-[14px] leading-relaxed text-[var(--mk-ink-soft)]">
-                One MAKOS deployment — many different systems, because the system each person sees
+                One MAKOS deployment - many different systems, because the system each person sees
                 depends on the seat they hold. Pick a persona; the console opens exactly as that
                 person would see it. Switch seats anytime from the bar.
               </p>
@@ -264,12 +264,12 @@ export function PersonaGate({ onDone }: { onDone: () => void }) {
                 );
               })}
 
-              {/* every entry is a seat — the abstraction story starts here */}
+              {/* every entry is a seat - the abstraction story starts here */}
             </div>
           )}
 
           <div className="mx-auto mt-auto pt-12 text-center text-[11.5px] text-[var(--mk-ink-soft)]">
-            Access control is enforced by the policy engine, not by hiding buttons — the surface you see
+            Access control is enforced by the policy engine, not by hiding buttons - the surface you see
             is the first wall, the server is the second.
           </div>
         </div>

@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/seed.ts — deterministic seeding of the demonstration tenant:
+// enterprise/seed.ts - deterministic seeding of the demonstration tenant:
 // the company shell (departments, personas, channels, policy corpus), the
 // real BPI 2019 import (stratified sample with full-log measured stats),
 // curated demo cases and the cold-start state. Idempotent: a seeded
 // tenant is never re-seeded; the data import is skipped if present.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import fs from 'fs';
 import { db, appendAudit, sha256 } from './db';
@@ -25,14 +23,14 @@ export interface BootState {
 
 /** Fast boot check used by every API route. */
 export async function ensureEnterpriseBooted(): Promise<BootState> {
-  // v0.19 — the shell upserts are idempotent, so boot always reconciles the
+  // v0.19 - the shell upserts are idempotent, so boot always reconciles the
   // company identity (one company everywhere) before answering.
   await seedOrgShell().catch(() => undefined);
   const manifest = await db.entDatasetManifest.findFirst({ where: { name: BPI_SOURCE_REPORTED.dataset } });
   return { booted: true, dataReady: !!manifest };
 }
 
-// ── Company shell ───────────────────────────────────────────────────────────
+// Company shell
 
 export async function seedOrgShell() {
   const tenant = await db.entTenant.upsert({
@@ -41,7 +39,7 @@ export async function seedOrgShell() {
       key: TENANT.key, name: TENANT.name, subtitle: TENANT.subtitle,
       provenanceNote: TENANT.tagline, profileVersion: TENANT.profileVersion,
     },
-    // v0.19 — the display identity follows the catalog, so a renamed company
+    // v0.19 - the display identity follows the catalog, so a renamed company
     // (one company everywhere) propagates to an already-seeded database.
     update: { name: TENANT.name, subtitle: TENANT.subtitle, provenanceNote: TENANT.tagline },
   });
@@ -129,13 +127,13 @@ async function seedInitialMessages() {
   await postMessage({
     channelName: '#company-announcements', senderType: 'system', senderName: 'MAKOS Runtime',
     messageType: 'SYSTEM_EVENT',
-    body: 'Welcome to MARZ Enterprises — the MAKOS demonstration company. This environment is a synthetic organisational simulation built around anonymised BPI Challenge 2019 procurement data. Departments, employees and messages are synthetic demo context; purchase events are real source records.',
+    body: 'Welcome to MARZ Enterprises - the MAKOS demonstration company. This environment is a synthetic organisational simulation built around anonymised BPI Challenge 2019 procurement data. Departments, employees and messages are synthetic demo context; purchase events are real source records.',
     at: at(300),
   });
   await postMessage({
     channelName: '#company-announcements', senderType: 'employee', senderCode: 'DEMO-EMP-010',
     senderName: 'Ravi Menon', messageType: 'TEXT',
-    body: 'Team — year-end close is approaching. Procurement and Finance: please clear your exception queues early; anything above 500,000 in dataset units still needs my co-approval under the delegation table.',
+    body: 'Team - year-end close is approaching. Procurement and Finance: please clear your exception queues early; anything above 500,000 in dataset units still needs my co-approval under the delegation table.',
     at: at(240),
   });
   await postMessage({
@@ -147,13 +145,13 @@ async function seedInitialMessages() {
   await postMessage({
     channelName: '#procurement-operations', senderType: 'employee', senderCode: 'DEMO-EMP-002',
     senderName: 'Omar Haddad', messageType: 'TEXT',
-    body: 'Priya — the 2019 purchase-to-pay history is loaded. Start with the flagged three-way items; anything with invoice-before-receipt patterns goes through a full MAKOS assessment before we involve Receiving and Finance.',
+    body: 'Priya - the 2019 purchase-to-pay history is loaded. Start with the flagged three-way items; anything with invoice-before-receipt patterns goes through a full MAKOS assessment before we involve Receiving and Finance.',
     at: at(180),
   });
   await postMessage({
     channelName: '#finance-ap', senderType: 'employee', senderCode: 'DEMO-EMP-003',
     senderName: 'Sofia Reyes', messageType: 'TEXT',
-    body: 'Reminder for the new cycle: proposed holds need explicit evidence references — the governance engine rejects proposals without an evidence snapshot.',
+    body: 'Reminder for the new cycle: proposed holds need explicit evidence references - the governance engine rejects proposals without an evidence snapshot.',
     at: at(150),
   });
   await postMessage({
@@ -165,7 +163,7 @@ async function seedInitialMessages() {
   await postMessage({
     channelName: '#risk-compliance', senderType: 'employee', senderCode: 'DEMO-EMP-008',
     senderName: 'Elena Petrova', messageType: 'TEXT',
-    body: 'Policy profile B edition 2024-1 is active for assessments. The government reference library stays in read-only comparison mode — jurisdiction caveat applies.',
+    body: 'Policy profile B edition 2024-1 is active for assessments. The government reference library stays in read-only comparison mode - jurisdiction caveat applies.',
     at: at(90),
   });
 }
@@ -175,7 +173,7 @@ async function seedAmbientTasks() {
   const due = (days: number) => new Date(t + days * 86400000);
   await createTask({
     caseCode: 'AMBIENT-001', stepKey: 'ambient_supplier_refresh',
-    title: 'Refresh supplier record — vendorID_0101 cluster',
+    title: 'Refresh supplier record - vendorID_0101 cluster',
     description: 'Quarterly supplier profile refresh for the vendorID_0101 cluster. Confirm spend classification and sub-spend area against the latest import.',
     requesterCode: 'DEMO-EMP-002', requestDeptCode: 'procurement', targetDeptCode: 'supplier',
     assigneeCode: 'DEMO-EMP-007', requiredRole: 'analyst', priority: 'normal', dueAt: due(3),
@@ -183,7 +181,7 @@ async function seedAmbientTasks() {
   });
   await createTask({
     caseCode: 'AMBIENT-002', stepKey: 'ambient_mapping_review',
-    title: 'Quarterly review — policy-to-rule mappings CG-PUR-01…10',
+    title: 'Quarterly review - policy-to-rule mappings CG-PUR-01…10',
     description: 'Two-person review of the clause mapping for the active policy edition 2024-1. Confirm rule-to-clause references are current.',
     requesterCode: 'DEMO-EMP-009', requestDeptCode: 'compliance', targetDeptCode: 'compliance',
     assigneeCode: 'DEMO-EMP-008', requiredRole: 'reviewer', priority: 'normal', dueAt: due(5),
@@ -191,7 +189,7 @@ async function seedAmbientTasks() {
   });
   await createTask({
     caseCode: 'AMBIENT-003', stepKey: 'ambient_delivery_notes',
-    title: 'Confirm open delivery notes — subsidiary companyID_0001',
+    title: 'Confirm open delivery notes - subsidiary companyID_0001',
     description: 'Cross-check open delivery notes for the companyID_0001 subsidiary against recorded goods receipts.',
     requesterCode: 'DEMO-EMP-006', requestDeptCode: 'receiving', targetDeptCode: 'receiving',
     assigneeCode: 'DEMO-EMP-005', requiredRole: 'contributor', priority: 'low', dueAt: due(7),
@@ -199,7 +197,7 @@ async function seedAmbientTasks() {
   });
 }
 
-// ── BPI import ──────────────────────────────────────────────────────────────
+// BPI import
 
 interface SubsetCase {
   case_id: string;
@@ -270,18 +268,18 @@ export async function importBpiData() {
     });
     if (cat === '3-way match, invoice after GR' && irBeforeGr) {
       r3.push(mk('R3', clearedBeforeGr
-        ? `STRONG R3 — invoice-after-GR category, but invoice recorded before receipt AND cleared ${Math.round((new Date(firstGr!).getTime() - new Date(firstClear!).getTime()) / 86400000)} days before the receipt`
-        : 'R3 — invoice-after-GR category, invoice recorded before the goods receipt'));
+        ? `STRONG R3 - invoice-after-GR category, but invoice recorded before receipt AND cleared ${Math.round((new Date(firstGr!).getTime() - new Date(firstClear!).getTime()) / 86400000)} days before the receipt`
+        : 'R3 - invoice-after-GR category, invoice recorded before the goods receipt'));
     } else if (cat === '3-way match, invoice before GR' && irBeforeGr && clearedBeforeGr) {
-      r3.push(mk('R3', 'R3 — invoice-before-GR category, invoice cleared before the receipt was confirmed (blocked-state violation)'));
+      r3.push(mk('R3', 'R3 - invoice-before-GR category, invoice cleared before the receipt was confirmed (blocked-state violation)'));
     }
     if (irCum !== null && grCum !== null && grCum > 0 && irCum / grCum > 1.15 && cat.startsWith('3-way')) {
-      r1.push(mk('R1', `R1 — invoice cumulative ${irCum.toFixed(0)} vs receipt cumulative ${grCum.toFixed(0)} (×${(irCum / grCum).toFixed(2)})`));
+      r1.push(mk('R1', `R1 - invoice cumulative ${irCum.toFixed(0)} vs receipt cumulative ${grCum.toFixed(0)} (×${(irCum / grCum).toFixed(2)})`));
     }
     if (cat === '3-way match, invoice after GR' && ir.length === 1 && gr.length === 1 && clear.length >= 1 &&
         irCum !== null && grCum !== null && poAmount !== null &&
         Math.abs(irCum - grCum) < 0.01 && Math.abs(irCum - poAmount) < 0.01 && !irBeforeGr) {
-      clean.push(mk('clean', 'CLEAN — textbook 3-way: order → receipt → invoice → clear, values aligned'));
+      clean.push(mk('clean', 'CLEAN - textbook 3-way: order → receipt → invoice → clear, values aligned'));
     }
     if (c.attrs['Vendor']) vendors.add(c.attrs['Vendor']);
     if (c.attrs['Company']) subsidiaries.add(c.attrs['Company']);
@@ -456,7 +454,7 @@ export async function demoCasePicks(): Promise<DemoCasePick[]> {
   return picks.sort((a, b) => order[a.kind] - order[b.kind]);
 }
 
-// ── Full seed (script entry) ────────────────────────────────────────────────
+// Full seed (script entry)
 
 export async function fullSeed() {
   await seedOrgShell();

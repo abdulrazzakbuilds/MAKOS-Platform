@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * SystemBar.tsx — the top line of the agent deck.
+ * SystemBar.tsx - the top line of the agent deck.
  *
- * Left — the orbital mark, the MAKOS wordmark and the focused surface.
- * Right — Ask HUMAIN (the fastest way into the system), the quick
+ * Left - the orbital mark, the MAKOS wordmark and the focused surface.
+ * Right - Ask HUMAIN (the fastest way into the system), the quick
  * switcher and the release note. Mobile keeps it to identity,
  * surface, status and search. One line, always honest, never loud.
  */
@@ -46,19 +46,19 @@ export function SystemBar({
         mode === 'mobile' && 'pt-[env(safe-area-inset-top)]'
       )}
     >
-      {/* identity — one tap back to the Overview */}
+      {/* identity - one tap back to the Overview */}
       <button
         type="button"
         onClick={goHome}
         className="flex shrink-0 items-center gap-2 rounded-md px-0.5 py-1 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-300/50"
-        aria-label="MAKOS — back to Overview"
-        title="MAKOS — back to Overview"
+        aria-label="MAKOS - back to Overview"
+        title="MAKOS - back to Overview"
       >
         <MakosMark size={17} />
         <span className="text-[11px] font-semibold tracking-[0.24em] text-zinc-100">MAKOS</span>
       </button>
 
-      {/* focused surface — a quiet breadcrumb to where you are */}
+      {/* focused surface - a quiet breadcrumb to where you are */}
       {meta && (
         <>
           <ChevronRight aria-hidden className="h-3 w-3 shrink-0 text-white/25" />
@@ -79,8 +79,8 @@ export function SystemBar({
               type="button"
               onClick={() => openApp('command')}
               className="mk-accent-btn flex h-7 items-center gap-1.5 rounded-lg px-3 text-[11.5px] font-medium transition-all hover:-translate-y-px hover:shadow-[0_0_18px_-5px_var(--mk-accent)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-300/50"
-              aria-label="Ask HUMAIN — open the Command Center"
-              title="Ask HUMAIN — open the Command Center"
+              aria-label="Ask HUMAIN - open the Command Center"
+              title="Ask HUMAIN - open the Command Center"
             >
               <MessageSquareText className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Ask HUMAIN</span>
@@ -103,7 +103,7 @@ export function SystemBar({
           <>
             <span
               className="flex items-center"
-              title={allHealthy ? 'All systems operational' : 'Needs attention — open System'}
+              title={allHealthy ? 'All systems operational' : 'Needs attention - open System'}
             >
               <span
                 className={cn(

@@ -1,10 +1,8 @@
 'use client';
 
-// ═════════════════════════════════════════════════════════════════════════
-// skill-forge.tsx — Skill Forge (capability registry design)
+// skill-forge.tsx - Skill Forge (capability registry design)
 // + the Tool/Skill Library (the professional library merger).
 // Browse the registry · run skills · hire from the 488-entry library.
-// ═════════════════════════════════════════════════════════════════════════
 
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -123,7 +121,7 @@ export function SkillForge() {
         <>
       <Section
         title="Skill Forge"
-        subtitle="The capabilities your AI workforce can be trusted with — defined, reviewed and measured."
+        subtitle="The capabilities your AI workforce can be trusted with - defined, reviewed and measured."
         plane="core"
       >
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

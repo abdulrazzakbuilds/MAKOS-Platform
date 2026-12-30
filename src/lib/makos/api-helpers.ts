@@ -1,8 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS api-helpers.ts — Shared API plumbing for the unified surface.
-// Boot guarantee, error envelope, rate limiting, workspace resolution —
+// MAKOS api-helpers.ts - Shared API plumbing for the unified surface.
+// Boot guarantee, error envelope, rate limiting, workspace resolution -
 // the merged equivalent of the data-plane's API server + the knowledge-plane middleware.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { NextRequest, NextResponse } from 'next/server';
 import { ensureBooted } from './bootstrap';
@@ -36,7 +34,7 @@ export async function withMakos<T>(
     const ip = req.headers.get('x-forwarded-for') ?? 'local';
     if (!rateLimit(`api:${ip}`, 120, 4)) {
       return NextResponse.json(
-        { ok: false, error: 'Rate limit exceeded — slow down.' },
+        { ok: false, error: 'Rate limit exceeded - slow down.' },
         { status: 429 }
       );
     }

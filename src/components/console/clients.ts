@@ -1,5 +1,5 @@
 /**
- * Console client extensions — endpoints the base api.ts doesn't cover.
+ * Console client extensions - endpoints the base api.ts doesn't cover.
  * Same contract discipline: relative paths only, typed, no mocks.
  */
 import type {
@@ -10,7 +10,7 @@ import type {
 } from '@/types/humain';
 import type { Artifact } from '@/types/makos';
 
-/* ─────────────────────────── HUMAIN console chat ─────────────────────────── */
+/* HUMAIN console chat */
 
 export async function streamHumainChat(
   message: string,
@@ -89,7 +89,7 @@ export async function humainOverview(): Promise<HumainOverview | null> {
   return (await res.json()) as HumainOverview;
 }
 
-/* ─────────────────────────── Venus — grounded answer ───────────────────── */
+/* Venus - grounded answer */
 
 export interface VenusCitation {
   documentTitle: string;
@@ -132,7 +132,7 @@ export async function venusQuery(question: string): Promise<VenusAnswer> {
   };
 }
 
-/* ───────────────────────── Mercury — natural language SQL ───────────────── */
+/* Mercury - natural language SQL */
 
 export interface MercuryAnalysis {
   question: string;
@@ -156,7 +156,7 @@ export async function mercuryAnalyze(sourceId: string, question: string): Promis
   return body.data;
 }
 
-/* ─────────────────────────── Mars — action plane ────────────────────────── */
+/* Mars - action plane */
 
 export interface MarsEntry {
   name: string;
@@ -196,7 +196,7 @@ export async function marsSandbox(code: string): Promise<MarsSandboxResult> {
   return body.data;
 }
 
-/* ─────────────────────────────── system events ──────────────────────────── */
+/* system events */
 
 export interface KernelEvent {
   id: string;

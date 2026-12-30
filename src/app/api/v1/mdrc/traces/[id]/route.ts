@@ -1,4 +1,4 @@
-/** MDRC traces — GET the full decision/execution trace for a task, with the
+/** MDRC traces - GET the full decision/execution trace for a task, with the
  *  hash-chain integrity verdict (PRD §20.1 operator inspectability). */
 import { db } from '@/lib/db';
 import { getTaskTrace, verifyTraceChain } from '@/lib/makos/mdrc/trace';

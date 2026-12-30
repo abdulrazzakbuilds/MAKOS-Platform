@@ -1,4 +1,4 @@
-// MAKOS venus/documents — Knowledge base management (the knowledge-plane docs port).
+// MAKOS venus/documents - Knowledge base management (the knowledge-plane docs port).
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const contentType = req.headers.get('content-type') ?? '';
 
-  // ── Multipart upload lane (real files) ──
+  // Multipart upload lane (real files)
   if (contentType.includes('multipart/form-data')) {
     const form = await req.formData();
     const file = form.get('file');
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, data: result });
   }
 
-  // ── JSON lane (text / URL ingestion) ──
+  // JSON lane (text / URL ingestion)
   const body = await readJson<{
     mode?: 'text' | 'url';
     title?: string;

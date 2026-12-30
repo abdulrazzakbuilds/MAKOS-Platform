@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * Data — the Mercury studio.
+ * Data - the Mercury studio.
  * Connected ledgers, schemas, natural-language questions that compile
- * to guarded SQL and come back as results, charts and narrative —
+ * to guarded SQL and come back as results, charts and narrative -
  * the data-intelligence foundation, native and read-only.
  */
 import * as React from 'react';
@@ -73,7 +73,7 @@ export function DataView() {
       <div className="mb-5">
         <h2 className="text-[20px] font-semibold tracking-tight text-foreground">Data</h2>
         <p className="mt-1 text-[13px] text-muted-foreground">
-          Connected ledgers and the natural-language query studio — read-only, guarded, cited.
+          Connected ledgers and the natural-language query studio - read-only, guarded, cited.
         </p>
       </div>
 
@@ -112,7 +112,7 @@ export function DataView() {
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && ask()}
           placeholder={
-            source ? `Ask ${source.name} anything — it compiles to guarded SQL…` : 'Pick a source first…'
+            source ? `Ask ${source.name} anything - it compiles to guarded SQL…` : 'Pick a source first…'
           }
           aria-label="Data question"
           disabled={!sourceId}
@@ -173,7 +173,7 @@ export function DataView() {
                         const num = typeof cell === 'number';
                         return (
                           <td key={j} className={num ? 'text-right tabular-nums' : ''}>
-                            {num ? (cell as number).toLocaleString() : String(cell ?? '—')}
+                            {num ? (cell as number).toLocaleString() : String(cell ?? ' - ')}
                           </td>
                         );
                       })}
@@ -198,7 +198,7 @@ export function DataView() {
       <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
         <Panel>
           <PanelHeader
-            title={source ? `Schema — ${source.name}` : 'Schema'}
+            title={source ? `Schema - ${source.name}` : 'Schema'}
             desc={
               source
                 ? `${source.tables?.length ?? 0} tables · ${source.rowCount?.toLocaleString() ?? 0} rows · ${fmtBytes(source.sizeKb ?? 0)}`
@@ -227,7 +227,7 @@ export function DataView() {
                       <td className="max-w-[280px] truncate text-[11.5px] text-muted-foreground">
                         {(t.columns ?? []).map((c) => c.name).join(', ')}
                       </td>
-                      <td className="text-right text-muted-foreground">{source.lastSyncAt ? fmtAgo(source.lastSyncAt) : '—'}</td>
+                      <td className="text-right text-muted-foreground">{source.lastSyncAt ? fmtAgo(source.lastSyncAt) : ' - '}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -261,7 +261,7 @@ export function DataView() {
                         const num = typeof cell === 'number';
                         return (
                           <td key={c} className={num ? 'text-right tabular-nums' : ''}>
-                            {num ? (cell as number).toLocaleString() : String(cell ?? '—')}
+                            {num ? (cell as number).toLocaleString() : String(cell ?? ' - ')}
                           </td>
                         );
                       })}

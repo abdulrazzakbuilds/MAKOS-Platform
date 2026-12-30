@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * MakosLogo — the MAKOS orbital identity system (v0.9 realistic build).
+ * MakosLogo - the MAKOS orbital identity system (v0.9 realistic build).
  *
  * A physical emblem, not a cartoon: a glassy star core with a specular
  * highlight, two orbital planes drawn as gradient rings with fine depth
  * (front stroke brighter than the back), and satellites that actually
- * TRAVEL their orbits — the mark itself moves. SMIL drives the motion
+ * TRAVEL their orbits - the mark itself moves. SMIL drives the motion
  * (broad support, no JS per frame), and the boot sequence draws it in.
  *
  * Variants:
@@ -19,12 +19,11 @@ import * as React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
-/* ── Geometry (48×48) ──────────────────────────────────────────────────
- * core         : circle r 4.4 at (24, 24) — glass with specular
+/* Geometry (48×48)
+ * core         : circle r 4.4 at (24, 24) - glass with specular
  * outer orbit  : ellipse rx 20 ry 7.5 rotated -22°  (accent)
  * inner orbit  : ellipse rx 13 ry 5  rotated  38°  (amber)
  * satellites   : two riders, outer clockwise 14s, inner counter 19s
- * ──────────────────────────────────────────────────────────────────── */
 
 function useReducedMotion(ref: React.RefObject<SVGSVGElement | null>) {
   React.useEffect(() => {
@@ -60,21 +59,21 @@ export function MakosMark({
       aria-label="MAKOS orbital mark"
     >
       <defs>
-        {/* the star core — white-hot center cooling to accent teal */}
+        {/* the star core - white-hot center cooling to accent teal */}
         <radialGradient id="mk-core" cx="0.42" cy="0.38" r="0.72">
           <stop offset="0%" stopColor="#ffffff" />
           <stop offset="34%" stopColor="#eafff9" />
           <stop offset="72%" stopColor="#8ff0dd" />
           <stop offset="100%" stopColor="var(--mk-accent)" />
         </radialGradient>
-        {/* outer ring — a physical gradient stroke, brighter at the front */}
+        {/* outer ring - a physical gradient stroke, brighter at the front */}
         <linearGradient id="mk-orbit-outer" x1="4" y1="16" x2="44" y2="34" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="var(--mk-accent)" stopOpacity="0.38" />
           <stop offset="34%" stopColor="var(--mk-accent)" stopOpacity="0.95" />
           <stop offset="66%" stopColor="var(--mk-accent)" stopOpacity="0.95" />
           <stop offset="100%" stopColor="var(--mk-accent)" stopOpacity="0.38" />
         </linearGradient>
-        {/* inner ring — warm amber metal */}
+        {/* inner ring - warm amber metal */}
         <linearGradient id="mk-orbit-inner" x1="36" y1="20" x2="12" y2="28" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="var(--mk-accent-2)" stopOpacity="0.9" />
           <stop offset="100%" stopColor="var(--mk-accent-2)" stopOpacity="0.4" />
@@ -104,10 +103,10 @@ export function MakosMark({
         strokeWidth={1.1}
       />
 
-      {/* satellites — riders that actually travel their orbits */}
+      {/* satellites - riders that actually travel their orbits */}
       {animate && (
         <>
-          {/* outer satellite — clockwise, 14s */}
+          {/* outer satellite - clockwise, 14s */}
           <g transform="rotate(-22 24 24)">
             <circle r="2" fill="var(--mk-accent)">
               <animateMotion
@@ -124,7 +123,7 @@ export function MakosMark({
               />
             </circle>
           </g>
-          {/* inner satellite — counter-clockwise, 19s, amber */}
+          {/* inner satellite - counter-clockwise, 19s, amber */}
           <g transform="rotate(38 24 24)">
             <circle r="1.4" fill="var(--mk-accent-2)">
               <animateMotion
@@ -148,7 +147,7 @@ export function MakosMark({
         </>
       )}
 
-      {/* the knowledge core — glass with specular highlight */}
+      {/* the knowledge core - glass with specular highlight */}
       <circle cx="24" cy="24" r="4.4" fill="url(#mk-core)" />
       <circle cx="22.6" cy="22.7" r="1.5" fill="#ffffff" opacity="0.85" />
       {animate && (
@@ -160,7 +159,7 @@ export function MakosMark({
   );
 }
 
-/* ── Wordmark lockup ──────────────────────────────────────────────── */
+/* Wordmark lockup */
 
 export function MakosLockup({
   size = 96,
@@ -196,7 +195,7 @@ export function MakosLockup({
   );
 }
 
-/* ── Animated boot emblem — rings draw in, core ignites, orbits live ──── */
+/* Animated boot emblem - rings draw in, core ignites, orbits live */
 
 export function MakosBootMark({ size = 110 }: { size?: number }) {
   const draw = (delay: number, duration: number) => ({
@@ -211,7 +210,7 @@ export function MakosBootMark({ size = 110 }: { size?: number }) {
 }
 
 /** Boot variant with framer-motion draw-in (kept for the boot sequence):
- *  rings draw first, satellites arrive, then the core ignites — after
+ *  rings draw first, satellites arrive, then the core ignites - after
  *  which the mark carries its standard SMIL motion via MakosMark. */
 export function MakosBootDraw({ size = 110 }: { size?: number }) {
   return (

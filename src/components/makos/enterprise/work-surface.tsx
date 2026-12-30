@@ -1,16 +1,14 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// work-surface.tsx — My Work, the OS surface for the working day (v0.19).
+// work-surface.tsx - My Work, the OS surface for the working day (v0.19).
 //
 // The procurement workload is not a separate product: it arrives here, as
-// the assigned work of the company's people. One seat — the persona acting
-// at the system bar — bridges into the company's operations, and this
+// the assigned work of the company's people. One seat - the persona acting
+// at the system bar - bridges into the company's operations, and this
 // surface carries that person's day: assigned tasks with live actions,
 // the approval queue for authorised approvers, and the investigations the
 // work runs through. Everything the operator does here is a real action
 // confirmed by the system itself.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import * as React from 'react';
 import { motion } from 'framer-motion';
@@ -51,8 +49,8 @@ export function WorkSurface() {
 
   const refresh = React.useCallback(() => setRefreshKey((k) => k + 1), []);
 
-  /* ── a company of one's own (fresh setup): the day starts empty and
-     honest — the surface is the same, the work has not begun yet. ── */
+  /* a company of one's own (fresh setup): the day starts empty and
+     honest - the surface is the same, the work has not begun yet. ── */
   if (!demoMode) {
     return (
       <FreshWorkDay />
@@ -65,7 +63,7 @@ export function WorkSurface() {
       <div className="mk-hero-band relative overflow-hidden rounded-2xl border border-[var(--mk-border)] px-5 py-4 sm:px-6 sm:py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--mk-ink-soft)]">My Work — the working day</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--mk-ink-soft)]">My Work - the working day</p>
             <h2 className="mt-1 flex items-center gap-2 text-[19px] font-semibold tracking-tight text-[var(--mk-ink)] sm:text-[22px]">
               <ClipboardList className="h-5 w-5 text-[var(--mk-accent)]" />
               {persona?.fullName ?? 'Your seat'}
@@ -98,7 +96,7 @@ export function WorkSurface() {
         </div>
       )}
 
-      {/* no seat: this person's role carries no casework — said plainly */}
+      {/* no seat: this person's role carries no casework - said plainly */}
       {state && !seat && <NoSeatState fullName={persona?.fullName} departmentName={persona?.departmentName} />}
 
       {/* the day itself */}
@@ -121,7 +119,7 @@ function NoSeatState({ fullName, departmentName }: { fullName?: string | null; d
       </p>
       <p className="mx-auto mt-1.5 max-w-md text-[12.5px] leading-relaxed text-[var(--mk-ink-soft)]">
         {departmentName ? `The ${departmentName} department runs its casework through its own analysts and approvers. ` : ''}
-        Switch the seat at the system bar to a working person — an analyst, an approver, a lead — and their day appears here: tasks, approvals and open investigations.
+        Switch the seat at the system bar to a working person - an analyst, an approver, a lead - and their day appears here: tasks, approvals and open investigations.
       </p>
     </div>
   );
@@ -132,7 +130,7 @@ function FreshWorkDay() {
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 sm:px-6">
       <div className="mk-hero-band relative overflow-hidden rounded-2xl border border-[var(--mk-border)] px-5 py-4 sm:px-6 sm:py-5">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--mk-ink-soft)]">My Work — the working day</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--mk-ink-soft)]">My Work - the working day</p>
           <h2 className="mt-1 flex items-center gap-2 text-[19px] font-semibold tracking-tight text-[var(--mk-ink)] sm:text-[22px]">
             <Briefcase className="h-5 w-5 text-[var(--mk-accent)]" />
             Your workspace, ready for the first day of work
@@ -145,7 +143,7 @@ function FreshWorkDay() {
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {[
           { title: 'Assigned work', body: 'Tasks land on the right people with acceptance criteria, due dates and a complete history.' },
-          { title: 'Approvals', body: 'Proposals route to authorised approvers — never the proposer, always with evidence attached.' },
+          { title: 'Approvals', body: 'Proposals route to authorised approvers - never the proposer, always with evidence attached.' },
           { title: 'Investigations', body: 'Flagged items open into a full assessment: evidence, rules, verdicts and a traceable decision.' },
         ].map((c) => (
           <div key={c.title} className="rounded-2xl border border-[var(--mk-border)] bg-[var(--mk-raised)] p-4">

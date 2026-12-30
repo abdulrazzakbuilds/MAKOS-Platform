@@ -1,12 +1,10 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — token accounting: conservative estimator (port of tokens.py).
+// MAKOS MCTX - token accounting: conservative estimator (port of tokens.py).
 //
 // Honest accounting invariants:
-// * an unknown model NEVER silently gets "exact" counts — the fallback
+// * an unknown model NEVER silently gets "exact" counts - the fallback
 //   estimator is explicitly labeled `estimated` in every response;
 // * the full serialized envelope is counted, not just chunk bodies;
 // * a conservative safety margin is applied by the packer.
-// ═══════════════════════════════════════════════════════════════════════════
 
 export interface TokenCount {
   count: number;
@@ -22,7 +20,7 @@ export const CONSERVATIVE_ESTIMATOR_ID = 'makos/conservative-estimator-1';
 export const SAFETY_MARGIN_PCT = 5;
 
 /**
- * Default estimator — deterministic, intentionally biased high:
+ * Default estimator - deterministic, intentionally biased high:
  * 1. base = word count of latin-script text;
  * 2. long identifiers (>= 12 chars) count as 2 tokens (real BPE splits them);
  * 3. punctuation/symbol characters add 1 token per 2 characters;

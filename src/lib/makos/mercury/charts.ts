@@ -1,5 +1,5 @@
 /**
- * MAKOS Mercury (data plane) — chart recommendation heuristics.
+ * MAKOS Mercury (data plane) - chart recommendation heuristics.
  */
 import type { QueryResult } from '@/types/makos';
 

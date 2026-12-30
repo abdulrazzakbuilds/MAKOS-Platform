@@ -1,5 +1,5 @@
 /**
- * HUMAIN fleet library — the enterprise tenant constellation.
+ * HUMAIN fleet library - the enterprise tenant constellation.
  * 50 AI-company tenants with live KPIs, filters and sector rollups.
  */
 import { db } from '@/lib/db';

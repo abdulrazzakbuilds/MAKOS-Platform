@@ -1,9 +1,9 @@
 'use client';
 
-// ── chart protocol renderer ─────────────────────────────────────────
+// chart protocol renderer
 // Renders the frontend visualization protocol: their chat scenes emit
 // display blocks (barChart / lineChart / pieChart / table …) that the official
-// web UI renders as native echarts — never as raw code. MAKOS previously let
+// web UI renders as native echarts - never as raw code. MAKOS previously let
 // these leak through the markdown renderer as fenced text. This module parses
 // the protocol and mounts the Mercury ChartRenderer / DataTable instead.
 
@@ -54,7 +54,7 @@ export function parseDisplayProtocol(raw: string): ParsedDisplay | null {
   const lines = text.split('\n');
   const head = lines[0].trim().toLowerCase();
 
-  // ── table protocol: pipe rows following the type line ──
+  // table protocol: pipe rows following the type line
   if (head === 'table' || head === 'response_table') {
     const rawRows = lines
       .slice(1)
@@ -153,7 +153,7 @@ function CodeOrDisplay({ className, children }: { className?: string; children?:
   const raw = String(children ?? '');
   const display = parseDisplayProtocol(raw);
   if (display) return <DisplayBlock display={display} />;
-  // Standard fenced/inline code — keep react-markdown's default styling via
+  // Standard fenced/inline code - keep react-markdown's default styling via
   // the .makos-md pre/code CSS, but tag charts so future analysis can find them.
   return (
     <code className={className} data-display={display ? '1' : undefined}>

@@ -1,17 +1,15 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Super RAG — Memory Service (v0.9).
+ * MAKOS Super RAG - Memory Service (v0.9).
  *
  * MAKOS owns and governs persistent memory. Octopus X proposes; the
  * operator (or an approval policy) approves; only then does the memory
- * become durable, scoped and searchable. Memory records are portable —
+ * become durable, scoped and searchable. Memory records are portable -
  * they survive reasoning-model replacement.
  *
  * Three memory kinds stay distinct (never confuse them):
  *   - context memory   → the model's conversation window (the API owns it)
  *   - working memory   → task state, held by the Memory Core checkpoints
  *   - persistent memory→ THIS service: approved, reusable knowledge
- * ═════════════════════════════════════════════════════════════════════════
  */
 import { db } from '@/lib/db';
 import { writeMemory } from '../core/memory';
@@ -70,7 +68,7 @@ export async function approveProposal(id: string): Promise<MemoryProposalDraft> 
   return draft;
 }
 
-/** Reject a proposal — kept for audit, never persisted as memory. */
+/** Reject a proposal - kept for audit, never persisted as memory. */
 export async function rejectProposal(id: string): Promise<MemoryProposalDraft> {
   const row = await db.memoryProposal.update({
     where: { id },

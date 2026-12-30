@@ -1,5 +1,5 @@
 /**
- * MAKOS API — /api/makos/viz/dashboards
+ * MAKOS API - /api/makos/viz/dashboards
  * GET    → DashboardDef[] (cap 20, charts hydrated)
  * POST   body: { name, description?, tiles: [{chartId,x,y,w,h}], filters? } → DashboardDef
  * DELETE ?id= → { ok }

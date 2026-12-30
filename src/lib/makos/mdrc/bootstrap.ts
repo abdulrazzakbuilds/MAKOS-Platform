@@ -1,5 +1,5 @@
 /**
- * MDRC bootstrap — seeds the V1 representative domain (procurement / vendor
+ * MDRC bootstrap - seeds the V1 representative domain (procurement / vendor
  * compliance, PRD §26) and registers the built-in capability + policy set.
  * Idempotent: re-running detects existing versions and skips/extends safely.
  *
@@ -38,7 +38,7 @@ export async function bootstrapMdrc(opts: { force?: boolean } = {}): Promise<Boo
   const existing = await db.mdrcDomain.findFirst({ where: { key: 'procurement' } });
   const fresh = !existing || opts.force === true;
 
-  // 1. Ontology + domain (validated before activation — PRD §2.3.2).
+  // 1. Ontology + domain (validated before activation - PRD §2.3.2).
   const domain = await registerDomain(mdrcDomainDefs, { activate: true });
   const onto = await loadOntologySnapshot('procurement');
 
@@ -52,7 +52,7 @@ export async function bootstrapMdrc(opts: { force?: boolean } = {}): Promise<Boo
     seededFacts = await seedFacts(entities);
   }
 
-  // 4. Rules — compile + regression-bench + publish (immutable versions).
+  // 4. Rules - compile + regression-bench + publish (immutable versions).
   const ruleDefs = procurementRules();
   const bench = await runBench('procurement', ruleDefs.map((r) => ({ ...r, domainKey: 'procurement' })), benchFixtures());
   if (!bench.passed) {
@@ -92,7 +92,7 @@ export async function bootstrapMdrc(opts: { force?: boolean } = {}): Promise<Boo
   return result;
 }
 
-// ─── Entity seeding ───
+// Entity seeding
 
 async function seedEntities(domainId: string): Promise<Map<string, string>> {
   const m = new Map<string, string>();
@@ -118,7 +118,7 @@ async function seedEntities(domainId: string): Promise<Map<string, string>> {
   return m;
 }
 
-// ─── Fact + evidence seeding ───
+// Fact + evidence seeding
 
 async function seedFacts(entities: Map<string, string>): Promise<number> {
   let n = 0;
@@ -169,7 +169,7 @@ async function seedFacts(entities: Map<string, string>): Promise<number> {
   // Policy document
   await put('PolicyDocument:POL-PROC-007', 'policy.effective_rules', 'integer', '6', { sourceId: 'source:procurement-policy', authorityClass: 'APPROVED_POLICY', label: 'policy v7 §4' });
 
-  // Invoices — object properties + data
+  // Invoices - object properties + data
   const link = async (invoiceKey: string, predicate: string, targetKey: string) => {
     await put(invoiceKey, predicate, 'string', entities.get(targetKey) as string, {
       sourceId: 'source:erp-invoices',
@@ -203,23 +203,23 @@ async function seedFacts(entities: Map<string, string>): Promise<number> {
     }
   };
 
-  // INV-1001 — fully compliant (₹12,500.00 within approved PO-2001, approved supplier, receipt verified)
+  // INV-1001 - fully compliant (₹12,500.00 within approved PO-2001, approved supplier, receipt verified)
   await inv('Invoice:INV-1001', 'SUBMITTED', '1250000', 'Supplier:SUP-001', 'Northwind Components Pvt Ltd', 'PurchaseOrder:PO-2001', 'true', '2026-12');
-  // INV-1002 — amount exceeds remaining PO balance (₹14,000.00 > ₹9,000.00 on PO-2002)
+  // INV-1002 - amount exceeds remaining PO balance (₹14,000.00 > ₹9,000.00 on PO-2002)
   await inv('Invoice:INV-1002', 'SUBMITTED', '1400000', 'Supplier:SUP-002', 'Cascade Metals LLP', 'PurchaseOrder:PO-2002', 'true', '2026-12');
-  // INV-1003 — supplier not approved (Grayline not on the vendor list)
+  // INV-1003 - supplier not approved (Grayline not on the vendor list)
   await inv('Invoice:INV-1003', 'SUBMITTED', '900000', 'Supplier:SUP-003', 'Grayline Trading Co', 'PurchaseOrder:PO-2001', 'true', '2026-12');
-  // INV-1004 — receipt missing (goods receipt never recorded — unknown, not false)
+  // INV-1004 - receipt missing (goods receipt never recorded - unknown, not false)
   await inv('Invoice:INV-1004', 'SUBMITTED', '1800000', 'Supplier:SUP-001', 'Northwind Components Pvt Ltd', 'PurchaseOrder:PO-2003', null, '2026-12');
-  // INV-1005 — PO is only a DRAFT (unapproved), amount within balance → unknown amount check
+  // INV-1005 - PO is only a DRAFT (unapproved), amount within balance → unknown amount check
   await inv('Invoice:INV-1005', 'SUBMITTED', '700000', 'Supplier:SUP-002', 'Cascade Metals LLP', 'PurchaseOrder:PO-2004', 'true', '2026-12');
-  // INV-1006 — compliant on partially-received PO-2003
+  // INV-1006 - compliant on partially-received PO-2003
   await inv('Invoice:INV-1006', 'SUBMITTED', '1500000', 'Supplier:SUP-001', 'Northwind Components Pvt Ltd', 'PurchaseOrder:PO-2003', 'true', '2026-12');
 
   return n;
 }
 
-// ─── Rule set (the seeded, bench-gated expert system) ───
+// Rule set (the seeded, bench-gated expert system)
 
 export function procurementRules(): RuleDefinition[] {
   const domain = 'procurement';
@@ -336,7 +336,7 @@ export function procurementRules(): RuleDefinition[] {
     {
       id: 'rule:procurement.invoice.receipt_missing',
       version: '1.0.0',
-      name: 'No goods receipt on record — insufficient evidence',
+      name: 'No goods receipt on record - insufficient evidence',
       domainKey: domain,
       owner: 'finance-controls',
       priority: 280,
@@ -347,12 +347,12 @@ export function procurementRules(): RuleDefinition[] {
         derive: [{ predicate: 'invoice.compliance.receipt_check', value: 'INSUFFICIENT_EVIDENCE', datatype: 'enum' }],
         emit: [{ eventType: 'compliance.receipt_missing', level: 'warn' }],
       },
-      explanation: 'No goods receipt exists — open-world semantics record insufficient evidence, not failure.',
+      explanation: 'No goods receipt exists - open-world semantics record insufficient evidence, not failure.',
     },
     {
       id: 'rule:procurement.invoice.compliance_pass',
       version: '1.0.0',
-      name: 'Invoice compliant — all checks passed',
+      name: 'Invoice compliant - all checks passed',
       domainKey: domain,
       owner: 'finance-controls',
       priority: 200,
@@ -374,7 +374,7 @@ export function procurementRules(): RuleDefinition[] {
     {
       id: 'rule:procurement.invoice.compliance_fail',
       version: '1.0.0',
-      name: 'Invoice non-compliant — at least one check failed',
+      name: 'Invoice non-compliant - at least one check failed',
       domainKey: domain,
       owner: 'finance-controls',
       priority: 220,
@@ -396,7 +396,7 @@ export function procurementRules(): RuleDefinition[] {
     {
       id: 'rule:procurement.invoice.compliance_insufficient',
       version: '1.0.0',
-      name: 'Insufficient evidence — no failure, receipt unproven',
+      name: 'Insufficient evidence - no failure, receipt unproven',
       domainKey: domain,
       owner: 'finance-controls',
       priority: 210,
@@ -413,12 +413,12 @@ export function procurementRules(): RuleDefinition[] {
         derive: [{ predicate: 'invoice.compliance.status', value: 'INSUFFICIENT_EVIDENCE', datatype: 'enum' }],
         emit: [{ eventType: 'compliance.status.insufficient', level: 'warn' }],
       },
-      explanation: 'Checks passed but the receipt cannot be proven — insufficient evidence, not failure.',
+      explanation: 'Checks passed but the receipt cannot be proven - insufficient evidence, not failure.',
     },
   ];
 }
 
-// ─── Task methods ───
+// Task methods
 
 function procurementMethods(): MethodDefinition[] {
   return [
@@ -458,7 +458,7 @@ function procurementMethods(): MethodDefinition[] {
   ];
 }
 
-// ─── Bench fixtures (regression gate before rule activation) ───
+// Bench fixtures (regression gate before rule activation)
 
 /** Shared bench fixtures for the /rules/test endpoint. */
 export function defaultBenchFixtures() {

@@ -1,5 +1,5 @@
-/** MDRC knowledge validate — POST validates a domain definition before
- *  activation (PRD §2.3.2 — definitions validated before they go live). */
+/** MDRC knowledge validate - POST validates a domain definition before
+ *  activation (PRD §2.3.2 - definitions validated before they go live). */
 import { validateDomain, registerDomain, type DomainDefinition } from '@/lib/makos/mdrc/ontology';
 
 export const dynamic = 'force-dynamic';

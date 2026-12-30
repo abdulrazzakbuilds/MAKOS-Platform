@@ -1,4 +1,4 @@
-/** MDRC cancel — POST cancels the task and marks its execution interrupted-safe. */
+/** MDRC cancel - POST cancels the task and marks its execution interrupted-safe. */
 import { cancelTask } from '@/lib/makos/mdrc/api';
 import { interruptExecution } from '@/lib/makos/mdrc/execution/runtime';
 

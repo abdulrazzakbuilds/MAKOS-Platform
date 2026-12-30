@@ -1,7 +1,7 @@
 /**
- * MDRC goal compiler + plan compiler — PRD §10. A goal compiles into a typed
+ * MDRC goal compiler + plan compiler - PRD §10. A goal compiles into a typed
  * task DAG (nodes + edges), validated before execution. LLM-generated plans
- * would enter as candidate methods through the same validation — never direct.
+ * would enter as candidate methods through the same validation - never direct.
  */
 
 import { db } from '@/lib/db';
@@ -155,7 +155,7 @@ export async function compileGoal(goal: GoalSpec, taskId?: string): Promise<Comp
 /** Recursive decomposition of a method into primitive capability nodes.
  *  Returns the node keys created for this method (used to resolve deps on
  *  composite subtasks: a dependency on a composite points at every node of its
- *  expansion — a safe superset that keeps the DAG correct). */
+ *  expansion - a safe superset that keeps the DAG correct). */
 async function decompose(
   method: PublishedMethod,
   goal: GoalSpec,

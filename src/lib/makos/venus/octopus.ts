@@ -1,8 +1,7 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Super RAG — Octopus X reasoning adapter (v0.9).
+ * MAKOS Super RAG - Octopus X reasoning adapter (v0.9).
  *
- * Octopus X is the reasoning layer INSIDE the RAG architecture — never a
+ * Octopus X is the reasoning layer INSIDE the RAG architecture - never a
  * competing knowledge base. Its role in MAKOS:
  *   1. Understand the user's question (intent interpretation)
  *   2. Determine what information is needed + construct a retrieval plan
@@ -12,15 +11,14 @@
  *   6. Propose useful memory updates (MAKOS owns approval + persistence)
  *
  * Bounded tool calling: Octopus X never touches databases or the web
- * directly — retrieval, access control, versioning and writes stay in
+ * directly - retrieval, access control, versioning and writes stay in
  * explicit software services. Let Octopus X propose and use; MAKOS governs.
- * ═════════════════════════════════════════════════════════════════════════
  */
 import { chatComplete, chatJSON } from '../core/llm';
 import type { EvidenceItem, EvidencePack, RouteDecision, RetrievalRoute } from './superrag';
 import { proposeMemory, type MemoryProposalDraft } from './memory-service';
 
-/* ─────────────────── 1+2. intent + retrieval planning ─────────────────── */
+/* 1+2. intent + retrieval planning */
 
 export interface OctopusPlan {
   intent: 'lookup' | 'analysis' | 'comparison' | 'current-affairs' | 'how-to' | 'status';
@@ -67,7 +65,7 @@ export async function planRetrieval(query: string): Promise<OctopusPlan> {
     }
   }
 
-  // Heuristic fallback — the architecture always has a plan.
+  // Heuristic fallback - the architecture always has a plan.
   return heuristicPlan(query);
 }
 
@@ -94,7 +92,7 @@ export function heuristicPlan(query: string): OctopusPlan {
   };
 }
 
-/* ─────────────────── 4+5. evidence reasoning + synthesis ─────────────────── */
+/* 4+5. evidence reasoning + synthesis */
 
 export interface ReasonedAnswer {
   answer: string;
@@ -106,7 +104,7 @@ export interface ReasonedAnswer {
 /**
  * Reason over an evidence pack and produce a grounded answer. Citations
  * [E1]…[En] are mandatory; contradictions and gaps are surfaced, never
- * buried. Octopus X compares sources — it does not fetch them itself.
+ * buried. Octopus X compares sources - it does not fetch them itself.
  */
 export async function reasonOverEvidence(
   query: string,
@@ -116,7 +114,7 @@ export async function reasonOverEvidence(
   if (pack.items.length === 0) {
     return {
       answer:
-        'No evidence was retrieved for this question. Nothing in the knowledge base, data ledgers, or approved web sources matches — try adding a Spider source or rephrasing.',
+        'No evidence was retrieved for this question. Nothing in the knowledge base, data ledgers, or approved web sources matches - try adding a Spider source or rephrasing.',
       contradictions: [],
       gaps: ['no evidence retrieved'],
       confidence: 'low',
@@ -150,7 +148,7 @@ export async function reasonOverEvidence(
         role: 'system',
         content:
           'You reason over an evidence pack as the Super RAG synthesis engine. Rules: ' +
-          '(1) Every factual claim MUST cite evidence as [E1], [E2] — no citation, no claim. ' +
+          '(1) Every factual claim MUST cite evidence as [E1], [E2] - no citation, no claim. ' +
           '(2) If evidence items disagree, say so explicitly under a "Conflicts" note. ' +
           '(3) If evidence is insufficient, list what is missing under "Gaps". ' +
           '(4) Distinguish supported facts from inference. ' +
@@ -176,7 +174,7 @@ export async function reasonOverEvidence(
   };
 }
 
-/* ─────────────────── 6. memory proposals ─────────────────── */
+/* 6. memory proposals */
 
 export interface MemoryCandidate {
   kind: 'semantic' | 'decision' | 'fact';
@@ -187,7 +185,7 @@ export interface MemoryCandidate {
 /**
  * Propose reusable memories from a grounded exchange. Octopus X proposes;
  * the Memory Service + operator decide. No raw chain-of-thought is ever
- * stored — only useful, verifiable information with source references.
+ * stored - only useful, verifiable information with source references.
  */
 export async function proposeMemoriesFromAnswer(args: {
   query: string;
@@ -202,7 +200,7 @@ export async function proposeMemoriesFromAnswer(args: {
         role: 'system',
         content:
           'From this question + grounded answer + evidence pack, propose 0-2 durable memories worth persisting for future tasks. ' +
-          'Only verifiable, useful facts or decisions — never chain-of-thought, never ephemeral numbers already live in SQL ledgers. ' +
+          'Only verifiable, useful facts or decisions - never chain-of-thought, never ephemeral numbers already live in SQL ledgers. ' +
           'Each proposal: {"kind": "semantic"|"decision"|"fact", "content": string (one sentence), "sourceRefs": string[] (evidence ids like "E2" or doc titles)}. ' +
           'Return {"proposals": [...]}. Use [] if nothing is worth persisting.',
       },
@@ -234,7 +232,7 @@ export async function proposeMemoriesFromAnswer(args: {
   return persisted;
 }
 
-/* ─────────────────── answer verifier ─────────────────── */
+/* answer verifier */
 
 export interface VerificationResult {
   citationsValid: boolean;
@@ -256,7 +254,7 @@ export function verifyAnswer(answer: string, pack: EvidencePack): VerificationRe
       citedEvidence: [],
       unsupportedClaims: [],
       verdict: 'ungrounded',
-      note: 'No evidence in the pack — the answer cannot be grounded.',
+      note: 'No evidence in the pack - the answer cannot be grounded.',
     };
   }
 

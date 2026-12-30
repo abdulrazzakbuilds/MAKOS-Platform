@@ -1,12 +1,10 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Super RAG — Hash Registry (v0.9).
+ * MAKOS Super RAG - Hash Registry (v0.9).
  *
  * Stable content fingerprints and version detection, exactly per the Super
  * RAG architecture: SHA-256 over NORMALIZED content gives every knowledge
  * node a stable identity; comparing hashes detects duplicates and changes;
  * a changed hash produces a new document VERSION (never a silent overwrite).
- * ═══════════════════════════════════════════════════════════════════════════
  */
 import { createHash } from 'node:crypto';
 import { db } from '@/lib/db';
@@ -37,7 +35,7 @@ export interface HashVerdict {
 /**
  * Compare an incoming (hash, url) pair against the registry.
  *  - `new`       → no document with this sourceUrl/canonicalUrl yet
- *  - `unchanged` → same content hash — safe to skip (idempotent acquisition)
+ *  - `unchanged` → same content hash - safe to skip (idempotent acquisition)
  *  - `changed`   → hash differs → new version of the same source
  */
 export async function hashVerdict(args: {
@@ -79,5 +77,5 @@ export async function hashVerdict(args: {
 
 /** Short display form for chips: `a1b2c3…` */
 export function shortHash(hash: string | null | undefined): string {
-  return hash ? `${hash.slice(0, 6)}…` : '—';
+  return hash ? `${hash.slice(0, 6)}…` : ' - ';
 }

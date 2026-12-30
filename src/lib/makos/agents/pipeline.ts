@@ -1,5 +1,5 @@
 /**
- * MAKOS Agents layer — the end-to-end Data Science pipeline (NOVA autopilot).
+ * MAKOS Agents layer - the end-to-end Data Science pipeline (NOVA autopilot).
  * PROFILING → CLEANING → EDA → MINING → EVALUATION → REPORT, fully automated:
  * every stage is executed with the kernel's own mining library, persisted to the
  * PipelineRun row as it completes, and closed by a single goal-aware LLM report.
@@ -46,7 +46,7 @@ function histogramArtifact(
 ): Artifact {
   const xs = rows.map((r) => r[column]).filter((v): v is number => typeof v === 'number');
   if (xs.length === 0) {
-    return { type: 'metrics', title: `Distribution — ${column}`, items: [{ label: 'Values', value: 0 }] };
+    return { type: 'metrics', title: `Distribution - ${column}`, items: [{ label: 'Values', value: 0 }] };
   }
   const min = Math.min(...xs);
   const max = Math.max(...xs);
@@ -60,7 +60,7 @@ function histogramArtifact(
   const q3 = quantile(xs, 0.75);
   return {
     type: 'chart',
-    title: `Distribution — ${column} (${table})`,
+    title: `Distribution - ${column} (${table})`,
     chartType: 'histogram',
     xKey: 'bin',
     series: [{ key: 'count', label: 'Count' }],
@@ -82,7 +82,7 @@ interface CleaningOutcome {
   rows: number;
 }
 
-/** Stage 2 — CLEANING: duplicate removal, type coercion, median imputation. */
+/** Stage 2 - CLEANING: duplicate removal, type coercion, median imputation. */
 async function cleanDataset(dataset: string): Promise<CleaningOutcome> {
   const data = await loadTable(dataset);
   const meta = await introspectTable(assertDatasetTable(dataset));
@@ -295,7 +295,7 @@ function evaluateMining(choice: string, result: MiningResult): { output: string;
         `inertia=${round(inertia, 2)} (within-cluster sum of squares).`,
       metrics: {
         type: 'metrics',
-        title: 'Evaluation — clustering',
+        title: 'Evaluation - clustering',
         items: [
           { label: 'Silhouette', value: round(silhouette, 4), hint: 'higher is tighter, well-separated' },
           { label: 'Inertia', value: round(inertia, 2), hint: 'within-cluster Σd²' },
@@ -310,11 +310,11 @@ function evaluateMining(choice: string, result: MiningResult): { output: string;
     return {
       output:
         `Classification quality: holdout accuracy=${round(test.accuracy ?? 0, 4)}, macro F1=${round(test.f1 ?? 0, 4)}, ` +
-        `train accuracy=${round(trainAccuracy, 4)} (overfit gap ${round(gap, 4)} — ` +
+        `train accuracy=${round(trainAccuracy, 4)} (overfit gap ${round(gap, 4)} - ` +
         `${gap > 0.25 ? 'consider a shallower tree' : 'acceptable'}).`,
       metrics: {
         type: 'metrics',
-        title: 'Evaluation — classifier',
+        title: 'Evaluation - classifier',
         items: [
           { label: 'Test accuracy', value: round(test.accuracy ?? 0, 4) },
           { label: 'Macro F1', value: round(test.f1 ?? 0, 4) },
@@ -335,7 +335,7 @@ function evaluateMining(choice: string, result: MiningResult): { output: string;
         `PC1+PC2 explain ${round(cumulative2 * 100, 2)}% of total variance.`,
       metrics: {
         type: 'metrics',
-        title: 'Evaluation — PCA',
+        title: 'Evaluation - PCA',
         items: [
           { label: 'PC1 variance', value: `${round((explained[0] ?? 0) * 100, 2)}%` },
           { label: 'PC1+PC2 variance', value: `${round(cumulative2 * 100, 2)}%` },
@@ -353,7 +353,7 @@ function evaluateMining(choice: string, result: MiningResult): { output: string;
       `(${bestLift > 1.5 ? 'meaningful co-occurrence structure' : 'weak co-occurrence structure'}).`,
     metrics: {
       type: 'metrics',
-      title: 'Evaluation — association rules',
+      title: 'Evaluation - association rules',
       items: [
         { label: 'Rules', value: rules.length },
         { label: 'Best lift', value: round(bestLift, 3) },
@@ -450,12 +450,12 @@ export async function runDataSciencePipeline(
     });
     const profileArtifact: Artifact = {
       type: 'table',
-      title: `Column profile — ${table}`,
+      title: `Column profile - ${table}`,
       columns: Object.keys(profileRows[0] ?? { column: '' }),
       rows: profileRows,
       rowCount: profileRows.length,
     };
-    const statsArtifacts = miningArtifacts(stats, `Descriptive statistics — ${table}`);
+    const statsArtifacts = miningArtifacts(stats, `Descriptive statistics - ${table}`);
     return {
       output:
         `${table}: ${data.rows.length} rows × ${data.columns.length} columns ` +
@@ -464,7 +464,7 @@ export async function runDataSciencePipeline(
         `High-cardinality columns (>12 distinct): ${
           profileRows.filter((r) => Number(r.distinct ?? 0) > 12).map((r) => r.column).join(', ') || 'none'
         }. ` +
-        `Key stats — ${stats.summary}`,
+        `Key stats - ${stats.summary}`,
       stageArtifacts: [profileArtifact, ...statsArtifacts.slice(0, 2)],
     };
   });
@@ -476,7 +476,7 @@ export async function runDataSciencePipeline(
     if (outcome.cleanedTable) workingTable = outcome.cleanedTable;
     const artifact: Artifact = {
       type: 'metrics',
-      title: `Cleaning — ${table}`,
+      title: `Cleaning - ${table}`,
       items: [
         { label: 'Duplicate rows removed', value: outcome.duplicatesRemoved },
         { label: 'Type coercions applied', value: outcome.coercions },
@@ -487,14 +487,14 @@ export async function runDataSciencePipeline(
     };
     const output = outcome.cleanedTable
       ? `Cleaning materialized ${outcome.cleanedTable} (${outcome.rows} rows). ${outcome.plan}`
-      : `No cleaning was required — the dataset is already complete and well-typed. ${outcome.plan}`;
+      : `No cleaning was required - the dataset is already complete and well-typed. ${outcome.plan}`;
     return { output, stageArtifacts: [artifact] };
   });
 
   /* ------------------------------ 3. EDA ------------------------------ */
   await runStage('EDA', async () => {
     const corr = await correlationMatrix(workingTable);
-    const corrArtifacts = miningArtifacts(corr, `Correlation analysis — ${workingTable}`);
+    const corrArtifacts = miningArtifacts(corr, `Correlation analysis - ${workingTable}`);
     const data = await loadTable(workingTable);
     const numeric = numericColumns(data).filter(
       (c) => c !== 'id' && !/_id$/.test(c)
@@ -504,7 +504,7 @@ export async function runDataSciencePipeline(
     const topPairs = (corr.rows ?? []).slice(0, 5).map((r) => `${r.variable_a} vs ${r.variable_b}: r=${r.pearson} (p=${r.p_value})`);
     return {
       output:
-        `Correlation structure (n=${(corr.data as { n?: number })?.n ?? '—'}): ${topPairs.join('; ')}. ` +
+        `Correlation structure (n=${(corr.data as { n?: number })?.n ?? ' - '}): ${topPairs.join('; ')}. ` +
         `Distributions inspected for ${histogramCols.join(', ') || '(no numeric columns)'}.`,
       stageArtifacts: [...corrArtifacts, ...hists],
     };
@@ -517,7 +517,7 @@ export async function runDataSciencePipeline(
     const { result, choice, reason } = await autoMine(workingTable);
     minedChoice = choice;
     minedResult = result;
-    const miningStageArtifacts = miningArtifacts(result, `${result.model?.algorithm ?? choice} — ${workingTable}`);
+    const miningStageArtifacts = miningArtifacts(result, `${result.model?.algorithm ?? choice} - ${workingTable}`);
     return {
       output: `Auto-selected ${choice} because ${reason}. ${result.summary}`,
       stageArtifacts: miningStageArtifacts,
@@ -528,7 +528,7 @@ export async function runDataSciencePipeline(
   /* ------------------------------ 5. EVALUATION ------------------------------ */
   await runStage('EVALUATION', async () => {
     if (!minedResult) {
-      // The mining stage failed — evaluate the EDA evidence instead.
+      // The mining stage failed - evaluate the EDA evidence instead.
       const corr = stages.find((s) => s.name === 'EDA');
       return {
         output: `Mining evaluation skipped (mining stage ${miningStageRow?.status ?? 'unknown'}). ${corr?.output ?? ''}`,
@@ -568,7 +568,7 @@ export async function runDataSciencePipeline(
           content:
             `Dataset: ${table} (analysis ran on ${workingTable}).\n` +
             `Goal: ${goal || 'general understanding of the dataset'}\n` +
-            `${miningFailed ? 'Note: the mining stage reported an error — acknowledge it and lean on the EDA findings.\n' : ''}` +
+            `${miningFailed ? 'Note: the mining stage reported an error - acknowledge it and lean on the EDA findings.\n' : ''}` +
             `Stage outputs:\n${context}`,
         },
       ],

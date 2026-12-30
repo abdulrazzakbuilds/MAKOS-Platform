@@ -1,5 +1,5 @@
 /**
- * Organization Core API — approve an exchange request (Data Exchange Broker).
+ * Organization Core API - approve an exchange request (Data Exchange Broker).
  * POST → issues the scoped, expiring grant + masked data package
  */
 import { approveExchangeRequest } from '@/lib/makos/org/exchange';

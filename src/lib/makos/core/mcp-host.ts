@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/mcp-host.ts — MCP (Model Context Protocol) host.
+// MAKOS core/mcp-host.ts - MCP (Model Context Protocol) host.
 // MAKOS exposes its plane capabilities as MCP tools so ANY MCP-enabled client
 // (Claude Desktop, IDEs, external agents) can drive the whole organism.
 // Implements the JSON-RPC 2.0 surface: tools/list + tools/call.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import { mercuryEngine } from '../mercury/engine';
@@ -140,7 +138,7 @@ export const MCP_TOOLS: McpToolDefinition[] = [
   },
   {
     name: 'makos_action_perceive',
-    description: 'Analyze a screenshot / UI image (base64) — elements, actions, text.',
+    description: 'Analyze a screenshot / UI image (base64) - elements, actions, text.',
     plane: 'mars',
     inputSchema: {
       type: 'object',
@@ -383,7 +381,7 @@ async function trackToolUsage(name: string): Promise<void> {
   }
 }
 
-/** Compact a value for audit storage — JSON with a hard length ceiling. */
+/** Compact a value for audit storage - JSON with a hard length ceiling. */
 function truncateJson(value: unknown, maxChars: number): string {
   try {
     const json = JSON.stringify(value);
@@ -501,7 +499,7 @@ async function invokeMcpTool(name: string, args: Record<string, unknown>): Promi
         }
       })();
       const draft = await createTask({
-        title: `Preview — ${String(args.goalPredicate)}`,
+        title: `Preview - ${String(args.goalPredicate)}`,
         domainKey: String(args.domainKey ?? 'procurement'),
         goalPredicate: String(args.goalPredicate),
         goalArgs,

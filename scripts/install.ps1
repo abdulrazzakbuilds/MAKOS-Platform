@@ -1,7 +1,5 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# MAKOS installer (Windows PowerShell) — canonical self-hosted setup.
+# MAKOS installer (Windows PowerShell) - canonical self-hosted setup.
 #   pwsh scripts/install.ps1     (from the repository root)
-# ─────────────────────────────────────────────────────────────────────────────
 $ErrorActionPreference = "Stop"
 
 function Die($msg) { Write-Host "X $msg" -ForegroundColor Red; exit 1 }

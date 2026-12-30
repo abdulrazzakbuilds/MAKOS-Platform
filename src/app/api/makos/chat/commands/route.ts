@@ -1,4 +1,4 @@
-// MAKOS chat/commands — Slash command registry for the UI autocomplete.
+// MAKOS chat/commands - Slash command registry for the UI autocomplete.
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos } from '@/lib/makos/api-helpers';
 import { SLASH_COMMANDS } from '@/lib/makos/core/commands';

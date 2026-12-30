@@ -1,5 +1,5 @@
 /**
- * MAKOS Super RAG API — POST /api/makos/venus/superrag
+ * MAKOS Super RAG API - POST /api/makos/venus/superrag
  *
  * The full pipeline in one governed call:
  *   plan (Octopus X) → lanes (Key Map / BM25 / SQL / graph / Spider crawl)

@@ -1,4 +1,4 @@
-/** MDRC decisions noul — POST yes/no via the provider chain (KEV → deterministic). */
+/** MDRC decisions noul - POST yes/no via the provider chain (KEV → deterministic). */
 import { kevLocal, deterministicFallback } from '@/lib/makos/mdrc/decisions/kev';
 
 export const dynamic = 'force-dynamic';

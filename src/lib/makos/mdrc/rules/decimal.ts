@@ -63,7 +63,7 @@ function formatScaled(v: bigint): string {
   return `${neg ? '-' : ''}${int.toString()}${frac ? `.${frac}` : ''}`;
 }
 
-/** Ratio a/b in basis points (integer) — deterministic for policy math. */
+/** Ratio a/b in basis points (integer) - deterministic for policy math. */
 export function ratioBps(part: string, whole: string): number | null {
   const x = parseDecimal(part);
   const y = parseDecimal(whole);

@@ -1,5 +1,5 @@
 /**
- * MDRC capability registry — typed contracts for internal functions, tools,
+ * MDRC capability registry - typed contracts for internal functions, tools,
  * agents, models and operators. PRD §10.5/§12: capabilities declare inputs,
  * outputs, preconditions, postconditions, permissions, risk, verification.
  * Every side effect goes through this boundary (PRD §3.3 / §28.3).
@@ -45,7 +45,7 @@ const registry = new Map<string, CapabilityContract>();
 let hydrated = false;
 /**
  * Lazy rehydration: the registry lives in memory, but the runtime restarts.
- * Built-ins register on first access after boot (idempotent, no cycle — the
+ * Built-ins register on first access after boot (idempotent, no cycle - the
  * dynamic import avoids a top-level dependency loop).
  */
 export async function ensureCapabilitiesRegistered(): Promise<void> {

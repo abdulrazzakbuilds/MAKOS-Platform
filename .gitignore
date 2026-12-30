@@ -30,7 +30,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files — never commit secrets
+# env files - never commit secrets
 .env*
 !.env.example
 
@@ -59,12 +59,12 @@ qa-round*/
 /skills/
 worklog.md
 
-# session artifacts — not part of the product
+# session artifacts - not part of the product
 12-run-edited.png
 redis-server_*.deb
 *.zip.tar
 
-# runtime data — created by the app on first boot
+# runtime data - created by the app on first boot
 /db/
 /storage/
 /data/

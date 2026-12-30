@@ -1,5 +1,5 @@
 /**
- * MAKOS Agents layer — tool implementations.
+ * MAKOS Agents layer - tool implementations.
  * The complete data-mining algorithm library lives in mining.ts (pure TS, no LLM);
  * this module wraps those algorithms as planner-invocable tools, converts results
  * to artifacts, persists fitted models, and hosts the viz/knowledge tools.
@@ -147,7 +147,7 @@ function fmtDigestNum(v: number): string {
 }
 
 /**
- * Compact numeric digest of a chart artifact — the REAL numbers the synthesis
+ * Compact numeric digest of a chart artifact - the REAL numbers the synthesis
  * model needs so narratives reference actual data instead of inventing it.
  */
 function chartDigest(chart: Artifact): string {
@@ -234,7 +234,7 @@ async function runMiningTool(
   const table = asString(args.table);
   if (!table) throw new Error(`${title.toLowerCase().replace(/ /g, '_')} needs a "table" argument.`);
   const result = await fn(table);
-  const artifacts = miningArtifacts(result, `${title} — ${table}`);
+  const artifacts = miningArtifacts(result, `${title} - ${table}`);
   await persistMiningModel(result, table, artifacts);
   return {
     summary: truncate(result.summary, 2600),
@@ -328,7 +328,7 @@ export function ols(xs: number[], ys: number[]): OlsResult {
     cov += (xs[i] - mx) * (ys[i] - my);
     vx += (xs[i] - mx) ** 2;
   }
-  if (vx === 0) throw new Error('The x column has zero variance — cannot fit a line.');
+  if (vx === 0) throw new Error('The x column has zero variance - cannot fit a line.');
   const slope = cov / vx;
   const intercept = my - slope * mx;
   let sse = 0;
@@ -368,7 +368,7 @@ export function kmeans(points: number[][], k: number, maxIterations: number): Km
   const n = points.length;
   if (n === 0) throw new Error('No numeric points to cluster.');
   if (k < 2) throw new Error('k must be at least 2.');
-  if (n < k) throw new Error(`Only ${n} points available — cannot form ${k} clusters.`);
+  if (n < k) throw new Error(`Only ${n} points available - cannot form ${k} clusters.`);
   const dims = points[0].length;
   const rng = seededRandom(
     points.reduce((acc, p) => acc + Math.round(Math.abs(p[0] ?? 0) * 100) + 7, 11)
@@ -386,7 +386,7 @@ export function kmeans(points: number[][], k: number, maxIterations: number): Km
       total += d;
     }
     if (total === 0) {
-      // All points identical — duplicate the centroid slightly offset.
+      // All points identical - duplicate the centroid slightly offset.
       centroids.push(centroids[centroids.length - 1].map((v) => v + centroids.length));
       continue;
     }
@@ -496,7 +496,7 @@ export function silhouetteScore(
 
 const listDatasets: ToolDef = {
   id: 'list_datasets',
-  schema: '{} — no arguments',
+  schema: '{} - no arguments',
   run: async () => {
     const tables = await listTablesMeta();
     const summary =
@@ -584,7 +584,7 @@ const profileDataset: ToolDef = {
 
     const artifact: Artifact = {
       type: 'table',
-      title: `Profile — ${data.table}`,
+      title: `Profile - ${data.table}`,
       columns: Object.keys(profileRows[0] ?? { column: '' }),
       rows: profileRows,
       rowCount: profileRows.length,
@@ -843,13 +843,13 @@ const featureEngineering: ToolDef = {
     const feMeta = await introspectTable(feTable);
     const artifact: Artifact = {
       type: 'code',
-      title: `Feature view — ${feTable}`,
+      title: `Feature view - ${feTable}`,
       language: 'sql',
       code: `-- Derived features from ${name}\n${derived.map((d) => d.formula).join(',\n')}`,
     };
     const metrics: Artifact = {
       type: 'metrics',
-      title: `Feature engineering — ${name}`,
+      title: `Feature engineering - ${name}`,
       items: [
         { label: 'New view', value: feTable },
         { label: 'Base columns', value: meta.columns.length },
@@ -1044,7 +1044,7 @@ function extractVizRequest(args: ToolArgs): VizRequest | null {
   const chartType = asString(args.chartType) ?? 'bar';
   if (!VIZ_TYPE_SET.has(chartType)) {
     throw new Error(
-      `Unsupported chartType "${chartType}" — supported: ${VIZ_CHART_TYPES.join(', ')}.`
+      `Unsupported chartType "${chartType}" - supported: ${VIZ_CHART_TYPES.join(', ')}.`
     );
   }
   const measures: VizMeasure[] = Array.isArray(args.measures)
@@ -1121,7 +1121,7 @@ async function resolveChartData(
 const buildChart: ToolDef = {
   id: 'build_chart',
   schema:
-    'PREFERRED for every chart request: {"chartType": "bar|stacked-bar|grouped-bar|line|area|pie|donut|scatter|bubble|radar|composed|treemap|funnel|gauge|waterfall|heatmap|histogram|boxplot|kpi", "dataset": "ds_sales", "measures": [{"col": "revenue", "agg": "sum|avg|count|count_distinct|min|max|median"}], "groupBy": ["category", "order_date:month"], "seriesKey": "channel", "filters": [{"col": "region", "op": "eq|neq|gt|gte|lt|lte|contains|in", "value": "East"}], "calculated": [{"name": "margin", "expr": "(revenue - discount) / revenue * 100"}], "sort": {"col": "revenue", "dir": "desc"}, "limit": 500, "trendline": true, "forecastPeriods": 3, "xKey": "units", "sizeKey": "discount", "name": "persist as a saved chart when set"}. Chart shape rules: for a trend SPLIT BY a category use groupBy=[time column] + seriesKey=category (NOT groupBy [time, category]); for two-dimensional density use groupBy=[colA, colB] + heatmap. Period rules: when the user asks for a period, ALWAYS add explicit filters — TEXT date/month columns accept string comparisons, e.g. {"col":"month","op":"gte","value":"2024-01"} + {"col":"month","op":"lte","value":"2024-12"}, or {"col":"created_date","op":"contains","value":"2024"}. No SQL needed. Legacy fallback: {"sql": "SELECT ...", "xKey": "col", "seriesKeys": ["a","b"], "title": "..."}',
+    'PREFERRED for every chart request: {"chartType": "bar|stacked-bar|grouped-bar|line|area|pie|donut|scatter|bubble|radar|composed|treemap|funnel|gauge|waterfall|heatmap|histogram|boxplot|kpi", "dataset": "ds_sales", "measures": [{"col": "revenue", "agg": "sum|avg|count|count_distinct|min|max|median"}], "groupBy": ["category", "order_date:month"], "seriesKey": "channel", "filters": [{"col": "region", "op": "eq|neq|gt|gte|lt|lte|contains|in", "value": "East"}], "calculated": [{"name": "margin", "expr": "(revenue - discount) / revenue * 100"}], "sort": {"col": "revenue", "dir": "desc"}, "limit": 500, "trendline": true, "forecastPeriods": 3, "xKey": "units", "sizeKey": "discount", "name": "persist as a saved chart when set"}. Chart shape rules: for a trend SPLIT BY a category use groupBy=[time column] + seriesKey=category (NOT groupBy [time, category]); for two-dimensional density use groupBy=[colA, colB] + heatmap. Period rules: when the user asks for a period, ALWAYS add explicit filters - TEXT date/month columns accept string comparisons, e.g. {"col":"month","op":"gte","value":"2024-01"} + {"col":"month","op":"lte","value":"2024-12"}, or {"col":"created_date","op":"contains","value":"2024"}. No SQL needed. Legacy fallback: {"sql": "SELECT ...", "xKey": "col", "seriesKeys": ["a","b"], "title": "..."}',
   run: async (args) => {
     // Viz-engine path: full 19-type chart suite with aggregations, calculated
     // measures, filters, trendlines and Holt-Winters forecast overlays.
@@ -1138,12 +1138,12 @@ const buildChart: ToolDef = {
       }
       const digest = chartDigest(chart);
       const summary =
-        `Built a ${vizRequest.chartType} chart "${chart.title}" — ${exec.rowCount} rows in ${exec.durationMs}ms. ` +
+        `Built a ${vizRequest.chartType} chart "${chart.title}" - ${exec.rowCount} rows in ${exec.durationMs}ms. ` +
         `x=${chart.xKey ?? 'n/a'}, series=[${chart.series.map((s) => s.key).join(', ')}]. ` +
         (digest ? `Data digest: ${digest}. ` : '') +
         (chartId
           ? `Persisted as chart ${chartId} (GET /api/makos/viz/charts).`
-          : 'Not persisted — pass "name" or "save": true to persist.');
+          : 'Not persisted - pass "name" or "save": true to persist.');
       return {
         summary,
         data: { chart, chartId, request: vizRequest },
@@ -1207,7 +1207,7 @@ const buildChart: ToolDef = {
 const buildDashboard: ToolDef = {
   id: 'build_dashboard',
   schema:
-    '{"name": "Revenue Overview", "description": "...", "tiles": [{"chartType": "stacked-bar", "dataset": "ds_sales", "measures": [{"col": "revenue", "agg": "sum"}], "groupBy": ["category"], "seriesKey": "channel", "filters": [{"col": "region", "op": "eq", "value": "East"}], "name": "Revenue Mix"}, ...], "filters": [{"col": "region", "op": "eq", "value": "East"}]} — every tile is a full build_chart request (all 19 chart types, calculated measures, trendlines, forecasts); tiles are persisted as charts and composed into a saved dashboard. Apply the user\'s period/scope to EVERY tile with explicit filters (TEXT month columns: {"op":"gte","value":"2024-01"} + {"op":"lte","value":"2024-12"}; date columns: {"op":"contains","value":"2024"}). For trend tiles split by category use groupBy=[time]+seriesKey=category. Legacy fallback: {"table": "ds_sales", "sql": "SELECT ...", "title": "..."}',
+    '{"name": "Revenue Overview", "description": "...", "tiles": [{"chartType": "stacked-bar", "dataset": "ds_sales", "measures": [{"col": "revenue", "agg": "sum"}], "groupBy": ["category"], "seriesKey": "channel", "filters": [{"col": "region", "op": "eq", "value": "East"}], "name": "Revenue Mix"}, ...], "filters": [{"col": "region", "op": "eq", "value": "East"}]} - every tile is a full build_chart request (all 19 chart types, calculated measures, trendlines, forecasts); tiles are persisted as charts and composed into a saved dashboard. Apply the user\'s period/scope to EVERY tile with explicit filters (TEXT month columns: {"op":"gte","value":"2024-01"} + {"op":"lte","value":"2024-12"}; date columns: {"op":"contains","value":"2024"}). For trend tiles split by category use groupBy=[time]+seriesKey=category. Legacy fallback: {"table": "ds_sales", "sql": "SELECT ...", "title": "..."}',
   run: async (args) => {
     // Viz-engine path: tiles[] of VizRequests → persisted charts + dashboard.
     if (Array.isArray(args.tiles)) {
@@ -1265,7 +1265,7 @@ const buildDashboard: ToolDef = {
       const summary =
         `Dashboard "${dashboard.name}" (${dashboard.id}) saved with ${charts.length} tiles: ` +
         tileDigests +
-        `. Each tile digest lists its dataset and filters — narrate figures per that scope, use ONLY these numbers, and state the period/scope when you quote a total. Artifacts returned for preview (GET /api/makos/viz/dashboards for the hydrated layout).`;
+        `. Each tile digest lists its dataset and filters - narrate figures per that scope, use ONLY these numbers, and state the period/scope when you quote a total. Artifacts returned for preview (GET /api/makos/viz/dashboards for the hydrated layout).`;
       return {
         summary,
         data: { dashboardId: dashboard.id, charts: charts.map((c) => ({ id: c.id, name: c.name })), dashboard },
@@ -1281,7 +1281,7 @@ const buildDashboard: ToolDef = {
     if (numericCols.length === 0) throw new Error('Dashboard needs at least one numeric column.');
     const textCols = columns.filter((c) => !numericCols.includes(c));
     const artifacts: Artifact[] = [];
-    const title = asString(args.title) ?? `Dashboard — ${labelize(titleFallback)}`;
+    const title = asString(args.title) ?? `Dashboard - ${labelize(titleFallback)}`;
 
     // Metrics card.
     const metricsItems = [{ label: 'Rows', value: rows.length }];
@@ -1301,7 +1301,7 @@ const buildDashboard: ToolDef = {
     if (groupCol) {
       const totals = new Map<string, number>();
       for (const row of rows) {
-        const key = String(row[groupCol] ?? '—');
+        const key = String(row[groupCol] ?? ' - ');
         const v = row[valueCol];
         totals.set(key, (totals.get(key) ?? 0) + (typeof v === 'number' ? v : 0));
       }
@@ -1325,7 +1325,7 @@ const buildDashboard: ToolDef = {
           series: [{ key: 'count', label: 'Count' }],
           data: [...totals.entries()].map(([k]) => ({
             [groupCol]: k,
-            count: rows.filter((r) => String(r[groupCol] ?? '—') === k).length,
+            count: rows.filter((r) => String(r[groupCol] ?? ' - ') === k).length,
           })),
         });
       }
@@ -1338,7 +1338,7 @@ const buildDashboard: ToolDef = {
     if (temporal) {
       const series = new Map<string, number>();
       for (const row of rows) {
-        const key = String(row[temporal] ?? '—');
+        const key = String(row[temporal] ?? ' - ');
         const v = row[valueCol];
         series.set(key, (series.get(key) ?? 0) + (typeof v === 'number' ? v : 0));
       }
@@ -1387,7 +1387,7 @@ const businessSummary: ToolDef = {
     if (textCols[0]) {
       const counts = new Map<string, number>();
       for (const row of rows) {
-        const k = String(row[textCols[0]] ?? '—');
+        const k = String(row[textCols[0]] ?? ' - ');
         counts.set(k, (counts.get(k) ?? 0) + 1);
       }
       const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
@@ -1400,7 +1400,7 @@ const businessSummary: ToolDef = {
         lines.push(`- Top ${labelize(textCols[0])}: ${top[0]} (${top[1]} rows)`);
       }
     }
-    const artifact: Artifact = { type: 'metrics', title: `Business summary — ${titleFallback}`, items };
+    const artifact: Artifact = { type: 'metrics', title: `Business summary - ${titleFallback}`, items };
     return { summary: lines.join('\n'), data: items, artifacts: [artifact] };
   },
 };

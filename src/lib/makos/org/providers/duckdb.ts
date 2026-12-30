@@ -1,5 +1,5 @@
 /**
- * DuckDB adapter — embedded analytics engine via the `duckdb` native module.
+ * DuckDB adapter - embedded analytics engine via the `duckdb` native module.
  * Opens file databases read-only so company data files are never mutated.
  */
 import type { ProviderAdapter, ProviderAsset, ProviderConfig, ProviderRows, ProviderTestResult } from './types';
@@ -105,7 +105,7 @@ export const duckdbAdapter: ProviderAdapter = {
   },
 };
 
-/** SQLite adapter — same contract over better-sqlite3 (ATTACH-style reads). */
+/** SQLite adapter - same contract over better-sqlite3 (ATTACH-style reads). */
 export const sqliteAdapter: ProviderAdapter = {
   kind: 'sqlite',
   label: 'SQLite',

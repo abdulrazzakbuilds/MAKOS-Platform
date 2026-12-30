@@ -1,4 +1,4 @@
-/** MDRC contradiction resolve — POST approves one side of a contradiction
+/** MDRC contradiction resolve - POST approves one side of a contradiction
  *  (operator decision; the other claims are superseded, never dropped). */
 import { db } from '@/lib/db';
 import { resolveContradiction, listContradictions } from '@/lib/makos/mdrc/facts';

@@ -1,11 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MCTX expansion handles — HMAC-SHA256-signed, expiring integrity tokens
+// MCTX expansion handles - HMAC-SHA256-signed, expiring integrity tokens
 // binding {contextId, artifactId, generationId, query, visibility set,
 // chunk ids, expiry}. Signed with the artifact-local handle_secret.
 //
 // Handles are integrity tokens, NOT authorization: every expansion re-applies
 // the caller's CURRENT visibility policy (SECURITY.md invariant).
-// ═══════════════════════════════════════════════════════════════════════════
 import { createHmac, timingSafeEqual } from 'crypto';
 import { MctxError } from '../constants';
 

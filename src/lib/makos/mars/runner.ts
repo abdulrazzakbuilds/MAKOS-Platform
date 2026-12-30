@@ -1,5 +1,5 @@
 /**
- * MAKOS Mars (action plane) — task runner.
+ * MAKOS Mars (action plane) - task runner.
  * Executes fetch / summarize / report / insight actions and persists TaskRuns.
  */
 import { db } from '@/lib/db';
@@ -91,7 +91,7 @@ async function runFetch(payload: MarsPayload): Promise<{ output: string; artifac
     output,
     artifact: {
       type: 'code',
-      title: `Page text — ${title}`,
+      title: `Page text - ${title}`,
       language: 'text',
       code: truncated,
     },
@@ -112,7 +112,7 @@ async function runSummarize(payload: MarsPayload): Promise<{ output: string }> {
       },
       { role: 'user', content: capped },
     ],
-    { fallback: 'The summarizer was briefly unreachable — try the task again.' }
+    { fallback: 'The summarizer was briefly unreachable - try the task again.' }
   );
   return { output: summary };
 }
@@ -171,7 +171,7 @@ async function runInsight(payload: MarsPayload): Promise<{ output: string }> {
       },
       { role: 'user', content: `Topic: ${topic}\n\nKnowledge context:\n${context}` },
     ],
-    { fallback: 'The insight engine was briefly unreachable — try again.' }
+    { fallback: 'The insight engine was briefly unreachable - try again.' }
   );
   return { output: brief };
 }
@@ -186,10 +186,10 @@ export async function runTask(
   const runTitle =
     title?.trim() ||
     ({
-      fetch: `Fetch — ${payload.url ?? 'page'}`,
+      fetch: `Fetch - ${payload.url ?? 'page'}`,
       summarize: 'Summarize text',
-      report: `Report — ${payload.topic ?? 'analysis'}`,
-      insight: `Insight — ${payload.topic ?? 'operations'}`,
+      report: `Report - ${payload.topic ?? 'analysis'}`,
+      insight: `Insight - ${payload.topic ?? 'operations'}`,
     }[type] ?? 'Mars task');
 
   const row = await db.taskRun.create({

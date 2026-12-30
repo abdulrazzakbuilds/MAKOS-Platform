@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ — the employee tool belt (stitched skills).
+ * MAKOS AI HQ - the employee tool belt (stitched skills).
  *
  * Every tool is REAL: SQL runs through the guarded Mercury engine, knowledge
  * through Venus hybrid retrieval, files through the jailed Mars filesystem,
@@ -78,7 +78,7 @@ async function createArtifact(
   }
 }
 
-/** Shell guard — full access, minus unambiguous self-destruction. */
+/** Shell guard - full access, minus unambiguous self-destruction. */
 const SHELL_BLOCKLIST = [
   /rm\s+-rf\s+\/(\s|$)/,
   /mkfs(\.|$)/,
@@ -109,7 +109,7 @@ async function runShell(cmd: string, timeoutMs = 20_000): Promise<HqToolResult> 
         ].filter(Boolean);
         resolve({
           ok: !err,
-          summary: err ? `Exited with error — ${parts.join(' | ') || err.message}` : clip(parts.join(' | ') || '(no output)', 1600),
+          summary: err ? `Exited with error - ${parts.join(' | ') || err.message}` : clip(parts.join(' | ') || '(no output)', 1600),
         });
       }
     );
@@ -124,7 +124,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Web Search',
     color: '#5eead4',
     permission: 'web',
-    schema: '{"query": string, "num"?: number} — search the live web. Returns ranked results with title, url, snippet.',
+    schema: '{"query": string, "num"?: number} - search the live web. Returns ranked results with title, url, snippet.',
     async run(args) {
       const query = s(args.query).trim();
       if (!query) return { ok: false, summary: 'query is required.' };
@@ -139,7 +139,7 @@ export const HQ_TOOLS: HqToolDef[] = [
         }
         const lines = results.map(
           (r: { name: string; url: string; snippet: string }, i: number) =>
-            `${i + 1}. ${r.name} — ${r.url}\n   ${r.snippet}`
+            `${i + 1}. ${r.name} - ${r.url}\n   ${r.snippet}`
         );
         return {
           ok: true,
@@ -156,7 +156,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Read Web Page',
     color: '#2dd4bf',
     permission: 'web',
-    schema: '{"url": string} — fetch a web page and return its readable text content.',
+    schema: '{"url": string} - fetch a web page and return its readable text content.',
     async run(args) {
       const url = s(args.url).trim();
       if (!/^https?:\/\//.test(url)) return { ok: false, summary: 'A valid http(s) url is required.' };
@@ -187,7 +187,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'SQL Query',
     color: '#f59e0b',
     permission: 'data',
-    schema: '{"sql": string} — run a read-only SELECT against the MAKOS SQLite data warehouse. Returns rows as JSON.',
+    schema: '{"sql": string} - run a read-only SELECT against the MAKOS SQLite data warehouse. Returns rows as JSON.',
     async run(args) {
       const sql = s(args.sql).trim();
       if (!sql) return { ok: false, summary: 'sql is required.' };
@@ -212,7 +212,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Knowledge Search',
     color: '#10b981',
     permission: 'knowledge',
-    schema: '{"query": string, "topK"?: number} — hybrid retrieval over the workspace knowledge base.',
+    schema: '{"query": string, "topK"?: number} - hybrid retrieval over the workspace knowledge base.',
     async run(args) {
       const query = s(args.query).trim();
       if (!query) return { ok: false, summary: 'query is required.' };
@@ -237,7 +237,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Save to Knowledge',
     color: '#34d399',
     permission: 'knowledge',
-    schema: '{"title": string, "content": string} — persist a note into the knowledge base for future retrieval.',
+    schema: '{"title": string, "content": string} - persist a note into the knowledge base for future retrieval.',
     async run(args) {
       const title = s(args.title).trim() || 'Untitled HQ note';
       const content = s(args.content).trim();
@@ -261,7 +261,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Write File',
     color: '#f43f5e',
     permission: 'files',
-    schema: '{"path": string, "content": string} — write a file into the MAKOS workspace volume.',
+    schema: '{"path": string, "content": string} - write a file into the MAKOS workspace volume.',
     async run(args) {
       const path = s(args.path).trim();
       const content = s(args.content);
@@ -281,7 +281,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Read Files',
     color: '#fb7185',
     permission: 'files',
-    schema: '{"path": string} — read one file from the workspace volume, or list a directory.',
+    schema: '{"path": string} - read one file from the workspace volume, or list a directory.',
     async run(args) {
       const path = s(args.path).trim() || '/';
       try {
@@ -305,7 +305,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Shell Command',
     color: '#ff4d2e',
     permission: 'computer',
-    schema: '{"command": string} — execute a shell command on the host (full computer access, 20s timeout).',
+    schema: '{"command": string} - execute a shell command on the host (full computer access, 20s timeout).',
     async run(args) {
       const command = s(args.command ?? args.cmd).trim();
       if (!command) return { ok: false, summary: 'command is required.' };
@@ -317,7 +317,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Create Chart',
     color: '#a78bfa',
     permission: 'data',
-    schema: '{"title": string, "chartType": "bar"|"line"|"pie"|"area", "labels": string[], "values": number[]} — build a chart artifact.',
+    schema: '{"title": string, "chartType": "bar"|"line"|"pie"|"area", "labels": string[], "values": number[]} - build a chart artifact.',
     async run(args) {
       const title = s(args.title).trim() || 'HQ chart';
       const chartType = s(args.chartType) || 'bar';
@@ -336,7 +336,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Write Report',
     color: '#e879f9',
     permission: 'files',
-    schema: '{"title": string, "content": string} — publish a markdown report artifact for the operator.',
+    schema: '{"title": string, "content": string} - publish a markdown report artifact for the operator.',
     async run(args) {
       const title = s(args.title).trim() || 'HQ report';
       const content = s(args.content);
@@ -350,7 +350,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Generate Image',
     color: '#fb923c',
     permission: 'images',
-    schema: '{"prompt": string} — generate an image from a text prompt.',
+    schema: '{"prompt": string} - generate an image from a text prompt.',
     async run(args) {
       const prompt = s(args.prompt).trim();
       if (!prompt) return { ok: false, summary: 'prompt is required.' };
@@ -372,7 +372,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     label: 'Delegate Task',
     color: '#38bdf8',
     permission: 'data',
-    schema: '{"title": string, "description": string, "assigneeName"?: string, "priority"?: "low"|"medium"|"high"|"urgent"} — create a new HQ task, optionally for a coworker.',
+    schema: '{"title": string, "description": string, "assigneeName"?: string, "priority"?: "low"|"medium"|"high"|"urgent"} - create a new HQ task, optionally for a coworker.',
     async run(args) {
       const title = s(args.title).trim();
       const description = s(args.description);
@@ -409,7 +409,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     },
   },
 
-  /* ── v0.9 Tools Arsenal — the UI-TARS browser + computer operators ────── */
+  /* v0.9 Tools Arsenal - the UI-TARS browser + computer operators */
 
   {
     id: 'browser_open',
@@ -417,7 +417,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     color: '#22d3ee',
     permission: 'web',
     schema:
-      '{"url": string} — open a web page in the browser operator (DOM strategy) and get its map: title, headings, readable text, and links [L1..Ln].',
+      '{"url": string} - open a web page in the browser operator (DOM strategy) and get its map: title, headings, readable text, and links [L1..Ln].',
     async run(args) {
       const url = s(args.url).trim();
       if (!/^https?:\/\//.test(url)) return { ok: false, summary: 'A valid http(s) url is required.' };
@@ -428,7 +428,7 @@ export const HQ_TOOLS: HqToolDef[] = [
         const map = await openUrl(url);
         return {
           ok: true,
-          summary: `Opened "${map.title}" — ${map.chars} chars, ${map.links.length} links.`,
+          summary: `Opened "${map.title}" - ${map.chars} chars, ${map.links.length} links.`,
           detail: clip(pageBrief(map), 3200),
         };
       } catch (err) {
@@ -442,7 +442,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     color: '#0ea5e9',
     permission: 'web',
     schema:
-      '{"currentUrl": string, "linkText": string} — click a link by its visible text from the current page map (one hop), then read the destination.',
+      '{"currentUrl": string, "linkText": string} - click a link by its visible text from the current page map (one hop), then read the destination.',
     async run(args) {
       const currentUrl = s(args.currentUrl ?? args.url).trim();
       const linkText = s(args.linkText).trim();
@@ -471,7 +471,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     color: '#a3e635',
     permission: 'computer',
     schema:
-      '{} — real machine telemetry from the computer operator: CPU, memory, disk, load, uptime, process count.',
+      '{} - real machine telemetry from the computer operator: CPU, memory, disk, load, uptime, process count.',
     async run() {
       try {
         const { systemSnapshot } = await import(
@@ -494,7 +494,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     color: '#84cc16',
     permission: 'computer',
     schema:
-      '{"pattern"?: string, "limit"?: number} — list running processes on the host, optionally filtered by name.',
+      '{"pattern"?: string, "limit"?: number} - list running processes on the host, optionally filtered by name.',
     async run(args) {
       try {
         const { processList } = await import(
@@ -517,7 +517,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     color: '#facc15',
     permission: 'computer',
     schema:
-      '{"command": string, "args"?: string[]} — launch a detached application on the host (guarded against self-destruction).',
+      '{"command": string, "args"?: string[]} - launch a detached application on the host (guarded against self-destruction).',
     async run(args) {
       const command = s(args.command).trim();
       if (!command) return { ok: false, summary: 'command is required.' };
@@ -541,7 +541,7 @@ export const HQ_TOOLS: HqToolDef[] = [
     color: '#c084fc',
     permission: 'knowledge',
     schema:
-      '{"question": string} — the full retrieval pipeline: plan routes (Key Map / BM25 / SQL / graph / Spider web crawl), fuse + rerank, then answer with citations. Use for analytical or current questions.',
+      '{"question": string} - the full retrieval pipeline: plan routes (Key Map / BM25 / SQL / graph / Spider web crawl), fuse + rerank, then answer with citations. Use for analytical or current questions.',
     async run(args) {
       const question = s(args.question).trim();
       if (!question) return { ok: false, summary: 'question is required.' };
@@ -608,7 +608,7 @@ export async function executeToolStep(
       toolLabel: def.label,
       color: def.color,
       args,
-      summary: `Permission denied — this employee lacks "${def.permission}" access.`,
+      summary: `Permission denied - this employee lacks "${def.permission}" access.`,
       ok: false,
       ms: 0,
     };

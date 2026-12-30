@@ -1,5 +1,5 @@
 /**
- * Organization Core API — policy rules (ABAC administration).
+ * Organization Core API - policy rules (ABAC administration).
  * GET  → list rules
  * POST → create a rule
  */

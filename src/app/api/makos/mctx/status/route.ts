@@ -1,5 +1,5 @@
 /**
- * MAKOS MCTX API — GET /api/makos/mctx/status
+ * MAKOS MCTX API - GET /api/makos/mctx/status
  *
  * The Context Intelligence core status: format identity (application_id
  * 1296258136), active generation, corpus counts, feature flags. The control

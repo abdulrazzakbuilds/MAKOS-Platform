@@ -1,5 +1,5 @@
 /**
- * MAKOS API — /api/makos/mars/tasks
+ * MAKOS API - /api/makos/mars/tasks
  * GET → TaskRun[] | POST {type, payload, title?} → TaskRun
  */
 import { listTasks, runTask } from '@/lib/makos/mars/runner';

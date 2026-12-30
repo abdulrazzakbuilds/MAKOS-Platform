@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/viz/meta → { datasets: DatasetMeta[] }
+ * MAKOS API - GET /api/makos/viz/meta → { datasets: DatasetMeta[] }
  * Thin proxy to the Mercury dataset introspection (field pickers for the studio).
  */
 import type { DatasetMeta } from '@/types/makos';

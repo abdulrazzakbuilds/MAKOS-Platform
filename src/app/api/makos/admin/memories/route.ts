@@ -1,4 +1,4 @@
-// MAKOS admin/memories — Cross-plane hippocampus visualizer.
+// MAKOS admin/memories - Cross-plane hippocampus visualizer.
 // Lists MemoryEntry records (the unified memory of every plane), supports
 // filtering by plane / entryType / importance, and surfaces a count of
 // memories per plane for a per-plane "memory pressure" sparkline.

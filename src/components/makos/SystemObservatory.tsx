@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * SystemObservatory — full kernel telemetry: plane health cards, quiet
+ * SystemObservatory - full kernel telemetry: plane health cards, quiet
  * mesh diagram, totals strip, kernel info with live uptime.
  */
 import * as React from 'react';
@@ -185,7 +185,7 @@ export function SystemObservatory({
                 <InfoRow k="Version" v={status.version} />
                 <InfoRow k="Kernel" v={status.kernel} />
                 <InfoRow k="Build" v="RESTORATION" />
-                <InfoRow k="Uptime" v={liveUptime !== null ? formatUptime(liveUptime) : '—'} highlight />
+                <InfoRow k="Uptime" v={liveUptime !== null ? formatUptime(liveUptime) : ' - '} highlight />
               </div>
             </Panel>
           </div>
@@ -223,7 +223,7 @@ export function SystemObservatory({
                   );
                 })}
 
-                {/* core halo — static hairline, no breathing glow */}
+                {/* core halo - static hairline, no breathing glow */}
                 <circle cx={MESH_CENTER.x} cy={MESH_CENTER.y} r={30} fill="rgba(245,158,11,0.04)" />
                 <circle
                   cx={MESH_CENTER.x}
@@ -285,7 +285,7 @@ export function SystemObservatory({
               <span>
                 Mesh{' '}
                 <span className="text-emerald-400/90">
-                  {status.mesh.edges.length > 0 ? 'nominal' : '—'}
+                  {status.mesh.edges.length > 0 ? 'nominal' : ' - '}
                 </span>
               </span>
               <span>

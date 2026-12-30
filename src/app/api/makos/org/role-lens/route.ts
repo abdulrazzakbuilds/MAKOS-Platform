@@ -1,5 +1,5 @@
 /**
- * Organization Core API — Workspace Lens (v0.16).
+ * Organization Core API - Workspace Lens (v0.16).
  * GET ?employeeId=... → what THIS person sees: surface entitlements,
  * data products with field-level visibility, live grants, delegations,
  * notifications and capability summary. Computed by the real engines.

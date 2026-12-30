@@ -1,17 +1,15 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/memory.ts — Cross-plane memory manager.
+// MAKOS core/memory.ts - Cross-plane memory manager.
 // Surgical merge of the orchestration-plane's memory system (naive / window / summary /
-// vector — with their exact trim logic) and MAKOS's cross-plane hippocampus:
+// vector - with their exact trim logic) and MAKOS's cross-plane hippocampus:
 // every plane writes salient outputs as MemoryEntry rows with embeddings so
 // any later turn recalls SQL results, chunks, charts and files TOGETHER.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import { kernelBus } from './events';
 import type { LlmMessage, MemoryKind, MemoryType, Plane } from './types';
 import { cosine, embed, embedQuery, serializeVector, deserializeVector } from '../venus/embedder';
 
-// ── the orchestration-plane ChatMemory port (message history lane) ────────────────────────
+// the orchestration-plane ChatMemory port (message history lane)
 
 export interface ChatMemoryMessage {
   role: 'user' | 'assistant';
@@ -20,7 +18,7 @@ export interface ChatMemoryMessage {
 }
 
 /**
- * Port of the orchestration-plane `ChatMemory.update_memory` — naive keeps everything,
+ * Port of the orchestration-plane `ChatMemory.update_memory` - naive keeps everything,
  * window trims to max_messages/max_tokens from the front, summary compresses
  * older turns into a running summary.
  */
@@ -45,7 +43,7 @@ export function applyWindowMemory(
   return next;
 }
 
-// ── Cross-plane hippocampus (MemoryEntry lane) ──────────────────────────────
+// Cross-plane hippocampus (MemoryEntry lane)
 
 export interface WriteMemoryArgs {
   threadId: string;
@@ -92,7 +90,7 @@ export interface RecalledMemory {
 }
 
 /**
- * Recall relevant memories for a query across ALL planes — semantic recall
+ * Recall relevant memories for a query across ALL planes - semantic recall
  * over the embedded memory table, recency + importance weighted.
  */
 export async function recallMemories(args: {
@@ -148,7 +146,7 @@ export function formatMemoryContext(memories: RecalledMemory[]): string {
     .join('\n\n');
 }
 
-// ── Thread history assembly ─────────────────────────────────────────────────
+// Thread history assembly
 
 export interface ThreadHistory {
   userMessages: Array<{ id: string; content: string; createdAt: string }>;

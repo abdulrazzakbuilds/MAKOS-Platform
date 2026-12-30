@@ -1,15 +1,13 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/security.ts — RBAC, audit logging, rate limiting.
+// MAKOS core/security.ts - RBAC, audit logging, rate limiting.
 // Merge of the orchestration-plane auth services, the knowledge-plane multi-user roles
 // (admin/manager/default) and the MAKOS enterprise mandate: plane-level
 // permissions + workspace isolation + structured audit trail.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import type { AuditStatus, Plane, UserRole } from './types';
 import { createHmac } from 'node:crypto';
 
-/** Role capability matrix — the knowledge-plane role model extended to planes. */
+/** Role capability matrix - the knowledge-plane role model extended to planes. */
 export const ROLE_MATRIX: Record<UserRole, {
   manageUsers: boolean;
   manageWorkspaces: boolean;
@@ -52,7 +50,7 @@ export async function audit(args: {
   }
 }
 
-/** Plane permission gate — single source of truth for authorization. */
+/** Plane permission gate - single source of truth for authorization. */
 export function canUsePlane(role: UserRole, plane: Exclude<Plane, 'mesh'>): boolean {
   const matrix = ROLE_MATRIX[role] ?? ROLE_MATRIX.default;
   switch (plane) {
@@ -63,7 +61,7 @@ export function canUsePlane(role: UserRole, plane: Exclude<Plane, 'mesh'>): bool
   }
 }
 
-// ── Request rate limiting (per-IP token buckets) ────────────────────────────
+// Request rate limiting (per-IP token buckets)
 
 interface LimitBucket {
   tokens: number;
@@ -108,12 +106,12 @@ export async function getPrincipalUser(): Promise<{ id: string; role: UserRole; 
   return { id: user.id, role: user.role as UserRole, name: user.name ?? 'Mission Commander', email: user.email };
 }
 
-// ── API-key authentication (programmatic SaaS surface) ───────────────────────
+// API-key authentication (programmatic SaaS surface)
 // the knowledge-plane `api_keys` + the orchestration-plane `api_keys` DNA: Bearer-token auth for
 // every /api/makos/* route. Keys are HMAC-SHA256 hashed at rest; the plaintext
 // exists only once at mint time. Scopes gate plane-level access.
 
-/** HMAC-SHA256 hash for storage — never store the plaintext. */
+/** HMAC-SHA256 hash for storage - never store the plaintext. */
 export function hashApiKey(raw: string): string {
   return createHmac('sha256', 'makos-key-mac-v1').update(raw).digest('hex');
 }
@@ -137,7 +135,7 @@ export async function authenticateApiKey(
   requiredScope: string | null
 ): Promise<ApiKeyAuthResult> {
   if (!raw.startsWith('makos_')) {
-    return { ok: false, status: 401, error: 'Malformed API key — expected makos_ prefix.' };
+    return { ok: false, status: 401, error: 'Malformed API key - expected makos_ prefix.' };
   }
   const keyHash = hashApiKey(raw);
   const key = await db.apiKey.findUnique({ where: { keyHash } });
@@ -174,7 +172,7 @@ export async function authenticateApiKey(
 }
 
 /**
- * Bump lastUsedAt — throttled to one write per 60s per key to avoid write
+ * Bump lastUsedAt - throttled to one write per 60s per key to avoid write
  * amplification on hot programmatic loops.
  */
 export async function bumpApiKeyLastUsed(keyId: string): Promise<void> {

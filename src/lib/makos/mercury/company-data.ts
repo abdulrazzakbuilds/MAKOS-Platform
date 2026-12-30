@@ -1,12 +1,12 @@
 /**
- * MAKOS Mercury plane — the Meridian Dynamics Ltd. company data universe.
+ * MAKOS Mercury plane - the Meridian Dynamics Ltd. company data universe.
  *
  * Two data classes, one deterministic generator (LCG seed 20250701):
- *   1. STRUCTURED company data via providers — eight ds_mer_* ledger tables
+ *   1. STRUCTURED company data via providers - eight ds_mer_* ledger tables
  *      (~1,400 rows) registered through the connector stack: three internal
  *      hub sources plus three external providers (ERP / CRM / telemetry) that
  *      go through registerSource → syncSource → bridge mirrors.
- *   2. INTERNAL company knowledge — twelve policy / report / registry /
+ *   2. INTERNAL company knowledge - twelve policy / report / registry /
  *      roadmap documents whose numbers are interpolated from the very tables
  *      generated above, so Venus answers, Mercury SQL and agent analyses all
  *      agree with each other end to end.
@@ -118,7 +118,7 @@ async function createMerTable(
 }
 
 /* ------------------------------------------------------------------ */
-/* 1. ds_mer_financials — monthly P&L by division, 36 months            */
+/* 1. ds_mer_financials - monthly P&L by division, 36 months            */
 /* ------------------------------------------------------------------ */
 
 interface FinRow {
@@ -187,7 +187,7 @@ function generateFinancials(rng: LCG): FinRow[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 2. ds_mer_employees — 180-person workforce ledger                    */
+/* 2. ds_mer_employees - 180-person workforce ledger                    */
 /* ------------------------------------------------------------------ */
 
 interface EmpRow {
@@ -318,7 +318,7 @@ function generateEmployees(rng: LCG): EmpRow[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 3. ds_mer_inventory — 220 warehouse SKU lines                        */
+/* 3. ds_mer_inventory - 220 warehouse SKU lines                        */
 /* ------------------------------------------------------------------ */
 
 interface InvRow {
@@ -405,7 +405,7 @@ function generateInventory(rng: LCG): InvRow[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 4. ds_mer_tickets — 300 service desk tickets                         */
+/* 4. ds_mer_tickets - 300 service desk tickets                         */
 /* ------------------------------------------------------------------ */
 
 interface TicketRow {
@@ -466,7 +466,7 @@ function generateTickets(rng: LCG): TicketRow[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 5. ds_mer_expenses — 260 claims against the expense policy           */
+/* 5. ds_mer_expenses - 260 claims against the expense policy           */
 /* ------------------------------------------------------------------ */
 
 interface ExpenseRow {
@@ -483,7 +483,7 @@ interface ExpenseRow {
   approverLevel: string;
 }
 
-/** Category limits — MUST match the Expense & Travel Policy document. */
+/** Category limits - MUST match the Expense & Travel Policy document. */
 export const EXPENSE_LIMITS: Record<string, number> = {
   'Client entertainment': 150,
   Accommodation: 190,
@@ -528,7 +528,7 @@ function generateExpenses(rng: LCG): ExpenseRow[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 6. ds_mer_projects — 48-project portfolio                            */
+/* 6. ds_mer_projects - 48-project portfolio                            */
 /* ------------------------------------------------------------------ */
 
 interface ProjectRow {
@@ -593,7 +593,7 @@ function generateProjects(rng: LCG): ProjectRow[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 7. ds_mer_deals — 240-line revenue pipeline                          */
+/* 7. ds_mer_deals - 240-line revenue pipeline                          */
 /* ------------------------------------------------------------------ */
 
 interface DealRow {
@@ -644,7 +644,7 @@ function generateDeals(rng: LCG): DealRow[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* 8. ds_mer_filings — statutory registry filings                       */
+/* 8. ds_mer_filings - statutory registry filings                       */
 /* ------------------------------------------------------------------ */
 
 interface FilingRow {
@@ -663,18 +663,18 @@ function generateFilings(rng: LCG): FilingRow[] {
   const templates: [string, string, string][] = [
     ['Annual accounts', 'FY2023 audited accounts filed (unqualified opinion)', 'accounts'],
     ['Annual accounts', 'FY2024 audited accounts filed (unqualified opinion)', 'accounts'],
-    ['Confirmation statement', 'CS01 — shareholders, SIC and officer confirmations', 'compliance'],
-    ['Confirmation statement', 'CS01 — shareholders, SIC and officer confirmations', 'compliance'],
+    ['Confirmation statement', 'CS01 - shareholders, SIC and officer confirmations', 'compliance'],
+    ['Confirmation statement', 'CS01 - shareholders, SIC and officer confirmations', 'compliance'],
     ['Officer appointment', 'Sofia Lindqvist appointed Chief Technology Officer', 'officers'],
     ['Officer appointment', 'Farah Karim appointed Non-Executive Director', 'officers'],
     ['Officer resignation', 'Peter Grant resigned as Non-Executive Director', 'officers'],
     ['Share allotment', 'Allotment of 50,000 ordinary £1 shares to the ESOP pool', 'capital'],
     ['Registered office change', 'Registered office moved to 14 Meridian Court, London E14 9XQ', 'compliance'],
-    ['Audit report', 'FY2023 group audit report — clean opinion, going-concern affirmed', 'accounts'],
-    ['People with significant control', 'PSC register update — Dr. Elena Marsh (28% holding)', 'compliance'],
+    ['Audit report', 'FY2023 group audit report - clean opinion, going-concern affirmed', 'accounts'],
+    ['People with significant control', 'PSC register update - Dr. Elena Marsh (28% holding)', 'compliance'],
     ['Mortgage charge', 'Fixed and floating charge registered in favour of working-capital facility', 'capital'],
     ['Change of company name', 'Renamed from Meridian Components Ltd. to Meridian Dynamics Ltd.', 'compliance'],
-    ['Dormancy notice', 'Dormant subsidiary Meridian Ventures Ltd. — accounts dormancy affirmed', 'accounts'],
+    ['Dormancy notice', 'Dormant subsidiary Meridian Ventures Ltd. - accounts dormancy affirmed', 'accounts'],
   ];
   return templates.map(([filingType, description, category], i) => {
     const filingDate = new Date(Date.UTC(2023, 5, 1) + rng.int(0, 730) * 86400000);
@@ -692,7 +692,7 @@ function generateFilings(rng: LCG): FilingRow[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Facts — aggregates interpolated into the knowledge documents         */
+/* Facts - aggregates interpolated into the knowledge documents         */
 /* ------------------------------------------------------------------ */
 
 function money(n: number): string {
@@ -782,7 +782,7 @@ Performance and reward. The performance cycle runs twice per year (May and Novem
 
 Learning. Every employee carries an annual learning budget of £2,000 and a minimum expectation of 16 learning hours per year; the workforce averaged well above that again this year across engineering, quality and commercial teams. Approved courses, certifications and conferences are booked through the People Operations portal.
 
-Conduct, remote work and security. Conduct matters follow the Code of Business Conduct & Ethics; remote arrangements follow the Remote & Hybrid Working Standard; data handling follows the Information Security Policy. Disciplinary matters use a three-stage process — informal resolution, written warning, final warning — with the right to be accompanied at every formal stage.
+Conduct, remote work and security. Conduct matters follow the Code of Business Conduct & Ethics; remote arrangements follow the Remote & Hybrid Working Standard; data handling follows the Information Security Policy. Disciplinary matters use a three-stage process - informal resolution, written warning, final warning - with the right to be accompanied at every formal stage.
 
 Grievances and whistleblowing. Grievances are raised with the local HR Business Partner and acknowledged within five working days. Whistleblowing concerns about financial, legal or safety matters may be escalated directly to the Company Secretary or through the independent ethics line, with protection against retaliation guaranteed by board policy.`,
     },
@@ -797,7 +797,7 @@ Devices and endpoints. Company endpoints enforce full-disk encryption, screen lo
 
 Data handling. Restricted data may be shared only through approved systems with classification labelling; email of Restricted attachments to personal accounts is prohibited. Production data used for testing must be masked. Third parties receive data only under a signed data-processing agreement with a defined retention window.
 
-Incident response. Suspected incidents — phishing, malware, lost devices, misdirected Restricted data — must be reported to the Security on-call within one hour of discovery. Severity levels: S1 (Restricted data exposure or production outage), S2 (Internal data exposure), S3 (single-device compromise). S1 incidents invoke the crisis bridge, notify the CEO and Company Secretary, and require regulator assessment within 72 hours under UK GDPR.
+Incident response. Suspected incidents - phishing, malware, lost devices, misdirected Restricted data - must be reported to the Security on-call within one hour of discovery. Severity levels: S1 (Restricted data exposure or production outage), S2 (Internal data exposure), S3 (single-device compromise). S1 incidents invoke the crisis bridge, notify the CEO and Company Secretary, and require regulator assessment within 72 hours under UK GDPR.
 
 Business continuity. Backups run daily with 35-day retention and quarterly restore tests. The recovery time objective for the finance and CRM systems is four hours; the recovery point objective is one hour.
 
@@ -808,11 +808,11 @@ Governance. The Chief Technology Officer owns this policy; the board's audit com
       source: 'company.policy.expense',
       content: `Principles. Expenses are reimbursed when they are wholly, exclusively and necessarily incurred for ${COMPANY.name} business, supported by itemised receipts, and submitted within 30 days of the spend date. The corporate card is the default payment method; personal-card claims are reimbursed on the next payroll run after approval.
 
-Category limits per claim. Client entertainment: £150 per head, itemised by attendee and business purpose; gifts are capped at £75 (see the Code of Conduct). Accommodation: £190 per night for a standard room including taxes; city exceptions above this need pre-approval from Finance. Travel: standard class for rail and premium economy only for flights over six hours; first-class travel requires CFO approval. Equipment: up to £2,500 — items above £500 must reference a purchase order raised through Procurement. Training: £2,000 per employee per year, aligned to the learning plan agreed with the manager. Subsistence: £45 per day when travelling without overnight stay, receipted. Software and subscriptions: £800 per purchase; recurring tools must go through IT. Miscellaneous: £120 with a written business justification.
+Category limits per claim. Client entertainment: £150 per head, itemised by attendee and business purpose; gifts are capped at £75 (see the Code of Conduct). Accommodation: £190 per night for a standard room including taxes; city exceptions above this need pre-approval from Finance. Travel: standard class for rail and premium economy only for flights over six hours; first-class travel requires CFO approval. Equipment: up to £2,500 - items above £500 must reference a purchase order raised through Procurement. Training: £2,000 per employee per year, aligned to the learning plan agreed with the manager. Subsistence: £45 per day when travelling without overnight stay, receipted. Software and subscriptions: £800 per purchase; recurring tools must go through IT. Miscellaneous: £120 with a written business justification.
 
 Approvals. Claims are approved by the claimant's line manager at level L3 or above. Claims over £1,000 additionally require an L4 approver; over £2,500 an L5 approver. The approver may not approve their own claim or that of their own manager.
 
-Policy breaches. The finance system automatically flags any claim exceeding a category limit. Flagged claims require written exception justification and are escalated to the Finance Director; repeated or unjustified breaches are recovered and recorded in the HR file. In the current expense ledger, ${f.breaches} of ${f.expenseCount} claims (a ${f.breachPct}% breach rate) are flagged, and the majority are accommodation or client-entertainment overspends — managers should quote the limits before booking.
+Policy breaches. The finance system automatically flags any claim exceeding a category limit. Flagged claims require written exception justification and are escalated to the Finance Director; repeated or unjustified breaches are recovered and recorded in the HR file. In the current expense ledger, ${f.breaches} of ${f.expenseCount} claims (a ${f.breachPct}% breach rate) are flagged, and the majority are accommodation or client-entertainment overspends - managers should quote the limits before booking.
 
 Foreign currency. Claims in foreign currency convert at the card statement rate; manual conversions attach the statement. FX fees are reimbursable. Advance cash for travel over £500 requires a signed advance agreement netted against the expense claim on return.
 
@@ -821,13 +821,13 @@ Records. Approved claims and receipts are retained for seven years under the Dat
     {
       title: 'Procurement & Supplier Policy',
       source: 'company.policy.procurement',
-      content: `Supplier framework. ${COMPANY.name} operates a tiered supplier register. Tier-1 strategic suppliers — Kestrel Precision GmbH (machined components), Vantor Industries Ltd (control electronics), Merlion Electronics Pte (sensor modules), Calder Metals Ltd (castings and metals) and Northbeam Polymers Inc (polymers and consumables) — hold framework agreements with quarterly business reviews. Tier-2 suppliers are approved per category with annual reviews; Tier-3 covers spot purchases below £5,000.
+      content: `Supplier framework. ${COMPANY.name} operates a tiered supplier register. Tier-1 strategic suppliers - Kestrel Precision GmbH (machined components), Vantor Industries Ltd (control electronics), Merlion Electronics Pte (sensor modules), Calder Metals Ltd (castings and metals) and Northbeam Polymers Inc (polymers and consumables) - hold framework agreements with quarterly business reviews. Tier-2 suppliers are approved per category with annual reviews; Tier-3 covers spot purchases below £5,000.
 
 Sourcing thresholds. Purchases under £500 may use the petty-cash or card route with manager approval. Between £500 and £5,000 require one competitive quote and an L3 approver. From £5,000 to £50,000, three written quotes are mandatory with an L4 approver and a documented award rationale. Above £50,000, procurement runs a formal tender with weighted scoring (quality 35%, price 30%, delivery 20%, ESG 15%) and an L5 approver signs the award.
 
 Purchase orders. A PO is mandatory for every purchase above £500 referencing budget line, cost centre and delivery date. Goods-receipt matching against the PO is required before invoice payment; three-way matching (PO, receipt, invoice) is the default control.
 
-Inventory discipline. Stock policy sets safety stock at 50% of lead-time demand and the reorder point at demand over lead time plus seven days of buffer. The current inventory ledger shows ${f.criticalStock} SKU lines at critical stock (below safety) and ${f.lowStock} at low stock (below reorder point) across the LON-01, MUC-02, AUS-03 and SIN-04 warehouses — buyers should clear critical lines first, prioritising long-lead imports. Tier-1 lead-time service levels must stay at or under 21 days on average.
+Inventory discipline. Stock policy sets safety stock at 50% of lead-time demand and the reorder point at demand over lead time plus seven days of buffer. The current inventory ledger shows ${f.criticalStock} SKU lines at critical stock (below safety) and ${f.lowStock} at low stock (below reorder point) across the LON-01, MUC-02, AUS-03 and SIN-04 warehouses - buyers should clear critical lines first, prioritising long-lead imports. Tier-1 lead-time service levels must stay at or under 21 days on average.
 
 Supplier conduct. Suppliers must accept the Supplier Code of Conduct (labour standards, anti-bribery, environmental compliance), maintain ISO 9001 certification for production parts, and permit audits with ten working days' notice. Dual sourcing is mandatory for any component family exceeding £250,000 annual spend; the board reaffirmed this in the February 2025 strategy minutes.
 
@@ -836,9 +836,9 @@ Payments. Standard terms are 45 days end-of-month; early-payment discounts above
     {
       title: 'Data Governance & Retention Framework',
       source: 'company.policy.governance',
-      content: `Data domains and ownership. ${COMPANY.name} groups its data into five governed domains: Finance (monthly P&L ledgers and expense claims — owned by the CFO office), People (workforce records — owned by the People Operations lead), Operations & Supply (inventory, service tickets and projects — owned by the COO office), Revenue (deal pipeline — owned by the CRO), and Corporate Registry (statutory filings — owned by the Company Secretary). Each domain has a named data steward responsible for quality, access and retention.
+      content: `Data domains and ownership. ${COMPANY.name} groups its data into five governed domains: Finance (monthly P&L ledgers and expense claims - owned by the CFO office), People (workforce records - owned by the People Operations lead), Operations & Supply (inventory, service tickets and projects - owned by the COO office), Revenue (deal pipeline - owned by the CRO), and Corporate Registry (statutory filings - owned by the Company Secretary). Each domain has a named data steward responsible for quality, access and retention.
 
-Quality dimensions. The stewards report monthly on completeness, validity, timeliness and consistency. Ledgers loaded into the analytics platform are validated on ingest — type checks, referential checks and duplicate detection — and failed records are quarantined with a steward notification rather than silently loaded.
+Quality dimensions. The stewards report monthly on completeness, validity, timeliness and consistency. Ledgers loaded into the analytics platform are validated on ingest - type checks, referential checks and duplicate detection - and failed records are quarantined with a steward notification rather than silently loaded.
 
 Access model. Analysts query governed ledgers through read-only interfaces; direct write access to source systems is restricted to the owning function. Every analytical query is logged with duration and outcome; every agent tool invocation is persisted as an auditable step. External sharing of any Restricted dataset requires the domain steward's written approval.
 
@@ -851,9 +851,9 @@ Review. This framework is reviewed annually by the audit committee; the current 
     {
       title: 'Remote & Hybrid Working Standard',
       source: 'company.policy.remote',
-      content: `Eligibility. Roles within 40 miles of a company hub — London, Manchester, Munich, Austin, Singapore, Bengaluru or Dubai — default to hybrid: at least two days per week on-site, chosen by the team. Roles beyond hub range, and a published list of remote-friendly roles (mostly engineering, support and data positions), may be fully remote with quarterly on-site visits funded by the travel budget. Roughly ${f.remoteShare}% of the workforce currently works primarily remotely.
+      content: `Eligibility. Roles within 40 miles of a company hub - London, Manchester, Munich, Austin, Singapore, Bengaluru or Dubai - default to hybrid: at least two days per week on-site, chosen by the team. Roles beyond hub range, and a published list of remote-friendly roles (mostly engineering, support and data positions), may be fully remote with quarterly on-site visits funded by the travel budget. Roughly ${f.remoteShare}% of the workforce currently works primarily remotely.
 
-Working pattern. Core collaboration hours are 10:00–15:00 in the employee's local time; outside those hours, attendance at live meetings is optional and recording is expected. Asynchronous written updates are the default for status reporting. Team agreements — agreed on-site days, meeting-free blocks, response-time norms — are documented per team and reviewed twice a year.
+Working pattern. Core collaboration hours are 10:00–15:00 in the employee's local time; outside those hours, attendance at live meetings is optional and recording is expected. Asynchronous written updates are the default for status reporting. Team agreements - agreed on-site days, meeting-free blocks, response-time norms - are documented per team and reviewed twice a year.
 
 Equipment and workspace. The company provides a laptop, monitor, keyboard and headset, plus a £600 home-office stipend on appointment (refreshable every three years) and a £150 annual connectivity contribution. Fully remote employees get a mandatory ergonomic self-assessment with funded adjustments. Insurance requires the workspace to keep company equipment secure; losses are reported under the Information Security Policy within one hour.
 
@@ -866,7 +866,7 @@ International moves. Permanent relocation to a new country requires HR, tax and 
     {
       title: 'Code of Business Conduct & Ethics',
       source: 'company.policy.conduct',
-      content: `Standards. ${COMPANY.name} competes on engineering quality, price and service — never through improper means. Every employee, officer and contractor upholds honesty, fairness and accountability in dealing with colleagues, customers, suppliers, regulators and competitors.
+      content: `Standards. ${COMPANY.name} competes on engineering quality, price and service - never through improper means. Every employee, officer and contractor upholds honesty, fairness and accountability in dealing with colleagues, customers, suppliers, regulators and competitors.
 
 Conflicts of interest. Any personal, family or financial interest that could conflict with company business must be disclosed to the Compliance Officer in writing and recorded in the conflicts register. Outside directorships, shareholdings above 5% in competitors or suppliers, and hiring or supervising family members all require pre-clearance. Decisions affecting a disclosed interest are taken by another officer.
 
@@ -876,14 +876,14 @@ Anti-bribery and competition. No payment, facilitation or inducement may be offe
 
 Fair dealing and records. Books and records must be complete and accurate; no off-book accounts or mischaracterised expenses are permitted. The finance system's automatic breach flags are part of this control environment. Financial documents follow the retention schedule in the Data Governance & Retention Framework.
 
-Whistleblowing. Concerns about fraud, bribery, safety, harassment or data misuse may be reported to any manager, the Compliance Officer, the Company Secretary, or the independent ethics line — anonymously if preferred. Retaliation against a good-faith reporter is itself gross misconduct.
+Whistleblowing. Concerns about fraud, bribery, safety, harassment or data misuse may be reported to any manager, the Compliance Officer, the Company Secretary, or the independent ethics line - anonymously if preferred. Retaliation against a good-faith reporter is itself gross misconduct.
 
 Enforcement. Breaches are investigated under the HR disciplinary process; serious breaches end employment and may be reported to authorities. The board's audit committee receives a conduct report twice a year. This code is reviewed every January and acknowledged annually by every employee.`,
     },
     {
       title: 'FY2024 Annual Report',
       source: 'company.report.annual',
-      content: `Overview. ${COMPANY.name} closed FY2024 with group revenue of ${money(f.rev2024)}, up ${f.growth2324.toFixed(1)}% on FY2023 (${money(f.rev2023)}; FY2022 closed at ${money(f.rev2022)}). Gross profit reached ${money(f.gross2024)} and EBITDA ${money(f.ebitda2024)} — a ${(f.ebitdaMargin).toFixed(1)}% group margin — with net income of ${money(f.net2024)} after a 24% effective tax charge. Year-end headcount stood at ${f.head2024} across the four divisions.
+      content: `Overview. ${COMPANY.name} closed FY2024 with group revenue of ${money(f.rev2024)}, up ${f.growth2324.toFixed(1)}% on FY2023 (${money(f.rev2023)}; FY2022 closed at ${money(f.rev2022)}). Gross profit reached ${money(f.gross2024)} and EBITDA ${money(f.ebitda2024)} - a ${(f.ebitdaMargin).toFixed(1)}% group margin - with net income of ${money(f.net2024)} after a 24% effective tax charge. Year-end headcount stood at ${f.head2024} across the four divisions.
 
 Divisional performance. ${div}. Robotics was again the growth engine, expanding ${ (f.roboticsGrowth * 100).toFixed(1) }% year on year as Gen-2 arm shipments and service attach rates climbed; Components delivered dependable volume with disciplined cost control; Services compounding continued on multi-year contracts; Aftermarket grew modestly on the installed base.
 
@@ -891,7 +891,7 @@ Seasonality and cash. The fourth quarter is structurally the strongest: Q4 reven
 
 Operations. The service desk resolved ${f.ticketCount} tickets in the rolling year with a ${f.slaRate}% SLA achievement rate and mean customer satisfaction of ${f.avgCsat} out of 5. Inventory closed the year at approximately ${money(f.stockValue)} at cost across the four hubs, with ${f.criticalStock} critical and ${f.lowStock} low-stock SKU lines flagged for buyer action. The project portfolio ran ${f.projectCount} initiatives worth ${money(f.portfolioValue)} at budget; ${f.redProjects} are red (overrun beyond 115% burn) and ${f.amberProjects} amber, each carrying recovery plans reviewed monthly by the executive committee.
 
-Customers and pipeline. The revenue funnel created ${f.dealCount} opportunities in the period, converting ${f.wonDeals} wins — a ${f.winRate}% win rate worth ${money(f.wonValue)} in booked contract value — and closing the year with an open pipeline of ${money(f.pipelineValue)} weighted to the Robotics and Components mix.
+Customers and pipeline. The revenue funnel created ${f.dealCount} opportunities in the period, converting ${f.wonDeals} wins - a ${f.winRate}% win rate worth ${money(f.wonValue)} in booked contract value - and closing the year with an open pipeline of ${money(f.pipelineValue)} weighted to the Robotics and Components mix.
 
 Compliance. The FY2024 accounts were filed with an unqualified audit opinion; the confirmation statement, PSC register and share allotments are current in the registry. No material breaches of the conduct or security policies were recorded.
 
@@ -900,7 +900,7 @@ Outlook. For FY2025 the board has approved a £6.4M robotics capacity investment
     {
       title: 'Q4 FY2024 Quarterly Business Review',
       source: 'company.report.qbr',
-      content: `Quarter at a glance. Q4 FY2024 delivered ${money(f.q4Rev)} of group revenue — ${(f.q4Uplift).toFixed(1)}% above Q3 and the strongest quarter in company history, driven by the usual year-end capital cycle amplified by two multi-site robotics awards in November and December. Division mix held to plan: ${div}.
+      content: `Quarter at a glance. Q4 FY2024 delivered ${money(f.q4Rev)} of group revenue - ${(f.q4Uplift).toFixed(1)}% above Q3 and the strongest quarter in company history, driven by the usual year-end capital cycle amplified by two multi-site robotics awards in November and December. Division mix held to plan: ${div}.
 
 Service quality. The desk carried a heavier-than-normal winter load but held a ${f.slaRate}% SLA rate with satisfaction at ${f.avgCsat}/5. P1 volume stayed flat; the reopened-ticket rate remains the residual weak spot and is targeted in the H1-2025 dispatch redesign.
 
@@ -908,26 +908,26 @@ Cost watch. Expense claims in the quarter continued the year's pattern: ${f.brea
 
 Inventory and supply. Buyers closed the year with ${f.criticalStock} critical and ${f.lowStock} low stock lines. Robot-arm spare kits and sensor modules dominate the critical list; the Merlion Electronics lead time of up to 45 days is the binding constraint, and dual-sourcing for both families (already board-mandated above £250k spend) is being accelerated into Q1.
 
-Portfolio health. Of ${f.projectCount} active projects, ${f.redProjects} are red — the foundry line 4 retrofit and the EU warehouse robot rollout, both on cost overruns beyond 115% burn — and ${f.amberProjects} amber. Recovery plans gate the Q1 release of the next tranche for both. The predictive-stocking pilot passed its stage gate and expands to SIN-04 in Q2.
+Portfolio health. Of ${f.projectCount} active projects, ${f.redProjects} are red - the foundry line 4 retrofit and the EU warehouse robot rollout, both on cost overruns beyond 115% burn - and ${f.amberProjects} amber. Recovery plans gate the Q1 release of the next tranche for both. The predictive-stocking pilot passed its stage gate and expands to SIN-04 in Q2.
 
 Pipeline. The quarter opened ${money(f.pipelineValue)} of still-open pipeline across stages with a ${f.winRate}% year-to-date win rate; negotiation-stage value is concentrated in automotive and aerospace accounts. Management guidance for Q1 FY2025 is flat-to-up sequentially given the December pull-forward risk.
 
 H1-2025 priorities. (1) Robotics capacity investment mobilisation. (2) Critical-stock clearance with dual-source qualification. (3) Dispatch redesign to cut reopened tickets. (4) Expense-breach reduction through pre-approval discipline.`,
     },
     {
-      title: 'Board Strategy Minutes — Market Expansion & Robotics Investment',
+      title: 'Board Strategy Minutes - Market Expansion & Robotics Investment',
       source: 'company.report.board',
       content: `Meeting. The board of ${COMPANY.name} met on 20 February 2025 at the registered office, ${COMPANY.office}. Present: Dr. Elena Marsh (Chief Executive), Rajan Patel (Chief Financial Officer), Sofia Lindqvist (Chief Technology Officer), Marcus Webb (Chief Operating Officer), Amelia Hart (Company Secretary), Jonathan Okafor and Farah Karim (Non-Executive Directors). Quorum was confirmed and the minutes were approved for circulation.
 
-Resolution 1 — Robotics capacity investment. The board APPROVED a £6.4M capital programme over 18 months to expand robotics assembly capacity at the Munich and Singapore hubs, adding clean-room cell capacity and test rigs for the Gen-3 controller line. The CFO confirmed funding from operating cash flow without drawing the revolving facility; the programme enters the portfolio as "Robotics R&D — Gen-3 Controller" with stage gates at months 6 and 12. Robotics revenue grew ${(f.roboticsGrowth * 100).toFixed(1)}% in FY2024 and order cover supports the capacity case.
+Resolution 1 - Robotics capacity investment. The board APPROVED a £6.4M capital programme over 18 months to expand robotics assembly capacity at the Munich and Singapore hubs, adding clean-room cell capacity and test rigs for the Gen-3 controller line. The CFO confirmed funding from operating cash flow without drawing the revolving facility; the programme enters the portfolio as "Robotics R&D - Gen-3 Controller" with stage gates at months 6 and 12. Robotics revenue grew ${(f.roboticsGrowth * 100).toFixed(1)}% in FY2024 and order cover supports the capacity case.
 
-Resolution 2 — Asia-Pacific expansion. The board APPROVED an Asia-Pacific go-to-market expansion anchored on the Singapore hub: approximately 35 additional roles across engineering, field service and sales over 24 months, a SIN-04 warehouse extension, and regional spare-parts stocking aligned to the predictive-stocking pilot. The COO owns delivery with quarterly board reporting.
+Resolution 2 - Asia-Pacific expansion. The board APPROVED an Asia-Pacific go-to-market expansion anchored on the Singapore hub: approximately 35 additional roles across engineering, field service and sales over 24 months, a SIN-04 warehouse extension, and regional spare-parts stocking aligned to the predictive-stocking pilot. The COO owns delivery with quarterly board reporting.
 
-Resolution 3 — Supplier dual-sourcing mandate. The board REAFFIRMED that any component family exceeding £250,000 annual spend must carry a qualified second source. Sensor modules and robot-arm spare kits — where the inventory ledger currently flags ${f.criticalStock} critical lines against long import lead times — are the first families to complete qualification, target date 30 April 2025.
+Resolution 3 - Supplier dual-sourcing mandate. The board REAFFIRMED that any component family exceeding £250,000 annual spend must carry a qualified second source. Sensor modules and robot-arm spare kits - where the inventory ledger currently flags ${f.criticalStock} critical lines against long import lead times - are the first families to complete qualification, target date 30 April 2025.
 
-Resolution 4 — ESG targets. The board ADOPTED FY2027 sustainability targets: 42% reduction in scope 1+2 emissions against the FY2024 baseline, ISO 14001 certification at all four manufacturing sites, and supplier ESG scoring in every tender above £50,000. The Sustainability portfolio reports half-yearly.
+Resolution 4 - ESG targets. The board ADOPTED FY2027 sustainability targets: 42% reduction in scope 1+2 emissions against the FY2024 baseline, ISO 14001 certification at all four manufacturing sites, and supplier ESG scoring in every tender above £50,000. The Sustainability portfolio reports half-yearly.
 
-Resolution 5 — Risk register. The board REVIEWED the top risks: long-lead sensor imports (high likelihood, high impact — mitigation: dual sourcing), robotics engineering attrition (medium-high — mitigation: retention plan for high-risk, high-performance staff), foundry line 4 overrun (high impact — recovery plan in place), and FX exposure on USD procurement (medium — hedging policy extended to 80% cover). The register is maintained by the Company Secretary.
+Resolution 5 - Risk register. The board REVIEWED the top risks: long-lead sensor imports (high likelihood, high impact - mitigation: dual sourcing), robotics engineering attrition (medium-high - mitigation: retention plan for high-risk, high-performance staff), foundry line 4 overrun (high impact - recovery plan in place), and FX exposure on USD procurement (medium - hedging policy extended to 80% cover). The register is maintained by the Company Secretary.
 
 Any other business. The board noted the clean FY2024 audit opinion, the £150-per-head entertainment limit compliance campaign, and approved the appointment of Farah Karim to the audit committee. The next ordinary meeting is scheduled for 17 July 2025.`,
     },
@@ -936,11 +936,11 @@ Any other business. The board noted the clean FY2024 audit opinion, the £150-pe
       source: 'company.registry',
       content: `Registration. ${COMPANY.name} (company number ${COMPANY.number}) is a private company limited by shares, incorporated on ${COMPANY.incorporated} at ${COMPANY.office}, United Kingdom. Status: active. SIC codes: ${COMPANY.sic} (manufacture of other electrical equipment; manufacture of electronic industrial process control equipment). The company was renamed from Meridian Components Ltd. to Meridian Dynamics Ltd. following the 2019 strategy shift into robotics and services.
 
-Officers. Dr. Elena Marsh — Chief Executive Officer, appointed 12 March 2015. Rajan Patel — Chief Financial Officer, appointed 3 June 2019. Sofia Lindqvist — Chief Technology Officer, appointed 18 September 2023. Marcus Webb — Chief Operating Officer, appointed 1 February 2020. Amelia Hart — Company Secretary, appointed 14 March 2015. Non-executive directors: Jonathan Okafor (appointed 2018, chair of the audit committee) and Farah Karim (appointed January 2025; Peter Grant resigned in 2024). People with significant control: Dr. Elena Marsh holds 28%; the remaining shareholding is spread across employee share schemes and institutional investors.
+Officers. Dr. Elena Marsh - Chief Executive Officer, appointed 12 March 2015. Rajan Patel - Chief Financial Officer, appointed 3 June 2019. Sofia Lindqvist - Chief Technology Officer, appointed 18 September 2023. Marcus Webb - Chief Operating Officer, appointed 1 February 2020. Amelia Hart - Company Secretary, appointed 14 March 2015. Non-executive directors: Jonathan Okafor (appointed 2018, chair of the audit committee) and Farah Karim (appointed January 2025; Peter Grant resigned in 2024). People with significant control: Dr. Elena Marsh holds 28%; the remaining shareholding is spread across employee share schemes and institutional investors.
 
 Share capital. 1,000,000 ordinary shares of £1 each (voting, dividend-entitled) plus 250,000 preference shares of £1 held by the strategic investor vehicle. The employee share option pool was increased by a 50,000-share allotment recorded in the current registry period. Mortgages and charges: one active fixed-and-floating charge securing the working-capital facility, registered in favour of the group's principal bank.
 
-Filing history (current period). The registry carries 14 filings for the rolling two-year window — the FY2023 and FY2024 audited accounts (both unqualified), two confirmation statements, the CTO and NED appointments, the NED resignation, the ESOP share allotment, the registered-office move to Meridian Court, the PSC register update, the mortgage charge registration, the group audit report, the company-name change record and the dormant-subsidiary notice. Every filing is status "accepted" and none is overdue; the next confirmation statement falls due within twelve months of the last.
+Filing history (current period). The registry carries 14 filings for the rolling two-year window - the FY2023 and FY2024 audited accounts (both unqualified), two confirmation statements, the CTO and NED appointments, the NED resignation, the ESOP share allotment, the registered-office move to Meridian Court, the PSC register update, the mortgage charge registration, the group audit report, the company-name change record and the dormant-subsidiary notice. Every filing is status "accepted" and none is overdue; the next confirmation statement falls due within twelve months of the last.
 
 Corporate calendar. Accounts for FY2025 are due for filing by 31 December 2025 under the audit-exemption-free large-company regime; the confirmation statement renews annually; officer changes are filed within 14 days of effect. The Company Secretary (Amelia Hart) maintains the statutory registers: members, directors, secretaries, PSC, charges, and the register of people with significant control is open to inspection at the registered office by appointment.`,
     },
@@ -949,15 +949,15 @@ Corporate calendar. Accounts for FY2025 are due for filing by 31 December 2025 u
       source: 'company.internal.roadmap',
       content: `Strategic frame. FY2025 investment concentrates on three thrusts: the Gen-3 robotics controller family, services platform modernisation, and predictive operations across the installed base. The roadmap is funded by the £6.4M capital programme approved in the February 2025 board minutes, with ${f.projectCount} active portfolio projects at a budgeted value of ${money(f.portfolioValue)}.
 
-Q1–Q2 2025 — Gen-3 controller. The Gen-3 robot controller reaches pilot production at Munich: a unified control backplane, safe-stop redundancy (dual-channel, PL e compliance target) and native force control. Stage gate at month 6 requires 500-hour endurance sign-off and a 30% bill-of-materials cost reduction against Gen-2. Engineering is authorised to hire into the robotics team — the workforce plan targets engineering headcount growth (currently ${f.engCount} engineers company-wide) with emphasis on control software and safety certification.
+Q1–Q2 2025 - Gen-3 controller. The Gen-3 robot controller reaches pilot production at Munich: a unified control backplane, safe-stop redundancy (dual-channel, PL e compliance target) and native force control. Stage gate at month 6 requires 500-hour endurance sign-off and a 30% bill-of-materials cost reduction against Gen-2. Engineering is authorised to hire into the robotics team - the workforce plan targets engineering headcount growth (currently ${f.engCount} engineers company-wide) with emphasis on control software and safety certification.
 
-Q2 2025 — Sensor module family. The sensor module line splits into a vibration-plus-temperature industrial variant and a washdown-rated food-and-beverage variant, addressing the two largest demand clusters in the deal pipeline. Supplier qualification with Merlion Electronics and a second source completes by 30 April under the dual-sourcing mandate.
+Q2 2025 - Sensor module family. The sensor module line splits into a vibration-plus-temperature industrial variant and a washdown-rated food-and-beverage variant, addressing the two largest demand clusters in the deal pipeline. Supplier qualification with Merlion Electronics and a second source completes by 30 April under the dual-sourcing mandate.
 
-Q3 2025 — Services platform. The customer services platform modernises intake and dispatch: unified ticket intake across email, portal, phone and chat, skills-based routing, and a reopened-ticket reduction programme targeting the current weak spot in an otherwise ${f.slaRate}% SLA-performance desk.
+Q3 2025 - Services platform. The customer services platform modernises intake and dispatch: unified ticket intake across email, portal, phone and chat, skills-based routing, and a reopened-ticket reduction programme targeting the current weak spot in an otherwise ${f.slaRate}% SLA-performance desk.
 
-Q4 2025 — Predictive operations. The predictive-stocking pilot expands from a single hub to all four warehouses (LON-01, MUC-02, AUS-03, SIN-04): demand-forecast-driven reorder proposals against live inventory, engineered feature views over the ledger, and buyer workbenches that prioritise critical lines (currently ${f.criticalStock} SKUs) by lead time and demand.
+Q4 2025 - Predictive operations. The predictive-stocking pilot expands from a single hub to all four warehouses (LON-01, MUC-02, AUS-03, SIN-04): demand-forecast-driven reorder proposals against live inventory, engineered feature views over the ledger, and buyer workbenches that prioritise critical lines (currently ${f.criticalStock} SKUs) by lead time and demand.
 
-Continuous tracks. Sustainability engineering runs the energy-recovery loop and ISO 14001 certification across sites; the training simulator programme supports the services desk redesign; quality completes the vision-QC rollout. Platform engineering maintains the analytics kernel — every roadmap workstream lands its telemetry in the governed ledgers so that finance, operations and revenue views stay reconciled end to end.
+Continuous tracks. Sustainability engineering runs the energy-recovery loop and ISO 14001 certification across sites; the training simulator programme supports the services desk redesign; quality completes the vision-QC rollout. Platform engineering maintains the analytics kernel - every roadmap workstream lands its telemetry in the governed ledgers so that finance, operations and revenue views stay reconciled end to end.
 
 Dependencies and risks. Gen-3 depends on sensor dual-sourcing completing on time; predictive stocking depends on the SIN-04 warehouse extension; the services platform depends on the dispatch redesign staffing plan. The risk register scores each dependency monthly.`,
     },
@@ -970,17 +970,17 @@ Dependencies and risks. Gen-3 depends on sensor dual-sourcing completing on time
 
 const HUB_SOURCES: { name: string; tables: string[]; note: string }[] = [
   {
-    name: 'Meridian Dynamics — Finance & Workforce Hub',
+    name: 'Meridian Dynamics - Finance & Workforce Hub',
     tables: ['ds_mer_financials', 'ds_mer_employees'],
     note: 'Company monthly P&L by division + workforce ledger.',
   },
   {
-    name: 'Meridian Dynamics — Operations & Supply Hub',
+    name: 'Meridian Dynamics - Operations & Supply Hub',
     tables: ['ds_mer_inventory', 'ds_mer_tickets'],
     note: 'Warehouse inventory lines + service desk tickets.',
   },
   {
-    name: 'Meridian Dynamics — Corporate & Registry Hub',
+    name: 'Meridian Dynamics - Corporate & Registry Hub',
     tables: ['ds_mer_expenses', 'ds_mer_projects', 'ds_mer_deals', 'ds_mer_filings'],
     note: 'Expense claims, project portfolio, revenue pipeline + statutory filings.',
   },
@@ -1041,7 +1041,7 @@ export interface CompanyIngestResult {
 export async function ingestCompanyData(): Promise<CompanyIngestResult> {
   const rng = new LCG(20250701);
 
-  /* 1 — generate everything in memory first (docs need the aggregates). */
+  /* 1 - generate everything in memory first (docs need the aggregates). */
   const fin = generateFinancials(rng);
   const emp = generateEmployees(rng);
   const inv = generateInventory(rng);
@@ -1051,7 +1051,7 @@ export async function ingestCompanyData(): Promise<CompanyIngestResult> {
   const deals = generateDeals(rng);
   const filings = generateFilings(rng);
 
-  /* 2 — materialize the tables. */
+  /* 2 - materialize the tables. */
   const tables: TableMeta[] = [];
   tables.push(
     await createMerTable(
@@ -1118,7 +1118,7 @@ export async function ingestCompanyData(): Promise<CompanyIngestResult> {
     )
   );
 
-  /* 3 — register sources (idempotent: clear previous company rows first). */
+  /* 3 - register sources (idempotent: clear previous company rows first). */
   await db.dataSource.deleteMany({
     where: { OR: [{ name: { startsWith: 'Meridian Dynamics' } }, { name: { contains: 'Meridian' } }] },
   });
@@ -1141,7 +1141,7 @@ export async function ingestCompanyData(): Promise<CompanyIngestResult> {
     });
   }
 
-  /* 4 — external providers through the connector stack, then sync. */
+  /* 4 - external providers through the connector stack, then sync. */
   const providers: CompanyIngestResult['providers'] = [];
   for (const provider of PROVIDER_SOURCES) {
     const source = await registerSource(provider.name, provider.type, provider.config);
@@ -1159,7 +1159,7 @@ export async function ingestCompanyData(): Promise<CompanyIngestResult> {
     }
   }
 
-  /* 5 — knowledge documents (numbers interpolated from the ledgers above). */
+  /* 5 - knowledge documents (numbers interpolated from the ledgers above). */
   const facts = computeFacts(fin, emp, inv, tks, exp, prj, deals);
   const docs: { title: string; chunkCount: number }[] = [];
   for (const doc of companyDocs(facts)) {

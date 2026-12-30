@@ -1,5 +1,5 @@
 /**
- * MAKOS Venus (knowledge plane) — hybrid retrieval.
+ * MAKOS Venus (knowledge plane) - hybrid retrieval.
  * BM25 + TF-IDF ranked independently, fused with Reciprocal Rank Fusion
  * (the simple KnowledgeChunk lane), plus the workspace DocumentChunk lane:
  * vector similarity (native embedder cosine) fused with BM25 keyword scoring
@@ -132,10 +132,8 @@ export async function search(
   return results;
 }
 
-// ═════════════════════════════════════════════════════════════════════════════
 // Workspace DocumentChunk lane (the knowledge-plane retrieval port used by
 // VenusEngine.query / .chat and the AWEL rag operator).
-// ═════════════════════════════════════════════════════════════════════════════
 
 /** Chat history turn for conversational RAG. */
 export interface HistoryMessage {
@@ -145,14 +143,14 @@ export interface HistoryMessage {
 
 /**
  * The sane-default system prompt for grounded answering (the knowledge-plane
- * prompt contract — {datetime} is substituted at call time).
+ * prompt contract - {datetime} is substituted at call time).
  */
 export const SANE_DEFAULT_SYSTEM_PROMPT = `You are a professional knowledge base assistant. It is now {datetime}.
 
 Constraints:
 1. Answer strictly and only from the provided context.
 2. Cite sources inline where possible (e.g. [1], [2]).
-3. If the context does not contain the answer, say so plainly — never fabricate facts.
+3. If the context does not contain the answer, say so plainly - never fabricate facts.
 4. Be concise, structured, and use clean markdown.`;
 
 export interface RetrieveArgs {

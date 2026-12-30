@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * Knowledge — the Venus workspace.
+ * Knowledge - the Venus workspace.
  * Governed documents in, grounded answers out. Ingestion, corpus,
- * retrieval with citations — the grounded-knowledge foundation, native.
+ * retrieval with citations - the grounded-knowledge foundation, native.
  */
 import * as React from 'react';
 import { motion } from 'framer-motion';
@@ -99,7 +99,7 @@ export function KnowledgeView() {
         <div>
           <h2 className="text-[20px] font-semibold tracking-tight text-foreground">Knowledge</h2>
           <p className="mt-1 text-[13px] text-muted-foreground">
-            The governed corpus — policies, reports, registry. Answers cite it or say they can't.
+            The governed corpus - policies, reports, registry. Answers cite it or say they can't.
           </p>
         </div>
         <div className="flex rounded-md border border-border bg-sunken p-0.5" role="tablist" aria-label="Knowledge tabs">
@@ -133,7 +133,7 @@ export function KnowledgeView() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && ask()}
-              placeholder="Ask the knowledge base — every answer is grounded and cited…"
+              placeholder="Ask the knowledge base - every answer is grounded and cited…"
               aria-label="Knowledge question"
               className="console-focus h-11 min-w-0 flex-1 bg-transparent px-2.5 text-[14px] text-foreground outline-none placeholder:text-muted-foreground/70"
             />
@@ -205,7 +205,7 @@ export function KnowledgeView() {
                 <Empty
                   icon={<FileStack className="h-4 w-4" />}
                   title="Corpus is empty"
-                  hint="Add your first document — policies, reports, anything the organisation should know."
+                  hint="Add your first document - policies, reports, anything the organisation should know."
                 />
               </Panel>
             ) : (
@@ -287,7 +287,7 @@ export function KnowledgeView() {
             </Panel>
 
             <Panel>
-              <PanelHeader title="Retrieval test" desc="Raw hybrid search — what the engine finds." />
+              <PanelHeader title="Retrieval test" desc="Raw hybrid search - what the engine finds." />
               <div className="flex gap-1.5 p-3.5 pb-0">
                 <input
                   value={query}

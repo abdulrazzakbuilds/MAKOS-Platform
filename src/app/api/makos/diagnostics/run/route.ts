@@ -1,5 +1,5 @@
 /**
- * MAKOS System Diagnostics — the end-to-end feature test workflow.
+ * MAKOS System Diagnostics - the end-to-end feature test workflow.
  *
  * POST /api/makos/diagnostics/run → SSE stream of check results, one event
  * per check as it completes live, then a final summary event.
@@ -54,7 +54,7 @@ export const CHECKS: CheckSpec[] = [
       const planes = status.planes.length;
       const online = status.planes.filter((p) => p.status === 'nominal').length;
       if (online === planes && planes >= 4) {
-        return { status: 'pass' as const, detail: `${online} planes nominal — ${status.planes.map((p) => p.name).join(', ')}` };
+        return { status: 'pass' as const, detail: `${online} planes nominal - ${status.planes.map((p) => p.name).join(', ')}` };
       }
       return { status: 'fail' as const, detail: `only ${online}/${planes} planes nominal` };
     },
@@ -71,7 +71,7 @@ export const CHECKS: CheckSpec[] = [
         return { status: 'pass' as const, detail: `${connected} connected sources incl. ${company} Meridian company ledgers` };
       }
       if (connected >= 8) {
-        return { status: 'warn' as const, detail: `${connected} sources connected but only ${company} company ledgers — re-run the seed` };
+        return { status: 'warn' as const, detail: `${connected} sources connected but only ${company} company ledgers - re-run the seed` };
       }
       return { status: 'fail' as const, detail: `only ${connected} sources connected` };
     },
@@ -97,7 +97,7 @@ export const CHECKS: CheckSpec[] = [
     run: async () => {
       try {
         guardSql('DELETE FROM ds_mer_financials');
-        return { status: 'fail' as const, detail: 'mutation was NOT rejected — guard broken' };
+        return { status: 'fail' as const, detail: 'mutation was NOT rejected - guard broken' };
       } catch {
         return { status: 'pass' as const, detail: 'DELETE statement rejected before execution' };
       }
@@ -110,7 +110,7 @@ export const CHECKS: CheckSpec[] = [
     run: async () => {
       const hits = await knowledgeSearch('expense policy category caps travel meals', 4);
       if (hits.length > 0 && hits[0].score > 0) {
-        return { status: 'pass' as const, detail: `${hits.length} hits — top: ${hits[0].docTitle} (${hits[0].method})` };
+        return { status: 'pass' as const, detail: `${hits.length} hits - top: ${hits[0].docTitle} (${hits[0].method})` };
       }
       return { status: 'fail' as const, detail: 'no retrieval hits for a known policy query' };
     },
@@ -137,7 +137,7 @@ export const CHECKS: CheckSpec[] = [
         chartType: 'bar',
         measures: [{ col: 'revenue', agg: 'sum' }],
         groupBy: ['division'],
-        name: 'Diagnostics — Revenue by Division',
+        name: 'Diagnostics - Revenue by Division',
       } });
       if (out.ok && out.artifacts && out.artifacts.length > 0) {
         return { status: 'pass' as const, detail: `chart artifact built (${out.artifacts[0].type})` };
@@ -164,7 +164,7 @@ export const CHECKS: CheckSpec[] = [
     plane: 'HUMAIN',
     run: async () => {
       const out = await dispatchTool({ callId: 'diag-report', name: 'generate_report', args: {
-        title: 'Diagnostics — Meridian Revenue Report',
+        title: 'Diagnostics - Meridian Revenue Report',
         key_metrics: [
           { label: 'Divisions', value: 4 },
           { label: 'Ledger months', value: 36 },

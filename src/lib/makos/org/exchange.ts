@@ -1,5 +1,5 @@
 /**
- * MAKOS Department Exchange (Blueprint §13) — controlled cross-department
+ * MAKOS Department Exchange (Blueprint §13) - controlled cross-department
  * collaboration. A notification is not permission; a request is not access.
  * The receiving department approves exactly what will be shared, for whom,
  * for what purpose, and until when. The Data Exchange Broker validates every
@@ -203,7 +203,7 @@ export async function approveExchangeRequest(
     throw new Error('Only the receiving department can approve a data package.');
   }
 
-  // digest is computed on the MASKED content — exactly what is stored and
+  // digest is computed on the MASKED content - exactly what is stored and
   // later re-verified on every access (tamper detection must bind to the
   // stored bytes, not the pre-mask source).
   const masked = applyMasking(input.packageContent, input.scope.masking ?? []);
@@ -279,7 +279,7 @@ function applyMasking(content: Record<string, unknown>, masking: string[]): Reco
 }
 
 /**
- * The read path: every access validates the live grant — status, expiry,
+ * The read path: every access validates the live grant - status, expiry,
  * digest and recipient. A leaked or stale package reference is refused.
  */
 export async function accessExchangePackage(companyId: string, requesterEmployeeId: string, grantId: string) {
@@ -301,7 +301,7 @@ export async function accessExchangePackage(companyId: string, requesterEmployee
   }
   const pkg = parse(grant.packageJson);
   if (digestPackage(pkg) !== grant.digest) {
-    throw new Error('Package integrity check failed — refusing to serve modified content.');
+    throw new Error('Package integrity check failed - refusing to serve modified content.');
   }
   await db.exchangeGrant.update({
     where: { id: grantId },
@@ -371,7 +371,7 @@ export async function revokeGrant(companyId: string, revokerEmployeeId: string, 
   return { ok: true };
 }
 
-/** Expiry sweep — cheap periodic call keeps grants honest. */
+/** Expiry sweep - cheap periodic call keeps grants honest. */
 export async function expireStaleGrants(): Promise<{ grants: number; requests: number }> {
   const now = new Date();
   const g = await db.exchangeGrant.updateMany({
@@ -405,9 +405,9 @@ export async function listExchangeRequests(companyId: string, filter?: { departm
     payload: parse(r.payloadJson),
     requestedResources: parse(r.requestedResourcesJson),
     requestedFields: parse(r.requestedFieldsJson),
-    fromDepartment: departments.find((d) => d.id === r.fromDepartmentId)?.name ?? '—',
-    toDepartment: departments.find((d) => d.id === r.toDepartmentId)?.name ?? '—',
-    requester: employees.find((e) => e.id === r.requesterEmployeeId)?.fullName ?? '—',
+    fromDepartment: departments.find((d) => d.id === r.fromDepartmentId)?.name ?? ' - ',
+    toDepartment: departments.find((d) => d.id === r.toDepartmentId)?.name ?? ' - ',
+    requester: employees.find((e) => e.id === r.requesterEmployeeId)?.fullName ?? ' - ',
     grants: grants.filter((g) => g.exchangeId === r.id),
   }));
 }

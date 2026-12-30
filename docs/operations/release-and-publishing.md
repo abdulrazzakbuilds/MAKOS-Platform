@@ -17,9 +17,9 @@ git push origin v0.13.0
 
 The `release` workflow then:
 
-1. **Gate** — lockfile install, lint, build, the Organization Core engine
+1. **Gate** - lockfile install, lint, build, the Organization Core engine
    suite, compose config validation. Any red blocks publication.
-2. **Publish** — buildx build with provenance, push `v0.13.0`, mirror to
+2. **Publish** - buildx build with provenance, push `v0.13.0`, mirror to
    `stable`/`latest`, generate an SPDX SBOM, and create the GitHub release
    with auto-generated notes.
 
@@ -32,7 +32,7 @@ after successful build **and** runtime verification on that platform.
 - The standalone Next.js server (built frontend + API)
 - `node_modules` for runtime externals (duckdb, better-sqlite3, pg, mysql2,
   mongodb, ioredis) and the Prisma engines
-- `prisma/` schema — the entrypoint applies it on every start
+- `prisma/` schema - the entrypoint applies it on every start
 - `public/` + `.next/static` assets
 
 What never ships: `.env`, volumes, databases, model weights, customer data

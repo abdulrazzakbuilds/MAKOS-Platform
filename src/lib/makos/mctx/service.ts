@@ -1,14 +1,12 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX service — the runtime entrypoint for the Context Intelligence
+// MAKOS MCTX service - the runtime entrypoint for the Context Intelligence
 // core. Owns the artifact connection, feature flags and the high-level
 // operations the API routes, MCP tools and ingest hooks call.
 //
-// Feature flags (architecture §25 — rollback is a flag change, never a data
+// Feature flags (architecture §25 - rollback is a flag change, never a data
 // migration):
-//   MCTX_ENABLED            (default on)  — shadow metrics + query surface
-//   MCTX_COMPILE_ON_INGEST (default on)  — compile-on-ingest hook
-//   MCTX_PORTABLE_EXPORT  (default on)  — .mctx download endpoint
-// ═══════════════════════════════════════════════════════════════════════════
+//   MCTX_ENABLED            (default on)  - shadow metrics + query surface
+//   MCTX_COMPILE_ON_INGEST (default on)  - compile-on-ingest hook
+//   MCTX_PORTABLE_EXPORT  (default on)  - .mctx download endpoint
 import Database from 'better-sqlite3';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -31,7 +29,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), 'storage', 'mctx');
 const ARTIFACT_PATH = path.join(ARTIFACT_DIR, 'makos.mctx');
 const WORKSPACE_NAME = 'MAKOS';
 
-/* ── Feature flags ── */
+/* Feature flags */
 
 export function mctxEnabled(): boolean {
   return (process.env.MCTX_ENABLED ?? 'true') !== 'false';
@@ -43,7 +41,7 @@ export function portableExportEnabled(): boolean {
   return (process.env.MCTX_PORTABLE_EXPORT ?? 'true') !== 'false';
 }
 
-/* ── Connection management ── */
+/* Connection management */
 
 let cached: { db: MctxDb; meta: ArtifactMeta; path: string } | null = null;
 
@@ -77,7 +75,7 @@ export function closeArtifact(): void {
   }
 }
 
-/* ── High-level operations ── */
+/* High-level operations */
 
 export interface MctxStatus {
   enabled: boolean;
@@ -276,7 +274,7 @@ export function shadowBundleFromEvidence(
       audience: opts.audience ?? 'operator',
     });
   } catch {
-    return null; // error containment — shadow mode must never break the RAG answer
+    return null; // error containment - shadow mode must never break the RAG answer
   }
 }
 

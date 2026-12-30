@@ -1,5 +1,4 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX compiler — the pipeline that turns sources into a `.mctx`
+// MAKOS MCTX compiler - the pipeline that turns sources into a `.mctx`
 // artifact revision. Port of the reference compiler model:
 //
 //   discover → security gate → fingerprint (SHA-256) → extract → validate
@@ -9,12 +8,11 @@
 //   `active_generation_id`, audit, COMMIT.
 //
 // Invariants:
-// * idempotent — same bytes + extractor + config ⇒ identical IDs ⇒ no-op;
+// * idempotent - same bytes + extractor + config ⇒ identical IDs ⇒ no-op;
 // * a crash at any point rolls back everything (readers never see a
 //   half-built index);
 // * a no-change compile does not create a generation at all;
 // * per-source failures are contained and reported (never abort the batch).
-// ═══════════════════════════════════════════════════════════════════════════
 import type { MctxDb, ArtifactMeta } from './artifact';
 import { appendAuditEvent, nowIso, readMeta, writeMeta } from './artifact';
 import { COMPILER_NAME, COMPILER_VERSION, MctxError } from './constants';
@@ -99,7 +97,7 @@ export function compileSources(
   const workspaceId = meta.workspace_id as string;
   const prepared: PreparedSource[] = [];
 
-  // ── Stage 1-6: gate → fingerprint → extract → validate (outside the write tx) ──
+  // Stage 1-6: gate → fingerprint → extract → validate (outside the write tx)
   for (const input of inputs) {
     const src = input.source;
     const sid = makeSourceId(workspaceId, src.logicalUri);
@@ -169,7 +167,7 @@ export function compileSources(
     });
   }
 
-  // ── Membership: source → revision (visible in the next generation) ──
+  // Membership: source → revision (visible in the next generation)
   type Member = { sourceId: string; revisionId: string; input?: CompileSourceInput };
   const members: Member[] = [];
   const failed: PreparedSource[] = [];
@@ -231,7 +229,7 @@ export function compileSources(
      VALUES (?, ?, ?, ?, NULL, ?, ?, '{}')`
   );
 
-  // ── The single atomic write transaction ──
+  // The single atomic write transaction
   const commit = db.transaction(() => {
     const now = nowIso();
 
@@ -296,7 +294,7 @@ export function compileSources(
           p.sourceId
         );
 
-        // Extraction-run records are only written for NEW revisions — a
+        // Extraction-run records are only written for NEW revisions - a
         // re-observed (idempotent) revision keeps its original run record.
         if (!revAlreadyPresent) {
           const warningsJson = JSON.stringify(p.warnings);
@@ -326,7 +324,7 @@ export function compileSources(
         }
         members.push({ sourceId: p.sourceId, revisionId: p.revisionId!, input: p.input });
       } else {
-        // extraction produced nothing usable — record failure
+        // extraction produced nothing usable - record failure
         failed.push(p);
       }
     }
@@ -388,7 +386,7 @@ export function compileSources(
     }
     for (const carried of carriedMembers) members.push(carried);
 
-    // Membership comparison — a no-change compile creates NO generation.
+    // Membership comparison - a no-change compile creates NO generation.
     const memberPairs = members.map((m) => [m.sourceId, m.revisionId] as [string, string]);
     const fp = memberFingerprint(memberPairs);
     const currentActive = (readMeta(db).active_generation_id as string | null) ?? null;

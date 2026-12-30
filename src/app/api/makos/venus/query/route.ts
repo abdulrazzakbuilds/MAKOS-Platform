@@ -1,4 +1,4 @@
-// MAKOS venus/query — RAG retrieval endpoint (hybrid search + citations).
+// MAKOS venus/query - RAG retrieval endpoint (hybrid search + citations).
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
 import { venusEngine } from '@/lib/makos/venus/engine';

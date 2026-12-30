@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * os-store.ts — the MAKOS shell state.
+ * os-store.ts - the MAKOS shell state.
  *
  * The agent deck owns one focused surface at a time (`active === null`
- * is the Overview — the start page of the system). No windows, no dock:
+ * is the Overview - the start page of the system). No windows, no dock:
  * the work is the focus, the deck is the frame.
  *
  * Also owns cross-surface hand-offs: an ask from the Overview or the
@@ -43,18 +43,18 @@ export interface Viewport {
 export type DeckTheme = 'dark' | 'bright';
 
 export interface OsStore {
-  /* ── shell ──────────────────────────────────────────────── */
+  /* shell */
   mode: 'desktop' | 'mobile';
   viewport: Viewport;
   setMode: (mode: 'desktop' | 'mobile') => void;
   setViewport: (vp: Viewport) => void;
 
-  /* ── the focused surface (null = Overview) ──────────────── */
+  /* the focused surface (null = Overview) */
   active: AppId | null;
   openApp: (appId: AppId) => void;
   goHome: () => void;
 
-  /* ── cross-surface hand-offs (cleared on consume) ───────── */
+  /* cross-surface hand-offs (cleared on consume) */
   pendingAsk: string | null;
   setPendingAsk: (ask: string | null) => void;
   pendingPersonaId: string | null;
@@ -62,24 +62,24 @@ export interface OsStore {
   pendingInsert: string | null;
   setPendingInsert: (text: string | null) => void;
 
-  /* ── theme studio (v0.9): deck theme + custom accent ────── */
+  /* theme studio (v0.9): deck theme + custom accent */
   deckTheme: DeckTheme;
   setDeckTheme: (theme: DeckTheme) => void;
   accentColor: string; // the operator's custom accent (hex)
   setAccentColor: (hex: string) => void;
 
-  /* ── Role Experience (v0.16): the globally acting persona.
+  /* Role Experience (v0.16): the globally acting persona.
      Every governance surface (Organization, Role Experience) reads and
-     writes this one id — switch hats once, act everywhere as that
+     writes this one id - switch hats once, act everywhere as that
      person. Empty string = server default (company admin). */
   orgActingId: string;
   setOrgActingId: (id: string) => void;
 
-  /* ── Gateway architecture (v0.17): the acting persona record and
+  /* Gateway architecture (v0.17): the acting persona record and
          demo mode. The gateway sets demoMode when the operator enters
      the pre-provisioned company; the persona gate and the bar chip
      switch orgActingId + orgPersona together so the whole shell
-     re-scopes (see role-scope.ts — the OS-wide abstraction). */
+     re-scopes (see role-scope.ts - the OS-wide abstraction). */
   orgPersona: PersonaInfo | null;
   setOrgPersona: (p: PersonaInfo | null) => void;
   demoMode: boolean;
@@ -188,7 +188,7 @@ export const useOsStore = create<OsStore>((set) => ({
   },
 }));
 
-/** Restore gateway state (demo mode, gate, persona) — called once on
+/** Restore gateway state (demo mode, gate, persona) - called once on
  *  shell mount, before the first paint of the deck. */
 export function restoreGatewayState(): {
   demoMode: boolean;

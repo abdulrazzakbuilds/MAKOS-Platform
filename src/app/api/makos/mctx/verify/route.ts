@@ -1,9 +1,9 @@
 /**
- * MAKOS MCTX API — POST /api/makos/mctx/verify
+ * MAKOS MCTX API - POST /api/makos/mctx/verify
  *
  * Verify artifact integrity: application id, schema version, SQLite
  * integrity + foreign key checks, active generation validity, FTS coverage,
- * metadata counts — and (deep) sampled chunk-hash recomputation.
+ * metadata counts - and (deep) sampled chunk-hash recomputation.
  */
 import { verifyWorkspaceArtifact } from '@/lib/makos/mctx/service';
 

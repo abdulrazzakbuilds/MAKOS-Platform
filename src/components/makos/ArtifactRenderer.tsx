@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * ArtifactRenderer — renders the Artifact union from the shared contract.
+ * ArtifactRenderer - renders the Artifact union from the shared contract.
  * All 19 chart types (recharts + custom CSS/SVG) on the four-accent cosmic
  * palette; table / metrics / code / report artifacts unchanged.
  * compact="tile" → dashboard-tile framing; compact="mini" → tiny preview.
@@ -65,7 +65,7 @@ const EMERALD = '#10b981';
 const VERMILION = '#ff4d2e';
 const ROSE = '#f43f5e';
 
-/** Warm-neutral series overflow — extends the 4-accent CHART_PALETTE cycle. */
+/** Warm-neutral series overflow - extends the 4-accent CHART_PALETTE cycle. */
 const WARM_EXT = ['#d97706', '#059669', '#e11d48', '#f97316', '#78716c', '#a8a29e'] as const;
 const FULL_PALETTE = [...CHART_PALETTE, ...WARM_EXT] as const;
 
@@ -80,12 +80,12 @@ function num(v: unknown): number {
 
 function fmtNum(v: unknown): string {
   if (typeof v === 'number') {
-    if (!Number.isFinite(v)) return '—';
+    if (!Number.isFinite(v)) return ' - ';
     return Math.abs(v) >= 1000
       ? v.toLocaleString(undefined, { maximumFractionDigits: 1 })
       : String(Math.round(v * 100) / 100);
   }
-  return v === null || v === undefined || v === '' ? '—' : String(v);
+  return v === null || v === undefined || v === '' ? ' - ' : String(v);
 }
 
 function lerpColor(a: string, b: string, t: number): string {
@@ -244,7 +244,7 @@ function ChartArtifact({
   artifact: Extract<Artifact, { type: 'chart' }>;
   compact?: 'tile' | 'mini';
 }) {
-  // Defensive normalization — API artifacts must never crash the page.
+  // Defensive normalization - API artifacts must never crash the page.
   const series = Array.isArray(artifact.series) ? artifact.series.filter((s) => s && typeof s.key === 'string') : [];
   const data = Array.isArray(artifact.data) ? artifact.data : [];
   const xKey = typeof artifact.xKey === 'string' ? artifact.xKey : undefined;
@@ -762,7 +762,7 @@ function ChartArtifact({
       );
     }
   } else {
-    // composed (default) — bar + line mix
+    // composed (default) - bar + line mix
     chart = (
       <ComposedChart {...common}>
         <CartesianGrid stroke={GRID_STROKE} vertical={false} />
@@ -842,7 +842,7 @@ function TableArtifact({ artifact }: { artifact: Extract<Artifact, { type: 'tabl
                       )}
                       title={v === null || v === undefined ? '' : String(v)}
                     >
-                      {v === null || v === undefined || v === '' ? '—' : String(v)}
+                      {v === null || v === undefined || v === '' ? ' - ' : String(v)}
                     </td>
                   );
                 })}

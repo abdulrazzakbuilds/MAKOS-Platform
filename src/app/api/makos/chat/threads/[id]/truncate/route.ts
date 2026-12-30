@@ -1,4 +1,4 @@
-// MAKOS chat/threads/[id]/truncate — the orchestration-plane message-edit semantics.
+// MAKOS chat/threads/[id]/truncate - the orchestration-plane message-edit semantics.
 // Editing a user message forks the timeline: every message from the edited
 // one onward (its reply included) is removed so the corrected turn can be
 // re-sent. Artifacts produced by removed messages are pruned with them.

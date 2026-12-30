@@ -1,12 +1,10 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Super RAG — Key Map (v0.9).
+ * MAKOS Super RAG - Key Map (v0.9).
  *
  * Exact record and identifier resolution BEFORE ranking runs. Resolves
  * aliases ("Acme", "Acme API", "acme_api") and identifiers (ds_mer_*,
  * cc-*) to canonical records so the exact lane beats fuzzy ranking for
  * identifier-shaped questions, and so evidence carries canonical names.
- * ═══════════════════════════════════════════════════════════════════════════
  */
 import { db } from '@/lib/db';
 
@@ -70,7 +68,7 @@ export async function resolveKeys(query: string, limit = 4): Promise<KeyResoluti
   const hits: KeyResolution[] = [];
   const seen = new Set<string>();
 
-  // Pass 1 — canonical key / exact alias.
+  // Pass 1 - canonical key / exact alias.
   for (const row of rows) {
     const res = toResolution(row);
     const cKey = normalizeKey(res.canonicalKey);
@@ -81,7 +79,7 @@ export async function resolveKeys(query: string, limit = 4): Promise<KeyResoluti
   }
   if (hits.length >= limit) return hits.slice(0, limit);
 
-  // Pass 2 — query contains an alias / canonical key as a word.
+  // Pass 2 - query contains an alias / canonical key as a word.
   for (const row of rows) {
     if (seen.has(row.id)) continue;
     const res = toResolution(row);
@@ -126,7 +124,7 @@ export async function upsertKeyEntry(args: {
   return toResolution(row as KeyMapRow);
 }
 
-/** Seed the default MAKOS key map (idempotent — safe on every boot). */
+/** Seed the default MAKOS key map (idempotent - safe on every boot). */
 export async function seedKeyMap(): Promise<number> {
   const seeds: Array<Parameters<typeof upsertKeyEntry>[0]> = [
     {
@@ -162,12 +160,12 @@ export async function seedKeyMap(): Promise<number> {
     },
     {
       canonicalKey: 'makos',
-      displayName: 'MAKOS — Multi-Agent Knowledge Operating System',
+      displayName: 'MAKOS - Multi-Agent Knowledge Operating System',
       kind: 'entity',
       aliases: ['MAKOS', 'makos', 'the operating system', 'this system'],
       resolution: {
         product: 'Multi-Agent Knowledge Operating System',
-        positioning: 'The bridge between software and AI — AI + Data + Knowledge + full automation, local-first.',
+        positioning: 'The bridge between software and AI - AI + Data + Knowledge + full automation, local-first.',
         partner: 'Z.ai (models, hosting, business share)',
       },
     },

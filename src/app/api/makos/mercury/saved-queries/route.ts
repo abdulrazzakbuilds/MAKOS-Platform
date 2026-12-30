@@ -1,4 +1,4 @@
-// MAKOS mercury/saved-queries — the data-plane saved-queries DNA: persist ad-hoc SQL
+// MAKOS mercury/saved-queries - the data-plane saved-queries DNA: persist ad-hoc SQL
 // across sessions so Mercury analysts can pin, tag, recall, and audit their
 // analytical recipes. The bridge between ephemeral `query` runs and the
 // AWEL Workflow DAG (which can lift a saved query into a `sql` operator node).

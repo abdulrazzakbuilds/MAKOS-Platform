@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/chat → SSE stream
+ * MAKOS API - POST /api/makos/chat → SSE stream
  *
  * Bridge contract: the MAKOS Command Center protocol (event-named SSE
  * frames: meta / plan / step_start / step_done / step_error / delta /
@@ -112,14 +112,14 @@ export async function POST(request: Request) {
         try {
           controller.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`));
         } catch {
-          // Client disconnected — the generator loop will end via the queue.
+          // Client disconnected - the generator loop will end via the queue.
         }
       };
       try {
         const { ensureBooted } = await import('@/lib/makos/bootstrap');
         const boot = await ensureBooted();
 
-        // ── thread resolution ──
+        // thread resolution
         let threadId = threadIdIn;
         if (!threadId) {
           const thread = await db.thread.create({
@@ -134,7 +134,7 @@ export async function POST(request: Request) {
           await db.thread.update({ where: { id: threadId }, data: { assistantId } }).catch(() => {});
         }
 
-        // ── user message + thread history (the SPA sends no history) ──
+        // user message + thread history (the SPA sends no history)
         const userMsg = await db.message.create({
           data: { threadId, role: 'user', content: message },
         });
@@ -209,12 +209,12 @@ export async function POST(request: Request) {
               });
               break;
             case 'tool': {
-              // Fast-path tool activity — surface it on the live plan timeline.
+              // Fast-path tool activity - surface it on the live plan timeline.
               toolCounter += 1;
               const stepId = `t${toolCounter}`;
               planSteps.push({
                 stepId,
-                label: `${ev.name} — ${ev.detail}`.slice(0, 110),
+                label: `${ev.name} - ${ev.detail}`.slice(0, 110),
                 tool: ev.name,
                 agent: meta?.plane ?? 'core',
               });
@@ -243,7 +243,7 @@ export async function POST(request: Request) {
                 savedArtifacts.push(ref);
                 send('artifact', { artifact: ref, spec: a });
               } catch {
-                /* gallery write failed — keep streaming */
+                /* gallery write failed - keep streaming */
               }
               break;
             }

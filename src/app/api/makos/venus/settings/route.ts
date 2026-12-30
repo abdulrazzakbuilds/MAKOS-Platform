@@ -1,7 +1,7 @@
-// MAKOS venus/settings — Workspace RAG configuration (the knowledge-plane per-workspace
+// MAKOS venus/settings - Workspace RAG configuration (the knowledge-plane per-workspace
 // embedding/chunk settings DNA). GET reads the live config; PUT updates it and
 // (optionally) re-chunks the entire ready corpus so chunks always reflect the
-// active strategy — the "re-embed on settings change" behaviour.
+// active strategy - the "re-embed on settings change" behaviour.
 import { NextRequest } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';

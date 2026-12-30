@@ -1,5 +1,5 @@
 /**
- * HUMAIN API — GET /api/humain/sessions → session list
+ * HUMAIN API - GET /api/humain/sessions → session list
  */
 import { listSessionSummaries } from '@/lib/humain/sessions';
 

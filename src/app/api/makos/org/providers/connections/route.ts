@@ -1,5 +1,5 @@
 /**
- * Organization Core API — organization data provider connections.
+ * Organization Core API - organization data provider connections.
  * GET  → list connections (secrets never returned)
  * POST → register a connection (policy-gated: provider.manage)
  */

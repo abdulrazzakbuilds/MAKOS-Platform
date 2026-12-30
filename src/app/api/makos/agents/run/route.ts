@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/agents/run → AgentRunResult
+ * MAKOS API - POST /api/makos/agents/run → AgentRunResult
  */
 import { runAnalyst } from '@/lib/makos/agents/analyst';
 import { runScientist } from '@/lib/makos/agents/scientist';

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * MAKOS kernel chrome primitives — glass panels with corner brackets,
+ * MAKOS kernel chrome primitives - glass panels with corner brackets,
  * mono labels, status dots, count-up metrics. The "V0.1 kernel" language.
  */
 import * as React from 'react';
@@ -199,9 +199,8 @@ export function ViewHeader({
   );
 }
 
-/* ───────────────────────────────────────────────────────────────────────────
    Legacy instrument primitives (Section · Stat · Mono · PlaneBadge ·
-   ChartRenderer · DataTable · LoadingRows) — reconstructed for the
+   ChartRenderer · DataTable · LoadingRows) - reconstructed for the
    makos-app shell from the Round-9 QA reference build.
    ─────────────────────────────────────────────────────────────────────────── */
 
@@ -345,7 +344,7 @@ export function DataTable({
 }) {
   if (!rows.length) return <p className="py-4 text-center text-[12px] text-zinc-600">Empty result set</p>;
   const fmt = (v: unknown) => {
-    if (v === null || v === undefined) return '—';
+    if (v === null || v === undefined) return ' - ';
     if (typeof v === 'number')
       return Math.abs(v) >= 1000
         ? v.toLocaleString(undefined, { maximumFractionDigits: 2 })
@@ -432,9 +431,9 @@ export function ChartRenderer({
       ? v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : `${(v / 1000).toFixed(1)}k`
       : String(v);
 
-  /* ── smart scaling (the chart polish pass) ───────────────────────
+  /* smart scaling (the chart polish pass)
      · y-domain: fitted to the data (not always zero-based), padded and
-       snapped to human step values (1/2/5 × 10^n) — lines never squash.
+       snapped to human step values (1/2/5 × 10^n) - lines never squash.
      · x-axis: auto-thin to at most ~9 visible labels.
      · pie legend: two-column grid that fits inside the card. */
   const numeric = (v: unknown): number | null =>

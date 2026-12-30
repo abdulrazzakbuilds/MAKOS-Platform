@@ -1,12 +1,12 @@
 /**
- * MAKOS design tokens — v0.7 AGENT DECK space system.
+ * MAKOS design tokens - v0.7 AGENT DECK space system.
  * Aurora mint primary + amber / emerald / vermilion / rose for state.
  * Quiet space: everything reads as a calm operations deck, never neon.
  */
 import type { Plane } from '@/types/makos';
 import type { AccentName } from './types';
 
-/** Chart palette cycle — used by recharts renderers. */
+/** Chart palette cycle - used by recharts renderers. */
 export const CHART_PALETTE = [
   '#f59e0b', // amber
   '#10b981', // emerald
@@ -138,12 +138,12 @@ export interface BootLine {
 }
 
 export const BOOT_LINES: BootLine[] = [
-  { text: 'MAKOS v0.9.0 — igniting the super deck', delayMs: 420 },
-  { text: 'Super RAG — Key Map, graph and Spider sources', status: 'ready', statusAccent: 'emerald', delayMs: 170 },
+  { text: 'MAKOS v0.9.0 - igniting the super deck', delayMs: 420 },
+  { text: 'Super RAG - Key Map, graph and Spider sources', status: 'ready', statusAccent: 'emerald', delayMs: 170 },
   { text: 'Agent runtime and skills', status: 'linked', statusAccent: 'emerald', delayMs: 150 },
   { text: 'Z.ai gateway + local model runtime', status: 'connected', statusAccent: 'emerald', delayMs: 160 },
   { text: 'Missions and workflows', status: 'armed', statusAccent: 'emerald', delayMs: 140 },
-  { text: 'Memory Core — long-task checkpoints armed', status: 'awake', statusAccent: 'amber', delayMs: 180 },
+  { text: 'Memory Core - long-task checkpoints armed', status: 'awake', statusAccent: 'amber', delayMs: 180 },
 ];
 
 export const KERNEL_VERSION = 'MAKOS v0.19.0';

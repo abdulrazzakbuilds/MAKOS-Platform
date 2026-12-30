@@ -1,5 +1,5 @@
 /**
- * MAKOS Mercury (data plane) — dataset introspection.
+ * MAKOS Mercury (data plane) - dataset introspection.
  * Dataset tables live in the main SQLite database with the `ds_` prefix.
  * Column metadata comes from PRAGMA (with a sample-based fallback).
  */

@@ -1,5 +1,5 @@
 /**
- * Organization Core API — discover provider schema (tables/collections/keys).
+ * Organization Core API - discover provider schema (tables/collections/keys).
  */
 import { discoverSchema } from '@/lib/makos/org/providers';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';

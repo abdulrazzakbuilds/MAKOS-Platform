@@ -1,5 +1,5 @@
 /**
- * MAKOS Organization Core — secrets vault (AES-256-GCM).
+ * MAKOS Organization Core - secrets vault (AES-256-GCM).
  *
  * On-prem contract (Blueprint §5.3 / §14.6): provider credentials and license
  * keys are never stored in plaintext application tables and never returned by

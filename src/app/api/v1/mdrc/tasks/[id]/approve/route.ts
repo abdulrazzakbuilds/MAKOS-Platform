@@ -1,4 +1,4 @@
-/** MDRC approve — POST records operator approval (gate for high-autonomy work). */
+/** MDRC approve - POST records operator approval (gate for high-autonomy work). */
 import { approveTask } from '@/lib/makos/mdrc/api';
 
 export const dynamic = 'force-dynamic';

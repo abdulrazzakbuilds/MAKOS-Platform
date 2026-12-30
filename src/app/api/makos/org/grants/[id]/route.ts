@@ -1,5 +1,5 @@
 /**
- * Organization Core API — revoke a resource grant.
+ * Organization Core API - revoke a resource grant.
  * DELETE → revoke (soft: sets revokedAt)
  */
 import { db } from '@/lib/db';

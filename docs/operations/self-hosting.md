@@ -5,13 +5,13 @@ permissions and audit records run inside your deployment by default.
 
 ## Deployment profiles
 
-### Profile A — Single server (pilot)
+### Profile A - Single server (pilot)
 
 The compose package from the quick start: one container, embedded SQLite in a
 persistent volume, your model provider configured in the product UI. Suitable
 for teams up to ~50 people.
 
-### Profile B — Single server + managed Postgres
+### Profile B - Single server + managed Postgres
 
 For larger state and simpler operational backup, run the Postgres profile:
 
@@ -23,10 +23,10 @@ docker compose --profile postgres up -d --wait
 
 The entrypoint applies the schema on every start (idempotent).
 
-### Profile C — Behind a reverse proxy (TLS)
+### Profile C - Behind a reverse proxy (TLS)
 
 The container listens on :3000. Terminate TLS at your own proxy or load
-balancer; a minimal Caddy example ships in the repository (`Caddyfile`).
+balancer, a minimal Caddy example ships in the repository (`Caddyfile`).
 Nothing in MAKOS needs to be exposed except this one HTTP port.
 
 ## Network posture
@@ -36,7 +36,7 @@ Nothing in MAKOS needs to be exposed except this one HTTP port.
 - The container never dials a licensing server: the enterprise license is a
   signed document verified locally.
 - To allow a specific on-prem model endpoint, configure it in the product UI
-  (Models) or via `MAKOS_KEV_URL`; everything else stays denied.
+  (Models) or via `MAKOS_KEV_URL`, everything else stays denied.
 
 ## Data residency
 
@@ -44,7 +44,7 @@ Nothing in MAKOS needs to be exposed except this one HTTP port.
 | --- | --- |
 | `/app/data` (volume `makos-data`) | SQLite database (or Postgres when configured), secrets-vault key |
 | `/app/storage` (volume `makos-storage`) | artifacts, compiled context, uploads |
-| Provider databases | never copied into MAKOS — queried live, read-only, policy-gated |
+| Provider databases | never copied into MAKOS - queried live, read-only, policy-gated |
 
 ## Hardening checklist
 
@@ -63,5 +63,5 @@ Nothing in MAKOS needs to be exposed except this one HTTP port.
 | + Postgres profile | add ~1 GB RAM, ~5 GB storage |
 | Local model runtime | sized by the model (see your inference server docs) |
 
-The application tier and the model tier scale independently — point
+The application tier and the model tier scale independently - point
 `MAKOS_KEV_URL` at any OpenAI-compatible endpoint on your network.

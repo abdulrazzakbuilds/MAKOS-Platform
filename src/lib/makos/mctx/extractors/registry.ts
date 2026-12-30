@@ -1,8 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
 // MCTX extractor registry. Selection uses content sniffing, not extension
 // alone: a file named .txt containing JSON must not force an unsafe parser.
 // Every extractor declares its id/version/fidelity for reproducible runs.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { ExtractionOptions, ExtractionOutput, SourceDescriptor } from '../ir';
 import { extractMarkdown, MARKDOWN_EXTRACTOR_ID } from './markdown';
 import { extractJson, extractToml, extractYaml, JSON_EXTRACTOR_ID, TOML_EXTRACTOR_ID, YAML_EXTRACTOR_ID } from './structured';

@@ -1,9 +1,9 @@
 /**
- * MDRC rule AST — restricted, typed condition expressions.
+ * MDRC rule AST - restricted, typed condition expressions.
  *
  * PRD §7.4: no arbitrary eval/exec/shell; a known operator set compiled into a
  * restricted AST; custom functions must be registered capabilities. This module
- * is the entire operator surface — nothing outside it executes rule logic.
+ * is the entire operator surface - nothing outside it executes rule logic.
  */
 
 import { compareDecimalStrings } from './decimal';
@@ -42,7 +42,7 @@ export const OPERATORS: readonly Operator[] = [
 ];
 
 export interface Condition {
-  /** `role.predicate` — role is bound per frame, predicate is class-scoped. */
+  /** `role.predicate` - role is bound per frame, predicate is class-scoped. */
   fact: string;
   operator: Operator;
   /** Literal comparand (string | number | boolean | string[]). */

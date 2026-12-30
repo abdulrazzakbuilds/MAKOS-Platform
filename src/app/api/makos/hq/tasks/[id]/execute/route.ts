@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — POST /api/makos/hq/tasks/[id]/execute
+ * MAKOS AI HQ API - POST /api/makos/hq/tasks/[id]/execute
  * The heartbeat: checkout → plan → real tool loop → metered report.
  * Returns the finished run with the full step trace.
  */

@@ -1,5 +1,5 @@
 /**
- * MAKOS seed script — the Meridian Group company universe + platform knowledge.
+ * MAKOS seed script - the Meridian Group company universe + platform knowledge.
  * Run: bun scripts/seed.ts
  * Idempotent: drops and recreates ds_* tables, clears and re-seeds registry rows.
  */
@@ -15,16 +15,16 @@ const DOCS: { title: string; source: string; content: string }[] = [
 
 The kernel is organized into four planes. Mercury is the data plane: it registers connections to databases and warehouses, materializes CSV and JSON uploads as live tables, generates SQL from natural language, and enforces a strict read-only query guard on every statement. Venus is the knowledge plane: documents are chunked on paragraph boundaries, indexed with term frequencies, and retrieved through a hybrid of BM25, TF-IDF and Reciprocal Rank Fusion, so answers arrive with citations. Mars is the action plane: it fetches and reads web pages, summarizes long text, and generates structured reports on demand. Core is the orchestration plane: it routes every message to the right plane, streams responses, and tracks system health across the mesh.
 
-Above the planes sits the HUMAIN master agent, which turns every plane into a tool it can call autonomously: live web research, SQL over the connected data, knowledge retrieval, report generation, curated memory, planning and subagent delegation. Specialist missions go to ATLAS (the AI Analyst — visualization and dashboards) and NOVA (the AI Scientist — statistics, clustering, regression, forecasting).
+Above the planes sits the HUMAIN master agent, which turns every plane into a tool it can call autonomously: live web research, SQL over the connected data, knowledge retrieval, report generation, curated memory, planning and subagent delegation. Specialist missions go to ATLAS (the AI Analyst - visualization and dashboards) and NOVA (the AI Scientist - statistics, clustering, regression, forecasting).
 
 Everything is queryable through the HUMAIN console: ask for revenue by division and Mercury writes and runs the SQL; ask what the expense policy says and Venus answers with citations; ask for a quarterly business review and HUMAIN assembles the report with charts from real data.`,
   },
   {
-    title: 'Meridian Group — Company Profile',
+    title: 'Meridian Group - Company Profile',
     source: 'company.registry.profile',
     content: `Meridian Group Holdings is a mid-market technology company operating four divisions: Hardware, Software, Services and Subscriptions. The company is registered in the corporate registry with a complete statutory filing history from 2021 onward (annual accounts, confirmation statements, officer changes, share allotments and charge registrations).
 
-Scale. The workforce is approximately 240 employees across eight departments — Engineering, Product, Sales, Marketing, Support, Finance, People and Operations — headquartered at Aurelia HQ with offices in Novara and a remote-first contingent, plus the Kestrel plant and the Vantage logistics hub.
+Scale. The workforce is approximately 240 employees across eight departments - Engineering, Product, Sales, Marketing, Support, Finance, People and Operations - headquartered at Aurelia HQ with offices in Novara and a remote-first contingent, plus the Kestrel plant and the Vantage logistics hub.
 
 Financial shape. Full monthly P&L exists for all four divisions across 36 months (2022-2024). Subscriptions is the fastest-growing division (roughly 2.4% month-over-month) and carries the highest gross margin (about 69%); Hardware is the largest by revenue but carries the heaviest COGS (about 61% of revenue). The fourth quarter shows a consistent seasonal uplift of about 16%, and mid-summer dips about 6%.
 
@@ -33,7 +33,7 @@ Operations. The product portfolio spans six product lines (IoT Gateway, Sensor M
 Governance. Expenses are audited against a documented expense policy with category caps; breaches are flagged automatically. A portfolio of twelve named projects is tracked with budget, actuals, burn rate and health. The revenue pipeline covers six industries across four regions with stage-based close probabilities.`,
   },
   {
-    title: 'Meridian Group — Expense & Travel Policy',
+    title: 'Meridian Group - Expense & Travel Policy',
     source: 'company.policy.expenses',
     content: `This policy governs all expense claims submitted by Meridian Group employees.
 
@@ -44,9 +44,9 @@ Rules. All claims must be submitted within 30 days of the expense date and tied 
 Audit. The finance team reviews aggregate breach rates by cost centre monthly. Sustained breach rates above 15% in any cost centre trigger a mandatory review of that centre's budget discipline. The ds_mer_expenses ledger records every claim with its policy flag for this audit.`,
   },
   {
-    title: 'Meridian Group — Support & SLA Charter',
+    title: 'Meridian Group - Support & SLA Charter',
     source: 'company.policy.support',
-    content: `The Meridian service desk commits to the following first-response and resolution SLAs, measured from ticket creation: P1 critical faults — 4 hours; P2 degraded service — 12 hours; P3 standard requests — 48 hours; P4 cosmetic or informational — 120 hours.
+    content: `The Meridian service desk commits to the following first-response and resolution SLAs, measured from ticket creation: P1 critical faults - 4 hours; P2 degraded service - 12 hours; P3 standard requests - 48 hours; P4 cosmetic or informational - 120 hours.
 
 Priority assignment. P1 is reserved for production outages and data integrity risks; P2 covers degraded functionality with a workaround; P3 covers standard how-to, billing and integration requests; P4 covers feature requests and cosmetic hardware notes. Misrouted priorities are corrected by the support lead without resetting the SLA clock.
 
@@ -55,7 +55,7 @@ Quality bar. Customer satisfaction (CSAT) is collected on every resolved ticket 
 Escalation. Two consecutive SLA misses on P1 tickets in a month trigger an engineering incident review with a written postmortem in the knowledge base.`,
   },
   {
-    title: 'Meridian Group — FY2024 Board Review Notes',
+    title: 'Meridian Group - FY2024 Board Review Notes',
     source: 'company.report.board',
     content: `FY2024 board review context for analysis of the Meridian ledgers.
 
@@ -85,7 +85,7 @@ Agent conduct. Agents operate under the same guards as human users: HUMAIN, ATLA
 ];
 
 async function main() {
-  console.log('MAKOS seed — starting');
+  console.log('MAKOS seed - starting');
 
   // 1) Clear operational tables (fresh kernel state).
   await db.taskRun.deleteMany({});
@@ -147,7 +147,7 @@ async function main() {
   console.log('company P&L check:', JSON.stringify(divisionPnl, (_k, v) => (typeof v === 'bigint' ? Number(v) : v)));
   console.log('ticket SLA check:', JSON.stringify(ticketSla, (_k, v) => (typeof v === 'bigint' ? Number(v) : v)));
   console.log('expense policy check:', JSON.stringify(expPolicy, (_k, v) => (typeof v === 'bigint' ? Number(v) : v)));
-  console.log('MAKOS seed — done');
+  console.log('MAKOS seed - done');
 }
 
 main()

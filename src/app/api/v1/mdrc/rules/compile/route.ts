@@ -1,5 +1,5 @@
 /**
- * MDRC rules compile — POST compiles a rule definition (restricted AST checks)
+ * MDRC rules compile - POST compiles a rule definition (restricted AST checks)
  * and publishes it as an immutable version. High-impact rules must pass the
  * test bench first (benchFixtures in the body).
  */
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       bench = await runBench(compiled.domainKey, [compiled], body.benchFixtures);
       if (!bench.passed) {
         return Response.json(
-          { ok: false, error: 'rule failed its regression bench — not published', data: { bench: bench.results } },
+          { ok: false, error: 'rule failed its regression bench - not published', data: { bench: bench.results } },
           { status: 422 },
         );
       }

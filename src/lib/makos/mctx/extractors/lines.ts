@@ -1,8 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX extractors — shared line-index helpers.
+// MAKOS MCTX extractors - shared line-index helpers.
 // Extractors must preserve EXACT source locators: line ranges are computed
 // from byte offsets through a prebuilt line index.
-// ═══════════════════════════════════════════════════════════════════════════
 
 export class LineIndex {
   private readonly lineStarts: number[] = [];

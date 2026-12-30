@@ -2,14 +2,14 @@
  * Role Experience engine E2E (v0.16).
  *
  * Verifies the architecture line end to end against the REAL engines:
- *   1. seeds              — data products, suspended persona, Atlas delegation,
+ *   1. seeds              - data products, suspended persona, Atlas delegation,
  *                           expired grant, admin oversight grant
- *   2. probe expectations — every canonical probe, per persona, with exact
+ *   2. probe expectations - every canonical probe, per persona, with exact
  *                           reason codes and 8-layer trace shape
- *   3. lens               — surface entitlement + product field visibility
+ *   3. lens               - surface entitlement + product field visibility
  *                           (masked/locked/visible) per persona
- *   4. publish            — the data-steward power, policy-gated
- *   5. journey            — request → notification≠permission → approve with
+ *   4. publish            - the data-steward power, policy-gated
+ *   5. journey            - request → notification≠permission → approve with
  *                           masking → grant allows → revoke → deny again
  */
 import { db } from '../src/lib/db';
@@ -27,7 +27,7 @@ function ok(cond: boolean, label: string, extra?: unknown) {
     console.log(`  ✓ ${label}`);
   } else {
     fail++;
-    console.log(`  ✗ ${label}${extra !== undefined ? ` — got ${JSON.stringify(extra)}` : ''}`);
+    console.log(`  ✗ ${label}${extra !== undefined ? ` - got ${JSON.stringify(extra)}` : ''}`);
   }
 }
 
@@ -92,7 +92,7 @@ async function main() {
   await expect('doc-restricted', omar.id, 'deny', 'CEILING_EXCEEDED', 'Omar reads RESTRICTED doc → DENY at ceiling');
   const laylaRestricted = await expect('doc-restricted', layla.id, 'deny', 'DEFAULT_DENY', 'Layla reads RESTRICTED doc → ceiling passes, DENY at baseline (admin ≠ content)');
   const laylaCeiling = (laylaRestricted.layers ?? []).find((l) => l.id === 'ceiling');
-  ok(laylaCeiling?.status === 'pass', '  Layla\'s ceiling layer PASSES (restricted ceiling) — the trace shows exactly where the deny comes from');
+  ok(laylaCeiling?.status === 'pass', '  Layla\'s ceiling layer PASSES (restricted ceiling) - the trace shows exactly where the deny comes from');
   await expect('crossdept-datasource', omar.id, 'allow', 'ALLOWED_BY_RULE', 'Omar reads own-dept confidential vendor source → ALLOW');
   await expect('crossdept-datasource', dana.id, 'deny', 'DEFAULT_DENY', 'Dana (employee, internal baseline) reads confidential source → DENY');
   await expect('crossdept-datasource', amina.id, 'deny', 'DEFAULT_DENY', 'Amina (Technical) reads Procurement source → DENY at department boundary');
@@ -165,7 +165,7 @@ async function main() {
     await publishDataProduct(companyId, dana.id, { name: 'Dana Private Dump' });
     ok(false, 'Dana cannot publish (should have thrown)');
   } catch (e) {
-    ok(String((e as Error).message).includes('AUTHZ_DENIED'), 'Dana cannot publish — policy-gated');
+    ok(String((e as Error).message).includes('AUTHZ_DENIED'), 'Dana cannot publish - policy-gated');
   }
   const pub = await publishDataProduct(companyId, layla.id, {
     name: 'Logistics Rates',
@@ -186,7 +186,7 @@ async function main() {
     await publishDataProduct(companyId, layla.id, { name: 'Forced Dept Product', deptSlug: 'procurement' });
     ok(false, 'departmentless admin cannot publish INTO a department (should have thrown)');
   } catch (e) {
-    ok(String((e as Error).message).includes('AUTHZ_DENIED'), 'department boundary holds on publish — even for the company admin');
+    ok(String((e as Error).message).includes('AUTHZ_DENIED'), 'department boundary holds on publish - even for the company admin');
   }
 
   console.log('══ 5. Communication journey (end to end, real engine) ══');
@@ -198,7 +198,7 @@ async function main() {
     fromDepartmentId: technical.id,
     toDepartmentId: procurement.id,
     requestType: 'question',
-    title: 'GPU supplier options — engine E2E',
+    title: 'GPU supplier options - engine E2E',
     purpose: 'Compare GPU suppliers for the Q1 training batch.',
     classificationCeiling: 'internal',
   });
@@ -219,7 +219,7 @@ async function main() {
     expiresAt: new Date(Date.now() + 3600_000).toISOString(),
     note: 'engine e2e',
   });
-  ok(grant.status === 'active', 'Omar approved — scoped, expiring grant issued');
+  ok(grant.status === 'active', 'Omar approved - scoped, expiring grant issued');
 
   const during = await runProbe(companyId, crossProbe, ctx, { employeeId: amina.id });
   ok(during.decision === 'allow' && during.reasonCode === 'ALLOWED_BY_GRANT', 'same probe now ALLOW via grant', `${during.decision}/${during.reasonCode}`);

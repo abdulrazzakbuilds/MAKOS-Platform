@@ -1,7 +1,5 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MCTX extractor — plain text (P0). Paragraph/section segmentation with
+// MCTX extractor - plain text (P0). Paragraph/section segmentation with
 // exact line-range locators.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { ExtractionOutput, IRUnit, SourceDescriptor } from '../ir';
 import { LineIndex } from './lines';
 
@@ -61,7 +59,7 @@ export function extractText(source: SourceDescriptor): ExtractionOutput {
     const isTitle =
       line.trim().length > 0 &&
       line.trim().length < 80 &&
-      (/^[A-Z0-9][A-Z0-9 \-–—:,.']+$/.test(line.trim()) || /^\d+(\.\d+)*\.?\s+\S/.test(line.trim()));
+      (/^[A-Z0-9][A-Z0-9 \-– - :,.']+$/.test(line.trim()) || /^\d+(\.\d+)*\.?\s+\S/.test(line.trim()));
     if (PARAGRAPH_GAP.test(line)) {
       flush(offsets[i]);
       continue;

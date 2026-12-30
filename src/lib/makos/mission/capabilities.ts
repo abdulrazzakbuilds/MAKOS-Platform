@@ -1,11 +1,11 @@
 /**
- * Capability registry — the Kernel's unit of composition.
+ * Capability registry - the Kernel's unit of composition.
  *
  * Every capability is a versioned manifest (id, operations, input/output
  * contract, risk tier, plane, runtime pointer) bound to a real MAKOS plane
  * function. Executors dispatch through the HUMAIN tool belt, which is itself
  * wired to Mercury (SQL), Venus (RAG), Mars (web/actions/reports), ATLAS
- * (viz) and NOVA (data science) — so a mission node executes through the
+ * (viz) and NOVA (data science) - so a mission node executes through the
  * same governed tool surface the master agent uses. No new authority is
  * created: capability metadata never grants anything; the mission's risk
  * ceiling and node risk tiers are enforced at execution time.
@@ -99,7 +99,7 @@ export const CAPABILITIES: CapabilityManifest[] = [
     version: '1.0.0',
     name: 'Chart Build (ATLAS)',
     plane: 'atlas',
-    description: 'Dispatch a visualization goal to ATLAS — builds chart artifacts from live data.',
+    description: 'Dispatch a visualization goal to ATLAS - builds chart artifacts from live data.',
     toolId: 'dispatch_agent',
     argsHint: '{"agent":"atlas","goal":"chart mission in natural language"}',
     riskTier: 'R1',
@@ -122,7 +122,7 @@ export const CAPABILITIES: CapabilityManifest[] = [
     name: 'Autonomous Analysis (HUMAIN)',
     plane: 'humain',
     description:
-      'Delegate a bounded analysis subtask to the master agent loop — it may chain the permitted tools itself.',
+      'Delegate a bounded analysis subtask to the master agent loop - it may chain the permitted tools itself.',
     toolId: 'delegate_task',
     argsHint: 'tasks[{goal}]',
     riskTier: 'R1',
@@ -136,7 +136,7 @@ export const CAPABILITIES: CapabilityManifest[] = [
     description:
       'Dispatch the node to a real AI HQ employee. The employee plans, runs its permitted tools (data, knowledge, web, files, browser), and returns a complete governed result.',
     toolId: 'run_employee',
-    argsHint: 'goal, employee? (name/title — auto-picks best), totalSteps?',
+    argsHint: 'goal, employee? (name/title - auto-picks best), totalSteps?',
     riskTier: 'R1',
     produces: ['text', 'report'],
   },
@@ -146,7 +146,7 @@ export const CAPABILITIES: CapabilityManifest[] = [
     name: 'Grounded Answer (Super RAG)',
     plane: 'venus',
     description:
-      'Answer through the full retrieval pipeline — five lanes, RRF fusion, verification — with citations. Current and grounded.',
+      'Answer through the full retrieval pipeline - five lanes, RRF fusion, verification - with citations. Current and grounded.',
     toolId: 'super_rag',
     argsHint: 'question',
     riskTier: 'R0',
@@ -162,7 +162,7 @@ export function capabilityById(id: string): CapabilityManifest | undefined {
 export function renderCapabilityCatalog(): string {
   return CAPABILITIES.map(
     (c) =>
-      `- ${c.id} (${c.name}, plane ${c.plane}, risk ${c.riskTier}, tool ${c.toolId}) — ${c.description} | args: ${c.argsHint}`
+      `- ${c.id} (${c.name}, plane ${c.plane}, risk ${c.riskTier}, tool ${c.toolId}) - ${c.description} | args: ${c.argsHint}`
   ).join('\n');
 }
 

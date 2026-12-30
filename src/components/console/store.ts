@@ -1,8 +1,8 @@
 /**
- * MAKOS Console — theme, view registry and shared view state.
+ * MAKOS Console - theme, view registry and shared view state.
  *
  * The Console is the operator surface of the Multi-Agent Knowledge
- * Operating System: eight workspaces arranged the way work moves —
+ * Operating System: eight workspaces arranged the way work moves -
  * operate, understand, run, govern.
  */
 import { create } from 'zustand';
@@ -17,7 +17,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-/* ──────────────────────────────── views ────────────────────────────────── */
+/* views */
 
 export type ViewId =
   | 'home'
@@ -79,7 +79,7 @@ export function viewDef(id: ViewId): ViewDef {
   return ALL_VIEWS.find((v) => v.id === id) ?? ALL_VIEWS[0];
 }
 
-/* ──────────────────────────────── store ────────────────────────────────── */
+/* store */
 
 /** Pending hand-off into the Agent console (cleared on consume). */
 export interface AgentHandoff {
@@ -126,7 +126,7 @@ export const useConsole = create<ConsoleStore>((set) => ({
   },
 }));
 
-/* ─────────────────────────────── formatting ────────────────────────────── */
+/* formatting */
 
 export function fmtUptime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
@@ -137,14 +137,14 @@ export function fmtUptime(sec: number): string {
 }
 
 export function fmtNumber(n: number): string {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return ' - ';
   if (Math.abs(n) >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (Math.abs(n) >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
   return String(n);
 }
 
 export function fmtMoney(n: number): string {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return ' - ';
   const abs = Math.abs(n);
   if (abs >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
   if (abs >= 1_000) return `$${(n / 1_000).toFixed(1)}K`;
@@ -153,7 +153,7 @@ export function fmtMoney(n: number): string {
 
 export function fmtAgo(iso: string | number | Date): string {
   const t = new Date(iso).getTime();
-  if (Number.isNaN(t)) return '—';
+  if (Number.isNaN(t)) return ' - ';
   const d = Date.now() - t;
   if (d < 45_000) return 'just now';
   if (d < 3_600_000) return `${Math.floor(d / 60_000)}m ago`;
@@ -163,7 +163,7 @@ export function fmtAgo(iso: string | number | Date): string {
 }
 
 export function fmtBytes(kb: number): string {
-  if (!Number.isFinite(kb)) return '—';
+  if (!Number.isFinite(kb)) return ' - ';
   if (kb >= 1024 * 1024) return `${(kb / 1024 / 1024).toFixed(1)} GB`;
   if (kb >= 1024) return `${(kb / 1024).toFixed(1)} MB`;
   return `${kb.toFixed(0)} KB`;

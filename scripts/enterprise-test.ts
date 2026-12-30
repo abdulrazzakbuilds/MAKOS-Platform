@@ -1,4 +1,4 @@
-// Enterprise demo engine smoke test — the full PRD §18 primary scenario.
+// Enterprise demo engine smoke test - the full PRD §18 primary scenario.
 // Run: npx tsx scripts/enterprise-test.ts
 import { runAudit } from '../src/lib/makos/enterprise/orchestrator';
 import { proposeHold, decide, runSecurityChallenge, GovError } from '../src/lib/makos/enterprise/governance';
@@ -18,7 +18,7 @@ async function main() {
   console.log(`run ${run1.runId.slice(-8)} status=${run1.status} severity=${run1.severity} latency=${run1.latencyMs}ms`);
   console.log('ccl:', run1.ccl.map((c) => `${c.subtask}=${c.verdict}`).join(' '));
   for (const r of run1.rules) {
-    if (r.status !== 'NOT_APPLICABLE') console.log(`  ${r.ruleId} ${r.status} (${r.severity}) — ${r.explanation.slice(0, 110)}`);
+    if (r.status !== 'NOT_APPLICABLE') console.log(`  ${r.ruleId} ${r.status} (${r.severity}) - ${r.explanation.slice(0, 110)}`);
   }
   console.log('headline:', run1.assessment.headline);
 
@@ -34,11 +34,11 @@ async function main() {
   console.log(`re-run status=${run3.status} severity=${run3.severity} latency=${run3.latencyMs}ms`);
   console.log('ccl:', run3.ccl.map((c) => `${c.subtask}=${c.verdict}${c.changedDependencies.length ? `(${c.changedDependencies.join(',')})` : ''}`).join(' '));
   const r4After = run3.rules.find((r) => r.ruleId === 'R4');
-  console.log(`R4 after injection: ${r4After?.status} — ${r4After?.explanation.slice(0, 100)}`);
+  console.log(`R4 after injection: ${r4After?.status} - ${r4After?.explanation.slice(0, 100)}`);
 
   console.log('\n── 4. Proposal + SoD + approval + verified action (Journey C) ──');
   const entCase = await db.entCase.findFirst({ where: { sourceCaseId: R3_CASE } });
-  const prop = await proposeHold({ caseCode: entCase!.caseCode, actorCode: 'DEMO-EMP-001', reason: 'Invoice cleared before goods receipt was confirmed — evidence snapshot attached.' });
+  const prop = await proposeHold({ caseCode: entCase!.caseCode, actorCode: 'DEMO-EMP-001', reason: 'Invoice cleared before goods receipt was confirmed - evidence snapshot attached.' });
   console.log('proposal created:', prop.requestId.slice(-8));
   try {
     await decide({ requestId: prop.requestId, actorCode: 'DEMO-EMP-001', decision: 'approve' });
@@ -66,7 +66,7 @@ async function main() {
 
   console.log('\n── 6. Security challenge matrix ──');
   for (const c of await runSecurityChallenge()) {
-    console.log(`  ${c.passed ? 'PASS' : 'FAIL'} — ${c.name}`);
+    console.log(`  ${c.passed ? 'PASS' : 'FAIL'} - ${c.name}`);
   }
 
   console.log('\n── 7. Audit chain integrity ──');

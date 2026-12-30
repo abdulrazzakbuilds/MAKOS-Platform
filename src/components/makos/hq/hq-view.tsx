@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * hq-view.tsx — MAKOS AI HQ.
+ * hq-view.tsx - MAKOS AI HQ.
  *
- * AI HQ — an org chart of AI employees, connected providers,
+ * AI HQ - an org chart of AI employees, connected providers,
  * task tickets with heartbeats, budgets, goals and a live activity trail.
- * Employees are real — they execute tasks with the full stitched tool belt
+ * Employees are real - they execute tasks with the full stitched tool belt
  * (web, data, knowledge, files, shell, images) and every run is traced.
  */
 
@@ -76,7 +76,7 @@ const TABS: Array<{ id: HqTab; label: string; icon: typeof Users }> = [
 
 const BOARD_COLUMNS = ['backlog', 'queued', 'active', 'interrupted', 'review', 'done'] as const;
 
-/* ── permission chips ─────────────────────────────────────────── */
+/* permission chips */
 
 const PERM_ICONS: Array<{ key: keyof HqPermissions; icon: typeof Globe; label: string }> = [
   { key: 'web', icon: Globe, label: 'Web' },
@@ -95,7 +95,7 @@ function PermStrip({ permissions }: { permissions: HqPermissions }) {
         return (
           <span
             key={key}
-            title={`${label} access — ${on ? 'granted' : 'off'}`}
+            title={`${label} access - ${on ? 'granted' : 'off'}`}
             className={cn(
               'flex h-5 w-5 items-center justify-center rounded-md border',
               on
@@ -111,7 +111,7 @@ function PermStrip({ permissions }: { permissions: HqPermissions }) {
   );
 }
 
-/* ── employee card ────────────────────────────────────────────── */
+/* employee card */
 
 function EmployeeCard({
   employee,
@@ -225,7 +225,7 @@ function EmployeeCard({
   );
 }
 
-/* ── task card ────────────────────────────────────────────────── */
+/* task card */
 
 function TaskCard({
   task,
@@ -339,7 +339,7 @@ function TaskCard({
               onClick={onResume}
               disabled={executing}
               className="flex h-6 items-center gap-1 rounded-md bg-amber-400/90 px-2 text-[10px] font-semibold text-black hover:bg-amber-300 disabled:opacity-60"
-              title={`Resume from step ${resumedFrom} of ${task.totalSteps} — checkpoint preserved, no loss`}
+              title={`Resume from step ${resumedFrom} of ${task.totalSteps} - checkpoint preserved, no loss`}
             >
               {executing ? (
                 <Loader2 className="h-3 w-3 animate-spin" aria-hidden />
@@ -397,7 +397,7 @@ function TaskCard({
   );
 }
 
-/* ── the view ─────────────────────────────────────────────────── */
+/* the view */
 
 export function HqView() {
   const [overview, setOverview] = React.useState<HqOverview | null>(null);
@@ -457,8 +457,8 @@ export function HqView() {
     toast.info(mode === 'resume' ? 'Resuming from checkpoint' : 'Heartbeat started', {
       description:
         mode === 'resume'
-          ? `${task?.assigneeName ?? 'Employee'} picks the mission up from step ${task?.progressStep ?? 0}/${task?.totalSteps ?? '?'} — state preserved, no loss.`
-          : `${task?.assigneeName ?? 'Employee'} is waking up for "${task?.title.slice(0, 48) ?? 'task'}" — watch the trace when they finish.`,
+          ? `${task?.assigneeName ?? 'Employee'} picks the mission up from step ${task?.progressStep ?? 0}/${task?.totalSteps ?? '?'} - state preserved, no loss.`
+          : `${task?.assigneeName ?? 'Employee'} is waking up for "${task?.title.slice(0, 48) ?? 'task'}" - watch the trace when they finish.`,
     });
     try {
       const run =
@@ -468,14 +468,14 @@ export function HqView() {
       setRunOpen(run);
       if (run.status === 'succeeded') {
         toast.success(`${run.employeeName} finished the task`, {
-          description: `${run.steps.length} tool call(s) — the trace is open in the drawer.`,
+          description: `${run.steps.length} tool call(s) - the trace is open in the drawer.`,
         });
       } else if (run.status === 'interrupted') {
         toast.info(`Checkpoint saved at step ${run.fromStep + run.steps.length}/${task?.totalSteps ?? '?'}`, {
-          description: 'State preserved — resume any time, or hand the task to another AI.',
+          description: 'State preserved - resume any time, or hand the task to another AI.',
         });
       } else {
-        toast.error('Run failed — trace open for inspection');
+        toast.error('Run failed - trace open for inspection');
       }
       await refresh();
     } catch (err) {
@@ -521,8 +521,8 @@ export function HqView() {
       });
       toast.success('Task created', {
         description: ntAssignee
-          ? 'Queued for the assignee — run a heartbeat when ready.'
-          : 'In the backlog — assign an employee next.',
+          ? 'Queued for the assignee - run a heartbeat when ready.'
+          : 'In the backlog - assign an employee next.',
       });
       setNtTitle('');
       setNtDesc('');
@@ -543,7 +543,7 @@ export function HqView() {
   const openLatestRun = async (taskId: string) => {
     const run = overview?.runs.find((r) => r.taskId === taskId);
     if (run) setRunOpen(run);
-    else toast.info('No run yet — execute the task first.');
+    else toast.info('No run yet - execute the task first.');
   };
 
   if (error) {
@@ -585,7 +585,7 @@ export function HqView() {
                 </span>
               </div>
               <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-zinc-400">
-                A company of AI employees — hire any agent, give them work, and they execute with
+                A company of AI employees - hire any agent, give them work, and they execute with
                 the full tool belt: web, data, knowledge, files and the computer itself. Every
                 run is traced, metered and reported.
               </p>
@@ -626,7 +626,7 @@ export function HqView() {
             </div>
           </div>
 
-          {/* stat strip — one accent voice, staggered reveal */}
+          {/* stat strip - one accent voice, staggered reveal */}
           <div className="relative mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
             {[
               { label: 'Employees', value: String(stats.headcount), icon: Users },
@@ -671,7 +671,7 @@ export function HqView() {
           <div className="mk-reveal rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4" style={{ ['--mk-i' as string]: 0 }}>
             <h3 className="mb-1 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
               <Activity className="h-3.5 w-3.5 text-amber-300" aria-hidden />
-              Runs — last 7 days
+              Runs - last 7 days
             </h3>
             <AreaChart
               data={stats.runsByDay.map((d) => ({ x: d.day, y: d.runs }))}
@@ -810,7 +810,7 @@ export function HqView() {
             <div className="mt-10 flex flex-col items-center gap-3 text-center">
               <Activity className="h-8 w-8 text-zinc-700" aria-hidden />
               <p className="text-[13px] text-zinc-500">
-                No runs yet — execute a task and the trace lands here.
+                No runs yet - execute a task and the trace lands here.
               </p>
             </div>
           ) : (
@@ -845,7 +845,7 @@ export function HqView() {
                         key={s.idx}
                         className="h-2 w-2 rounded-full"
                         style={{ background: s.color, opacity: s.ok ? 1 : 0.5 }}
-                        title={`${s.toolLabel} — ${s.summary}`}
+                        title={`${s.toolLabel} - ${s.summary}`}
                       />
                     ))}
                     {r.steps.length > 5 ? (
@@ -908,7 +908,7 @@ export function HqView() {
             {goals.length === 0 ? (
               <div className="col-span-2 mt-10 flex flex-col items-center gap-3 text-center">
                 <Target className="h-8 w-8 text-zinc-700" aria-hidden />
-                <p className="text-[13px] text-zinc-500">No goals set — define what the company is for.</p>
+                <p className="text-[13px] text-zinc-500">No goals set - define what the company is for.</p>
               </div>
             ) : null}
           </div>
@@ -946,7 +946,7 @@ export function HqView() {
                 </div>
               </div>
             ))}
-            {/* local runtime — the operator's own models (Ollama / LM Studio / vLLM) */}
+            {/* local runtime - the operator's own models (Ollama / LM Studio / vLLM) */}
             <div className="rounded-2xl border border-fuchsia-400/15 bg-fuchsia-400/[0.03] p-4">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2.5">
@@ -954,7 +954,7 @@ export function HqView() {
                     <Cpu className="h-4 w-4" aria-hidden />
                   </span>
                   <span>
-                    <span className="block text-[13px] font-semibold text-zinc-100">Local models — Ollama / LM Studio / vLLM</span>
+                    <span className="block text-[13px] font-semibold text-zinc-100">Local models - Ollama / LM Studio / vLLM</span>
                     <span className="block text-[10.5px] text-zinc-500 font-mono">
                       {localRuntime?.baseUrl ?? 'http://127.0.0.1:11434/v1'}
                     </span>
@@ -977,7 +977,7 @@ export function HqView() {
               </div>
               <p className="mt-2.5 text-[11.5px] leading-relaxed text-zinc-500">
                 {localRuntime?.online
-                  ? `${localRuntime.runtime} detected — ${localRuntime.models.length} model(s): ${localRuntime.models.slice(0, 4).map((m) => m.id).join(', ')}${localRuntime.models.length > 4 ? '…' : ''}. Hire a local-adapter employee and they run privately on your machine.`
+                  ? `${localRuntime.runtime} detected - ${localRuntime.models.length} model(s): ${localRuntime.models.slice(0, 4).map((m) => m.id).join(', ')}${localRuntime.models.length > 4 ? '…' : ''}. Hire a local-adapter employee and they run privately on your machine.`
                   : (localRuntime?.fallback ??
                       'Probe your local OpenAI-compatible runtime (Ollama default). Offline → local-adapter employees fall back to the stitched Z.ai gateway.')}
               </p>
@@ -1075,7 +1075,7 @@ export function HqView() {
             <div className="border-b border-white/[0.06] px-5 py-4">
               <div className="text-[14px] font-semibold text-zinc-100">New task</div>
               <div className="text-[11px] text-zinc-500">
-                Describe the outcome — the assigned employee handles the how.
+                Describe the outcome - the assigned employee handles the how.
               </div>
             </div>
             <div className="space-y-3.5 p-5">
@@ -1131,7 +1131,7 @@ export function HqView() {
                     <option value="" className="bg-zinc-900">backlog</option>
                     {liveEmployees.map((e) => (
                       <option key={e.id} value={e.id} className="bg-zinc-900">
-                        {e.name} — {e.title}
+                        {e.name} - {e.title}
                       </option>
                     ))}
                   </select>
@@ -1164,11 +1164,11 @@ export function HqView() {
                     inputMode="numeric"
                     value={ntSteps}
                     onChange={(e) => setNtSteps(e.target.value)}
-                    placeholder="e.g. 50 — empty = single run"
+                    placeholder="e.g. 50 - empty = single run"
                     className="h-9 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 text-[12.5px] text-zinc-200 outline-none placeholder:text-zinc-600"
                   />
                   <span className="mt-1 block text-[10px] leading-relaxed text-zinc-600">
-                    Long missions checkpoint after every step — if an AI is interrupted at 44/50, a new AI resumes from exactly 44.
+                    Long missions checkpoint after every step - if an AI is interrupted at 44/50, a new AI resumes from exactly 44.
                   </span>
                 </div>
               </div>

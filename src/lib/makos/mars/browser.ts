@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mars/browser.ts — Browser automation lane (Action Plane).
+// MAKOS mars/browser.ts - Browser automation lane (Action Plane).
 // the action-plane browser control, adapted to the server sandbox: real page fetch +
 // structured extraction via the z-ai page_reader function, with a
 // Playwright-style state machine (navigate → describe → extract → follow).
 // Every navigation persists a BrowserState snapshot for the action ledger.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import ZAI from 'z-ai-web-dev-sdk';
 import type { BrowserState } from '../core/types';
@@ -120,7 +118,7 @@ export async function readContent(url: string): Promise<{ url: string; title: st
 }
 
 /**
- * "Click" simulation — resolve a link by visible text or href and navigate.
+ * "Click" simulation - resolve a link by visible text or href and navigate.
  * (Server-side automation: follows links the agent selects from state.)
  */
 export async function clickLink(state: BrowserState, selector: string): Promise<BrowserState> {

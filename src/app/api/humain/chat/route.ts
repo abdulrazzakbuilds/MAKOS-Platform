@@ -1,5 +1,5 @@
 /**
- * HUMAIN API — POST /api/humain/chat → SSE stream of HumainStreamEvent
+ * HUMAIN API - POST /api/humain/chat → SSE stream of HumainStreamEvent
  *
  * One operator message in; the full autonomous agent turn streams back:
  * session, memory recall, iterations, working text, tool calls/results,
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
         try {
           controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
         } catch {
-          // Client disconnected — the generator will end on the next yield.
+          // Client disconnected - the generator will end on the next yield.
         }
       };
       try {

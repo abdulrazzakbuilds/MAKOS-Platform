@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * CommandRail.tsx — the left rail of the agent deck.
+ * CommandRail.tsx - the left rail of the agent deck.
  *
  * Surfaces grouped the way work moves: Direct, Work, Knowledge, System.
- * One focused surface at a time — the active row lights up in its own
+ * One focused surface at a time - the active row lights up in its own
  * accent, with an indicator bar that glides between rows. Keyboard hints
  * (1–9, 0) sit in quiet chips on the right edge, legible on every deck.
  * Below lg the rail collapses to icons only.
@@ -23,7 +23,7 @@ export function CommandRail({ degraded }: { degraded: boolean }) {
   const openApp = useOsStore((s) => s.openApp);
   const goHome = useOsStore((s) => s.goHome);
 
-  /* v0.17 — the OS-wide abstraction: the rail only offers the surfaces
+  /* v0.17 - the OS-wide abstraction: the rail only offers the surfaces
      this persona's role is entitled to. Different seat, different MAKOS. */
   const { apps: scopedApps } = useRoleScope();
 
@@ -34,11 +34,11 @@ export function CommandRail({ degraded }: { degraded: boolean }) {
       aria-label="MAKOS surfaces"
       className="makos-scroll relative z-10 hidden w-14 shrink-0 flex-col overflow-y-auto border-r border-white/[0.06] py-3 pb-16 md:flex lg:w-60 lg:px-1"
     >
-      {/* Overview — the start page */}
+      {/* Overview - the start page */}
       <button
         type="button"
         onClick={goHome}
-        title="Overview — the start page"
+        title="Overview - the start page"
         aria-current={homeActive ? 'page' : undefined}
         className={cn(
           'group relative flex h-9 w-full items-center justify-center gap-2.5 rounded-lg transition-colors lg:h-8 lg:justify-start lg:px-2.5',
@@ -85,7 +85,7 @@ export function CommandRail({ degraded }: { degraded: boolean }) {
                 key={app.id}
                 type="button"
                 onClick={() => openApp(app.id)}
-                title={`${app.name} — ${app.tagline}`}
+                title={`${app.name} - ${app.tagline}`}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
                   'group relative flex h-9 w-full items-center justify-center gap-2.5 rounded-lg transition-colors lg:h-8 lg:justify-start lg:px-2.5',

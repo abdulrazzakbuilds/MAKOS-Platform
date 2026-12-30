@@ -1,4 +1,4 @@
-// MAKOS venus/documents/[id]/chunks — Paginated chunk reader (the knowledge plane
+// MAKOS venus/documents/[id]/chunks - Paginated chunk reader (the knowledge plane
 // doc-reader DNA). Returns chunks in reading order with the full content
 // (not the truncated 1200-char preview the detail endpoint ships).
 import { NextRequest } from 'next/server';

@@ -1,5 +1,5 @@
 /**
- * MAKOS Model Connections — the real provider registry.
+ * MAKOS Model Connections - the real provider registry.
  *
  * Every major runtime the operator can connect, with its true endpoint shape:
  *   · openai-compatible  →  POST {base}/v1/chat/completions  (Bearer key)
@@ -43,7 +43,7 @@ export const PROVIDERS: ProviderDef[] = [
     baseUrl: 'https://api.z.ai/api',
     defaultModel: 'glm-4-plus',
     models: ['glm-4-plus', 'glm-4-air', 'glm-4-flash'],
-    note: 'The house lane — stitched into MAKOS and always available. Add a key only to pin a dedicated account.',
+    note: 'The house lane - stitched into MAKOS and always available. Add a key only to pin a dedicated account.',
   },
   {
     id: 'openai',
@@ -98,7 +98,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultModel: 'deepseek-chat',
     models: ['deepseek-chat', 'deepseek-reasoner'],
     keyUrl: 'https://platform.deepseek.com/api_keys',
-    note: 'DeepSeek V3 and R1 — strong reasoning at low cost.',
+    note: 'DeepSeek V3 and R1 - strong reasoning at low cost.',
   },
   {
     id: 'qwen',
@@ -148,7 +148,7 @@ export const PROVIDERS: ProviderDef[] = [
       'deepseek/deepseek-chat',
     ],
     keyUrl: 'https://openrouter.ai/keys',
-    note: 'One key, every major model — the universal adapter.',
+    note: 'One key, every major model - the universal adapter.',
   },
   {
     id: 'groq',
@@ -159,7 +159,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultModel: 'llama-3.3-70b-versatile',
     models: ['llama-3.3-70b-versatile', 'mixtral-8x7b-32768', 'gemma2-9b-it'],
     keyUrl: 'https://console.groq.com/keys',
-    note: 'LPU speed — hundreds of tokens per second.',
+    note: 'LPU speed - hundreds of tokens per second.',
   },
   {
     id: 'perplexity',
@@ -282,7 +282,7 @@ export const PROVIDERS: ProviderDef[] = [
     defaultModel: '',
     models: [],
     keyless: true,
-    note: 'Any OpenAI-compatible endpoint — bring the URL.',
+    note: 'Any OpenAI-compatible endpoint - bring the URL.',
   },
 ];
 
@@ -290,7 +290,7 @@ export const PROVIDER_BY_ID: Record<string, ProviderDef> = Object.fromEntries(
   PROVIDERS.map((p) => [p.id, p])
 );
 
-/* ── shared wire helpers ────────────────────────────────────────────────── */
+/* shared wire helpers */
 
 export interface ConnMessage {
   role: 'system' | 'user' | 'assistant';
@@ -330,7 +330,7 @@ async function fetchJson(
   }
 }
 
-/* ── probe: is this connection actually alive? ─────────────────────────── */
+/* probe: is this connection actually alive? */
 
 export async function probeProvider(conn: {
   providerId: string;
@@ -366,7 +366,7 @@ export async function probeProvider(conn: {
     }
 
     if (def.driver === 'anthropic') {
-      // Anthropic: no /models endpoint — send a minimal 1-token message.
+      // Anthropic: no /models endpoint - send a minimal 1-token message.
       const res = await fetchJson(`${base}/v1/messages`, {
         method: 'POST',
         headers: {
@@ -408,7 +408,7 @@ export async function probeProvider(conn: {
   }
 }
 
-/* ── real chat through a connection ────────────────────────────────────── */
+/* real chat through a connection */
 
 export interface ConnChatResult {
   ok: boolean;
@@ -556,7 +556,7 @@ export async function connectionChat(
   }
 }
 
-/* ── the lane resolver: adapter → connection → house ───────────────────── */
+/* the lane resolver: adapter → connection → house */
 
 /** Map HQ adapter ids to provider ids (personas share the provider lane). */
 export const ADAPTER_TO_PROVIDER: Record<string, string> = {
@@ -607,7 +607,7 @@ export async function resolveAdapterLane(adapterId: string): Promise<ResolvedLan
   };
 }
 
-/* ── structured JSON through a connection ──────────────────────────────── */
+/* structured JSON through a connection */
 
 function stripFences(text: string): string {
   return text.replace(/```(?:json|JSON)?/g, '').replace(/```/g, '').trim();
@@ -645,7 +645,7 @@ function extractFirstJson(text: string): string | null {
 }
 
 /**
- * Structured JSON through a live provider connection — same tolerant parsing
+ * Structured JSON through a live provider connection - same tolerant parsing
  * contract as the house chatJSON. Returns null when the lane is unavailable
  * or fails, so callers fall back to the house gateway.
  */

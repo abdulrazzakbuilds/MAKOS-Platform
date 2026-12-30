@@ -1,5 +1,5 @@
 /**
- * MDRC fact store — typed assertions with truth status, temporal validity,
+ * MDRC fact store - typed assertions with truth status, temporal validity,
  * provenance, evidence refs and contradiction handling.
  *
  * PRD §6.3 fact model · §6.5 open-world semantics · §6.6 truth states ·
@@ -73,7 +73,7 @@ export interface FactQuery {
   limit?: number;
 }
 
-// ─── Assertion (with ontology shape + type validation, conflict detection) ───
+// Assertion (with ontology shape + type validation, conflict detection)
 
 export interface AssertResult {
   fact: StoredFact;
@@ -132,7 +132,7 @@ export async function assertFact(input: FactInput, snapshot?: OntologySnapshot):
     }
   }
 
-  // Closed-world predicates (explicit CWA — PRD §6.5): single active value.
+  // Closed-world predicates (explicit CWA - PRD §6.5): single active value.
   // Open-world predicates: multiple claims coexist; clash detection below.
   const asOf = new Date();
   const existing = await db.mdrcFact.findMany({
@@ -186,7 +186,7 @@ export async function assertFact(input: FactInput, snapshot?: OntologySnapshot):
     },
   });
 
-  // Mark clash partners CONFLICT too (preserved, not dropped — PRD §6.10).
+  // Mark clash partners CONFLICT too (preserved, not dropped - PRD §6.10).
   if (clashing.length > 0) {
     for (const c of clashing) {
       if (c.truthStatus !== 'CONFLICT') {
@@ -233,7 +233,7 @@ function validateObject(prop: { kind: string; datatype?: string; enumValues?: st
   return { datatype: dt, value, ...(obj.unit ? { unit: obj.unit } : {}) };
 }
 
-// ─── Queries ───
+// Queries
 
 export async function queryFacts(q: FactQuery): Promise<StoredFact[]> {
   const onto = await loadOntologySnapshot(q.domainKey);
@@ -300,7 +300,7 @@ export function deserializeFact(
   };
 }
 
-// ─── Retraction / supersession (append-aware — PRD §6.9/§6.11) ───
+// Retraction / supersession (append-aware - PRD §6.9/§6.11)
 
 export async function supersedeFact(factId: string, byFactId: string): Promise<void> {
   await db.mdrcFact.update({
@@ -318,8 +318,8 @@ export async function factsAsOf(domainKey: string, moment: Date): Promise<Stored
   return queryFacts({ domainKey, asOf: moment });
 }
 
-/** Resolve a single predicate value for a subject — the fact-level read the rule
- *  engine uses. Returns null when no live claim exists (UNKNOWN — never false). */
+/** Resolve a single predicate value for a subject - the fact-level read the rule
+ *  engine uses. Returns null when no live claim exists (UNKNOWN - never false). */
 export async function resolveFactValue(
   domainKey: string,
   subject: string,
@@ -359,7 +359,7 @@ export async function listContradictions(domainKey: string): Promise<
   });
 }
 
-/** Approve one side of a contradiction (operator decision — PRD §6.10.7). */
+/** Approve one side of a contradiction (operator decision - PRD §6.10.7). */
 export async function resolveContradiction(
   domainKey: string,
   keepFactId: string,

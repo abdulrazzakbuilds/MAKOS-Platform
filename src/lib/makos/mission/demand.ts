@@ -1,5 +1,5 @@
 /**
- * Demand graph compiler — the signature intelligence control.
+ * Demand graph compiler - the signature intelligence control.
  *
  * First-order demand: the outcome itself. Second-order: the capabilities
  * directly required to deliver it. Third-order: the enabling infrastructure
@@ -39,7 +39,7 @@ export async function compileDemandGraph(objective: string): Promise<DemandGraph
           'order-1 depends on every order-2; each order-2 depends on its order-3 enablers. ' +
           'Maximum 10 order-2 and 12 order-3 nodes. status: "available"=already exists in this platform, ' +
           '"internal"=exists in the org but must be arranged, "missing"=gap, "uncertain"=unknown. ' +
-          'Be concrete to the objective — no generic filler nodes.',
+          'Be concrete to the objective - no generic filler nodes.',
       },
       {
         role: 'user',

@@ -1,5 +1,5 @@
 /**
- * MAKOS Organization Data Providers — adapter contract (adapter-based provider
+ * MAKOS Organization Data Providers - adapter contract (adapter-based provider
  * onboarding: the company connects the databases it already runs on).
  *
  * SECURITY CONTRACT

@@ -1,4 +1,4 @@
-// MAKOS chat/threads/[id] — Thread messages + delete + rename.
+// MAKOS chat/threads/[id] - Thread messages + delete + rename.
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';

@@ -1,5 +1,5 @@
 /**
- * MAKOS Agents layer — the complete data-mining algorithm library.
+ * MAKOS Agents layer - the complete data-mining algorithm library.
  * Pure TypeScript implementations, no LLM, no external packages. Every
  * algorithm loads rows through the guarded Mercury data plane (read-only
  * SELECT, row cap 8000) and returns a structured result usable both for
@@ -319,7 +319,7 @@ export function fSurvival(f: number, d1: number, d2: number): number {
 /** Upper-tail p-value P(X >= x) for the chi-square distribution. */
 export function chiSquareSurvival(x: number, df: number): number {
   if (x <= 0 || df <= 0) return 1;
-  // P(X >= x) = Q(df/2, x/2) — regularized upper incomplete gamma.
+  // P(X >= x) = Q(df/2, x/2) - regularized upper incomplete gamma.
   return upperGammaQ(df / 2, x / 2);
 }
 
@@ -376,7 +376,7 @@ export function solveLinearSystem(A: number[][], b: number[]): number[] {
       if (Math.abs(m[r][col]) > Math.abs(m[pivot][col])) pivot = r;
     }
     if (Math.abs(m[pivot][col]) < 1e-12) {
-      throw new Error('Singular normal-equation matrix — predictors are collinear.');
+      throw new Error('Singular normal-equation matrix - predictors are collinear.');
     }
     if (pivot !== col) {
       const tmp = m[pivot];
@@ -461,7 +461,7 @@ export async function descriptiveStats(
       count: xs.length,
       mean: round(mean(xs), 4),
       median: round(median(xs), 4),
-      mode: mode === null ? '—' : round(mode, 4),
+      mode: mode === null ? ' - ' : round(mode, 4),
       min: round(Math.min(...xs), 4),
       max: round(Math.max(...xs), 4),
       std: round(sampleStd(xs), 4),
@@ -970,7 +970,7 @@ export function kmeans(points: number[][], k: number, maxIterations: number): Km
   const n = points.length;
   if (n === 0) throw new Error('No numeric points to cluster.');
   if (k < 2) throw new Error('k must be at least 2.');
-  if (n < k) throw new Error(`Only ${n} points available — cannot form ${k} clusters.`);
+  if (n < k) throw new Error(`Only ${n} points available - cannot form ${k} clusters.`);
   const dims = points[0].length;
   const rng = seededRandom(points.reduce((acc, p) => acc + Math.round(Math.abs(p[0] ?? 0) * 100) + 7, 11));
 
@@ -1105,7 +1105,7 @@ export async function kmeansAnalysis(
     .map((r) => dims.map((c) => r[c]))
     .filter((p) => p.every((v): v is number => typeof v === 'number'));
   if (points.length < k) {
-    throw new Error(`Only ${points.length} complete numeric rows — cannot form ${k} clusters.`);
+    throw new Error(`Only ${points.length} complete numeric rows - cannot form ${k} clusters.`);
   }
 
   const result = kmeans(points, k, iterations);
@@ -1314,7 +1314,7 @@ export async function hierarchicalClustering(
   return {
     summary:
       `Agglomerative hierarchical clustering (Ward linkage) on ${data.table} over [${dims.join(', ')}], ` +
-      `n=${n}${sampled ? ` (sampled from ${data.rows.length} rows — dendrogram cap ${cap})` : ''}. ` +
+      `n=${n}${sampled ? ` (sampled from ${data.rows.length} rows - dendrogram cap ${cap})` : ''}. ` +
       `Cut at k=${clusterCount}: sizes ${sizesFinal.join('/')}, silhouette=${round(sil, 4)}. ` +
       `Dendrogram recorded ${merges.length} merges; largest merge-height jump ` +
       `${round(biggestGap.gap, 3)} after merge ${biggestGap.after + 1} ` +
@@ -1444,7 +1444,7 @@ export async function dbscanAnalysis(
     summary:
       `DBSCAN on ${data.table} over [${dims.join(', ')}] with ${n} points: eps=${round(eps!, 4)}${epsEstimated ? ' (estimated from median k-distance)' : ''}, ` +
       `minPts=${minPts}. Found ${clusterRows.length} clusters (${sizesText}) and ${noiseCount} noise points ` +
-      `(${round((noiseCount / n) * 100, 1)}%). ${noiseCount > 0.3 * n ? 'High noise share — consider a larger eps.' : 'Density structure is recoverable at this radius.'}`,
+      `(${round((noiseCount / n) * 100, 1)}%). ${noiseCount > 0.3 * n ? 'High noise share - consider a larger eps.' : 'Density structure is recoverable at this radius.'}`,
     data: { labels: labels.slice(0, 800), eps: round(eps!, 4), minPts, clusterCount: clusterRows.length, noiseCount, dims },
     columns: ['cluster', 'size', 'share'],
     rows: clusterRows,
@@ -1583,7 +1583,7 @@ export async function decisionTreeCART(
   const targetValues = data.rows.map((r) => r[targetCol]).filter((v) => v !== null);
   const classes = [...new Set(targetValues.map(String))];
   if (classes.length < 2) throw new Error(`Target "${targetCol}" needs ≥2 classes; found ${classes.length}.`);
-  if (classes.length > 12) throw new Error(`Target "${targetCol}" has ${classes.length} classes — too many for a classification tree.`);
+  if (classes.length > 12) throw new Error(`Target "${targetCol}" has ${classes.length} classes - too many for a classification tree.`);
 
   const numeric = numericColumns(data).filter((c) => c !== targetCol);
   const features = (opts.features && opts.features.length > 0
@@ -2041,7 +2041,7 @@ export async function aprioriRules(
   for (const iset of l1) frequent.set(keyOf(iset), { itemset: iset, support: supportOf(iset) });
   level.push(l1);
 
-  // Lk from L(k-1) — classic Apriori join + prune, capped at maxItem.
+  // Lk from L(k-1) - classic Apriori join + prune, capped at maxItem.
   for (let size = 2; size <= maxItem; size++) {
     const prev = level[level.length - 1];
     const candidates: number[][] = [];
@@ -2124,7 +2124,7 @@ export async function aprioriRules(
             .slice(0, 5)
             .map((r) => `${r.antecedent} → ${r.consequent} (sup=${r.support}, conf=${r.confidence}, lift=${r.lift})`)
             .join('; ')}.`
-        : 'No rules met the thresholds — lower minSupport/minConfidence for sparser data.'),
+        : 'No rules met the thresholds - lower minSupport/minConfidence for sparser data.'),
     data: { rules, itemCount: items.length, frequentCount: frequent.size, catCols },
     columns: ['antecedent', 'consequent', 'support', 'confidence', 'lift'],
     rows: rowsOut.length > 0 ? rowsOut : [{ antecedent: '(none)', consequent: '(none)', support: 0, confidence: 0, lift: 0 }],
@@ -2393,7 +2393,7 @@ export async function outlierAnalysis(
         `Top outliers: ${outlierIdx.slice(0, 5).map((o) => `row#${o.i + 1} LOF=${round(o.l, 2)}`).join('; ') || 'none'}.`,
       data: { lofs: lofs.map((l) => round(l, 4)), threshold, k, dims, outlierCount: outlierIdx.length },
       columns: outlierRows[0] ? Object.keys(outlierRows[0]) : ['lof'],
-      rows: outlierRows.length > 0 ? outlierRows : [{ lof: '—', note: 'no outliers above threshold' }],
+      rows: outlierRows.length > 0 ? outlierRows : [{ lof: ' - ', note: 'no outliers above threshold' }],
       chart: {
         chartType: 'scatter',
         xKey: 'x',
@@ -2694,7 +2694,7 @@ export async function hypothesisTesting(
       summary:
         `One-sample t-test on ${col} of ${data.table}: n=${xs.length}, mean=${round(m, 4)} vs μ₀=${mu0}, ` +
         `sd=${round(sd, 4)}, t=${round(t, 4)}, df=${df}, p=${fmtP(p)} → ` +
-        `${p < alpha ? `reject H₀ at α=${alpha} — mean differs from ${mu0}` : `fail to reject H₀ at α=${alpha}`}.`,
+        `${p < alpha ? `reject H₀ at α=${alpha} - mean differs from ${mu0}` : `fail to reject H₀ at α=${alpha}`}.`,
       data: { test, column: col, n: xs.length, mean: round(m, 4), mu0, t: round(t, 4), df, p },
       metrics: [
         { label: 't statistic', value: round(t, 4) },
@@ -2730,7 +2730,7 @@ export async function hypothesisTesting(
       summary:
         `Welch two-sample t-test on ${data.table}: ${colA} (n=${xs.length}, mean=${round(mx, 3)}) vs ` +
         `${colB} (n=${ys.length}, mean=${round(my, 3)}). t=${round(t, 4)}, df≈${round(df, 1)}, p=${fmtP(p)} → ` +
-        `${p < alpha ? `reject H₀ at α=${alpha} — means differ` : `fail to reject H₀ at α=${alpha}`}.`,
+        `${p < alpha ? `reject H₀ at α=${alpha} - means differ` : `fail to reject H₀ at α=${alpha}`}.`,
       data: { test, colA, colB, nA: xs.length, nB: ys.length, meanA: round(mx, 4), meanB: round(my, 4), t: round(t, 4), df: round(df, 1), p },
       metrics: [
         { label: 't statistic', value: round(t, 4) },
@@ -2785,7 +2785,7 @@ export async function hypothesisTesting(
         `One-way ANOVA of ${col} by ${groupCol} on ${data.table}: ${k} groups, N=${N}. ` +
         `F(${k - 1}, ${N - k})=${round(f, 4)}, p=${fmtP(p)}, η²=${round(eta2, 4)}. ` +
         `Group means: ${groupRows.map((r) => `${r.group}=${r.mean} (n=${r.n})`).join(', ')}. ` +
-        `${p < alpha ? `Reject H₀ at α=${alpha} — group means differ` : `Fail to reject H₀ at α=${alpha}`}.`,
+        `${p < alpha ? `Reject H₀ at α=${alpha} - group means differ` : `Fail to reject H₀ at α=${alpha}`}.`,
       data: { test, column: col, groupColumn: groupCol, f: round(f, 4), df1: k - 1, df2: N - k, p, eta2: round(eta2, 4) },
       columns: ['group', 'n', 'mean', 'std'],
       rows: groupRows,
@@ -2856,7 +2856,7 @@ export async function hypothesisTesting(
     summary:
       `Chi-square independence test of ${colA} vs ${colB} on ${data.table} (N=${total}, ` +
       `${rowKeys.length}×${colKeys.length} contingency). χ²=${round(chi2, 4)}, df=${df}, p=${fmtP(p)}, ` +
-      `Cramér's V=${round(cramersV, 4)}. ${p < alpha ? `Reject independence at α=${alpha} — the columns are associated` : `Fail to reject independence at α=${alpha}`}.`,
+      `Cramér's V=${round(cramersV, 4)}. ${p < alpha ? `Reject independence at α=${alpha} - the columns are associated` : `Fail to reject independence at α=${alpha}`}.`,
     data: { test: 'chi2', colA, colB, chi2: round(chi2, 4), df, p, cramersV: round(cramersV, 4), rowKeys, colKeys, observed, expected },
     columns: Object.keys(tableRows[0]),
     rows: tableRows,
@@ -3032,10 +3032,10 @@ export function chartArtifact(chart: MiningChart, title: string): Artifact {
 export function miningArtifacts(result: MiningResult, titlePrefix: string): Artifact[] {
   const artifacts: Artifact[] = [];
   if (result.chart) {
-    artifacts.push(chartArtifact(result.chart, `${titlePrefix} — ${titleizeLabel(result.chart)}`));
+    artifacts.push(chartArtifact(result.chart, `${titlePrefix} - ${titleizeLabel(result.chart)}`));
   }
   for (const chart of result.charts ?? []) {
-    artifacts.push(chartArtifact(chart, `${titlePrefix} — ${titleizeLabel(chart)}`));
+    artifacts.push(chartArtifact(chart, `${titlePrefix} - ${titleizeLabel(chart)}`));
   }
   if (result.rows && result.rows.length > 0 && result.columns) {
     artifacts.push({
@@ -3049,7 +3049,7 @@ export function miningArtifacts(result: MiningResult, titlePrefix: string): Arti
   if (result.metrics && result.metrics.length > 0) {
     artifacts.push({
       type: 'metrics',
-      title: `${titlePrefix} — metrics`,
+      title: `${titlePrefix} - metrics`,
       items: result.metrics,
     });
   }

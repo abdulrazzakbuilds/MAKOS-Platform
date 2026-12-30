@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/llm-proxy.ts — Unified LLM routing.
+// MAKOS core/llm-proxy.ts - Unified LLM routing.
 // Surgical merge of the orchestration-plane's ModelService (100+ provider abstraction,
 // fallbacks, usage tracking, rate limiting) with the data-plane's SMMF
-// (Service-oriented Multi-Model Framework) — backed by z-ai-web-dev-sdk.
-// ═══════════════════════════════════════════════════════════════════════════
+// (Service-oriented Multi-Model Framework) - backed by z-ai-web-dev-sdk.
 
 import ZAI from 'z-ai-web-dev-sdk';
 import { db } from '@/lib/db';
@@ -13,7 +11,7 @@ import type { LlmRequest, LlmResponse, Plane } from './types';
 
 type PlaneId = Exclude<Plane, 'mesh'>;
 
-// ── ZAI singleton (server-only) ─────────────────────────────────────────────
+// ZAI singleton (server-only)
 
 const globalForZai = globalThis as unknown as { __makosZai?: ZAI };
 async function getZai(): Promise<ZAI> {
@@ -23,7 +21,7 @@ async function getZai(): Promise<ZAI> {
   return globalForZai.__makosZai;
 }
 
-// ── Token-bucket rate limiter (the orchestration-plane per-model limiting) ────────────────
+// Token-bucket rate limiter (the orchestration-plane per-model limiting)
 
 interface Bucket {
   tokens: number;
@@ -64,7 +62,7 @@ const globalForLimiter = globalThis as unknown as { __makosLimiter?: RateLimiter
 const limiter = globalForLimiter.__makosLimiter ?? new RateLimiter();
 globalForLimiter.__makosLimiter = limiter;
 
-// ── Usage metering (the orchestration-plane token ledger) ─────────────────────────────────
+// Usage metering (the orchestration-plane token ledger)
 
 const ESTIMATED_CHARS_PER_TOKEN = 3.6; // heuristic when API usage is absent
 
@@ -102,7 +100,7 @@ async function meterUsage(
   }
 }
 
-// ── JSON extraction / repair (the orchestration-plane structured output port) ─────────────
+// JSON extraction / repair (the orchestration-plane structured output port)
 
 export function extractJson<T = unknown>(raw: string): T | null {
   if (!raw) return null;
@@ -112,7 +110,7 @@ export function extractJson<T = unknown>(raw: string): T | null {
     if (!candidate) continue;
     const text = candidate.trim();
     const attempts = [text];
-    // Brace trimming — take the outermost JSON object/array
+    // Brace trimming - take the outermost JSON object/array
     const firstBrace = text.search(/[[{]/);
     const lastBrace = Math.max(text.lastIndexOf('}'), text.lastIndexOf(']'));
     if (firstBrace >= 0 && lastBrace > firstBrace) {
@@ -129,7 +127,7 @@ export function extractJson<T = unknown>(raw: string): T | null {
   return null;
 }
 
-// ── The proxy ───────────────────────────────────────────────────────────────
+// The proxy
 
 export interface LlmProxy {
   complete(req: LlmRequest): Promise<LlmResponse>;
@@ -196,7 +194,7 @@ class ZaiLlmProxy implements LlmProxy {
     );
   }
 
-  /** Structured completion — one repair round-trip on invalid JSON. */
+  /** Structured completion - one repair round-trip on invalid JSON. */
   async completeJson<T>(req: LlmRequest): Promise<{ data: T; raw: LlmResponse }> {
     const first = await this.complete({
       ...req,
@@ -212,7 +210,7 @@ class ZaiLlmProxy implements LlmProxy {
     const parsed = extractJson<T>(first.content);
     if (parsed !== null) return { data: parsed, raw: first };
 
-    // Repair loop — feed the invalid output back for correction
+    // Repair loop - feed the invalid output back for correction
     const repair = await this.complete({
       ...req,
       messages: [
@@ -232,7 +230,7 @@ class ZaiLlmProxy implements LlmProxy {
     );
   }
 
-  /** Streaming completion (SSE) — yields text deltas. */
+  /** Streaming completion (SSE) - yields text deltas. */
   async *stream(req: LlmRequest): AsyncGenerator<string> {
     const cfg = getMakosConfig();
     const plane = req.plane ?? 'core';
@@ -248,7 +246,7 @@ class ZaiLlmProxy implements LlmProxy {
       thinking: { type: 'disabled' },
     });
     if (!body || typeof (body as ReadableStream).getReader !== 'function') {
-      // Non-SSE fallback — some deployments return JSON directly
+      // Non-SSE fallback - some deployments return JSON directly
       const json = body as { choices?: Array<{ message?: { content?: string } }> };
       const content = json?.choices?.[0]?.message?.content ?? '';
       if (content) yield content;

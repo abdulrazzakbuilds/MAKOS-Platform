@@ -1,5 +1,5 @@
 /**
- * MAKOS Agents layer — shared execution runtime.
+ * MAKOS Agents layer - shared execution runtime.
  * PLAN (1 LLM call) → EXECUTE (pure TypeScript tools) → SYNTHESIZE (1 LLM call).
  * Supports optional progress events (streaming endpoint) without changing the
  * synchronous contract.
@@ -178,7 +178,7 @@ Plan a sequence of 1-4 tool steps that best answers the user message. Batch inde
 (e.g. profile + query in one pass). For chart requests include a final build_chart step with a
 chartType. Prefer run_query with aggregate SQL for business questions. CRITICAL: every analysis,
 metric or visualization question needs at least one data-returning step (run_query aggregate,
-build_chart or a mining tool) — list_datasets, profile_dataset or search_knowledge alone NEVER
+build_chart or a mining tool) - list_datasets, profile_dataset or search_knowledge alone NEVER
 answer a metric question; use them only as orientation alongside a real data step. When the user
 names a period (e.g. "for 2024"), encode it as explicit filters or a WHERE clause in the data step.
 Return JSON: {"steps":[{"tool":"<id>","args":{...},"reason":"<short>"}],"chart_intent":{"chartType":"bar|line|pie|scatter|area","xKey":"<column>","seriesKeys":["<column>"],"title":"<title>"}}`,
@@ -313,8 +313,8 @@ Return JSON: {"steps":[{"tool":"<id>","args":{...},"reason":"<short>"}],"chart_i
 Tool execution results (JSON-ish):
 ${context}
 
-${failedSteps.length > 0 ? `Note: these steps failed — acknowledge briefly: ${failedSteps.join('; ')}` : ''}
-Answer the user message directly using the results. Reference concrete numbers EXACTLY as they appear in the tool results (data digests, statistics, query outputs) — NEVER invent, estimate or round into figures that are not present above. If a number is missing, say so instead of guessing. Keep it under 250 words.`,
+${failedSteps.length > 0 ? `Note: these steps failed - acknowledge briefly: ${failedSteps.join('; ')}` : ''}
+Answer the user message directly using the results. Reference concrete numbers EXACTLY as they appear in the tool results (data digests, statistics, query outputs) - NEVER invent, estimate or round into figures that are not present above. If a number is missing, say so instead of guessing. Keep it under 250 words.`,
     },
     { role: 'user' as const, content: message },
   ];
@@ -326,7 +326,7 @@ Answer the user message directly using the results. Reference concrete numbers E
   }
   if (!answer) {
     answer = await chatComplete(synthesisMessages, {
-      fallback: 'The analysis ran, but the synthesis channel glitched — results are attached as artifacts.',
+      fallback: 'The analysis ran, but the synthesis channel glitched - results are attached as artifacts.',
     });
     if (opts.onEvent) {
       for (const chunk of chunkAnswer(answer)) emit({ type: 'delta', text: chunk });

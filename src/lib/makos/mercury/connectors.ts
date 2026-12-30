@@ -1,5 +1,5 @@
 /**
- * MAKOS Mercury (data plane) — connector registry + source registration.
+ * MAKOS Mercury (data plane) - connector registry + source registration.
  * 21 connector templates: the 15 contract types plus registered-external
  * extras (excel, mariadb, trino, snowflake, bigquery, elasticsearch) carried
  * as widened local strings. Internal types materialize real tables; external
@@ -77,14 +77,14 @@ export const CONNECTOR_TEMPLATES: ConnectorTemplateLocal[] = [
     label: 'CSV upload',
     category: 'internal',
     fields: [rel('csvData', 'Raw CSV data', 'col1,col2,...\nval1,val2,...')],
-    description: 'Paste CSV content — Mercury parses, types and materializes it as a live table.',
+    description: 'Paste CSV content - Mercury parses, types and materializes it as a live table.',
   },
   {
     type: 'json',
     label: 'JSON upload',
     category: 'internal',
     fields: [rel('jsonData', 'Raw JSON array', '[{"id":1,"name":"..."}]')],
-    description: 'Paste a JSON array of objects — flattened into a queryable dataset.',
+    description: 'Paste a JSON array of objects - flattened into a queryable dataset.',
   },
   {
     type: 'postgres',
@@ -220,7 +220,7 @@ export const CONNECTOR_TEMPLATES: ConnectorTemplateLocal[] = [
       rel('user', 'User', 'MAKOS_READER'),
       rel('password', 'Password', '••••••••', true),
     ],
-    description: 'Enterprise relational engine — register for legacy analytics.',
+    description: 'Enterprise relational engine - register for legacy analytics.',
   },
   {
     type: 'sqlserver',
@@ -244,7 +244,7 @@ export const CONNECTOR_TEMPLATES: ConnectorTemplateLocal[] = [
       opt('sheet', 'Sheet name (optional)', 'Sheet1'),
     ],
     description:
-      'Upload an .xlsx/.xls workbook — up to 3 sheets are typed and materialized as live tables.',
+      'Upload an .xlsx/.xls workbook - up to 3 sheets are typed and materialized as live tables.',
   },
   {
     type: 'mariadb',
@@ -257,7 +257,7 @@ export const CONNECTOR_TEMPLATES: ConnectorTemplateLocal[] = [
       rel('user', 'User', 'makos_reader'),
       rel('password', 'Password', '••••••••', true),
     ],
-    description: 'Register a MariaDB server — MySQL-compatible federated analytics.',
+    description: 'Register a MariaDB server - MySQL-compatible federated analytics.',
   },
   {
     type: 'trino',
@@ -283,7 +283,7 @@ export const CONNECTOR_TEMPLATES: ConnectorTemplateLocal[] = [
       rel('user', 'User', 'makos_reader'),
       rel('password', 'Password', '••••••••', true),
     ],
-    description: 'Managed cloud data warehouse — register for elastic analytics.',
+    description: 'Managed cloud data warehouse - register for elastic analytics.',
   },
   {
     type: 'bigquery',
@@ -295,7 +295,7 @@ export const CONNECTOR_TEMPLATES: ConnectorTemplateLocal[] = [
       rel('serviceAccount', 'Service account email', 'makos@project.iam.gserviceaccount.com'),
       opt('privateKey', 'Private key (JSON escaped)', '••••••••', true),
     ],
-    description: 'Serverless warehouse over the lakehouse — project-scoped registration.',
+    description: 'Serverless warehouse over the lakehouse - project-scoped registration.',
   },
   {
     type: 'elasticsearch',
@@ -602,7 +602,7 @@ function excelToRecords(fileBase64: string, onlySheet?: string): SheetRecords[] 
     if (buf.length === 0) throw new Error('empty workbook payload');
     workbook = XLSX.read(buf, { type: 'buffer', cellDates: true });
   } catch {
-    throw new Error('Could not read the Excel workbook — expected a base64 .xlsx/.xls payload.');
+    throw new Error('Could not read the Excel workbook - expected a base64 .xlsx/.xls payload.');
   }
 
   let sheetNames = workbook.SheetNames;
@@ -904,7 +904,7 @@ const MIRROR_FAMILY: Record<string, MirrorFamily> = {
 
 /**
  * Managed cloud endpoints: a reachable TCP socket proves transport only, not a
- * live data link — these connectors always resolve through a bridge mirror
+ * live data link - these connectors always resolve through a bridge mirror
  * until a full service handshake is available in the kernel.
  */
 const MANAGED_CONNECTORS: ConnectorTypeLocal[] = ['snowflake', 'bigquery', 'databend'];
@@ -935,7 +935,7 @@ function parseStoredConfig(json: string | null): Record<string, string> {
       return out;
     }
   } catch {
-    // Stored config unreadable — treat as empty.
+    // Stored config unreadable - treat as empty.
   }
   return {};
 }
@@ -945,7 +945,7 @@ interface TcpAttempt {
   error?: string;
 }
 
-/** Real TCP connection attempt with a hard timeout — no fake successes. */
+/** Real TCP connection attempt with a hard timeout - no fake successes. */
 function tryTcpConnect(host: string, port: number, timeoutMs = 1500): Promise<TcpAttempt> {
   return new Promise((resolve) => {
     const socket = new net.Socket();
@@ -1024,10 +1024,10 @@ function extractEndpoint(
     case 'databend':
       return parseUriEndpoint(String(cfg.url ?? ''), 443);
     case 'bigquery':
-      // Managed service endpoint — reachability informs messaging only.
+      // Managed service endpoint - reachability informs messaging only.
       return { host: 'bigquery.googleapis.com', port: 443 };
     case 'duckdb':
-      return null; // embedded file engine — no server endpoint to dial
+      return null; // embedded file engine - no server endpoint to dial
     default:
       return null;
   }
@@ -1288,7 +1288,7 @@ async function dropTrackedTables(tablesJson: string | null): Promise<void> {
       await db.$executeRawUnsafe(`DROP TABLE IF EXISTS ${sqlIdent(name)}`);
     }
   } catch {
-    // Malformed metadata — nothing safely droppable.
+    // Malformed metadata - nothing safely droppable.
   }
 }
 
@@ -1325,8 +1325,8 @@ async function logSync(
  * - External sources: real TCP connection attempt to host:port (1.5s cap).
  *   Self-hosted engines that answer become 'connected' ("Live link established.").
  *   Unreachable endpoints (and managed cloud services) materialize a
- *   deterministic, schema-faithful bridge mirror instead — status 'synced',
- *   engine 'bridge' — so every connector is queryable end to end today.
+ *   deterministic, schema-faithful bridge mirror instead - status 'synced',
+ *   engine 'bridge' - so every connector is queryable end to end today.
  */
 export async function syncSource(id: string): Promise<SyncResult> {
   const started = Date.now();
@@ -1346,7 +1346,7 @@ export async function syncSource(id: string): Promise<SyncResult> {
       try {
         tables.push(await introspectTable(t.name));
       } catch {
-        // Table no longer exists — skip it.
+        // Table no longer exists - skip it.
       }
     }
     const rowCount = tables.reduce((acc, t) => acc + t.rowCount, 0);
@@ -1379,7 +1379,7 @@ export async function syncSource(id: string): Promise<SyncResult> {
   const attempt = endpoint ? await tryTcpConnect(endpoint.host, endpoint.port, 1500) : null;
 
   if (attempt && attempt.ok && !managed) {
-    // Self-hosted engine answered on host:port — treat as live transport link.
+    // Self-hosted engine answered on host:port - treat as live transport link.
     await dropTrackedTables(row.tablesJson); // clear any stale mirror tables
     const message = 'Live link established.';
     await db.dataSource.update({
@@ -1415,13 +1415,13 @@ export async function syncSource(id: string): Promise<SyncResult> {
 
   const reason = !endpoint
     ? type === 'duckdb'
-      ? 'embedded file engine — no server endpoint to dial'
+      ? 'embedded file engine - no server endpoint to dial'
       : 'no network endpoint configured'
     : managed
       ? `managed cloud endpoint ${endpoint.host}:${endpoint.port} requires a service handshake not available in this kernel`
       : `endpoint ${endpoint.host}:${endpoint.port} unreachable from this kernel (${attempt?.error ?? 'network restricted'})`;
   const message =
-    `Bridge mirror materialized (${rowCount} rows, ${tables.length} tables) — queries resolve locally; ` +
+    `Bridge mirror materialized (${rowCount} rows, ${tables.length} tables) - queries resolve locally; ` +
     `live cluster sync activates when the endpoint is reachable. Sync note: ${reason}.`;
 
   const sizeKb = Math.max(0.1, tables.reduce((acc, t) => acc + t.rowCount * 0.15, 1));
@@ -1446,7 +1446,7 @@ export async function syncSource(id: string): Promise<SyncResult> {
 export const DEMO_TABLE_INFO: Record<string, { name: string; description: string }> = {
   ds_sales: {
     name: 'Sales Orders',
-    description: '120 order lines across 12 months of 2024 — region, category, channel, revenue.',
+    description: '120 order lines across 12 months of 2024 - region, category, channel, revenue.',
   },
   ds_customers: {
     name: 'Customers',
@@ -1467,57 +1467,57 @@ export const DEMO_TABLE_INFO: Record<string, { name: string; description: string
   ds_hr_employees: {
     name: 'HR Employees',
     description:
-      '120 employees across 8 departments — role, level, salary, tenure, performance, attrition risk, remote flag.',
+      '120 employees across 8 departments - role, level, salary, tenure, performance, attrition risk, remote flag.',
   },
   ds_iot_sensors: {
     name: 'IoT Sensor Readings',
     description:
-      '600 readings from 20 sensors across 6 sites — seasonal temperature/humidity/vibration series with injected anomalies.',
+      '600 readings from 20 sensors across 6 sites - seasonal temperature/humidity/vibration series with injected anomalies.',
   },
   ds_supply_chain: {
     name: 'Supply Chain Orders',
     description:
-      '150 supplier order lines — SKU, lead time, cost, quantity, defect rate and on-time delivery flag.',
+      '150 supplier order lines - SKU, lead time, cost, quantity, defect rate and on-time delivery flag.',
   },
   ds_mer_financials: {
     name: 'Meridian Financial Ledger',
     description:
-      'Company monthly P&L — 36 months × 4 divisions with revenue, COGS, OPEX, gross profit, EBITDA, net income and headcount.',
+      'Company monthly P&L - 36 months × 4 divisions with revenue, COGS, OPEX, gross profit, EBITDA, net income and headcount.',
   },
   ds_mer_employees: {
     name: 'Meridian Workforce Ledger',
     description:
-      'Company workforce — department, level, location, salary, bonus, tenure, performance, engagement, attrition risk, remote flag.',
+      'Company workforce - department, level, location, salary, bonus, tenure, performance, engagement, attrition risk, remote flag.',
   },
   ds_mer_inventory: {
     name: 'Meridian Inventory Ledger',
     description:
-      'Warehouse SKU lines — product line, warehouse, supplier, unit cost, stock vs reorder/safety levels, lead times, stock status.',
+      'Warehouse SKU lines - product line, warehouse, supplier, unit cost, stock vs reorder/safety levels, lead times, stock status.',
   },
   ds_mer_tickets: {
     name: 'Meridian Service Desk Ledger',
     description:
-      'Support tickets — channel, priority, category, first response and resolution hours, SLA flag, CSAT, reopened flag.',
+      'Support tickets - channel, priority, category, first response and resolution hours, SLA flag, CSAT, reopened flag.',
   },
   ds_mer_expenses: {
     name: 'Meridian Expense Ledger',
     description:
-      'Expense claims against the expense policy — category, amount, cost centre, status, policy within/breach flag, approver level.',
+      'Expense claims against the expense policy - category, amount, cost centre, status, policy within/breach flag, approver level.',
   },
   ds_mer_projects: {
     name: 'Meridian Project Portfolio',
     description:
-      'Company project portfolio — phase, health, budget vs actual cost, burn rate, milestones, risk score.',
+      'Company project portfolio - phase, health, budget vs actual cost, burn rate, milestones, risk score.',
   },
   ds_mer_deals: {
     name: 'Meridian Revenue Pipeline',
     description:
-      'Deal pipeline — region, industry, source, stage, amount, probability, expected close, won flag.',
+      'Deal pipeline - region, industry, source, stage, amount, probability, expected close, won flag.',
   },
   ds_mer_filings: {
     name: 'Meridian Registry Filings',
     description:
-      'Statutory registry filings — annual accounts, confirmation statements, officer changes, share allotments, charges.',
+      'Statutory registry filings - annual accounts, confirmation statements, officer changes, share allotments, charges.',
   },
 };
 
@@ -1603,7 +1603,7 @@ export async function ingestDemoDatasets(): Promise<{ tables: TableMeta[] }> {
 
   const rng = new LCG(20240101);
 
-  /* ds_sales — 120 rows over 12 months of 2024 */
+  /* ds_sales - 120 rows over 12 months of 2024 */
   const salesCols = [
     'id', 'order_date', 'region', 'category', 'channel',
     'units', 'revenue', 'discount', 'customer_id',
@@ -1630,7 +1630,7 @@ export async function ingestDemoDatasets(): Promise<{ tables: TableMeta[] }> {
     ]);
   }
 
-  /* ds_customers — 80 rows */
+  /* ds_customers - 80 rows */
   const custCols = [
     'id', 'name', 'segment', 'joined_date', 'lifetime_value',
     'orders', 'satisfaction', 'city', 'is_active',
@@ -1653,7 +1653,7 @@ export async function ingestDemoDatasets(): Promise<{ tables: TableMeta[] }> {
     ]);
   }
 
-  /* ds_products — 40 rows */
+  /* ds_products - 40 rows */
   const prodCols = ['id', 'name', 'category', 'unit_price', 'unit_cost', 'stock', 'rating'];
   const prodRows: (string | number | null)[][] = [];
   for (let i = 1; i <= 40; i++) {
@@ -1670,7 +1670,7 @@ export async function ingestDemoDatasets(): Promise<{ tables: TableMeta[] }> {
     ]);
   }
 
-  /* ds_traffic — 90 rows (Oct 1 + i days) */
+  /* ds_traffic - 90 rows (Oct 1 + i days) */
   const trafficCols = ['date', 'source', 'sessions', 'bounce_rate', 'conversions'];
   const trafficRows: (string | number | null)[][] = [];
   for (let i = 0; i < 90; i++) {
@@ -1685,7 +1685,7 @@ export async function ingestDemoDatasets(): Promise<{ tables: TableMeta[] }> {
     ]);
   }
 
-  /* ds_marketing — 60 rows (12 weeks × 5 channels) */
+  /* ds_marketing - 60 rows (12 weeks × 5 channels) */
   const mktCols = ['week', 'channel', 'spend', 'impressions', 'clicks', 'conversions'];
   const mktRows: (string | number | null)[][] = [];
   for (let w = 1; w <= 12; w++) {
@@ -1795,7 +1795,7 @@ const EXTENDED_DATASET_NAMES = ['HR Employees', 'IoT Sensors', 'Supply Chain Ord
 
 /**
  * Materialize the three extended demo datasets (HR / IoT / supply chain) and
- * register their sources. Deterministic LCG — safe to re-run; intended to
+ * register their sources. Deterministic LCG - safe to re-run; intended to
  * follow ingestDemoDatasets() from scripts/seed.ts (which performs the full
  * ds_* wipe). The five core demo datasets are untouched by this function.
  */
@@ -1807,7 +1807,7 @@ export async function ingestExtendedDatasets(): Promise<{ tables: TableMeta[] }>
 
   const rng = new LCG(20240202);
 
-  /* ds_hr_employees — 120 rows */
+  /* ds_hr_employees - 120 rows */
   const DEPTS = [
     'Engineering', 'Data', 'Product', 'Sales', 'Marketing', 'People', 'Finance', 'Support',
   ] as const;
@@ -1852,7 +1852,7 @@ export async function ingestExtendedDatasets(): Promise<{ tables: TableMeta[] }>
     ]);
   }
 
-  /* ds_iot_sensors — 600 rows: 20 sensors × 30 days, seasonal + anomalies */
+  /* ds_iot_sensors - 600 rows: 20 sensors × 30 days, seasonal + anomalies */
   const SITES = [
     'Aurelia Plant', 'Novara Works', 'Kestrel Yard', 'Vantage Hub', 'Solaris Field', 'Meridian Lab',
   ] as const;
@@ -1890,7 +1890,7 @@ export async function ingestExtendedDatasets(): Promise<{ tables: TableMeta[] }>
     }
   }
 
-  /* ds_supply_chain — 150 rows */
+  /* ds_supply_chain - 150 rows */
   const SUPPLIERS = [
     'Corvin Metals', 'Halloway Polymers', 'Kessler Electronics', 'Lark Logistics',
     'Mercer Textiles', 'Ashen Chemicals', 'Farrow Optics', 'Quinn Packaging',
@@ -1977,7 +1977,7 @@ const COMPANY_DATASET_NAMES = [
 ] as const;
 
 /**
- * Materialize the Meridian Group company universe — eight interlinked ledgers
+ * Materialize the Meridian Group company universe - eight interlinked ledgers
  * (finance, workforce, inventory, service desk, expenses, projects, pipeline,
  * statutory filings) describing ONE coherent mid-market company end to end.
  * Deterministic LCG; safe to re-run; registers one source per ledger.
@@ -1992,7 +1992,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
   const MONTHS_36: string[] = [];
   for (let y = 2022; y <= 2024; y++) for (const m of MONTHS) MONTHS_36.push(`${y}-${m}`);
 
-  /* ds_mer_financials — 36 months × 4 divisions = 144 rows */
+  /* ds_mer_financials - 36 months × 4 divisions = 144 rows */
   const DIV_BASE: Record<string, number> = { Hardware: 3_100_000, Software: 1_900_000, Services: 1_250_000, Subscriptions: 980_000 };
   const DIV_GROWTH: Record<string, number> = { Hardware: 0.011, Software: 0.019, Services: 0.008, Subscriptions: 0.024 };
   const DIV_COGS: Record<string, number> = { Hardware: 0.61, Software: 0.22, Services: 0.47, Subscriptions: 0.31 };
@@ -2017,7 +2017,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
     }
   }
 
-  /* ds_mer_employees — 240 rows */
+  /* ds_mer_employees - 240 rows */
   const DEPTS2 = ['Engineering', 'Product', 'Sales', 'Marketing', 'Support', 'Finance', 'People', 'Operations'] as const;
   const LOCS = ['Aurelia HQ', 'Novara Office', 'Remote', 'Kestrel Plant', 'Vantage Hub'] as const;
   const LEVELS2 = ['IC1', 'IC2', 'IC3', 'IC4', 'M1', 'M2', 'M3'] as const;
@@ -2056,7 +2056,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
     ]);
   }
 
-  /* ds_mer_inventory — 180 rows */
+  /* ds_mer_inventory - 180 rows */
   const WAREHOUSES = ['WH-Aurelia', 'WH-Novara', 'WH-Kestrel'] as const;
   const PRODUCT_LINES = ['IoT Gateway', 'Sensor Module', 'Controller Board', 'Fleet Router', 'Edge Kit', 'Spare Bundle'] as const;
   const SUPPLIERS2 = ['Corvin Metals', 'Kessler Electronics', 'Halloway Polymers', 'Lark Logistics', 'Mercer Textiles', 'Farrow Optics'] as const;
@@ -2075,7 +2075,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
     ]);
   }
 
-  /* ds_mer_tickets — 300 rows */
+  /* ds_mer_tickets - 300 rows */
   const TCHANNELS = ['email', 'phone', 'portal', 'chat'] as const;
   const PRIORITIES = ['P1', 'P2', 'P3', 'P4'] as const;
   const TCATS = ['fault', 'how-to', 'billing', 'feature', 'integration', 'hardware'] as const;
@@ -2100,7 +2100,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
     ]);
   }
 
-  /* ds_mer_expenses — 200 rows */
+  /* ds_mer_expenses - 200 rows */
   const EXCATS = ['travel', 'meals', 'software', 'training', 'equipment', 'client entertainment'] as const;
   const CENTRES = ['CC-ENG', 'CC-GTM', 'CC-OPS', 'CC-GA'] as const;
   const EXSTATUS = ['approved', 'pending', 'rejected'] as const;
@@ -2121,7 +2121,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
     ]);
   }
 
-  /* ds_mer_projects — 24 rows */
+  /* ds_mer_projects - 24 rows */
   const PNAMES = [
     'Atlas Migration', 'Orion Launch', 'Vega Platform', 'Lyra Upgrade', 'Pulsar Analytics',
     'Comet Rollout', 'Nova Integration', 'Sirius Refresh', 'Aurora Portal', 'Dione Expansion',
@@ -2146,7 +2146,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
     ]);
   }
 
-  /* ds_mer_deals — 120 rows */
+  /* ds_mer_deals - 120 rows */
   const INDUSTRIES = ['Manufacturing', 'Logistics', 'Retail', 'Energy', 'Healthcare', 'Public Sector'] as const;
   const SOURCES = ['inbound', 'outbound', 'partner', 'event', 'referral'] as const;
   const STAGES = ['qualified', 'demo', 'proposal', 'negotiation', 'closed-won', 'closed-lost'] as const;
@@ -2166,7 +2166,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
     ]);
   }
 
-  /* ds_mer_filings — 30 rows */
+  /* ds_mer_filings - 30 rows */
   const FTYPES = ['annual-accounts', 'confirmation-statement', 'officer-change', 'share-allotment', 'charge-registration', 'address-change'] as const;
   const filCols = ['filing_id', 'filing_type', 'filing_date', 'period', 'description', 'status'];
   const filRows: (string | number | null)[][] = [];
@@ -2178,7 +2178,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
       type,
       new Date(Date.UTC(y, rng.int(0, 11), rng.int(1, 28))).toISOString().slice(0, 10),
       `${y}`,
-      `Meridian Group Holdings — ${type.replace(/-/g, ' ')} filing for FY${y}`,
+      `Meridian Group Holdings - ${type.replace(/-/g, ' ')} filing for FY${y}`,
       rng.next() < 0.85 ? 'accepted' : 'processing',
     ]);
   }
@@ -2272,7 +2272,7 @@ export async function ingestCompanyDatasets(): Promise<{ tables: TableMeta[] }> 
 }
 
 /**
- * Format a schema snapshot for SQL-generation prompts — compact table/column
+ * Format a schema snapshot for SQL-generation prompts - compact table/column
  * listing with types and row counts. Used by the text-to-SQL prompt builder.
  */
 export function formatSchemaForPrompt(tables: { name: string; rowCount: number; columns: { name: string; type: string }[] }[]): string {

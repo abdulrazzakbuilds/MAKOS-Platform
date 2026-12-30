@@ -1,5 +1,5 @@
 /**
- * Organization Core API — Role Experience (v0.16).
+ * Organization Core API - Role Experience (v0.16).
  *
  * GET  → the experience map: personas, probe catalog, demo delegations and
  *        the acting person's role brief. Read-only.

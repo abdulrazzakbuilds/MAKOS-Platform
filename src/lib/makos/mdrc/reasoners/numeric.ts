@@ -1,5 +1,5 @@
 /**
- * MDRC numeric/financial reasoner — exact decimal arithmetic.
+ * MDRC numeric/financial reasoner - exact decimal arithmetic.
  * PRD §6.3 + §8.2: money in integer minor units; exact totals, ratios, ranges.
  */
 
@@ -135,7 +135,7 @@ function unknownInput(op: string, t0: number): ReasoningResult {
     kind: 'numeric-financial',
     status: 'UNKNOWN',
     evidenceRefs: [],
-    detail: { op, note: 'missing or unparseable numeric input — never coerced (PRD §6.5: missing is not zero)' },
+    detail: { op, note: 'missing or unparseable numeric input - never coerced (PRD §6.5: missing is not zero)' },
     durationMs: Date.now() - t0,
     deterministic: true,
   };

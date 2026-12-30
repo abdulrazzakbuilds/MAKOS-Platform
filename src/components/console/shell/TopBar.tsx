@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Top bar — the console's command strip.
+ * Top bar - the console's command strip.
  * View title, live kernel status, global search trigger, theme, avatar.
  */
 import * as React from 'react';
@@ -66,7 +66,7 @@ export function TopBar({ status }: { status: SystemStatus | null }) {
         {/* Kernel status */}
         <div
           className="hidden items-center gap-2 rounded-md border border-border bg-sunken px-2.5 py-1 lg:flex"
-          title={healthy ? 'All planes nominal' : 'Degraded — see System'}
+          title={healthy ? 'All planes nominal' : 'Degraded - see System'}
         >
           <Dot tone={healthy ? 'ok' : 'warn'} pulse={healthy} />
           <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -89,7 +89,7 @@ export function TopBar({ status }: { status: SystemStatus | null }) {
         {/* Operator */}
         <div
           className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-accent text-[11px] font-bold text-accent-foreground"
-          title="Operator — MAKOS workspace"
+          title="Operator - MAKOS workspace"
         >
           OP
         </div>
@@ -98,12 +98,12 @@ export function TopBar({ status }: { status: SystemStatus | null }) {
   );
 }
 
-/** The kernel line — a 2px live heartbeat strip under the top bar. */
+/** The kernel line - a 2px live heartbeat strip under the top bar. */
 export function KernelLine() {
   const busy = useConsole((s) => s.kernelBusy);
   return (
     <div className="kernel-line shrink-0" data-active={busy} aria-hidden>
-      {/* Segmented ticks — reads like instrumentation, quietly */}
+      {/* Segmented ticks - reads like instrumentation, quietly */}
       <div
         className="absolute inset-0 opacity-40"
         style={{

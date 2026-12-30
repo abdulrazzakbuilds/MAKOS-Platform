@@ -1,5 +1,5 @@
 /**
- * HUMAIN — the master agent of MAKOS.
+ * HUMAIN - the master agent of MAKOS.
  * Type contract shared by the engine (src/lib/humain), the API routes
  * (src/app/api/humain) and the frontend console.
  *
@@ -54,7 +54,7 @@ export interface MemoryEntry {
   updatedAt: string;
 }
 
-/** Skill (procedural memory) — the SKILL package record. */
+/** Skill (procedural memory) - the SKILL package record. */
 export interface SkillRecord {
   slug: string;
   name: string;

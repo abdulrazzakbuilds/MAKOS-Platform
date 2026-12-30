@@ -1,5 +1,5 @@
 /**
- * MAKOS MCTX API — POST /api/makos/mctx/expand
+ * MAKOS MCTX API - POST /api/makos/mctx/expand
  *
  * Expand an opaque HMAC-signed handle to a deeper context level. Handles are
  * integrity tokens, not authorization: the caller's CURRENT visibility is

@@ -1,12 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS — Multi-Agent Knowledge Operating System
-// core/types.ts — The unified type constitution of the merged organism.
-// ═══════════════════════════════════════════════════════════════════════════
+// MAKOS - Multi-Agent Knowledge Operating System
+// core/types.ts - The unified type constitution of the merged organism.
 // Every type here is the merge-point of the four origin repositories:
 //   the data-plane (Mercury) · the knowledge-plane (Venus) · the orchestration-plane (Core) · the action-plane (Mars)
-// ═══════════════════════════════════════════════════════════════════════════
 
-/** The four planes of MAKOS — one organism, four abilities. */
+/** The four planes of MAKOS - one organism, four abilities. */
 export const PLANES = ['core', 'mercury', 'venus', 'mars'] as const;
 export type Plane = (typeof PLANES)[number] | 'mesh' | 'agents' | 'humain' | 'hq';
 
@@ -51,7 +48,7 @@ export const PLANE_META: Record<
   },
 };
 
-// ── Enums (SQLite-safe: string unions, defaults at DB level) ────────────────
+// Enums (SQLite-safe: string unions, defaults at DB level)
 
 export type UserRole = 'admin' | 'manager' | 'default' | 'viewer';
 export type MemberRole = UserRole;
@@ -102,7 +99,7 @@ export type MarsAction =
 export type ActionStatus = 'ok' | 'error' | 'denied';
 export type AuditStatus = 'ok' | 'denied' | 'error';
 
-// ── Execution planning (the Core Engine's brain) ────────────────────────────
+// Execution planning (the Core Engine's brain)
 
 /** One atomic step of an ExecutionPlan, targeted at a plane capability. */
 export interface PlanStep {
@@ -124,7 +121,7 @@ export interface PlanStep {
   durationMs?: number;
 }
 
-/** The routed intent — output of the two-stage intent router. */
+/** The routed intent - output of the two-stage intent router. */
 export interface ExecutionPlan {
   id: string;
   threadId: string;
@@ -136,7 +133,7 @@ export interface ExecutionPlan {
   matchedKeywords: string[];
   /** Whether the LLM classifier ran (stage 2 telemetry) */
   usedLlmClassifier: boolean;
-  /** Ordered steps — sequential by default, parallelizable when declared */
+  /** Ordered steps - sequential by default, parallelizable when declared */
   steps: PlanStep[];
   /** Whether steps can run in parallel */
   parallel: boolean;
@@ -155,7 +152,7 @@ export interface EngineResult<T = unknown> {
   citations?: Citation[];
 }
 
-/** Lightweight artifact payload — persisted by callers into the Artifact table. */
+/** Lightweight artifact payload - persisted by callers into the Artifact table. */
 export interface ArtifactPayload {
   plane: Exclude<Plane, 'mesh'>;
   type: ArtifactType;
@@ -175,7 +172,7 @@ export interface Citation {
   score?: number;
 }
 
-// ── LLM proxy types (the orchestration-plane model service + the data-plane SMMF merge) ──────────
+// LLM proxy types (the orchestration-plane model service + the data-plane SMMF merge)
 
 export interface LlmMessage {
   role: 'system' | 'user' | 'assistant';
@@ -187,10 +184,10 @@ export interface LlmRequest {
   model?: string;
   temperature?: number;
   maxTokens?: number;
-  /** Which plane is asking — used for metering & fallback policy */
+  /** Which plane is asking - used for metering & fallback policy */
   plane?: Exclude<Plane, 'mesh'>;
   threadId?: string;
-  /** Expected JSON output — enables repair loop + schema enforcement */
+  /** Expected JSON output - enables repair loop + schema enforcement */
   expectJson?: boolean;
   thinking?: boolean;
 }
@@ -205,7 +202,7 @@ export interface LlmResponse {
   fallbackUsed: boolean;
 }
 
-// ── Venus (Knowledge Plane) types ───────────────────────────────────────────
+// Venus (Knowledge Plane) types
 
 export interface ChunkRecord {
   id: string;
@@ -246,7 +243,7 @@ export interface IngestResult {
   error?: string;
 }
 
-// ── Mercury (Data Plane) types ──────────────────────────────────────────────
+// Mercury (Data Plane) types
 
 export interface ColumnInfo {
   name: string;
@@ -296,7 +293,7 @@ export interface AnalysisResult {
   chart?: ChartSpec;
 }
 
-// ── AWEL (DAG workflow) types — ported from the data-plane core/awel ────────────────
+// AWEL (DAG workflow) types - ported from the data-plane core/awel
 
 export type AwelOperatorKind =
   | 'input'
@@ -361,7 +358,7 @@ export interface AwelRunState {
   finishedAt?: string;
 }
 
-// ── Mars (Action Plane) types ───────────────────────────────────────────────
+// Mars (Action Plane) types
 
 export interface FileEntry {
   name: string;
@@ -400,7 +397,7 @@ export interface PerceptionResult {
   text?: string;
 }
 
-// ── Events (kernel observability) ───────────────────────────────────────────
+// Events (kernel observability)
 
 export type MakosEventName =
   | 'chat.delta'
@@ -425,7 +422,7 @@ export interface MakosEvent {
   at: string;
 }
 
-// ── Health & metrics ────────────────────────────────────────────────────────
+// Health & metrics
 
 export interface PlaneHealthState {
   plane: Exclude<Plane, 'mesh'>;

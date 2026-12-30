@@ -1,7 +1,7 @@
 'use client';
 
-// enterprise/communication.tsx — the Communication Centre (§6.6):
-// three panes — channels, thread, composer. Membership is enforced
+// enterprise/communication.tsx - the Communication Centre (§6.6):
+// three panes - channels, thread, composer. Membership is enforced
 // server-side on every read and write.
 
 import * as React from 'react';
@@ -90,7 +90,7 @@ export function Communication({ state, persona, onMessagePosted }: { state: Stat
         <SectionHead
           eyebrow={channel}
           title="Thread"
-          note={denied ? `Access denied — ${activePersona?.displayName} is not a member of this channel.` : `${members.length || '—'} members · messages carry their origin label (employee / system / MAKOS agent).`}
+          note={denied ? `Access denied - ${activePersona?.displayName} is not a member of this channel.` : `${members.length || ' - '} members · messages carry their origin label (employee / system / MAKOS agent).`}
         />
         <div className="makos-scroll mt-3 max-h-[480px] space-y-3 overflow-y-auto pr-1">
           {messages.map((m) => <MessageBubble key={m.id} message={m} personas={state.personas} />)}
@@ -102,7 +102,7 @@ export function Communication({ state, persona, onMessagePosted }: { state: Stat
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') void post(); }}
-              placeholder={`Message ${channel} as ${activePersona?.displayName ?? '—'}…`}
+              placeholder={`Message ${channel} as ${activePersona?.displayName ?? ' - '}…`}
               className="flex-1 rounded-xl border border-[var(--mk-border)] bg-[var(--mk-raised)] px-3 py-2 text-[12.5px] text-[var(--mk-ink)] outline-none placeholder:text-[var(--mk-ink-soft)] focus:border-[var(--mk-accent)]/60"
             />
             <button onClick={() => void post()} disabled={sending || !draft.trim()} className="mk-accent-btn flex items-center gap-1.5 rounded-xl px-3 py-2 text-[12px] font-semibold disabled:opacity-40">
@@ -111,7 +111,7 @@ export function Communication({ state, persona, onMessagePosted }: { state: Stat
           </div>
         ) : (
           <p className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[12px] text-rose-600 dark:text-rose-300">
-            The Communication Service refused the read — cross-department channel access requires membership. Switch to a persona from the channel's department.
+            The Communication Service refused the read - cross-department channel access requires membership. Switch to a persona from the channel's department.
           </p>
         )}
       </section>

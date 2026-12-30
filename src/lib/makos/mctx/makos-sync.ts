@@ -1,9 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — corpus sync. Bridges the EXISTING Super RAG corpus into the
+// MAKOS MCTX - corpus sync. Bridges the EXISTING Super RAG corpus into the
 // `.mctx` artifact (integrated Mode A):
 //
 // * KnowledgeDoc/KnowledgeChunk (Super RAG knowledge index, incl. Spider)
-//   → sources kind `knowledge|web` — RAG chunk boundaries REUSED 1:1 with
+//   → sources kind `knowledge|web` - RAG chunk boundaries REUSED 1:1 with
 //     makos_chunk_id mapping (architecture §15.2, "reuse existing chunks");
 // * Document/DocumentChunk (workspace documents) → sources kind `document`,
 //     structural extractors run on the reconstructed text for md/code/json/csv;
@@ -13,7 +12,6 @@
 // The sync is ADDITIVE: it never writes back to the RAG corpus, and it never
 // modifies Super RAG behavior. Incremental: sources whose content hash is
 // unchanged are no-ops (idempotent identity).
-// ═══════════════════════════════════════════════════════════════════════════
 import { db as prisma } from '@/lib/db';
 import type { MctxDb, ArtifactMeta } from './artifact';
 import type { CompileSourceInput } from './compiler';
@@ -23,7 +21,7 @@ import type { Locator } from './locator';
 import { chooseExtractor, type ExtractorSpec } from './extractors/registry';
 import { splitCsvLine } from './extractors/csv';
 
-/* ── The makos-doc extractor: REUSE existing RAG chunk boundaries ── */
+/* The makos-doc extractor: REUSE existing RAG chunk boundaries */
 
 export const MAKOS_DOC_EXTRACTOR_ID = 'makos-doc-v1';
 
@@ -106,7 +104,7 @@ function countLinesBefore(text: string, snippet: string): number {
   return text.slice(0, idx).split('\n').length;
 }
 
-/* ── Reconstruct document text from stored RAG chunks ── */
+/* Reconstruct document text from stored RAG chunks */
 
 /** KnowledgeChunk rows carry `text`; DocumentChunk rows carry `content`. */
 type AnyChunkRow = { text?: string; content?: string };
@@ -119,7 +117,7 @@ function stripRagHeader(content: string): string {
   return content.replace(/^<document_metadata>[\s\S]*?<\/document_metadata>\n\n/, '');
 }
 
-/* ── Visibility + kind mapping ── */
+/* Visibility + kind mapping */
 
 type MctxVisibility = CompileSourceInput['visibility'];
 
@@ -144,7 +142,7 @@ const EDGE_TYPE_MAP: Record<string, string> = {
   related: 'references',
 };
 
-/* ── The sync ── */
+/* The sync */
 
 export interface CorpusSyncResult {
   knowledgeDocs: number;

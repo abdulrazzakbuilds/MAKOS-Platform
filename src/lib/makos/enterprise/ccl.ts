@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/ccl.ts — the Cross-Context Layer: dependency-aware, access-scoped
+// enterprise/ccl.ts - the Cross-Context Layer: dependency-aware, access-scoped
 // reuse of completed subtask results (PRD §10). NOT a response cache:
 // every read re-validates the full dependency manifest against current
 // authoritative versions (read-time validation is mandatory).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '../../db';
 import { sha256, eventsFingerprint, overlayVersionFor, parseJson } from './db';
@@ -28,7 +26,7 @@ export interface CclCheck {
   reuseCount?: number;
 }
 
-/** Canonical request key — tenant | intent | entity | policy profile | access scope. */
+/** Canonical request key - tenant | intent | entity | policy profile | access scope. */
 export function canonicalRequestKey(params: {
   tenantKey: string;
   intent: string;

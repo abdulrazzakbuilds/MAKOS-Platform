@@ -1,4 +1,4 @@
-// MAKOS assistants/[id] — Single-assistant CRUD (the orchestration-plane Assistant DNA).
+// MAKOS assistants/[id] - Single-assistant CRUD (the orchestration-plane Assistant DNA).
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
@@ -11,7 +11,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
       where: { id, workspaceId: ctx.workspaceId },
     });
     if (!a) throw new Error('Assistant not found.');
-    // Thread count via groupBy aggregate — no N+1.
+    // Thread count via groupBy aggregate - no N+1.
     const threadAgg = await db.thread.groupBy({
       by: ['assistantId'],
       where: { assistantId: a.id },

@@ -1,12 +1,10 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MCTX extractor — code (TS/JS/TSX/JSX/Python). Structural heuristic scanner.
+// MCTX extractor - code (TS/JS/TSX/JSX/Python). Structural heuristic scanner.
 //
 // Honesty contract (matching the reference engine): this is labeled
-// `parser_heuristic` with confidence < 1.0 — NOT a full AST. A tree-sitter
+// `parser_heuristic` with confidence < 1.0 - NOT a full AST. A tree-sitter
 // upgrade path is documented; the heuristic is deterministic and preserves
 // exact line ranges, signatures, imports, and symbol boundaries. A lossy
 // summary is never used in place of the exact body.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { ExtractionOutput, IREdge, IRUnit, SourceDescriptor } from '../ir';
 import { LineIndex } from './lines';
 
@@ -51,7 +49,7 @@ export function extractCode(source: SourceDescriptor): ExtractionOutput {
   const isTestFile = /(^|[/\\._-])(test|tests|spec|__tests__)([/\\._-]|$)/i.test(fileName);
   const units: IRUnit[] = [];
 
-  // File outline unit — the L0 "map" of this file.
+  // File outline unit - the L0 "map" of this file.
   units.push({
     unitKind: 'file',
     title: fileName,
@@ -97,7 +95,7 @@ export function extractCode(source: SourceDescriptor): ExtractionOutput {
     if (bodyText.length > 16000) {
       warnings.push({
         code: 'oversized_symbol',
-        message: `symbol ${sym.name} body exceeds 16000 chars — truncated for indexing (original retrievable by expansion)`,
+        message: `symbol ${sym.name} body exceeds 16000 chars - truncated for indexing (original retrievable by expansion)`,
       });
     }
     const titleChunk = `${sym.kind} ${sym.name}`;
@@ -153,7 +151,7 @@ export function extractCode(source: SourceDescriptor): ExtractionOutput {
   return { units, warnings, fidelity: 'parser_heuristic', edges };
 }
 
-/* ─────────────── TS / JS structural scan ─────────────── */
+/* TS / JS structural scan */
 
 function scanTsJs(lines: string[], imports: string[], symbols: SymbolMatch[]): void {
   // Imports: import X from 'm'; import {a,b} from 'm'; require('m')
@@ -258,7 +256,7 @@ function scanTsJs(lines: string[], imports: string[], symbols: SymbolMatch[]): v
   }
 }
 
-/* ─────────────── Python structural scan ─────────────── */
+/* Python structural scan */
 
 function scanPython(lines: string[], imports: string[], symbols: SymbolMatch[]): void {
   for (let i = 0; i < lines.length; i++) {

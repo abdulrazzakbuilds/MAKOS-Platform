@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Mobile tabs — the five primary workspaces, thumb-reachable.
+ * Mobile tabs - the five primary workspaces, thumb-reachable.
  * The full set stays available through Home and the palette.
  */
 import * as React from 'react';

@@ -1,6 +1,6 @@
 'use client';
 
-// enterprise/case-workspace.tsx — the flagship client view (§6.2): one
+// enterprise/case-workspace.tsx - the flagship client view (§6.2): one
 // real purchase item becomes a living investigation. Run the MAKOS
 // assessment, watch the orchestrator plan execute, inspect rule proofs,
 // assign cross-department work, propose a hold, approve it under
@@ -26,7 +26,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
   const [busy, setBusy] = React.useState(false);
   const [notice, setNotice] = React.useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [reason, setReason] = React.useState('');
-  /* v0.19 — open an existing company case directly: an approver (or any
+  /* v0.19 - open an existing company case directly: an approver (or any
      entitled person) walks straight into the case without re-running the
      investigation. The working day continues, not restarts. */
   const [openCase, setOpenCase] = React.useState<string | null>(null);
@@ -95,7 +95,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
         setNotice({ kind: 'err', text: res.error?.message ?? 'The proposal was rejected.' });
       }
     } catch {
-      setNotice({ kind: 'err', text: 'The governance service did not respond — try again.' });
+      setNotice({ kind: 'err', text: 'The governance service did not respond - try again.' });
     } finally {
       setBusy(false);
     }
@@ -110,7 +110,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
       setNotice({
         kind: 'ok',
         text: r.outcome === 'APPROVED'
-          ? `Approved. Sandbox action applied and VERIFIED — invoice status readback: ${r.action?.verification?.readBack ?? '—'}. SIMULATED: no live ERP was changed.`
+          ? `Approved. Sandbox action applied and VERIFIED - invoice status readback: ${r.action?.verification?.readBack ?? ' - '}. SIMULATED: no live ERP was changed.`
           : `Decision recorded: ${r.outcome}.`,
       });
       if (caseCode) await reload(caseCode);
@@ -133,7 +133,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
         <SectionHead
           eyebrow="Investigation workspace"
           title={hasCase ? bundle!.case.title : 'Open an investigation on a real purchase item'}
-          note="The scenario starts from a real BPI 2019 case chosen from the data explorer. The case, channel and tasks are MAKOS-created demo context — never historical BPI records."
+          note="The scenario starts from a real BPI 2019 case chosen from the data explorer. The case, channel and tasks are MAKOS-created demo context - never historical BPI records."
         />
         <div className="mt-3 flex flex-wrap gap-2">
           {state.demoPicks.map((p) => (
@@ -159,7 +159,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
           ))}
         </div>
 
-        {/* v0.19 — the company's open cases: walk straight into existing work.
+        {/* v0.19 - the company's open cases: walk straight into existing work.
             An approver does not re-run an investigation; they open the case
             and decide on the evidence in front of them. */}
         {state.caseList && state.caseList.length > 0 && (
@@ -217,7 +217,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
               acting as <strong className="text-[var(--mk-ink)]">{activePersona?.displayName}</strong> ({activePersona?.title})
             </span>
           )}
-          {!canRun && <span className="text-[11px] text-amber-600 dark:text-amber-300">This persona cannot open investigations — switch to an analyst or the facilitator.</span>}
+          {!canRun && <span className="text-[11px] text-amber-600 dark:text-amber-300">This persona cannot open investigations - switch to an analyst or the facilitator.</span>}
         </div>
 
         {notice && (
@@ -233,7 +233,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
         {run && (
           <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mk-surface rounded-2xl p-4">
             <SectionHead
-              eyebrow={`Orchestrator run · ${run.status === 'REUSED' ? 'served from context — zero recomputation' : 'fresh computation'}`}
+              eyebrow={`Orchestrator run · ${run.status === 'REUSED' ? 'served from context - zero recomputation' : 'fresh computation'}`}
               title={run.assessment.headline}
               note={run.assessment.jurisdictionNote}
               right={<span className="rounded-lg bg-[var(--mk-sunken)] px-2 py-1 font-mono text-[10px] text-[var(--mk-ink-soft)]">{run.latencyMs} ms · {run.steps.filter((s) => s.status === 'OK').length} tool calls</span>}
@@ -252,7 +252,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
                   <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--mk-ink-soft)]">Origin ledger</p>
                   <div className="mt-1.5 space-y-1">
                     {Object.entries(run.originLedger).map(([k, v]) => (
-                      <p key={k} className="text-[11.5px] text-[var(--mk-ink-soft)]"><strong className="text-[var(--mk-ink)]">{k}</strong> — {v}</p>
+                      <p key={k} className="text-[11.5px] text-[var(--mk-ink-soft)]"><strong className="text-[var(--mk-ink)]">{k}</strong> - {v}</p>
                     ))}
                   </div>
                 </div>
@@ -305,7 +305,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
                 {bundle.rules.filter((r) => r.status !== 'NOT_APPLICABLE' || ['R5', 'R7', 'R10'].includes(r.ruleId)).map((r) => (
                   <RuleCard key={r.ruleId} rule={r} />
                 ))}
-                {bundle.rules.length === 0 && <p className="text-[12px] text-[var(--mk-ink-soft)]">No rule results yet — run the assessment first.</p>}
+                {bundle.rules.length === 0 && <p className="text-[12px] text-[var(--mk-ink-soft)]">No rule results yet - run the assessment first.</p>}
               </div>
             </section>
 
@@ -331,7 +331,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
                   {bundle.overlays.map((o) => (
                     <div key={o.id} className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-dashed border-rose-500/40 bg-rose-500/[0.06] px-3 py-1.5">
                       <FlaskConical className="h-3 w-3 text-rose-500" />
-                      <span className="flex-1 text-[12px] font-medium text-[var(--mk-ink)]">Synthetic goods receipt — overlay v{o.scenarioVersion}</span>
+                      <span className="flex-1 text-[12px] font-medium text-[var(--mk-ink)]">Synthetic goods receipt - overlay v{o.scenarioVersion}</span>
                       <OriginChip origin="SIMULATED_ACTION" label="scenario overlay" />
                     </div>
                   ))}
@@ -367,7 +367,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
             <SectionHead
               eyebrow="Governance · humans decide, systems verify"
               title="Propose → approve → verified sandbox action"
-              note="Analysts propose. A different, authorised approver decides (separation of duties). The sandbox applies the hold and the verifier re-reads the state — SIMULATED, no live ERP write."
+              note="Analysts propose. A different, authorised approver decides (separation of duties). The sandbox applies the hold and the verifier re-reads the state - SIMULATED, no live ERP write."
             />
             <div className="mt-3 grid gap-3 lg:grid-cols-2">
               {/* propose */}
@@ -422,12 +422,12 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
                           <button onClick={() => void decide(a.id, 'reject', 'Insufficient evidence for a hold.')} disabled={busy} className="flex items-center gap-1.5 rounded-lg border border-rose-500/40 px-3 py-1.5 text-[12px] font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 disabled:opacity-40 dark:text-rose-300">
                             <XCircle className="h-3.5 w-3.5" /> Reject
                           </button>
-                          <span className="text-[10.5px] text-[var(--mk-ink-soft)]">deciding as {activePersona?.displayName} — band {fmtAmount(activePersona?.delegationBand)} units</span>
+                          <span className="text-[10.5px] text-[var(--mk-ink-soft)]">deciding as {activePersona?.displayName} - band {fmtAmount(activePersona?.delegationBand)} units</span>
                         </div>
                       ) : (
                         <p className="mt-2 flex items-center gap-1.5 text-[12px] text-amber-600 dark:text-amber-300">
                           <ShieldAlert className="h-3.5 w-3.5" />
-                          Awaiting an authorised approver — switch to Daniel Okafor (Finance Approver) or James Whitfield (Compliance Approver).
+                          Awaiting an authorised approver - switch to Daniel Okafor (Finance Approver) or James Whitfield (Compliance Approver).
                         </p>
                       )
                     )}
@@ -451,7 +451,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
                       </div>
                       <div className="rounded-lg bg-[var(--mk-sunken)] px-2.5 py-1.5">
                         <p className="font-mono text-[9px] uppercase tracking-wider text-[var(--mk-ink-soft)]">after (re-read)</p>
-                        <p className="font-mono text-[var(--mk-ink)]">{String(act.after.holdStatus ?? '—')}</p>
+                        <p className="font-mono text-[var(--mk-ink)]">{String(act.after.holdStatus ?? ' - ')}</p>
                       </div>
                     </div>
                     <p className="mt-2 flex items-center gap-1.5 font-mono text-[11px] text-[var(--mk-ink)]">
@@ -459,7 +459,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
                       {String(act.verification.postcondition)} → <strong>{String(act.verification.readBack)}</strong> · verified {String(act.verification.verified)}
                     </p>
                     <p className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-rose-600 dark:text-rose-300">
-                      <ShieldAlert className="h-3 w-3" /> SIMULATED — NO LIVE ERP OR PAYMENT SYSTEM WAS CHANGED
+                      <ShieldAlert className="h-3 w-3" /> SIMULATED - NO LIVE ERP OR PAYMENT SYSTEM WAS CHANGED
                     </p>
                   </div>
                 ))}
@@ -470,16 +470,16 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
           <div className="grid gap-4 xl:grid-cols-2">
             {/* case channel */}
             <section className="mk-surface rounded-2xl p-4">
-              <SectionHead eyebrow={bundle.channel?.name ?? 'case channel'} title="Case thread" note="Human messages, system events and MAKOS agent insights — machine output is always visually distinct." />
+              <SectionHead eyebrow={bundle.channel?.name ?? 'case channel'} title="Case thread" note="Human messages, system events and MAKOS agent insights - machine output is always visually distinct." />
               <div className="makos-scroll mt-3 max-h-[420px] space-y-3 overflow-y-auto pr-1">
                 {bundle.messages.map((m) => <MessageBubble key={m.id} message={m} personas={state.personas} />)}
-                {bundle.messages.length === 0 && <p className="text-[12px] text-[var(--mk-ink-soft)]">The channel is created with the case — run the assessment to see the first agent insight.</p>}
+                {bundle.messages.length === 0 && <p className="text-[12px] text-[var(--mk-ink-soft)]">The channel is created with the case - run the assessment to see the first agent insight.</p>}
               </div>
             </section>
 
             {/* CCL + runs */}
             <section className="mk-surface rounded-2xl p-4">
-              <SectionHead eyebrow="Cross-Context Layer" title="Dependency-scoped reuse" note="Every stored result records its dependency manifest. Overlay injections mark dependent subtasks stale — policy retrieval stays fresh." />
+              <SectionHead eyebrow="Cross-Context Layer" title="Dependency-scoped reuse" note="Every stored result records its dependency manifest. Overlay injections mark dependent subtasks stale - policy retrieval stays fresh." />
               <div className="mt-3 space-y-1.5">
                 {bundle.ccl.map((c) => (
                   <div key={c.subtaskKey} className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--mk-border)] bg-[var(--mk-raised)] px-3 py-2">
@@ -491,11 +491,11 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
                     </span>
                   </div>
                 ))}
-                {bundle.ccl.length === 0 && <p className="text-[12px] text-[var(--mk-ink-soft)]">No context entries — the next assessment starts cold (all MISSING).</p>}
+                {bundle.ccl.length === 0 && <p className="text-[12px] text-[var(--mk-ink-soft)]">No context entries - the next assessment starts cold (all MISSING).</p>}
               </div>
               <p className="mt-3 flex items-center gap-1.5 text-[11px] text-[var(--mk-ink-soft)]">
                 <Clock className="h-3 w-3" />
-                {bundle.runs.length} orchestrator run(s) recorded · latest {bundle.runs[0] ? `${bundle.runs[0].latencyMs}ms` : '—'}
+                {bundle.runs.length} orchestrator run(s) recorded · latest {bundle.runs[0] ? `${bundle.runs[0].latencyMs}ms` : ' - '}
               </p>
             </section>
           </div>
@@ -504,7 +504,7 @@ export function CaseWorkspace({ state, persona, onRefresh }: { state: StateRespo
       {!bundle && !running && selected && (
         <section className="mk-surface rounded-2xl px-4 py-10 text-center">
           <p className="text-[13px] text-[var(--mk-ink-soft)]">
-            Selected source item <span className="font-mono font-semibold text-[var(--mk-ink)]">{selected}</span> has no case yet — a cold start.
+            Selected source item <span className="font-mono font-semibold text-[var(--mk-ink)]">{selected}</span> has no case yet - a cold start.
           </p>
           <p className="mt-1 text-[12px] text-[var(--mk-ink-soft)]">Run the assessment to watch the orchestrator build the plan, consult the context layer, retrieve facts and policy, evaluate the rules and open the case workspace.</p>
         </section>

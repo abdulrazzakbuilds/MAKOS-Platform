@@ -1,5 +1,5 @@
 /**
- * Organization Core API — teams.
+ * Organization Core API - teams.
  * POST → create a team inside a department
  */
 import { createTeam } from '@/lib/makos/org/org-service';

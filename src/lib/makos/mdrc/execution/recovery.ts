@@ -1,5 +1,5 @@
 /**
- * MDRC recovery engine — PRD §12.2/§12.6: failure classification, bounded
+ * MDRC recovery engine - PRD §12.2/§12.6: failure classification, bounded
  * retries, compensation safety and escalation. Silent task mutation is
  * forbidden; every recovery decision is traceable.
  */
@@ -7,9 +7,9 @@
 import { MdrcError } from '../kernel';
 
 export type FailureClass =
-  | 'TRANSIENT' // network blip, provider 429/503 — safe to retry
-  | 'VALIDATION' // deterministic input/contract error — retry pointless
-  | 'POLICY' // authorization denial — never retried
+  | 'TRANSIENT' // network blip, provider 429/503 - safe to retry
+  | 'VALIDATION' // deterministic input/contract error - retry pointless
+  | 'POLICY' // authorization denial - never retried
   | 'PROVIDER_DOWN' // external dependency unavailable
   | 'UNKNOWN';
 
@@ -57,18 +57,18 @@ export function recoverStep(input: {
       }
       return { action: 'BLOCK', reason: 'transient failures exhausted retry budget', failure: input.failure };
     case 'PROVIDER_DOWN':
-      // Provider down never disables the core (PRD §9.6) — block the step, keep the task.
-      return { action: 'BLOCK', reason: 'provider unavailable — step paused, task interruptible for resume', failure: input.failure };
+      // Provider down never disables the core (PRD §9.6) - block the step, keep the task.
+      return { action: 'BLOCK', reason: 'provider unavailable - step paused, task interruptible for resume', failure: input.failure };
     case 'POLICY':
       return { action: 'FAIL', reason: 'policy denial is terminal for this step', failure: input.failure };
     case 'VALIDATION':
-      return { action: 'ESCALATE', reason: 'deterministic contract violation — needs human/plan review', failure: input.failure };
+      return { action: 'ESCALATE', reason: 'deterministic contract violation - needs human/plan review', failure: input.failure };
     default:
-      return { action: 'BLOCK', reason: 'unclassified failure — safest path is pause + checkpoint', failure: input.failure };
+      return { action: 'BLOCK', reason: 'unclassified failure - safest path is pause + checkpoint', failure: input.failure };
   }
 }
 
-/** Compensation registry — forward/verify/compensate per side-effecting node (PRD §12.6). */
+/** Compensation registry - forward/verify/compensate per side-effecting node (PRD §12.6). */
 export interface CompensationPlan {
   nodeKey: string;
   forward: string;

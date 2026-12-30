@@ -1,5 +1,5 @@
 /**
- * MAKOS Core — the kernel.
+ * MAKOS Core - the kernel.
  * System status (real metrics), boot identity, and the unified chat orchestrator
  * that routes every message through the right plane.
  */
@@ -28,12 +28,12 @@ import { humainToolCount } from '@/lib/humain/tools';
 
 export const KERNEL_VERSION = '0.13.0';
 export const KERNEL_BUILD = 'ORGANIZATION CORE';
-export const KERNEL_LABEL = `MAKOS v${KERNEL_VERSION} — build ${KERNEL_BUILD}`;
+export const KERNEL_LABEL = `MAKOS v${KERNEL_VERSION} - build ${KERNEL_BUILD}`;
 
 const BOOT_TIME = Date.now();
 
 export const BOOT_LINES: string[] = [
-  'MAKOS v0.4 — starting kernel',
+  'MAKOS v0.4 - starting kernel',
   'Knowledge, data and action planes ..... ready',
   'Agent runtime and tools ............... linked',
   'Z.ai model gateway ................... connected',
@@ -111,7 +111,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
     {
       plane: 'humain',
       name: 'Humain',
-      role: 'Master agent — autonomous orchestration, live web research, memory, skills, delegation',
+      role: 'Master agent - autonomous orchestration, live web research, memory, skills, delegation',
       status: 'nominal',
       load: loadFrom(recentHumain),
       metrics: [
@@ -126,14 +126,14 @@ export async function getSystemStatus(): Promise<SystemStatus> {
     {
       plane: 'mercury',
       name: 'Mercury',
-      role: 'Data plane — datasets, SQL engine, connectors',
+      role: 'Data plane - datasets, SQL engine, connectors',
       status: 'nominal',
       load: loadFrom(recentQueries),
       metrics: [
         { label: 'Queries', value: String(totalQueries) },
         {
           label: 'Success rate',
-          value: totalQueries ? `${Math.round((okQueries / totalQueries) * 100)}%` : '—',
+          value: totalQueries ? `${Math.round((okQueries / totalQueries) * 100)}%` : ' - ',
         },
         { label: 'Avg latency', value: `${avgMs}ms` },
       ],
@@ -142,7 +142,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
     {
       plane: 'venus',
       name: 'Venus',
-      role: 'Knowledge plane — documents, chunks, hybrid retrieval',
+      role: 'Knowledge plane - documents, chunks, hybrid retrieval',
       status: 'nominal',
       load: loadFrom(recentDocs),
       metrics: [
@@ -155,7 +155,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
     {
       plane: 'mars',
       name: 'Mars',
-      role: 'Action plane — reports, summaries, page fetch',
+      role: 'Action plane - reports, summaries, page fetch',
       status: 'nominal',
       load: loadFrom(recentTasks),
       metrics: [
@@ -167,7 +167,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
     {
       plane: 'agents',
       name: 'Agents',
-      role: 'ATLAS & NOVA — analytics and data science operations',
+      role: 'ATLAS & NOVA - analytics and data science operations',
       status: 'nominal',
       load: loadFrom(recentRuns),
       metrics: [
@@ -183,7 +183,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
     {
       plane: 'core',
       name: 'Core',
-      role: 'Orchestration — routing, chat, kernel services',
+      role: 'Orchestration - routing, chat, kernel services',
       status: 'nominal',
       load: loadFrom(recentQueries + recentRuns),
       metrics: [
@@ -234,7 +234,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
 /* ------------------------------ unified chat ------------------------------ */
 
 const CORE_SYSTEM =
-  'You are the MAKOS kernel core — the orchestration intelligence of the MAKOS unified AI platform. ' +
+  'You are the MAKOS kernel core - the orchestration intelligence of the MAKOS unified AI platform. ' +
   'MAKOS unifies data (Mercury), knowledge (Venus), actions (Mars) and two specialist agents: ATLAS the AI Analyst ' +
   '(visualization & BI) and NOVA the AI Scientist (data mining & statistics). You answer general questions, explain ' +
   'the platform, and help operators route their work. Be warm, precise and concise.';
@@ -311,7 +311,7 @@ export async function* chat(
     confidence = route.confidence;
     routedAgent = route.agentId;
 
-    // HUMAIN persists its own session graph — skip the generic conversation row.
+    // HUMAIN persists its own session graph - skip the generic conversation row.
     let conversation: { id: string } | null = null;
     if (plane !== 'humain') {
       conversation = await ensureConversation(sessionId, message);
@@ -334,8 +334,8 @@ export async function* chat(
       // autonomous turn loop. The legacy Command Center forwards the operator
       // there for any master-agent mission.
       answer =
-        'I am the Mercury/Venus/Mars quick lane. For full autonomous missions — web research, ' +
-        'multi-step tool work, memory and delegation — open the HUMAIN console (the primary chat) ' +
+        'I am the Mercury/Venus/Mars quick lane. For full autonomous missions - web research, ' +
+        'multi-step tool work, memory and delegation - open the HUMAIN console (the primary chat) ' +
         'and ask me there. I will take it end to end.';
       for (const chunk of chunkAnswer(answer)) yield { type: 'delta', text: chunk };
     }
@@ -384,7 +384,7 @@ export async function* chat(
           answer =
             `The Mercury SQL engine could not resolve this question against the connected schema ` +
             `(last error: ${lastError.slice(0, 140)}). Try naming the dataset explicitly, or hand it to ` +
-            `the agent mesh — ATLAS profiles the data first and then charts it reliably.`;
+            `the agent mesh - ATLAS profiles the data first and then charts it reliably.`;
           for (const chunk of chunkAnswer(answer)) yield { type: 'delta', text: chunk };
         } else {
         yield {

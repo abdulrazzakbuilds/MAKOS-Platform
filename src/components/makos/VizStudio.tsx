@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * VIZ STUDIO · ATLAS — the PowerBI-class chart builder + dashboard canvas.
+ * VIZ STUDIO · ATLAS - the PowerBI-class chart builder + dashboard canvas.
  * 19 chart types, measures / calculated fields / filters / bucketing /
  * trendline / forecast, live preview with debounced auto-render, CSV export,
  * saved charts and a drag+resize 12-column dashboard grid.
@@ -381,7 +381,7 @@ function ChartBuilder({
     []
   );
 
-  // Debounced auto-render on control changes — armed after the first manual render.
+  // Debounced auto-render on control changes - armed after the first manual render.
   React.useEffect(() => {
     if (!hasRenderedRef.current) return;
     if (requestSig === lastRenderedSigRef.current) return;
@@ -880,7 +880,7 @@ function ChartBuilder({
           <EmptyState
             icon={Sigma}
             title="No render yet"
-            description="Configure the controls and press Render — the preview live-updates on every change afterwards."
+            description="Configure the controls and press Render - the preview live-updates on every change afterwards."
             className="flex-1"
           />
         )}
@@ -1011,7 +1011,7 @@ function RowsGrid({ columns, rows }: { columns: string[]; rows: Record<string, u
                       )}
                       title={v === null || v === undefined ? '' : String(v)}
                     >
-                      {v === null || v === undefined || v === '' ? '—' : String(v)}
+                      {v === null || v === undefined || v === '' ? ' - ' : String(v)}
                     </td>
                   );
                 })}
@@ -1159,7 +1159,7 @@ function DashboardsView({
       {/* saved charts strip */}
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <KernelLabel>Saved charts · {charts?.length ?? '—'}</KernelLabel>
+          <KernelLabel>Saved charts · {charts?.length ?? ' - '}</KernelLabel>
           <p className="text-[12px] text-zinc-500">Add charts to the canvas to build a dashboard</p>
         </div>
         {chartsError && <ErrorLine>{chartsError}</ErrorLine>}
@@ -1175,7 +1175,7 @@ function DashboardsView({
             <EmptyState
               icon={BarChart3}
               title="No charts yet"
-              description="Build your first chart in the builder, name it, and save — it will appear here for canvas placement."
+              description="Build your first chart in the builder, name it, and save - it will appear here for canvas placement."
             />
           </Panel>
         )}
@@ -1316,7 +1316,7 @@ function DashboardsView({
       {/* my dashboards */}
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <KernelLabel>Dashboards · {dashboards?.length ?? '—'}</KernelLabel>
+          <KernelLabel>Dashboards · {dashboards?.length ?? ' - '}</KernelLabel>
         </div>
         {dashError && <ErrorLine>{dashError}</ErrorLine>}
         {dashboards === null && !dashError && (

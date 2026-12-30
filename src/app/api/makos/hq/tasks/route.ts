@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — tasks.
+ * MAKOS AI HQ API - tasks.
  * GET  /api/makos/hq/tasks → list
  * POST /api/makos/hq/tasks → create a ticket (optionally assigned)
  */

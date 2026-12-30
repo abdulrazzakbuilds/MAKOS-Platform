@@ -1,4 +1,4 @@
-# ADR-K1 — Adopt the governed mission lifecycle as the Kernel control
+# ADR-K1 - Adopt the governed mission lifecycle as the Kernel control
 
 Status: ACCEPTED (R1)
 
@@ -22,5 +22,5 @@ with independent verification and role-separated acceptance.
 + Capabilities compose across all planes with a single dispatch surface.
 + Planner is schema-grounded (dataset digest injected at plan time) to prevent
   blind-SQL node failures (observed and fixed in verification).
-- Budgets are release-scoped (R1 ceiling: 12 nodes / 240s); mission scheduling,
+- Budgets are release-scoped (R1 ceiling: 12 nodes / 240s), mission scheduling,
   ecosystem lane and device runtime remain deferred (see ledger).

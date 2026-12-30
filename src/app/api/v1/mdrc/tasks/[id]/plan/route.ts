@@ -1,4 +1,4 @@
-/** MDRC plan — POST compiles the goal into a validated task DAG (no execution). */
+/** MDRC plan - POST compiles the goal into a validated task DAG (no execution). */
 import { planTask } from '@/lib/makos/mdrc/api';
 
 export const dynamic = 'force-dynamic';

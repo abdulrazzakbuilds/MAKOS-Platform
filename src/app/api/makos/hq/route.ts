@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — GET /api/makos/hq → the full company overview
+ * MAKOS AI HQ API - GET /api/makos/hq → the full company overview
  * (stats, employees, tasks, runs, activity, goals, connections, catalog).
  */
 import { hqOverview } from '@/lib/makos/hq/queries';

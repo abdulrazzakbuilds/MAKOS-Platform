@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * OrbitalMark — the MAKOS brand mark, mature edition. A wireframe globe
+ * OrbitalMark - the MAKOS brand mark, mature edition. A wireframe globe
  * (hairline emerald latitudes + meridians over a near-black sphere) with a
  * thin tilted orbit ring and a small amber satellite revolving along it.
  * `active` (agent running) → satellite accelerates + a restrained radar
  * sweep: a soft meridian scan crossing the sphere and a pulsing rim arc.
- * Pure SVG + CSS/SMIL — no face, no stars, no bobbing, no kawaii.
+ * Pure SVG + CSS/SMIL - no face, no stars, no bobbing, no kawaii.
  * `prefers-reduced-motion` disables every animation (satellite parks).
  */
 import * as React from 'react';
@@ -70,7 +70,7 @@ export function OrbitalMark({
           </clipPath>
         </defs>
 
-        {/* sphere silhouette — near-black with a faint radial gradient */}
+        {/* sphere silhouette - near-black with a faint radial gradient */}
         <circle cx="32" cy="32" r="17" fill={`url(#${grad})`} stroke="rgba(52,211,153,0.2)" strokeWidth="1" />
 
         {/* wireframe: latitudes + meridians, hairline emerald */}
@@ -99,7 +99,7 @@ export function OrbitalMark({
           </g>
         )}
 
-        {/* active: pulsing rim light — a short amber arc orbiting the limb */}
+        {/* active: pulsing rim light - a short amber arc orbiting the limb */}
         {active && (
           <circle
             cx="32"

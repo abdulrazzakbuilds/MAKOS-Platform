@@ -1,5 +1,5 @@
 /**
- * Organization Core API — manage a provider connection.
+ * Organization Core API - manage a provider connection.
  * DELETE → remove (policy-gated) · PATCH → update metadata
  */
 import { db } from '@/lib/db';

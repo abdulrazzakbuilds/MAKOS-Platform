@@ -1,7 +1,7 @@
 /**
- * MDRC ontology — domain registry, class/property metadata and validation.
+ * MDRC ontology - domain registry, class/property metadata and validation.
  *
- * PRD §6.7 V1 profile (bounded, documented subset — no full OWL claim):
+ * PRD §6.7 V1 profile (bounded, documented subset - no full OWL claim):
  *   - domain namespaces, class + subclass hierarchy
  *   - object/data properties with domain/range
  *   - datatype + cardinality + enum constraints
@@ -45,7 +45,7 @@ export interface DomainDefinition {
   properties: PropertyDef[];
 }
 
-// ─── Ontology validation (before activation — PRD §2.3.2) ───
+// Ontology validation (before activation - PRD §2.3.2)
 
 export interface OntologyIssue {
   code:
@@ -115,7 +115,7 @@ export function validateDomain(def: DomainDefinition): { valid: boolean; issues:
       issues.push({ code: 'BAD_CARDINALITY', detail: `${p.key} cardinality ${p.cardinality}` });
     }
     if (p.inverseOf && !propKeys.has(p.inverseOf)) {
-      // inverse may be declared later in the array — check again after full pass
+      // inverse may be declared later in the array - check again after full pass
       if (!def.properties.some((x) => x.key === p.inverseOf)) {
         issues.push({ code: 'INVERSE_MISMATCH', detail: `${p.key} inverse ${p.inverseOf} missing` });
       }
@@ -124,7 +124,7 @@ export function validateDomain(def: DomainDefinition): { valid: boolean; issues:
   return { valid: issues.length === 0, issues };
 }
 
-// ─── Persistence: register (validate → version → commit) ───
+// Persistence: register (validate → version → commit)
 
 export interface DomainHandle {
   id: string;
@@ -205,7 +205,7 @@ export async function registerDomain(
   };
 }
 
-// ─── Lookup helpers ───
+// Lookup helpers
 
 export interface OntologySnapshot {
   domainId: string;
@@ -298,7 +298,7 @@ export function ancestorChain(onto: OntologySnapshot, cls: string): string[] {
   return chain;
 }
 
-// ─── Entity management (canonical identity, PRD §6.1) ───
+// Entity management (canonical identity, PRD §6.1)
 
 export async function ensureEntity(input: {
   domainId: string;
@@ -324,13 +324,13 @@ export async function ensureEntity(input: {
   return id;
 }
 
-// ─── Workspace tenant (single-tenant local-first V1) ───
+// Workspace tenant (single-tenant local-first V1)
 
 let wsCache: string | null = null;
 async function requireWorkspaceId(): Promise<string> {
   if (wsCache) return wsCache;
   const ws = await db.workspace.findFirst({ select: { id: true } });
-  if (!ws) throw new MdrcError('NOT_FOUND', 'workspace missing — bootstrap required');
+  if (!ws) throw new MdrcError('NOT_FOUND', 'workspace missing - bootstrap required');
   wsCache = ws.id;
   return wsCache;
 }

@@ -1,5 +1,5 @@
-/** MDRC resume — POST resumes an interrupted execution from its checkpoint
- *  (idempotent steps are skipped — no duplicate side effects). */
+/** MDRC resume - POST resumes an interrupted execution from its checkpoint
+ *  (idempotent steps are skipped - no duplicate side effects). */
 import { resumeTaskPipeline } from '@/lib/makos/mdrc/api';
 
 export const dynamic = 'force-dynamic';

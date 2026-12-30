@@ -1,5 +1,5 @@
 /**
- * Organization Core API — delegated agent credentials.
+ * Organization Core API - delegated agent credentials.
  * GET  → list delegations
  * POST → issue a delegation (policy-gated: agent.delegate)
  */
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     };
     if (!body.agentName?.trim()) return Response.json({ ok: false, error: 'Field "agentName" is required' }, { status: 400 });
     if (!body.allowedActions?.length && !body.allowedTools?.length) {
-      return Response.json({ ok: false, error: 'Declare at least one allowed tool or action — no blank cheques' }, { status: 400 });
+      return Response.json({ ok: false, error: 'Declare at least one allowed tool or action - no blank cheques' }, { status: 400 });
     }
     const cred = await issueDelegation({
       companyId: acting.companyId,

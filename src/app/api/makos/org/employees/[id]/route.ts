@@ -1,5 +1,5 @@
 /**
- * Organization Core API — update / offboard an employee.
+ * Organization Core API - update / offboard an employee.
  */
 import { db } from '@/lib/db';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';

@@ -1,13 +1,11 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Super RAG — Graph retrieval lane (v0.9).
+ * MAKOS Super RAG - Graph retrieval lane (v0.9).
  *
  * The native merger's typed context graph: knowledge nodes connected by
  * directed, typed relationships (related | cites | supersedes | contradicts
  * | part-of). Retrieval expands from semantically-matched seed documents
  * to their neighbors so evidence includes connected context, not just
  * keyword-similar passages.
- * ═══════════════════════════════════════════════════════════════════════════
  */
 import { db } from '@/lib/db';
 import { tokenize } from './chunker';

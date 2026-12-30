@@ -1,5 +1,5 @@
 /**
- * Plan DAG compiler — turns an approved Task Contract into a typed plan.
+ * Plan DAG compiler - turns an approved Task Contract into a typed plan.
  *
  * A plan is NOT an arbitrary agent checklist: each node declares its key,
  * assigned capability (from the registry), dependencies, input, risk tier and
@@ -76,7 +76,7 @@ export async function compilePlan(contract: TaskContract, schemaDigest?: string)
           '"dependsOn":["n0"],"input":{...tool args...},"riskTier":"R0|R1","verification":"how to check the output"}]} ' +
           'Rules: 3-8 nodes. Every node must use a capabilityId from the catalog. The FIRST node should usually be ' +
           'cap_dataset_digest or cap_knowledge_search for orientation. Chain data queries before reporting. ' +
-          'cap_agent_task dispatches a node to a real AI employee — use it for open-ended work the employee can ' +
+          'cap_agent_task dispatches a node to a real AI employee - use it for open-ended work the employee can ' +
           'research and decide on its own (give it the goal as input.goal). ' +
           'The final node should usually be cap_report (formal report), cap_agent_task (employee synthesis) or ' +
           'cap_analysis (quick synthesis). ' +
@@ -91,7 +91,7 @@ export async function compilePlan(contract: TaskContract, schemaDigest?: string)
           `Deliverables: ${contract.deliverables.join('; ')}\n` +
           `Acceptance criteria: ${contract.acceptanceCriteria.join('; ')}\n\n` +
           (schemaDigest
-            ? `Live dataset schemas (write SQL ONLY against these exact tables/columns — copy identifiers verbatim, never invent a column):\n${schemaDigest}\n\n`
+            ? `Live dataset schemas (write SQL ONLY against these exact tables/columns - copy identifiers verbatim, never invent a column):\n${schemaDigest}\n\n`
             : '') +
           `Capability catalog:\n${renderCapabilityCatalog()}\n\nProduce the plan JSON.`,
       },
@@ -124,7 +124,7 @@ export async function compilePlan(contract: TaskContract, schemaDigest?: string)
     });
   }
 
-  // Deterministic fallback: the mission ALWAYS gets a working plan — the
+  // Deterministic fallback: the mission ALWAYS gets a working plan - the
   // objective is dispatched to a real AI employee with orientation before
   // it, so missions execute even when the planner model glitches.
   if (nodes.length === 0) {

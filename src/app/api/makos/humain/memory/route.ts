@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET/POST/DELETE /api/makos/humain/memory
+ * MAKOS API - GET/POST/DELETE /api/makos/humain/memory
  * The master agent's long-term memory store (operator/company/fleet/mission).
  */
 import { listMemories, saveMemory, deleteMemory } from '@/lib/makos/humain/memory';

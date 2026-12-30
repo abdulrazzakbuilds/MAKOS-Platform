@@ -1,5 +1,5 @@
 /**
- * MongoDB adapter — real live connections via the official `mongodb` driver.
+ * MongoDB adapter - real live connections via the official `mongodb` driver.
  * Schema discovery lists collections + sampled field shapes; queries accept
  * a JSON filter (find) or an aggregation pipeline (read stages only).
  */

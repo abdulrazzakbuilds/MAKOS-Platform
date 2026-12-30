@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * BootSequence — MAKOS v0.7 AGENT DECK cold start.
+ * BootSequence - MAKOS v0.7 AGENT DECK cold start.
  *
  * The starting page of the system: the orbital mark draws itself in,
  * the MAKOS wordmark lands, the kernel checks scroll beneath it, and

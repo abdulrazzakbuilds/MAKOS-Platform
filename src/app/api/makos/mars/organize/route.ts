@@ -1,4 +1,4 @@
-// MAKOS mars/organize — Intelligent file organizer.
+// MAKOS mars/organize - Intelligent file organizer.
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos } from '@/lib/makos/api-helpers';
 import { marsEngine } from '@/lib/makos/mars/engine';

@@ -1,5 +1,5 @@
 /**
- * MAKOS Venus (knowledge plane) — text chunking + lexical analysis.
+ * MAKOS Venus (knowledge plane) - text chunking + lexical analysis.
  * Chunks are ~700 chars on paragraph boundaries with ~100 char overlap.
  * The workspace pipeline (ingestion.ts) uses the RecursiveCharacter-style
  * splitter below (config-driven chunkSize/chunkOverlap + metadata headers).
@@ -93,11 +93,9 @@ export function chunkText(
   }));
 }
 
-// ═════════════════════════════════════════════════════════════════════════════
 // Workspace document chunker (the knowledge-plane TextSplitter port).
 // Recursive character splitting with overlap + injected <document_metadata>
 // headers, plus the semantic strategy (topical paragraph clustering).
-// ═════════════════════════════════════════════════════════════════════════════
 
 /** Workspace chunker configuration (from the workspace RAG settings). */
 export interface ChunkerConfig {
@@ -108,7 +106,7 @@ export interface ChunkerConfig {
 /** One split chunk as persisted into DocumentChunk. */
 export interface SplitChunk {
   ordinal: number;
-  /** Header metadata + body — the stored DocumentChunk.content. */
+  /** Header metadata + body - the stored DocumentChunk.content. */
   content: string;
   /** chars/4 estimate, matching the token accounting used across MAKOS. */
   tokenCountEstimate: number;
@@ -156,7 +154,7 @@ function splitBySeparators(
 ): string[] {
   if (text.length <= size) return [text];
   if (separators.length === 0) {
-    // No separator left — hard slice.
+    // No separator left - hard slice.
     const out: string[] = [];
     for (let i = 0; i < text.length; i += size) out.push(text.slice(i, i + size));
     return out;

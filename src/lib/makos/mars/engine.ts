@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mars/engine.ts — MarsEngine facade (Action Plane heart).
+// MAKOS mars/engine.ts - MarsEngine facade (Action Plane heart).
 // the action-plane's capability surface, reconstructed per the DNA map:
 //   file operations (jailed) · organize · sandbox execution · browser
 //   navigation/click · document/website/spreadsheet generation ·
 //   VLM perception + action planning. Every action is ledgered (ActionRecord).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import { kernelBus } from '../core/events';
@@ -171,7 +169,7 @@ export class MarsEngine {
     return next;
   }
 
-  /** Read page content as clean text (for Venus ingestion — mesh edge). */
+  /** Read page content as clean text (for Venus ingestion - mesh edge). */
   async browserRead(url: string): Promise<{ url: string; title: string; text: string; publishedTime?: string }> {
     return planeRegistry.invokePlane('mars', 'mars.browser.read', () => readContent(url));
   }

@@ -1,4 +1,4 @@
-/** MDRC knowledge query — POST typed fact queries (temporal, status filters). */
+/** MDRC knowledge query - POST typed fact queries (temporal, status filters). */
 import { queryFacts, listContradictions } from '@/lib/makos/mdrc/facts';
 
 export const dynamic = 'force-dynamic';

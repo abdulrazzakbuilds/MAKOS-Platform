@@ -1,5 +1,5 @@
 /**
- * MAKOS Viz engine — the query + shape engine behind the Viz Studio and ATLAS.
+ * MAKOS Viz engine - the query + shape engine behind the Viz Studio and ATLAS.
  *
  * Pipeline: validate dataset (Mercury introspection) → calculated fields
  * (hand-rolled expression evaluator, NO eval) → filters (parameterized SQL
@@ -10,7 +10,7 @@
  *
  * SEMANTICS (binding contract for the frontend + the ATLAS planner):
  *
- * SORT — request.sort.col references an OUTPUT column of the aggregation:
+ * SORT - request.sort.col references an OUTPUT column of the aggregation:
  *   1. a measure output key `${agg}(${col})` (e.g. "sum(revenue)") or the
  *      measure's custom `label`;
  *   2. a groupBy output column: the raw column name (e.g. "category") or its
@@ -21,7 +21,7 @@
  *      'total','pct','conversion').
  *   Default: time-like first group column ascending, else first measure desc.
  *
- * TIME BUCKETS — groupBy entries accept "col:bucket" with bucket ∈
+ * TIME BUCKETS - groupBy entries accept "col:bucket" with bucket ∈
  * day|week|month|quarter|year. When a groupBy column (or xKey, when groupBy
  * is absent) holds ISO-looking dates and no explicit bucket is requested, it
  * is AUTO-BUCKETED BY MONTH (substr(col,1,7)) and the artifact title carries
@@ -31,7 +31,7 @@
  *   bar/line/area/pie/donut/radar/composed/grouped-bar (no seriesKey):
  *     { [groupBy cols...], [measure keys...] }
  *   stacked-bar / grouped-bar with seriesKey (pivoted wide):
- *     { [x col], [one key per distinct series value] } — series = values
+ *     { [x col], [one key per distinct series value] } - series = values
  *   heatmap: { x, y, value } flat triplets (matrix cells, zeros filled)
  *   histogram: { bin, count, lo, hi } (Sturges bin count)
  *   boxplot:  { group, min, q1, median, q3, max, whiskerLow, whiskerHigh,
@@ -50,7 +50,7 @@
  *              Holt-Winters additive when distinct-x ≥ 2×period (period 12
  *              if ≥24 points, else 7 if ≥14), otherwise OLS linear.
  *
- * SECURITY — every identifier is validated against the introspected column
+ * SECURITY - every identifier is validated against the introspected column
  * whitelist ([A-Za-z0-9_] only, must exist in the table); all values are
  * bound as positional parameters through $queryRawUnsafe after the Mercury
  * guardSql() read-only check. User text is never concatenated into SQL.
@@ -214,7 +214,7 @@ function buildFilterPlan(
       throw new Error(`Invalid filter column "${String(f.col)}".`);
     }
     if (!realCols.has(f.col) && !calcCols.has(f.col)) {
-      throw new Error(`Unknown filter column "${f.col}" — not present in the dataset.`);
+      throw new Error(`Unknown filter column "${f.col}" - not present in the dataset.`);
     }
     const key = `${f.col}|${String(f.op)}|${JSON.stringify(f.value) ?? ''}`;
     if (seen.has(key)) continue;
@@ -290,7 +290,7 @@ function normalizeMeasures(
     const agg = AGG_SET.has(String(m.agg)) ? (String(m.agg) as AggFn) : null;
     if (!agg) {
       throw new Error(
-        `Unsupported aggregation "${String(m.agg)}" — use sum|avg|count|count_distinct|min|max|median.`
+        `Unsupported aggregation "${String(m.agg)}" - use sum|avg|count|count_distinct|min|max|median.`
       );
     }
     const col = typeof m.col === 'string' ? m.col.trim() : '';
@@ -302,7 +302,7 @@ function normalizeMeasures(
     } else {
       if (!IDENT_RE.test(col)) throw new Error(`Invalid measure column "${col}".`);
       if (!realCols.has(col) && !calcCols.has(col)) {
-        throw new Error(`Unknown measure column "${col}" — not present in the dataset.`);
+        throw new Error(`Unknown measure column "${col}" - not present in the dataset.`);
       }
     }
     let key =
@@ -359,7 +359,7 @@ function parseGroupEntry(raw: string): { col: string; bucket: TimeBucket | null 
   const m = /^([A-Za-z0-9_]+)(?::(day|week|month|quarter|year))?$/.exec(String(raw).trim());
   if (!m) {
     throw new Error(
-      `Invalid groupBy entry "${String(raw)}" — use "column" or "column:bucket" (day|week|month|quarter|year).`
+      `Invalid groupBy entry "${String(raw)}" - use "column" or "column:bucket" (day|week|month|quarter|year).`
     );
   }
   return { col: m[1] as string, bucket: (m[2] as TimeBucket | undefined) ?? null };
@@ -608,7 +608,7 @@ export async function executeViz(request: VizRequest): Promise<VizExecution> {
   const chartType = String(request.chartType ?? '') as VizChartType;
   if (!CHART_TYPE_SET.has(chartType)) {
     throw new Error(
-      `Unsupported chartType "${String(request.chartType)}" — supported: ${VIZ_CHART_TYPES.join(', ')}.`
+      `Unsupported chartType "${String(request.chartType)}" - supported: ${VIZ_CHART_TYPES.join(', ')}.`
     );
   }
   if (typeof request.dataset !== 'string' || !request.dataset.trim()) {
@@ -691,7 +691,7 @@ export async function executeViz(request: VizRequest): Promise<VizExecution> {
       const { col, bucket } = parseGroupEntry(raw);
       const isCalc = calcCols.has(col);
       if (!isCalc && !realCols.has(col)) {
-        throw new Error(`Unknown groupBy column "${col}" — not present in the dataset.`);
+        throw new Error(`Unknown groupBy column "${col}" - not present in the dataset.`);
       }
       let b = bucket;
       if (b && isCalc) {
@@ -785,7 +785,7 @@ export async function executeViz(request: VizRequest): Promise<VizExecution> {
     series = [{ key: 'y', label: yCol }];
     if (sizeCol) series.push({ key: 'size', label: sizeCol });
     xKey = 'x';
-    title = `${yCol} vs ${xCol}${sizeCol ? ` (size: ${sizeCol})` : ''} — ${table}`;
+    title = `${yCol} vs ${xCol}${sizeCol ? ` (size: ${sizeCol})` : ''} - ${table}`;
   } else if (mode === 'histogram') {
     /* ---------------- histogram: Sturges-rule binning ---------------- */
     const col = parseGroupEntry(groupRaw[0] ?? xKeyRaw ?? '').col;
@@ -807,7 +807,7 @@ export async function executeViz(request: VizRequest): Promise<VizExecution> {
     }
     series = [{ key: 'count', label: 'count' }];
     xKey = 'bin';
-    title = `Distribution of ${fallback} — ${table}`;
+    title = `Distribution of ${fallback} - ${table}`;
   } else if (mode === 'boxplot') {
     /* ---------------- boxplot: five-number summaries per group ---------------- */
     const gSpecs = await buildGroupSpecs(baseGroupRaw.length > 0 ? baseGroupRaw : [xKeyRaw].filter(Boolean));
@@ -856,7 +856,7 @@ export async function executeViz(request: VizRequest): Promise<VizExecution> {
       { key: 'outliers', label: 'outliers' },
     ];
     xKey = 'group';
-    title = `${valueCol} by ${gSpec.out}${gSpec.bucket ? ` (${BUCKET_WORDS[gSpec.bucket]})` : ''} — ${table}`;
+    title = `${valueCol} by ${gSpec.out}${gSpec.bucket ? ` (${BUCKET_WORDS[gSpec.bucket]})` : ''} - ${table}`;
   } else if (mode === 'scalar') {
     /* ---------------- gauge / kpi: single aggregate value ---------------- */
     const m = primaryMeasure;
@@ -896,14 +896,14 @@ export async function executeViz(request: VizRequest): Promise<VizExecution> {
       Number.isFinite(targetNum) && String(request.yKey ?? '').trim() !== ''
         ? targetNum
         : null;
-    // Artifact rows are string|number only — target is included when a numeric
+    // Artifact rows are string|number only - target is included when a numeric
     // yKey was supplied (e.g. yKey: "250000"), otherwise omitted.
     data = target === null
       ? [{ value: roundNum(value, 6) }]
       : [{ value: roundNum(value, 6), target }];
     series = [{ key: 'value', label: m.key }];
     xKey = undefined;
-    title = `${m.key} — ${table}`;
+    title = `${m.key} - ${table}`;
   } else {
     /* ---------------- aggregate mode (all grouped charts) ---------------- */
     const pivotWanted =
@@ -1024,7 +1024,7 @@ export async function executeViz(request: VizRequest): Promise<VizExecution> {
       }
       series = [{ key: 'value', label: measureKeyOf(primaryMeasure) }];
       xKey = 'x';
-      title = `${measureKeyOf(primaryMeasure)}: ${xSpec.out} × ${ySpec.out} — ${table}`;
+      title = `${measureKeyOf(primaryMeasure)}: ${xSpec.out} × ${ySpec.out} - ${table}`;
     } else if (chartType === 'waterfall' && xSpec) {
       const rows = timeLikeX ? sorted : sortOutRows(sorted, sortSpec.key, sortSpec.dir);
       let cum = 0;
@@ -1118,7 +1118,7 @@ export async function executeViz(request: VizRequest): Promise<VizExecution> {
         data = data.map((row, i) => ({ ...row, Trend: roundNum(fit.at(i), 4) }));
         series = [...series, { key: 'Trend', label: 'Trend' }];
       } catch {
-        // zero-variance x — skip trendline silently
+        // zero-variance x - skip trendline silently
       }
     }
   }

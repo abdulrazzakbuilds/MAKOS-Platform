@@ -1,4 +1,4 @@
-// MAKOS venus/documents/[id] — Document detail (chunks + vectors) + delete.
+// MAKOS venus/documents/[id] - Document detail (chunks + vectors) + delete.
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos } from '@/lib/makos/api-helpers';

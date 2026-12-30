@@ -1,5 +1,5 @@
 /**
- * HUMAIN API — GET /api/humain/overview → the agent console snapshot:
+ * HUMAIN API - GET /api/humain/overview → the agent console snapshot:
  * full tool belt, memory/skill/session counts.
  */
 import { toolCatalogInfo } from '@/lib/humain/tools';

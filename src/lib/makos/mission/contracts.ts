@@ -1,5 +1,5 @@
 /**
- * Task Contract compiler — the versioned, hash-sealed authority record for
+ * Task Contract compiler - the versioned, hash-sealed authority record for
  * every consequential mission. Ported from the canonical schema pack
  * (task-contract, intent, acceptance-record): objective, scope, exclusions,
  * assumptions, constraints, deliverables, acceptance criteria, risk tier and
@@ -42,7 +42,7 @@ export function canonicalJson(value: unknown): string {
   return JSON.stringify(sort(value), null, 0);
 }
 
-/** SHA-256 of the canonical JSON — the contract's content hash. */
+/** SHA-256 of the canonical JSON - the contract's content hash. */
 export function hashContract(contract: TaskContract): string {
   return createHash('sha256').update(canonicalJson(contract)).digest('hex').slice(0, 32);
 }
@@ -73,7 +73,7 @@ export async function compileContract(intent: string, missionId: string): Promis
           'You compile business objectives into structured Task Contracts. Return JSON only. ' +
           'Fields: objective (one precise sentence), scope (what is in), exclusions (what is explicitly out), ' +
           'assumptions (unstated premises), constraints (time/policy/data limits), deliverables (concrete outputs), ' +
-          'acceptanceCriteria (checkable pass conditions — each must be objectively checkable from the deliverable), ' +
+          'acceptanceCriteria (checkable pass conditions - each must be objectively checkable from the deliverable), ' +
           'riskTier (R0 read-only analysis, R1 reversible local artifact creation, R2 external-visible action).',
       },
       {

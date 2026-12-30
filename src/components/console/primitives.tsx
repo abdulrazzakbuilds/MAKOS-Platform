@@ -1,16 +1,16 @@
 'use client';
 
 /**
- * MAKOS Console — shared primitives.
+ * MAKOS Console - shared primitives.
  *
  * The vocabulary of the console: panels, section headers, stat chips,
  * status dots, empty states, buttons, toolbars. Everything an operator
- * sees is built from these — consistent, dense, quiet.
+ * sees is built from these - consistent, dense, quiet.
  */
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
-/* ───────────────────────────────── panel ────────────────────────────────── */
+/* panel */
 
 export function Panel({
   className,
@@ -57,7 +57,7 @@ export function PanelHeader({
   );
 }
 
-/* ─────────────────────────────── section label ───────────────────────────── */
+/* section label */
 
 export function SectionLabel({
   children,
@@ -78,7 +78,7 @@ export function SectionLabel({
   );
 }
 
-/* ────────────────────────────────── buttons ──────────────────────────────── */
+/* buttons */
 
 type ButtonVariant = 'primary' | 'ghost' | 'outline' | 'subtle' | 'danger';
 type ButtonSize = 'xs' | 'sm' | 'md';
@@ -126,7 +126,7 @@ export function Btn({
   );
 }
 
-/* ──────────────────────────────── status dot ─────────────────────────────── */
+/* status dot */
 
 export type Tone = 'ok' | 'warn' | 'fail' | 'idle' | 'run' | 'info';
 
@@ -164,7 +164,7 @@ export function Dot({ tone, pulse, className }: { tone: Tone; pulse?: boolean; c
   );
 }
 
-/* ─────────────────────────────── stat chip ───────────────────────────────── */
+/* stat chip */
 
 export function Stat({
   label,
@@ -195,7 +195,7 @@ export function Stat({
   );
 }
 
-/* ─────────────────────────────── empty state ─────────────────────────────── */
+/* empty state */
 
 export function Empty({
   icon,
@@ -233,7 +233,7 @@ export function Empty({
   );
 }
 
-/* ─────────────────────────────── key-value row ───────────────────────────── */
+/* key-value row */
 
 export function KV({
   k,
@@ -266,7 +266,7 @@ export function KV({
   );
 }
 
-/* ─────────────────────────────── input field ─────────────────────────────── */
+/* input field */
 
 export function TextInput({
   className,
@@ -284,7 +284,7 @@ export function TextInput({
   );
 }
 
-/* ──────────────────────────────── toolbar ───────────────────────────────── */
+/* toolbar */
 
 export function Toolbar({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
@@ -299,7 +299,7 @@ export function Toolbar({ children, className }: { children: React.ReactNode; cl
   );
 }
 
-/* ─────────────────────────────── state badge ───────────────────────────── */
+/* state badge */
 
 const stateTone: Record<string, Tone> = {
   pass: 'ok', done: 'ok', completed: 'ok', connected: 'ok', active: 'ok', ready: 'ok',
@@ -312,7 +312,7 @@ const stateTone: Record<string, Tone> = {
 
 export function StateBadge({ state, className }: { state: string; className?: string }) {
   const tone = stateTone[state?.toLowerCase?.() ?? ''] ?? 'info';
-  const label = (state ?? '—').replace(/_/g, ' ');
+  const label = (state ?? ' - ').replace(/_/g, ' ');
   return (
     <span
       className={cn(
@@ -328,7 +328,7 @@ export function StateBadge({ state, className }: { state: string; className?: st
   );
 }
 
-/* ────────────────────────────── spinner row ─────────────────────────────── */
+/* spinner row */
 
 export function Loading({ label = 'Loading', className }: { label?: string; className?: string }) {
   return (

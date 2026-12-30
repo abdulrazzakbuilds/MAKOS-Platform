@@ -1,5 +1,5 @@
 /**
- * MAKOS Runtime API — the Z.ai collaboration surface (v0.4).
+ * MAKOS Runtime API - the Z.ai collaboration surface (v0.4).
  * GET  → model gateway (primary + local endpoints), agentic runtime,
  *        hosting & servers snapshot.
  * POST → { action: 'add' | 'check' | 'remove', ... } to manage local model
@@ -77,7 +77,7 @@ export async function GET() {
         model: 'glm-4-plus',
         role: 'Reasoning, chat and agent runs',
         status: 'connected',
-        via: 'In-process SDK — every HUMAIN turn runs on it',
+        via: 'In-process SDK - every HUMAIN turn runs on it',
       },
       local: endpoints.map((e) => ({
         id: e.id,

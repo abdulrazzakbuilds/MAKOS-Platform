@@ -5,11 +5,11 @@ import { Toaster } from "@/components/ui/toaster";
 export const metadata: Metadata = {
   metadataBase: new URL("http://localhost:3000"),
   title: {
-    default: "MAKOS — Multi-Agent Knowledge Operating System",
+    default: "MAKOS - Multi-Agent Knowledge Operating System",
     template: "%s · MAKOS",
   },
   description:
-    "MAKOS is the operating system for AI and humans — one governed environment where an organisation's knowledge, data, agents and automations work end to end. Local-first, on-premise capable. Powered by Z.ai GLM.",
+    "MAKOS is the operating system for AI and humans - one governed environment where an organisation's knowledge, data, agents and automations work end to end. Local-first, on-premise capable. Powered by Z.ai GLM.",
   keywords: [
     "MAKOS",
     "Multi-Agent Knowledge Operating System",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "MAKOS — Multi-Agent Knowledge Operating System",
+    title: "MAKOS - Multi-Agent Knowledge Operating System",
     description:
       "The operating system for AI and humans. Knowledge, data, agents and automations in one governed environment.",
     siteName: "MAKOS",

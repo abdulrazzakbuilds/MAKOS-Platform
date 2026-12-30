@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/facilitator.ts — the lab-only facilitator console: demo reset,
+// enterprise/facilitator.ts - the lab-only facilitator console: demo reset,
 // synthetic event injection (scenario overlay), policy date shifts and
 // provider outage simulation. Every action is capability-gated and
 // audited (PRD §6.9, §13.6.11).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db, appendAudit } from './db';
 import { invalidateForOverlay } from './ccl';
@@ -103,7 +101,7 @@ export async function injectSyntheticReceipt(actorCode: string, sourceCaseId: st
       senderType: 'system',
       senderName: 'MAKOS Scenario Control',
       messageType: 'SCENARIO_EVENT',
-      body: 'SIMULATED SCENARIO CHANGE — a synthetic goods receipt was injected via the facilitator overlay. It is stored in the scenario overlay table, never in the immutable source import. Dependent context entries were invalidated.',
+      body: 'SIMULATED SCENARIO CHANGE - a synthetic goods receipt was injected via the facilitator overlay. It is stored in the scenario overlay table, never in the immutable source import. Dependent context entries were invalidated.',
       meta: { scenarioEvent: { overlayId: overlay.id, type: 'synthetic_goods_receipt', scenarioVersion: version, invalidatedSubtasks: affected } },
     });
   }
@@ -112,19 +110,19 @@ export async function injectSyntheticReceipt(actorCode: string, sourceCaseId: st
     senderType: 'system',
     senderName: 'MAKOS Scenario Control',
     messageType: 'SCENARIO_EVENT',
-    body: `Overlay v${version} injected for purchase item ${sourceCaseId} — CCL subtasks marked stale: ${affected.join(', ') || 'none'}.`,
+    body: `Overlay v${version} injected for purchase item ${sourceCaseId} - CCL subtasks marked stale: ${affected.join(', ') || 'none'}.`,
     meta: { caseId: sourceCaseId, version, affected },
   });
   return { overlayId: overlay.id, scenarioVersion: version, invalidatedSubtasks: affected };
 }
 
 /** Controlled policy-date shift (Journey E): assigns the assessment date to
- *  explore policy edition selection — explicitly labelled CONTROLLED SCENARIO. */
+ *  explore policy edition selection - explicitly labelled CONTROLLED SCENARIO. */
 export async function shiftPolicyDate(actorCode: string, date: string) {
   await assertFacilitator(actorCode);
   await appendAudit({
     actorType: 'facilitator', actorCode, eventType: 'policy_date_shifted',
-    payload: { date, mode: 'CONTROLLED SCENARIO — the test date is assigned, not the transaction’s historical date' },
+    payload: { date, mode: 'CONTROLLED SCENARIO - the test date is assigned, not the transaction’s historical date' },
   });
   return { date, mode: 'CONTROLLED SCENARIO' };
 }
@@ -141,7 +139,7 @@ export async function facilitatorHealth() {
     services: [
       { name: 'Orchestrator', status: 'operational', detail: 'makos-orchestrator-1.0.0' },
       { name: 'Cross-Context Layer', status: 'operational', detail: 'read-time dependency validation active' },
-      { name: 'KRN Engine', status: 'operational', detail: 'krn-1.0.0 — rules R1–R10' },
+      { name: 'KRN Engine', status: 'operational', detail: 'krn-1.0.0 - rules R1–R10' },
       { name: 'Governance & Sandbox', status: 'operational', detail: 'SoD + idempotency + verification' },
       { name: 'Dataset import', status: 'operational', detail: 'bpi2019-1.0.0 (read-only)' },
     ],

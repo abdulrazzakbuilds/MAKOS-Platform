@@ -1,5 +1,5 @@
 /**
- * MAKOS Super RAG API — /api/makos/venus/spider
+ * MAKOS Super RAG API - /api/makos/venus/spider
  *
  * GET          → approved external sources + hash/version status.
  * POST {url}   → add a source to the approved list.

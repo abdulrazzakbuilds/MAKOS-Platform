@@ -1,5 +1,5 @@
 /**
- * Organization Core API — assign a department manager.
+ * Organization Core API - assign a department manager.
  * POST → set manager (must already belong to the department)
  */
 import { db } from '@/lib/db';

@@ -1,16 +1,14 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// Organization Core LIVE API test — exercises the real HTTP surface of the
+// Organization Core LIVE API test - exercises the real HTTP surface of the
 // running dev server (org boot, providers against live DBs, exchange flow,
 // security validation) exactly as the SPA does.
 //   npx tsx scripts/org-live-api.ts
-// ═══════════════════════════════════════════════════════════════════════════
 const BASE = 'http://localhost:3000/api/makos';
 
 let passed = 0, failed = 0;
 const failures: string[] = [];
 function check(name: string, cond: boolean, detail = '') {
-  if (cond) { passed++; console.log(`  PASS  ${name}${detail ? ` — ${detail}` : ''}`); }
-  else { failed++; failures.push(name); console.log(`  FAIL  ${name}${detail ? ` — ${detail}` : ''}`); }
+  if (cond) { passed++; console.log(`  PASS  ${name}${detail ? ` - ${detail}` : ''}`); }
+  else { failed++; failures.push(name); console.log(`  FAIL  ${name}${detail ? ` - ${detail}` : ''}`); }
 }
 function section(t: string) { console.log(`\n── ${t} ${'─'.repeat(Math.max(0, 66 - t.length))}`); }
 
@@ -67,7 +65,7 @@ async function main() {
   });
   check('cross-department query denied (403)', crossRes.ok === false && /another department/i.test(String(crossRes.error)), String(crossRes.error).slice(0, 60));
 
-  section('3 · Provider policy — delegated agent query');
+  section('3 · Provider policy - delegated agent query');
   const delegation = await api('/org/delegations', {
     method: 'POST', headers: { 'x-makos-employee': admin.id },
     body: JSON.stringify({

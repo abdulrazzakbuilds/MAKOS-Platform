@@ -1,5 +1,5 @@
 /**
- * MDRC decision providers — PRD §9. The DecisionProvider protocol covers
+ * MDRC decision providers - PRD §9. The DecisionProvider protocol covers
  * choice / noul / score. KEV is one replaceable implementation; a deterministic
  * fallback never fabricates model output (it uses declared tie-breaks or
  * escalates to NEEDS_HUMAN).
@@ -86,7 +86,7 @@ export interface DecisionProvider {
   }): Promise<ScoreDecision>;
 }
 
-// ─── Shared: persist every decision request (PRD §17.5) ───
+// Shared: persist every decision request (PRD §17.5)
 
 async function persistRequest(input: {
   providerId: string;

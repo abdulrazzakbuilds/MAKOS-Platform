@@ -1,8 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mcp — The MCP host endpoint (JSON-RPC 2.0 over HTTP).
+// MAKOS mcp - The MCP host endpoint (JSON-RPC 2.0 over HTTP).
 // External agents (Claude Desktop, IDEs) drive the whole organism through
 // tools/list + tools/call.
-// ═══════════════════════════════════════════════════════════════════════════
 import { NextRequest, NextResponse } from 'next/server';
 import { handleMcpRpc } from '@/lib/makos/core/mcp-host';
 import { ensureBooted } from '@/lib/makos/bootstrap';

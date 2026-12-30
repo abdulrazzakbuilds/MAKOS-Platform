@@ -1,5 +1,4 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — the `.mctx` artifact: open/create/verify/meta/generations.
+// MAKOS MCTX - the `.mctx` artifact: open/create/verify/meta/generations.
 //
 // Reader algorithm (port of artifact.py):
 // 1. Open read-only unless a write was explicitly requested.
@@ -11,7 +10,6 @@
 // Write model: all compiler writes occur inside one BEGIN IMMEDIATE
 // transaction that ends by flipping active_generation_id. A crash at any
 // point rolls back everything; readers never see a half-built index.
-// ═══════════════════════════════════════════════════════════════════════════
 import Database from 'better-sqlite3';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -153,7 +151,7 @@ export function createArtifact(filePath: string, workspaceName: string): { db: M
     }
     insertMeta.run(
       'git',
-      JSON.stringify({ note: 'MAKOS corpus sync — sources carry their own provenance' })
+      JSON.stringify({ note: 'MAKOS corpus sync - sources carry their own provenance' })
     );
     db.prepare(
       `INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)`

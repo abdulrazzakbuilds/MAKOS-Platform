@@ -1,8 +1,8 @@
 /**
- * MAKOS Organization Data Providers — registry + policy-gated service.
+ * MAKOS Organization Data Providers - registry + policy-gated service.
  *
  * The company connects the databases it already runs on (adapter-based provider
- * onboarding): PostgreSQL, MySQL/MariaDB, MongoDB, Redis, DuckDB, SQLite —
+ * onboarding): PostgreSQL, MySQL/MariaDB, MongoDB, Redis, DuckDB, SQLite -
  * all real drivers, all read-only, all behind the org policy engine. A
  * connection is a governed resource: owner department, classification,
  * policy-checked queries, sealed credentials.
@@ -44,7 +44,7 @@ export const PROVIDER_CATALOG = Object.values(PROVIDER_ADAPTERS).map((a) => ({
 /** The wider connector catalog (v0.17): the 24+ providers a company can
  *  bring to MAKOS. The seven live drivers connect and query today; the
  *  pack entries ship with the MAKOS Connector Pack (same governed
- *  connection model — sealed credentials, read-only, policy-gated);
+ *  connection model - sealed credentials, read-only, policy-gated);
  *  roadmap entries are next on the wire. Honest by design: the catalog
  *  never claims a driver it does not have. */
 export const CONNECTOR_CATALOG: Array<{
@@ -55,36 +55,36 @@ export const CONNECTOR_CATALOG: Array<{
   status: 'live' | 'pack' | 'roadmap';
   note: string;
 }> = [
-  { kind: 'postgres', label: 'PostgreSQL', family: 'Relational', brandColor: '#336791', status: 'live', note: 'Live driver — read-only, sealed credentials, policy-gated queries.' },
-  { kind: 'mysql', label: 'MySQL', family: 'Relational', brandColor: '#00758f', status: 'live', note: 'Live driver — read-only, sealed credentials, policy-gated queries.' },
-  { kind: 'mariadb', label: 'MariaDB', family: 'Relational', brandColor: '#003545', status: 'live', note: 'Live driver — read-only, sealed credentials, policy-gated queries.' },
-  { kind: 'mongodb', label: 'MongoDB', family: 'Document', brandColor: '#47a248', status: 'live', note: 'Live driver — read-only, sealed credentials, policy-gated queries.' },
-  { kind: 'redis', label: 'Redis', family: 'Key-value cache', brandColor: '#dc382d', status: 'live', note: 'Live driver — read-only, sealed credentials, policy-gated queries.' },
-  { kind: 'duckdb', label: 'DuckDB', family: 'Embedded analytics', brandColor: '#fff100', status: 'live', note: 'Live driver — read-only, sealed credentials, policy-gated queries.' },
-  { kind: 'sqlite', label: 'SQLite', family: 'Embedded analytics', brandColor: '#003b57', status: 'live', note: 'Live driver — read-only, sealed credentials, policy-gated queries.' },
-  { kind: 'supabase', label: 'Supabase', family: 'Postgres-compatible cloud', brandColor: '#3ecf8e', status: 'pack', note: 'Connector Pack — connects over the PostgreSQL driver.' },
-  { kind: 'timescaledb', label: 'TimescaleDB', family: 'Postgres-compatible cloud', brandColor: '#fdba5c', status: 'pack', note: 'Connector Pack — connects over the PostgreSQL driver.' },
-  { kind: 'django', label: 'Django Apps', family: 'Application data (HTTP)', brandColor: '#0c4b33', status: 'pack', note: 'Connector Pack — model and view introspection over a Django service API.' },
-  { kind: 'rest', label: 'REST APIs', family: 'Application data (HTTP)', brandColor: '#0f766e', status: 'pack', note: 'Connector Pack — any OpenAPI-described REST endpoint as a governed source.' },
-  { kind: 'graphql', label: 'GraphQL Endpoints', family: 'Application data (HTTP)', brandColor: '#e10098', status: 'pack', note: 'Connector Pack — schema-aware GraphQL federation into the knowledge layer.' },
-  { kind: 'kafka', label: 'Apache Kafka', family: 'Streaming', brandColor: '#231f20', status: 'pack', note: 'Connector Pack — topic subscriptions as governed, replayable sources.' },
-  { kind: 's3', label: 'Amazon S3', family: 'Object storage', brandColor: '#ff9900', status: 'pack', note: 'Connector Pack — bucket reads as governed datasets.' },
-  { kind: 'minio', label: 'MinIO', family: 'Object storage', brandColor: '#c72e49', status: 'pack', note: 'Connector Pack — S3-compatible on-prem object storage.' },
-  { kind: 'gcs', label: 'Google Cloud Storage', family: 'Object storage', brandColor: '#4285f4', status: 'pack', note: 'Connector Pack — bucket reads as governed datasets.' },
-  { kind: 'elasticsearch', label: 'Elasticsearch', family: 'Search engines', brandColor: '#e5484d', status: 'pack', note: 'Connector Pack — index reads with field-level classification.' },
-  { kind: 'opensearch', label: 'OpenSearch', family: 'Search engines', brandColor: '#005571', status: 'pack', note: 'Connector Pack — index reads with field-level classification.' },
-  { kind: 'clickhouse', label: 'ClickHouse', family: 'Analytics warehouses', brandColor: '#f5c518', status: 'pack', note: 'Connector Pack — columnar analytics at warehouse speed.' },
-  { kind: 'snowflake', label: 'Snowflake', family: 'Analytics warehouses', brandColor: '#29b5e8', status: 'pack', note: 'Connector Pack — governed warehouse reads.' },
-  { kind: 'bigquery', label: 'Google BigQuery', family: 'Analytics warehouses', brandColor: '#4285f4', status: 'pack', note: 'Connector Pack — governed warehouse reads.' },
-  { kind: 'databricks', label: 'Databricks', family: 'Analytics warehouses', brandColor: '#ff3621', status: 'roadmap', note: 'Roadmap — Unity Catalog-aware reads.' },
-  { kind: 'cassandra', label: 'Apache Cassandra', family: 'Wide-column', brandColor: '#1287b1', status: 'pack', note: 'Connector Pack — CQL reads as governed datasets.' },
-  { kind: 'neo4j', label: 'Neo4j', family: 'Graph', brandColor: '#008cc1', status: 'pack', note: 'Connector Pack — Cypher reads as knowledge-graph facts.' },
-  { kind: 'influxdb', label: 'InfluxDB', family: 'Time-series', brandColor: '#22adf6', status: 'pack', note: 'Connector Pack — measurement reads as governed time series.' },
-  { kind: 'qdrant', label: 'Qdrant', family: 'Vector stores', brandColor: '#dc382d', status: 'pack', note: 'Connector Pack — vector reads for the Super RAG fusion layer.' },
-  { kind: 'pinecone', label: 'Pinecone', family: 'Vector stores', brandColor: '#0057ff', status: 'pack', note: 'Connector Pack — vector reads for the Super RAG fusion layer.' },
-  { kind: 'weaviate', label: 'Weaviate', family: 'Vector stores', brandColor: '#fa9b00', status: 'pack', note: 'Connector Pack — vector reads for the Super RAG fusion layer.' },
-  { kind: 'chroma', label: 'Chroma', family: 'Vector stores', brandColor: '#9d5cff', status: 'pack', note: 'Connector Pack — vector reads for the Super RAG fusion layer.' },
-  { kind: 'milvus', label: 'Milvus', family: 'Vector stores', brandColor: '#00a1ea', status: 'roadmap', note: 'Roadmap — large-scale vector reads.' },
+  { kind: 'postgres', label: 'PostgreSQL', family: 'Relational', brandColor: '#336791', status: 'live', note: 'Live driver - read-only, sealed credentials, policy-gated queries.' },
+  { kind: 'mysql', label: 'MySQL', family: 'Relational', brandColor: '#00758f', status: 'live', note: 'Live driver - read-only, sealed credentials, policy-gated queries.' },
+  { kind: 'mariadb', label: 'MariaDB', family: 'Relational', brandColor: '#003545', status: 'live', note: 'Live driver - read-only, sealed credentials, policy-gated queries.' },
+  { kind: 'mongodb', label: 'MongoDB', family: 'Document', brandColor: '#47a248', status: 'live', note: 'Live driver - read-only, sealed credentials, policy-gated queries.' },
+  { kind: 'redis', label: 'Redis', family: 'Key-value cache', brandColor: '#dc382d', status: 'live', note: 'Live driver - read-only, sealed credentials, policy-gated queries.' },
+  { kind: 'duckdb', label: 'DuckDB', family: 'Embedded analytics', brandColor: '#fff100', status: 'live', note: 'Live driver - read-only, sealed credentials, policy-gated queries.' },
+  { kind: 'sqlite', label: 'SQLite', family: 'Embedded analytics', brandColor: '#003b57', status: 'live', note: 'Live driver - read-only, sealed credentials, policy-gated queries.' },
+  { kind: 'supabase', label: 'Supabase', family: 'Postgres-compatible cloud', brandColor: '#3ecf8e', status: 'pack', note: 'Connector Pack - connects over the PostgreSQL driver.' },
+  { kind: 'timescaledb', label: 'TimescaleDB', family: 'Postgres-compatible cloud', brandColor: '#fdba5c', status: 'pack', note: 'Connector Pack - connects over the PostgreSQL driver.' },
+  { kind: 'django', label: 'Django Apps', family: 'Application data (HTTP)', brandColor: '#0c4b33', status: 'pack', note: 'Connector Pack - model and view introspection over a Django service API.' },
+  { kind: 'rest', label: 'REST APIs', family: 'Application data (HTTP)', brandColor: '#0f766e', status: 'pack', note: 'Connector Pack - any OpenAPI-described REST endpoint as a governed source.' },
+  { kind: 'graphql', label: 'GraphQL Endpoints', family: 'Application data (HTTP)', brandColor: '#e10098', status: 'pack', note: 'Connector Pack - schema-aware GraphQL federation into the knowledge layer.' },
+  { kind: 'kafka', label: 'Apache Kafka', family: 'Streaming', brandColor: '#231f20', status: 'pack', note: 'Connector Pack - topic subscriptions as governed, replayable sources.' },
+  { kind: 's3', label: 'Amazon S3', family: 'Object storage', brandColor: '#ff9900', status: 'pack', note: 'Connector Pack - bucket reads as governed datasets.' },
+  { kind: 'minio', label: 'MinIO', family: 'Object storage', brandColor: '#c72e49', status: 'pack', note: 'Connector Pack - S3-compatible on-prem object storage.' },
+  { kind: 'gcs', label: 'Google Cloud Storage', family: 'Object storage', brandColor: '#4285f4', status: 'pack', note: 'Connector Pack - bucket reads as governed datasets.' },
+  { kind: 'elasticsearch', label: 'Elasticsearch', family: 'Search engines', brandColor: '#e5484d', status: 'pack', note: 'Connector Pack - index reads with field-level classification.' },
+  { kind: 'opensearch', label: 'OpenSearch', family: 'Search engines', brandColor: '#005571', status: 'pack', note: 'Connector Pack - index reads with field-level classification.' },
+  { kind: 'clickhouse', label: 'ClickHouse', family: 'Analytics warehouses', brandColor: '#f5c518', status: 'pack', note: 'Connector Pack - columnar analytics at warehouse speed.' },
+  { kind: 'snowflake', label: 'Snowflake', family: 'Analytics warehouses', brandColor: '#29b5e8', status: 'pack', note: 'Connector Pack - governed warehouse reads.' },
+  { kind: 'bigquery', label: 'Google BigQuery', family: 'Analytics warehouses', brandColor: '#4285f4', status: 'pack', note: 'Connector Pack - governed warehouse reads.' },
+  { kind: 'databricks', label: 'Databricks', family: 'Analytics warehouses', brandColor: '#ff3621', status: 'roadmap', note: 'Roadmap - Unity Catalog-aware reads.' },
+  { kind: 'cassandra', label: 'Apache Cassandra', family: 'Wide-column', brandColor: '#1287b1', status: 'pack', note: 'Connector Pack - CQL reads as governed datasets.' },
+  { kind: 'neo4j', label: 'Neo4j', family: 'Graph', brandColor: '#008cc1', status: 'pack', note: 'Connector Pack - Cypher reads as knowledge-graph facts.' },
+  { kind: 'influxdb', label: 'InfluxDB', family: 'Time-series', brandColor: '#22adf6', status: 'pack', note: 'Connector Pack - measurement reads as governed time series.' },
+  { kind: 'qdrant', label: 'Qdrant', family: 'Vector stores', brandColor: '#dc382d', status: 'pack', note: 'Connector Pack - vector reads for the Super RAG fusion layer.' },
+  { kind: 'pinecone', label: 'Pinecone', family: 'Vector stores', brandColor: '#0057ff', status: 'pack', note: 'Connector Pack - vector reads for the Super RAG fusion layer.' },
+  { kind: 'weaviate', label: 'Weaviate', family: 'Vector stores', brandColor: '#fa9b00', status: 'pack', note: 'Connector Pack - vector reads for the Super RAG fusion layer.' },
+  { kind: 'chroma', label: 'Chroma', family: 'Vector stores', brandColor: '#9d5cff', status: 'pack', note: 'Connector Pack - vector reads for the Super RAG fusion layer.' },
+  { kind: 'milvus', label: 'Milvus', family: 'Vector stores', brandColor: '#00a1ea', status: 'roadmap', note: 'Roadmap - large-scale vector reads.' },
 ];
 
 function adapterFor(kind: string): ProviderAdapter {
@@ -109,7 +109,7 @@ function configFor(conn: { kind: string; host: string; port: number; database: s
 }
 
 /** Department boundary: a connection owned by a department is only usable by
- *  that department's members (or grant holders) — enforced on every op. */
+ *  that department's members (or grant holders) - enforced on every op. */
 async function assertConnectionAccess(input: {
   companyId: string;
   employeeId: string;
@@ -286,7 +286,7 @@ export async function testConnection(companyId: string, employeeId: string, conn
     where: { id: connectionId },
     data: {
       status: result.ok ? 'connected' : 'error',
-      lastMessage: `${result.message}${result.serverVersion ? ` — ${result.serverVersion}` : ''} (${result.latencyMs}ms)`,
+      lastMessage: `${result.message}${result.serverVersion ? ` - ${result.serverVersion}` : ''} (${result.latencyMs}ms)`,
       lastTestedAt: new Date(),
     },
   });

@@ -1,7 +1,7 @@
 /**
- * MDRC truth maintenance — PRD §7.8. Derived facts record the rules + input facts
+ * MDRC truth maintenance - PRD §7.8. Derived facts record the rules + input facts
  * that support them. When a source fact is retracted/superseded, dependent
- * derivations are marked stale and recomputed (or retracted) — never left active.
+ * derivations are marked stale and recomputed (or retracted) - never left active.
  */
 
 import { db } from '@/lib/db';

@@ -1,4 +1,4 @@
-// GET /api/makos/enterprise/explorer — the real-data Data Explorer.
+// GET /api/makos/enterprise/explorer - the real-data Data Explorer.
 //   ?caseId=<id>          → full item detail incl. the source event timeline
 //   ?category=&vendor=&q=&page=&star= → filtered purchase-item list
 import { NextResponse } from 'next/server';

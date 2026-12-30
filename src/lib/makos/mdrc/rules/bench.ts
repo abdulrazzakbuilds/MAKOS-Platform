@@ -1,5 +1,5 @@
 /**
- * MDRC rule test bench — PRD §7.9 / §6.11: rules run regression fixtures before
+ * MDRC rule test bench - PRD §7.9 / §6.11: rules run regression fixtures before
  * activation. Each fixture asserts a working-memory scenario and expected
  * verdicts; publishing a rule requires its bench to pass.
  */

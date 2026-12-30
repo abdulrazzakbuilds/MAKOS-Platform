@@ -1,5 +1,5 @@
 /**
- * PostgreSQL adapter — real live connections via the `pg` driver.
+ * PostgreSQL adapter - real live connections via the `pg` driver.
  * Read-only: statement allowlist enforced before any driver call.
  */
 import type { ProviderAdapter, ProviderAsset, ProviderConfig, ProviderRows, ProviderTestResult } from './types';

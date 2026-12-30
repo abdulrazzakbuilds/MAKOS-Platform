@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * TopBar.tsx — the MAKOS system bar.
+ * TopBar.tsx - the MAKOS system bar.
  *
- * Desktop: slim glass menubar. Left — the orbital mark, MAKOS wordmark and
- * the focused app. Right — a quiet system tray: kernel status, tokens,
+ * Desktop: slim glass menubar. Left - the orbital mark, MAKOS wordmark and
+ * the focused app. Right - a quiet system tray: kernel status, tokens,
  * quick switch, release note, clock. Technical telemetry stays behind
  * tooltips; the business surface stays clean.
  *
@@ -73,7 +73,7 @@ export function TopBar({
       )}
 
       <div className="ml-auto flex items-center gap-2.5">
-        {/* status — one quiet dot for the whole business */}
+        {/* status - one quiet dot for the whole business */}
         <span
           className="flex items-center gap-1.5"
           title={
@@ -81,7 +81,7 @@ export function TopBar({
               ? 'All systems operational'
               : healthError
                 ? healthError
-                : 'Degraded — open System for details'
+                : 'Degraded - open System for details'
           }
         >
           <span

@@ -1,27 +1,25 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Super RAG — Spider adapter (v0.9).
+ * MAKOS Super RAG - Spider adapter (v0.9).
  *
  * The knowledge collector. Spider acquires knowledge from the outside
  * world so Super RAG can retrieve it:
- *   1. DISCOVER — find candidate URLs via the search provider
- *   2. FETCH    — pull the page through the page reader
- *   3. EXTRACT  — strip navigation clutter → clean text, headings, links
- *   4. IDENTIFY — original URL, canonical URL, title, source, timestamp
- *   5. HASH     — SHA-256 fingerprint (Hash Registry) → dedup + versioning
- *   6. INDEX    — chunk into meaningful units → lexical index (KnowledgeDoc)
- *   7. RETRIEVE — pages become available to Super RAG retrieval
+ *   1. DISCOVER - find candidate URLs via the search provider
+ *   2. FETCH    - pull the page through the page reader
+ *   3. EXTRACT  - strip navigation clutter → clean text, headings, links
+ *   4. IDENTIFY - original URL, canonical URL, title, source, timestamp
+ *   5. HASH     - SHA-256 fingerprint (Hash Registry) → dedup + versioning
+ *   6. INDEX    - chunk into meaningful units → lexical index (KnowledgeDoc)
+ *   7. RETRIEVE - pages become available to Super RAG retrieval
  *
  * Spider is a crawler, not a search engine: the search provider discovers
  * candidate URLs; Spider fetches and extracts their content. Both are wired.
- * ═════════════════════════════════════════════════════════════════════════
  */
 import { db } from '@/lib/db';
 import { getZAI } from '../core/llm';
 import { chunkText } from './chunker';
 import { contentHash, hashVerdict, type HashVerdict } from './hashmap';
 
-/* ─────────────────────────── extraction ─────────────────────────── */
+/* extraction */
 
 export interface PageMap {
   url: string;
@@ -98,7 +96,7 @@ export function extractPageMap(html: string, url: string, finalUrl?: string): Pa
   };
 }
 
-/* ─────────────────────────── fetch + discover ─────────────────────────── */
+/* fetch + discover */
 
 /** FETCH: pull a page through the Z.ai page reader and extract a PageMap. */
 export async function fetchPage(url: string): Promise<PageMap> {
@@ -129,7 +127,7 @@ export async function discoverWeb(
   return results.map((r) => ({ title: r.name, url: r.url, snippet: r.snippet ?? '' }));
 }
 
-/* ─────────────────────────── hash + index ─────────────────────────── */
+/* hash + index */
 
 export interface SpiderIngestReport {
   page: { url: string; title: string; chars: number };
@@ -163,7 +161,7 @@ export async function spiderIngest(args: {
 
   const verdict = await hashVerdict({ hash, sourceUrl: args.url, canonicalUrl: map.finalUrl });
   if (verdict.status === 'unchanged' && verdict.existingDocId) {
-    // Refresh fetch timestamp only — no phantom versions, no duplicate chunks.
+    // Refresh fetch timestamp only - no phantom versions, no duplicate chunks.
     await db.knowledgeDoc.update({
       where: { id: verdict.existingDocId },
       data: { fetchedAt: new Date() },
@@ -268,12 +266,12 @@ export async function spiderIngest(args: {
   } catch { /* graph linking is best-effort */ }
 
   // MCTX compile-on-ingest hook (v0.12): the acquired page is compiled into
-  // the .mctx artifact. Fire-and-forget with error containment — a failure
+  // the .mctx artifact. Fire-and-forget with error containment - a failure
   // here must NEVER break the Spider acquisition path.
   try {
     const { onKnowledgeDocIngested } = await import('../mctx/service');
     void onKnowledgeDocIngested(docId).catch(() => undefined);
-  } catch { /* MCTX unavailable — Spider proceeds unchanged */ }
+  } catch { /* MCTX unavailable - Spider proceeds unchanged */ }
 
   return {
     page: { url: args.url, title: args.titleOverride ?? map.title, chars: map.chars },
@@ -295,7 +293,7 @@ function safeHost(url: string): string {
   }
 }
 
-/* ─────────────────────────── approved sources ─────────────────────────── */
+/* approved sources */
 
 export interface SpiderSourceView {
   id: string;
@@ -349,7 +347,7 @@ export async function addSpiderSource(args: {
   };
 }
 
-/** Crawl one approved source now — records hash + version on the source row. */
+/** Crawl one approved source now - records hash + version on the source row. */
 export async function crawlSource(sourceId: string): Promise<SpiderIngestReport> {
   const src = await db.spiderSource.findUnique({ where: { id: sourceId } });
   if (!src) throw new Error('Spider source not found.');

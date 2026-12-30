@@ -15,9 +15,9 @@ def route(path, code):
         f.write(code)
     print('wrote', path)
 
-# ── company ──
+# company
 route('company/route.ts', '''/**
- * Organization Core API — company state & registration.
+ * Organization Core API - company state & registration.
  * GET  → company state (counts, onboarding, recent setup events)
  * POST → register / update the company profile (first call = registration)
  */
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
 ''')
 
 route('company/onboarding/route.ts', '''/**
- * Organization Core API — onboarding wizard state machine.
+ * Organization Core API - onboarding wizard state machine.
  * POST → advance onboarding step (company|org|access|providers|policies|validation|complete)
  */
 import { db } from '@/lib/db';
@@ -85,9 +85,9 @@ export async function GET() {
 }
 ''')
 
-# ── departments ──
+# departments
 route('departments/route.ts', '''/**
- * Organization Core API — departments.
+ * Organization Core API - departments.
  * GET  → org tree (departments + teams + employees + totals)
  * POST → create a department
  */
@@ -120,7 +120,7 @@ export async function POST(request: Request) {
 ''')
 
 route('departments/[id]/manager/route.ts', '''/**
- * Organization Core API — assign a department manager.
+ * Organization Core API - assign a department manager.
  * POST → set manager (must already belong to the department)
  */
 import { db } from '@/lib/db';
@@ -143,7 +143,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 ''')
 
 route('departments/[id]/route.ts', '''/**
- * Organization Core API — update / archive a department.
+ * Organization Core API - update / archive a department.
  */
 import { db } from '@/lib/db';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';
@@ -173,9 +173,9 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 }
 ''')
 
-# ── teams ──
+# teams
 route('teams/route.ts', '''/**
- * Organization Core API — teams.
+ * Organization Core API - teams.
  * POST → create a team inside a department
  */
 import { createTeam } from '@/lib/makos/org/org-service';
@@ -195,9 +195,9 @@ export async function POST(request: Request) {
 }
 ''')
 
-# ── employees ──
+# employees
 route('employees/route.ts', '''/**
- * Organization Core API — employees.
+ * Organization Core API - employees.
  * GET  → list employees
  * POST → create an employee (role, department, classification ceiling)
  */
@@ -244,7 +244,7 @@ export async function POST(request: Request) {
 ''')
 
 route('employees/[id]/route.ts', '''/**
- * Organization Core API — update / offboard an employee.
+ * Organization Core API - update / offboard an employee.
  */
 import { db } from '@/lib/db';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';
@@ -291,9 +291,9 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 }
 ''')
 
-# ── policies ──
+# policies
 route('policies/route.ts', '''/**
- * Organization Core API — policy rules (ABAC administration).
+ * Organization Core API - policy rules (ABAC administration).
  * GET  → list rules
  * POST → create a rule
  */
@@ -355,7 +355,7 @@ export async function POST(request: Request) {
 ''')
 
 route('policies/[id]/route.ts', '''/**
- * Organization Core API — update / delete a policy rule.
+ * Organization Core API - update / delete a policy rule.
  */
 import { db } from '@/lib/db';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';
@@ -399,7 +399,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 ''')
 
 route('policies/test/route.ts', '''/**
- * Organization Core API — policy simulator.
+ * Organization Core API - policy simulator.
  * POST → run decide() for an arbitrary subject/action/resource (no side effects
  *        beyond the decision log; used by the Policy Studio test bench)
  */
@@ -437,9 +437,9 @@ export async function POST(request: Request) {
 }
 ''')
 
-# ── grants ──
+# grants
 route('grants/route.ts', '''/**
- * Organization Core API — resource grants (resource-level ACL).
+ * Organization Core API - resource grants (resource-level ACL).
  * GET  → list grants
  * POST → create a grant (allow/deny, scoped, expiring)
  */
@@ -489,7 +489,7 @@ export async function POST(request: Request) {
 ''')
 
 route('grants/[id]/route.ts', '''/**
- * Organization Core API — revoke a resource grant.
+ * Organization Core API - revoke a resource grant.
  * DELETE → revoke (soft: sets revokedAt)
  */
 import { db } from '@/lib/db';
@@ -512,9 +512,9 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 }
 ''')
 
-# ── delegations ──
+# delegations
 route('delegations/route.ts', '''/**
- * Organization Core API — delegated agent credentials.
+ * Organization Core API - delegated agent credentials.
  * GET  → list delegations
  * POST → issue a delegation (policy-gated: agent.delegate)
  */
@@ -539,7 +539,7 @@ export async function POST(request: Request) {
     };
     if (!body.agentName?.trim()) return Response.json({ ok: false, error: 'Field "agentName" is required' }, { status: 400 });
     if (!body.allowedActions?.length && !body.allowedTools?.length) {
-      return Response.json({ ok: false, error: 'Declare at least one allowed tool or action — no blank cheques' }, { status: 400 });
+      return Response.json({ ok: false, error: 'Declare at least one allowed tool or action - no blank cheques' }, { status: 400 });
     }
     const cred = await issueDelegation({
       companyId: acting.companyId,
@@ -561,7 +561,7 @@ export async function POST(request: Request) {
 ''')
 
 route('delegations/[id]/route.ts', '''/**
- * Organization Core API — revoke a delegated credential.
+ * Organization Core API - revoke a delegated credential.
  * DELETE → immediate revocation
  */
 import { revokeDelegation } from '@/lib/makos/org/delegation';
@@ -580,9 +580,9 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 }
 ''')
 
-# ── notifications ──
+# notifications
 route('notifications/route.ts', '''/**
- * Organization Core API — in-app notifications.
+ * Organization Core API - in-app notifications.
  * GET → list (optionally unread-first)
  */
 import { db } from '@/lib/db';
@@ -614,9 +614,9 @@ export async function POST(request: Request) {
 }
 ''')
 
-# ── security validation ──
+# security validation
 route('security-validation/route.ts', '''/**
- * Organization Core API — run the security validation suite.
+ * Organization Core API - run the security validation suite.
  * POST → executes the negative-test boundary matrix and returns the report.
  */
 import { runSecurityValidation } from '@/lib/makos/org/security-validation';
@@ -639,9 +639,9 @@ export async function POST(request: Request) {
 }
 ''')
 
-# ── exchange ──
+# exchange
 route('exchange/route.ts', '''/**
- * Organization Core API — Department Exchange request list.
+ * Organization Core API - Department Exchange request list.
  * GET → list requests (filters: departmentId, status)
  */
 import { ensureOrgBoot } from '@/lib/makos/org/org-service';
@@ -660,7 +660,7 @@ export async function GET(request: Request) {
 ''')
 
 route('exchange/requests/route.ts', '''/**
- * Organization Core API — create a cross-department request.
+ * Organization Core API - create a cross-department request.
  * POST → policy-gated (org.exchange.request)
  */
 import { createExchangeRequest, EXCHANGE_TYPES } from '@/lib/makos/org/exchange';
@@ -703,7 +703,7 @@ export async function POST(request: Request) {
 ''')
 
 route('exchange/requests/[id]/review/route.ts', '''/**
- * Organization Core API — review an exchange request (receiving side).
+ * Organization Core API - review an exchange request (receiving side).
  * POST → received | assigned | needs_clarification | rejected | in_progress
  */
 import { reviewExchangeRequest } from '@/lib/makos/org/exchange';
@@ -731,7 +731,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 ''')
 
 route('exchange/requests/[id]/approve/route.ts', '''/**
- * Organization Core API — approve an exchange request (Data Exchange Broker).
+ * Organization Core API - approve an exchange request (Data Exchange Broker).
  * POST → issues the scoped, expiring grant + masked data package
  */
 import { approveExchangeRequest } from '@/lib/makos/org/exchange';
@@ -765,7 +765,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 ''')
 
 route('exchange/requests/[id]/complete/route.ts', '''/**
- * Organization Core API — requester marks the exchange complete.
+ * Organization Core API - requester marks the exchange complete.
  */
 import { completeExchangeRequest } from '@/lib/makos/org/exchange';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';
@@ -784,7 +784,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 ''')
 
 route('exchange/grants/[id]/access/route.ts', '''/**
- * Organization Core API — Data Exchange Broker read path.
+ * Organization Core API - Data Exchange Broker read path.
  * POST → validate grant (status/expiry/recipient/digest) and deliver package
  */
 import { accessExchangePackage } from '@/lib/makos/org/exchange';
@@ -804,7 +804,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 ''')
 
 route('exchange/grants/[id]/revoke/route.ts', '''/**
- * Organization Core API — revoke an exchange grant.
+ * Organization Core API - revoke an exchange grant.
  * POST → issuing department or company admin only
  */
 import { revokeGrant } from '@/lib/makos/org/exchange';
@@ -823,9 +823,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 }
 ''')
 
-# ── audit / decisions ──
+# audit / decisions
 route('decisions/route.ts', '''/**
- * Organization Core API — policy decision log (audit trail).
+ * Organization Core API - policy decision log (audit trail).
  * GET → recent decisions
  */
 import { db } from '@/lib/db';
@@ -846,9 +846,9 @@ export async function GET(request: Request) {
 }
 ''')
 
-# ── providers ──
+# providers
 route('providers/catalog/route.ts', '''/**
- * Organization Core API — provider catalog (DB-GPT-style onboarding).
+ * Organization Core API - provider catalog (DB-GPT-style onboarding).
  * GET → adapter metadata: kinds, fields, brand colors, families
  */
 import { PROVIDER_CATALOG } from '@/lib/makos/org/providers';
@@ -860,7 +860,7 @@ export async function GET() {
 ''')
 
 route('providers/connections/route.ts', '''/**
- * Organization Core API — organization data provider connections.
+ * Organization Core API - organization data provider connections.
  * GET  → list connections (secrets never returned)
  * POST → register a connection (policy-gated: provider.manage)
  */
@@ -907,7 +907,7 @@ export async function POST(request: Request) {
 ''')
 
 route('providers/connections/[id]/route.ts', '''/**
- * Organization Core API — manage a provider connection.
+ * Organization Core API - manage a provider connection.
  * DELETE → remove (policy-gated) · PATCH → update metadata
  */
 import { db } from '@/lib/db';
@@ -951,7 +951,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 ''')
 
 route('providers/connections/[id]/test/route.ts', '''/**
- * Organization Core API — test a provider connection (live connectivity).
+ * Organization Core API - test a provider connection (live connectivity).
  */
 import { testConnection } from '@/lib/makos/org/providers';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';
@@ -970,7 +970,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 ''')
 
 route('providers/connections/[id]/discover/route.ts', '''/**
- * Organization Core API — discover provider schema (tables/collections/keys).
+ * Organization Core API - discover provider schema (tables/collections/keys).
  */
 import { discoverSchema } from '@/lib/makos/org/providers';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';
@@ -989,7 +989,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 ''')
 
 route('providers/connections/[id]/preview/route.ts', '''/**
- * Organization Core API — preview rows of one asset (table/collection/keys).
+ * Organization Core API - preview rows of one asset (table/collection/keys).
  */
 import { previewAsset } from '@/lib/makos/org/providers';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';
@@ -1010,7 +1010,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 ''')
 
 route('providers/connections/[id]/query/route.ts', '''/**
- * Organization Core API — run a read-only provider query (policy-gated).
+ * Organization Core API - run a read-only provider query (policy-gated).
  */
 import { runProviderQuery } from '@/lib/makos/org/providers';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';

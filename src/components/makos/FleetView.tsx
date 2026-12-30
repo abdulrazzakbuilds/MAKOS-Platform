@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * FleetView — the AI FLEET CONSOLE.
+ * FleetView - the AI FLEET CONSOLE.
  * Mission-control panel for the 50 enterprise AI-company tenants operated by
  * the MAKOS platform: live KPI band, filter toolbar, tenant telemetry grid
  * with health sparklines, per-tenant detail dialog with HUMAIN hand-off.
@@ -104,20 +104,20 @@ const GLOW_HOVER: Record<AccentName, string> = {
 /* ------------------------------ formatters -------------------------------- */
 
 function formatScore(n: number): string {
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return ' - ';
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }
 
 /** Gb → Tb once the volume crosses 1000 Gb. */
 function formatDataVolume(gb: number): string {
-  if (!Number.isFinite(gb)) return '—';
+  if (!Number.isFinite(gb)) return ' - ';
   if (gb >= 1000) return `${(gb / 1000).toFixed(1)}TB`;
   return `${Math.round(gb)}GB`;
 }
 
 function relativeTime(iso: string): string {
   const t = Date.parse(iso);
-  if (!Number.isFinite(t)) return '—';
+  if (!Number.isFinite(t)) return ' - ';
   const sec = Math.max(0, Math.floor((Date.now() - t) / 1000));
   if (sec < 45) return 'JUST NOW';
   const m = Math.floor(sec / 60);
@@ -670,7 +670,7 @@ export function FleetView() {
       await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
       toast({
         title: 'TELEMETRY COPIED',
-        description: `${t.code} ${t.name} — full telemetry JSON on clipboard.`,
+        description: `${t.code} ${t.name} - full telemetry JSON on clipboard.`,
       });
     } catch {
       toast({
@@ -782,7 +782,7 @@ export function FleetView() {
         }
       />
 
-      {/* hard failure — no snapshot at all */}
+      {/* hard failure - no snapshot at all */}
       {!data && error && !firstLoad && (
         <div className="mt-4 flex flex-col items-start gap-3">
           <ErrorLine>{error}</ErrorLine>
@@ -820,7 +820,7 @@ export function FleetView() {
           {error && (
             <div className="mt-3 flex items-center gap-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-amber-400">
               <AlertTriangle className="size-3.5 shrink-0" />
-              TELEMETRY SYNC FAILED — SHOWING LAST GOOD SNAPSHOT
+              TELEMETRY SYNC FAILED - SHOWING LAST GOOD SNAPSHOT
             </div>
           )}
 

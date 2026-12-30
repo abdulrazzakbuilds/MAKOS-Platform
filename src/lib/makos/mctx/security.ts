@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — security gate: secret scanning, path safety, resource limits.
+// MAKOS MCTX - security gate: secret scanning, path safety, resource limits.
 // Exact port of the reference security.py. The gate is intentionally
 // conservative: a blocked source is reported as BLOCKED with a reason and
-// never indexed. Secret patterns are high-precision structural signatures —
+// never indexed. Secret patterns are high-precision structural signatures -
 // a net, not a guarantee.
-// ═══════════════════════════════════════════════════════════════════════════
 import * as path from 'path';
 import * as fs from 'fs';
 
@@ -50,7 +48,7 @@ const SECRET_PATTERNS: SecretPattern[] = [
   },
 ];
 
-/** Patterns that indicate real credential *material* — a match blocks the file. */
+/** Patterns that indicate real credential *material* - a match blocks the file. */
 const BLOCKING_PATTERNS = new Set([
   'private_key_block', 'aws_access_key_id', 'github_token', 'gitlab_token',
   'slack_token', 'google_api_key', 'jwt',
@@ -145,7 +143,7 @@ export function shouldRedactKey(key: string, policy: SecurityPolicy = DEFAULT_PO
   return policy.redactSensitiveValues && SENSITIVE_KEY_RE.test(key);
 }
 
-/** In-memory descriptor gate (used by the MAKOS corpus sync — no filesystem). */
+/** In-memory descriptor gate (used by the MAKOS corpus sync - no filesystem). */
 export function gateDescriptor(
   displayName: string,
   text: string,

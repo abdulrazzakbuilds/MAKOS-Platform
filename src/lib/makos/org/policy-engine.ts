@@ -1,14 +1,14 @@
 /**
- * MAKOS Organization Core — Policy Decision Engine (Blueprint §6).
+ * MAKOS Organization Core - Policy Decision Engine (Blueprint §6).
  *
  * Every agent action, database query, search, tool invocation and exchange
  * access passes through decide(). The engine is deliberately independent of
  * any LLM: the model never decides its own permissions.
  *
  * Semantics (§6.2/§6.3):
- *   1. Subject validation — unknown/suspended subject → DENY.
- *   2. Classification ceiling — resource above subject ceiling → DENY.
- *   3. Agent requests — a delegated credential must cover the action AND
+ *   1. Subject validation - unknown/suspended subject → DENY.
+ *   2. Classification ceiling - resource above subject ceiling → DENY.
+ *   3. Agent requests - a delegated credential must cover the action AND
  *      resource scope; agents never inherit human role permissions.
  *   4. DENY dominates: any matching deny rule or deny grant wins outright.
  *   5. require_approval: highest-priority non-deny effect.
@@ -22,7 +22,7 @@ import { classificationRank } from './roles';
 
 export type Decision = 'allow' | 'deny' | 'require_approval' | 'allow_with_obligations';
 
-/** Machine-readable reason codes — one per exit path of decide(). */
+/** Machine-readable reason codes - one per exit path of decide(). */
 export type ReasonCode =
   | 'NO_SUBJECT'
   | 'SUBJECT_UNKNOWN'
@@ -68,7 +68,7 @@ export interface PolicyContext {
   purpose?: string;
   exchangeId?: string;
   networkZone?: string;
-  time?: string; // ISO — defaults now
+  time?: string; // ISO - defaults now
   [k: string]: unknown;
 }
 
@@ -81,7 +81,7 @@ export interface DecideInput {
   resourceType: string; // datasource|document|provider|exchange|knowledge|tool|task|organization|...
   resourceKey?: string; // specific id or "*"
   /** Owning department of the target resource, when known. When set and it
-   *  differs from the subject's department, role-baseline allows do NOT apply —
+   *  differs from the subject's department, role-baseline allows do NOT apply -
    *  cross-department access requires an explicit resource grant (uplift §2:
    *  departments never automatically gain access to each other's data). */
   resourceDepartmentId?: string | null;
@@ -165,7 +165,7 @@ function conditionsHold(conditions: Record<string, unknown>, ctx: PolicyContext)
         if (ctx.purpose !== expected) return false;
         break;
       default:
-        return false; // unknown condition key — never silently satisfy
+        return false; // unknown condition key - never silently satisfy
     }
   }
   return true;
@@ -214,7 +214,7 @@ function deny(reason: string, subject: DecideResult['subject'], policyIds: strin
   return { decision: 'deny', reason, reasonCode, policyIds, obligations: [], subject };
 }
 
-/** Layer-trace collector — attaches the pipeline evaluation when requested. */
+/** Layer-trace collector - attaches the pipeline evaluation when requested. */
 class Trace {
   layers: PolicyLayer[] = [];
   constructor(private readonly enabled: boolean) {}
@@ -244,7 +244,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
   const classification = input.classification ?? 'internal';
   const ctx = input.context ?? {};
 
-  // ── 1. Subject validation (Layer: Principal & Session) ──
+  // 1. Subject validation (Layer: Principal & Session)
   let employee: { id: string; roleKey: string; departmentId: string | null; status: string; classificationCeiling: string } | null = null;
   if (input.employeeId) {
     employee = await db.orgEmployee.findUnique({
@@ -252,12 +252,12 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
       select: { id: true, roleKey: true, departmentId: true, status: true, classificationCeiling: true },
     });
     if (!employee) {
-      trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: 'No such employee in this company — the identity does not exist.', matched: [] });
-      return writeAuditAnd(input, trace.attach(deny('Unknown subject — no such employee in this company.', subject, [], 'SUBJECT_UNKNOWN')));
+      trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: 'No such employee in this company - the identity does not exist.', matched: [] });
+      return writeAuditAnd(input, trace.attach(deny('Unknown subject - no such employee in this company.', subject, [], 'SUBJECT_UNKNOWN')));
     }
     if (employee.status !== 'active') {
       subject.roleKey = employee.roleKey;
-      trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: `Account is ${employee.status} — lifecycle state is enforced before any other consideration.`, matched: [] });
+      trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: `Account is ${employee.status} - lifecycle state is enforced before any other consideration.`, matched: [] });
       return writeAuditAnd(input, trace.attach(deny(`Subject account is ${employee.status}.`, subject, [], 'ACCOUNT_NOT_ACTIVE')));
     }
     if (employee.id && input.companyId) {
@@ -266,7 +266,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
         select: { id: true },
       });
       if (!owned) {
-        trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: 'Subject belongs to a different company — tenancy boundary.', matched: [] });
+        trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: 'Subject belongs to a different company - tenancy boundary.', matched: [] });
         return writeAuditAnd(input, trace.attach(deny('Subject does not belong to this company.', subject, [], 'WRONG_COMPANY')));
       }
     }
@@ -278,16 +278,16 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
       matched: [],
     });
   } else if (!input.agentName) {
-    trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: 'No subject provided — anonymous access is not permitted; the engine fails closed.', matched: [] });
-    return writeAuditAnd(input, trace.attach(deny('No subject provided — anonymous access is not permitted.', subject, [], 'NO_SUBJECT')));
+    trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: 'No subject provided - anonymous access is not permitted; the engine fails closed.', matched: [] });
+    return writeAuditAnd(input, trace.attach(deny('No subject provided - anonymous access is not permitted.', subject, [], 'NO_SUBJECT')));
   } else if (!input.delegatedCredentialId) {
-    trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: `Agent "${input.agentName}" presented no delegated credential — agents never inherit human permissions.`, matched: [] });
-    return writeAuditAnd(input, trace.attach(deny('Agent identity without a delegated credential — agents never inherit human permissions.', subject, [], 'NO_DELEGATION')));
+    trace.push({ id: 'principal', title: 'Principal & Session', status: 'fail', detail: `Agent "${input.agentName}" presented no delegated credential - agents never inherit human permissions.`, matched: [] });
+    return writeAuditAnd(input, trace.attach(deny('Agent identity without a delegated credential - agents never inherit human permissions.', subject, [], 'NO_DELEGATION')));
   } else {
-    trace.push({ id: 'principal', title: 'Principal & Session', status: 'pass', detail: `Machine principal "${input.agentName}" — authority comes only from the delegated credential, evaluated next.`, matched: [] });
+    trace.push({ id: 'principal', title: 'Principal & Session', status: 'pass', detail: `Machine principal "${input.agentName}" - authority comes only from the delegated credential, evaluated next.`, matched: [] });
   }
 
-  // ── 2. Agent delegation check (agents get authority ONLY via delegation) ──
+  // 2. Agent delegation check (agents get authority ONLY via delegation)
   let delegated: {
     id: string;
     allowedActions: string[];
@@ -296,12 +296,12 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
   } | null = null;
   if (input.agentName) {
     if (!input.delegatedCredentialId) {
-      return writeAuditAnd(input, trace.attach(deny('Agent identity without a delegated credential — agents never inherit human permissions.', subject, [], 'NO_DELEGATION')));
+      return writeAuditAnd(input, trace.attach(deny('Agent identity without a delegated credential - agents never inherit human permissions.', subject, [], 'NO_DELEGATION')));
     }
     const cred = await db.orgDelegatedCredential.findUnique({ where: { id: input.delegatedCredentialId } });
     const now = new Date();
     if (!cred || cred.status !== 'active' || cred.expiresAt <= now) {
-      trace.push({ id: 'delegation', title: 'Agent Delegation', status: 'fail', detail: 'Credential missing, revoked or expired — machine authority must be current.', matched: [] });
+      trace.push({ id: 'delegation', title: 'Agent Delegation', status: 'fail', detail: 'Credential missing, revoked or expired - machine authority must be current.', matched: [] });
       return writeAuditAnd(input, trace.attach(deny('Delegated credential is missing, revoked or expired.', subject, [], 'DELEGATION_INVALID')));
     }
     const actions = parseJsonArray<string>(cred.allowedActionsJson);
@@ -313,7 +313,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
     if (!actionCovered) {
       trace.push({
         id: 'delegation', title: 'Agent Delegation', status: 'fail',
-        detail: `Credential covers actions [${actions.join(', ') || 'none'}] — "${input.action}" is not among them. No blank cheques.`,
+        detail: `Credential covers actions [${actions.join(', ') || 'none'}] - "${input.action}" is not among them. No blank cheques.`,
         matched: actions,
       });
       return writeAuditAnd(input, trace.attach(deny(`Delegated scope does not include action "${input.action}".`, subject, [], 'DELEGATION_ACTION_SCOPE')));
@@ -321,7 +321,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
     if (!scopeCovered) {
       trace.push({
         id: 'delegation', title: 'Agent Delegation', status: 'fail',
-        detail: `Credential scope covers [${scopes.map((s) => `${s.type}:${s.key}`).join(', ') || 'none'}] — ${input.resourceType}:${resourceKey} is outside it.`,
+        detail: `Credential scope covers [${scopes.map((s) => `${s.type}:${s.key}`).join(', ') || 'none'}] - ${input.resourceType}:${resourceKey} is outside it.`,
         matched: scopes.map((s) => `${s.type}:${s.key}`),
       });
       return writeAuditAnd(input, trace.attach(deny(`Delegated scope does not include resource ${input.resourceType}:${resourceKey}.`, subject, [], 'DELEGATION_RESOURCE_SCOPE')));
@@ -346,14 +346,14 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
       matched: [`${input.agentName} · delegated credential`],
     });
   } else {
-    trace.push({ id: 'delegation', title: 'Agent Delegation', status: 'skipped', detail: 'Human subject — delegation gate not applicable.', matched: [] });
+    trace.push({ id: 'delegation', title: 'Agent Delegation', status: 'skipped', detail: 'Human subject - delegation gate not applicable.', matched: [] });
   }
 
-  // ── 3. Classification ceiling (human subjects) ──
+  // 3. Classification ceiling (human subjects)
   if (employee && classificationRank(classification) > classificationRank(employee.classificationCeiling)) {
     trace.push({
       id: 'ceiling', title: 'Classification Ceiling', status: 'fail',
-      detail: `Resource is "${classification}", subject ceiling is "${employee.classificationCeiling}" — above what this person may ever see.`,
+      detail: `Resource is "${classification}", subject ceiling is "${employee.classificationCeiling}" - above what this person may ever see.`,
       matched: [],
     });
     return writeAuditAnd(
@@ -368,10 +368,10 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
       matched: [],
     });
   } else {
-    trace.push({ id: 'ceiling', title: 'Classification Ceiling', status: 'skipped', detail: 'Delegated agent — ceiling enforced inside the delegation gate.', matched: [] });
+    trace.push({ id: 'ceiling', title: 'Classification Ceiling', status: 'skipped', detail: 'Delegated agent - ceiling enforced inside the delegation gate.', matched: [] });
   }
 
-  // ── 3b. Cross-department boundary (structural invariant) ──
+  // 3b. Cross-department boundary (structural invariant)
   const crossDepartment =
     Boolean(input.resourceDepartmentId) &&
     employee !== null &&
@@ -381,15 +381,15 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
       id: 'department', title: 'Department Boundary',
       status: crossDepartment ? 'evaluated' : 'pass',
       detail: crossDepartment
-        ? 'Cross-department target — role baselines are suppressed; only an explicit resource grant (e.g. an approved Exchange package) can allow this.'
-        : 'Own-department resource — role baselines apply.',
+        ? 'Cross-department target - role baselines are suppressed; only an explicit resource grant (e.g. an approved Exchange package) can allow this.'
+        : 'Own-department resource - role baselines apply.',
       matched: [],
     });
   } else {
-    trace.push({ id: 'department', title: 'Department Boundary', status: 'skipped', detail: 'Delegated agent — scope bound at the delegation gate.', matched: [] });
+    trace.push({ id: 'department', title: 'Department Boundary', status: 'skipped', detail: 'Delegated agent - scope bound at the delegation gate.', matched: [] });
   }
 
-  // ── 4. Collect matching policy rules ──
+  // 4. Collect matching policy rules
   const rules = await db.orgPolicyRule.findMany({
     where: {
       companyId: input.companyId,
@@ -415,7 +415,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
     return true;
   });
 
-  // ── 5. Collect matching resource grants (resource-level ACL) ──
+  // 5. Collect matching resource grants (resource-level ACL)
   const grants = await db.orgResourceGrant.findMany({
     where: {
       companyId: input.companyId,
@@ -436,14 +436,14 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
     return covered;
   });
 
-  // ── 6. DENY dominates ──
+  // 6. DENY dominates
   const denyRules = matchedRules.filter((r) => r.effect === 'deny');
   const denyGrants = matchedGrants.filter((g) => g.effect === 'deny');
   if (denyRules.length > 0) {
     const r = denyRules[0];
     trace.push({
       id: 'deny', title: 'Deny Scan (deny dominates)', status: 'fail',
-      detail: `Explicit deny rule "${r.name}" matched — no other consideration can override a deny.`,
+      detail: `Explicit deny rule "${r.name}" matched - no other consideration can override a deny.`,
       matched: denyRules.map((x) => x.name),
     });
     const res = deny(`Explicit deny rule "${r.name}" matched this operation.`, subject, [r.id], 'DENY_RULE');
@@ -452,7 +452,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
   if (denyGrants.length > 0) {
     trace.push({
       id: 'deny', title: 'Deny Scan (deny dominates)', status: 'fail',
-      detail: 'Resource-level deny grant matched — a negative grant is an explicit stop sign.',
+      detail: 'Resource-level deny grant matched - a negative grant is an explicit stop sign.',
       matched: denyGrants.map((g) => `${g.resourceType}:${g.resourceKey}`),
     });
     const res = deny('Resource-level deny grant matched this operation.', subject, [denyGrants[0].id], 'DENY_GRANT');
@@ -460,16 +460,16 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
   }
   trace.push({
     id: 'deny', title: 'Deny Scan (deny dominates)', status: 'pass',
-    detail: 'No deny rule or deny grant matched — evaluation may proceed.',
+    detail: 'No deny rule or deny grant matched - evaluation may proceed.',
     matched: [],
   });
 
-  // ── 7. Delegated agents stop here: delegation scope already passed.
+  // 7. Delegated agents stop here: delegation scope already passed.
   //     A rule/grant allow only matters for humans (agents got their own gate).
   if (delegated) {
-    trace.push({ id: 'baseline', title: 'Role Baseline (RBAC)', status: 'skipped', detail: 'Agent subject — authority comes from the delegated credential, not a human role.', matched: [] });
-    trace.push({ id: 'grants', title: 'Resource Grants (ACL)', status: 'skipped', detail: 'Agent subject — resource scope was validated at the delegation gate.', matched: [] });
-    trace.push({ id: 'decision', title: 'Decision & Audit', status: 'evaluated', detail: 'ALLOW — delegated scope covers this exact action and resource.', matched: [] });
+    trace.push({ id: 'baseline', title: 'Role Baseline (RBAC)', status: 'skipped', detail: 'Agent subject - authority comes from the delegated credential, not a human role.', matched: [] });
+    trace.push({ id: 'grants', title: 'Resource Grants (ACL)', status: 'skipped', detail: 'Agent subject - resource scope was validated at the delegation gate.', matched: [] });
+    trace.push({ id: 'decision', title: 'Decision & Audit', status: 'evaluated', detail: 'ALLOW - delegated scope covers this exact action and resource.', matched: [] });
     const res: DecideResult = {
       decision: 'allow',
       reason: `Allowed by delegated credential scope (agent "${input.agentName}").`,
@@ -481,7 +481,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
     return writeAuditAnd(input, trace.attach(res));
   }
 
-  // ── 8. require_approval / allow_with_obligations / allow ──
+  // 8. require_approval / allow_with_obligations / allow
   const approvalRules = matchedRules.filter((r) => r.effect === 'require_approval');
   trace.push({
     id: 'baseline', title: 'Role Baseline (RBAC)',
@@ -503,7 +503,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
     const r = approvalRules[0];
     trace.push({
       id: 'decision', title: 'Decision & Audit', status: 'evaluated',
-      detail: 'REQUIRE APPROVAL — execution must wait for a human approver within delegated authority.',
+      detail: 'REQUIRE APPROVAL - execution must wait for a human approver within delegated authority.',
       matched: [r.name],
     });
     const res: DecideResult = {
@@ -526,7 +526,7 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
     const viaLabel = rule ? (grant ? 'policy rule + resource grant' : 'policy rule') : 'resource grant';
     trace.push({
       id: 'decision', title: 'Decision & Audit', status: 'evaluated',
-      detail: `ALLOW via ${viaLabel}${crossDepartment ? ' (cross-department grant)' : ''}${obligations.length ? ` — obligations: ${obligations.join('; ')}` : ''} — decision written to the audit ledger.`,
+      detail: `ALLOW via ${viaLabel}${crossDepartment ? ' (cross-department grant)' : ''}${obligations.length ? ` - obligations: ${obligations.join('; ')}` : ''} - decision written to the audit ledger.`,
       matched: [rule?.name, grant ? `${grant.resourceType}:${grant.resourceKey}` : null].filter(Boolean) as string[],
     });
     const res: DecideResult = {
@@ -543,15 +543,15 @@ export async function decide(input: DecideInput): Promise<DecideResult> {
     return writeAuditAnd(input, trace.attach(res));
   }
 
-  // ── 9. Fail closed ──
+  // 9. Fail closed
   trace.push({
     id: 'decision', title: 'Decision & Audit', status: 'evaluated',
-    detail: 'DENY — nothing allows this operation. The engine fails closed by design; no permission = no access.',
+    detail: 'DENY - nothing allows this operation. The engine fails closed by design; no permission = no access.',
     matched: [],
   });
   return writeAuditAnd(
     input,
-    trace.attach(deny('No policy rule or resource grant allows this operation — default deny (fail closed).', subject, [], 'DEFAULT_DENY'))
+    trace.attach(deny('No policy rule or resource grant allows this operation - default deny (fail closed).', subject, [], 'DEFAULT_DENY'))
   );
 }
 

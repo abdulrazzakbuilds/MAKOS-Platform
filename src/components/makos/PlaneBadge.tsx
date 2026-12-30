@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * PlaneBadge — mono kernel tag, e.g. [MERCURY], tinted with the plane accent.
+ * PlaneBadge - mono kernel tag, e.g. [MERCURY], tinted with the plane accent.
  */
 import { cn } from '@/lib/utils';
 import type { Plane } from '@/types/makos';

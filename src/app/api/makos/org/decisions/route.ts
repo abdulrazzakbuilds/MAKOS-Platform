@@ -1,5 +1,5 @@
 /**
- * Organization Core API — policy decision log (audit trail).
+ * Organization Core API - policy decision log (audit trail).
  * GET → recent decisions
  */
 import { db } from '@/lib/db';

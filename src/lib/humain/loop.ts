@@ -1,5 +1,5 @@
 /**
- * HUMAIN — the agent turn loop.
+ * HUMAIN - the agent turn loop.
  *
  * A faithful TypeScript port of the source agent's conversation loop: one
  * user message → an iteration loop of streamed model replies → tool-call
@@ -56,7 +56,7 @@ export class ToolBlockFilter {
       if (this.suppressing) {
         const close = this.buf.indexOf('>>>');
         if (close === -1) {
-          this.buf = ''; // still inside the block — drop everything
+          this.buf = ''; // still inside the block - drop everything
           return emittable;
         }
         this.buf = this.buf.slice(close + 3);
@@ -128,7 +128,7 @@ export async function* runHumainTurn(
   let memoryNudged = false;
 
   try {
-    /* ── 0. session + context warm-up ── */
+    /* 0. session + context warm-up */
     const session = await ensureSession(sessionId, message);
     yield { type: 'session', sessionId: session.id, title: session.title };
     await persistUserMessage(session.id, message);
@@ -149,7 +149,7 @@ export async function* runHumainTurn(
       { role: 'user', content: message },
     ];
 
-    /* ── 1. the iteration loop ── */
+    /* 1. the iteration loop */
     let finalText: string | null = null;
     let iteration = 0;
     let lastTodosJson = '[]';
@@ -185,11 +185,11 @@ export async function* runHumainTurn(
 
       const calls = parseToolCalls(raw);
 
-      /* ── final answer path: no tool calls ── */
+      /* final answer path: no tool calls */
       if (calls.length === 0) {
         const clean = stripToolBlocks(raw).trim();
         // Residual protocol suspicion: the reply tried to call tools but nothing
-        // parsed (unknown tool id or fully malformed block) — retry, don't leak.
+        // parsed (unknown tool id or fully malformed block) - retry, don't leak.
         const suspicious = /<<<|>>>/.test(raw);
         if (clean.length > 0 && !suspicious) {
           finalText = clean;
@@ -197,7 +197,7 @@ export async function* runHumainTurn(
           for (const chunk of typeOut(clean)) yield { type: 'final_delta', text: chunk };
           break;
         }
-        // Empty, unparseable-only, or protocol-suspect reply — bounded protocol retry.
+        // Empty, unparseable-only, or protocol-suspect reply - bounded protocol retry.
         protocolRetries += 1;
         if (protocolRetries > PROTOCOL_RETRIES) {
           if (clean.length > 0) {
@@ -209,20 +209,20 @@ export async function* runHumainTurn(
           yield {
             type: 'error',
             message:
-              'The model link is rate-limited or returning empty replies — the mission was paused. ' +
+              'The model link is rate-limited or returning empty replies - the mission was paused. ' +
               'Nothing was lost; ask again in a moment.',
           };
           finalText =
             'I hit a model-link fault (rate limit) mid-mission and paused here. ' +
-            'Ask me to continue in a moment — everything observed so far is preserved in the timeline above.';
+            'Ask me to continue in a moment - everything observed so far is preserved in the timeline above.';
           break;
         }
-        convo.push({ role: 'user', content: '[System] Your previous reply contained a malformed tool block. Re-emit the tool call in the exact format <<<TOOL\\n{"name": "tool_id", "args": {...}}\\nTOOL>>> — the opener must be <<<TOOL (not <<<tool_name), the JSON body carries "name" and "args", and the closer is TOOL>>>. Or reply with your final answer as plain text.' });
+        convo.push({ role: 'user', content: '[System] Your previous reply contained a malformed tool block. Re-emit the tool call in the exact format <<<TOOL\\n{"name": "tool_id", "args": {...}}\\nTOOL>>> - the opener must be <<<TOOL (not <<<tool_name), the JSON body carries "name" and "args", and the closer is TOOL>>>. Or reply with your final answer as plain text.' });
         iteration -= 1; // do not charge the budget for protocol retries
         continue;
       }
 
-      /* ── tool round ── */
+      /* tool round */
       convo.push({ role: 'assistant', content: raw.slice(0, 12_000) });
 
       // Emit tool_call events and fire execution (parallel, ordered results).
@@ -296,7 +296,7 @@ export async function* runHumainTurn(
         }
 
         resultLines.push(
-          `[${call.name}] ${outcome.ok ? 'ok' : 'error'} — ${truncate(outcome.summary, OBSERVATION_CAP)}`
+          `[${call.name}] ${outcome.ok ? 'ok' : 'error'} - ${truncate(outcome.summary, OBSERVATION_CAP)}`
         );
       }
 
@@ -317,7 +317,7 @@ export async function* runHumainTurn(
         content: `TOOL RESULTS (round ${iteration}):\n${resultLines.join('\n\n')}`,
       });
 
-      // Memory curation nudge — once, when a complex mission hasn't persisted anything.
+      // Memory curation nudge - once, when a complex mission hasn't persisted anything.
       if (
         !memoryNudged &&
         iteration >= MEMORY_NUDGE_ITERATION &&
@@ -344,12 +344,12 @@ export async function* runHumainTurn(
       }
     }
 
-    /* ── 2. forced synthesis if the budget ran out (or protocol failure) ── */
+    /* 2. forced synthesis if the budget ran out (or protocol failure) */
     if (finalText === null) {
       convo.push({
         role: 'user',
         content:
-          '[System] Budget exhausted. Reply NOW with your final answer only — no tool calls.',
+          '[System] Budget exhausted. Reply NOW with your final answer only - no tool calls.',
       });
       const raw = await chatStream(convo, () => undefined);
       llmCalls += 1;
@@ -359,7 +359,7 @@ export async function* runHumainTurn(
       for (const chunk of typeOut(finalText)) yield { type: 'final_delta', text: chunk };
     }
 
-    /* ── 3. autonomous skill creation after complex missions ── */
+    /* 3. autonomous skill creation after complex missions */
     if (usedTools.size >= 3 && !skillManaged) {
       try {
         const proposal = await chatJSON<{ name?: string; description?: string; steps?: string[] }>(
@@ -373,7 +373,7 @@ export async function* runHumainTurn(
               content:
                 `Mission: ${truncate(message, 500)}\nTools used in order: ${Array.from(usedTools).join(' → ')}\n` +
                 `Turn the successful strategy into a reusable skill. JSON: {"name": "Title Case Name", ` +
-                `"description": "one line trigger description", "steps": ["...", "..."]} — 3-6 concrete steps.`,
+                `"description": "one line trigger description", "steps": ["...", "..."]} - 3-6 concrete steps.`,
             },
           ],
           { maxAttempts: 1 }
@@ -390,11 +390,11 @@ export async function* runHumainTurn(
           yield { type: 'skill', action: 'created', name: proposal.name.slice(0, 64) };
         }
       } catch {
-        // Skill synthesis is opportunistic — never fails the mission.
+        // Skill synthesis is opportunistic - never fails the mission.
       }
     }
 
-    /* ── 4. persist ── */
+    /* 4. persist */
     const durationMs = Date.now() - started;
     let messageId = '';
     try {
@@ -442,7 +442,7 @@ export interface SubagentResult {
 function subagentCatalog(): string {
   const names = Object.keys(HUMAIN_TOOLS).filter((n) => !SUBAGENT_EXCLUDED.has(n) && !HUMAIN_TOOLS[n].mainOnly);
   return names
-    .map((name) => `- ${name} — ${HUMAIN_TOOLS[name].description} | args: ${HUMAIN_TOOLS[name].schema}`)
+    .map((name) => `- ${name} - ${HUMAIN_TOOLS[name].description} | args: ${HUMAIN_TOOLS[name].schema}`)
     .join('\n');
 }
 
@@ -487,7 +487,7 @@ export async function runSubagent(goal: string, context?: string): Promise<Subag
       for (let i = 0; i < calls.length; i++) {
         const call = calls[i];
         const outcome = outcomes[i];
-        resultLines.push(`[${call.name}] ${outcome.ok ? 'ok' : 'error'} — ${truncate(outcome.summary, 2200)}`);
+        resultLines.push(`[${call.name}] ${outcome.ok ? 'ok' : 'error'} - ${truncate(outcome.summary, 2200)}`);
       }
       convo.push({
         role: 'user',
@@ -496,7 +496,7 @@ export async function runSubagent(goal: string, context?: string): Promise<Subag
       if (iterations === SUBAGENT_MAX_ITERATIONS - 1) {
         convo.push({
           role: 'user',
-          content: '[System] Budget nearly exhausted — give your final self-contained result next reply.',
+          content: '[System] Budget nearly exhausted - give your final self-contained result next reply.',
         });
       }
     }

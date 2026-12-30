@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Console artifact renderer — the visible output of real work.
+ * Console artifact renderer - the visible output of real work.
  * Tables, metrics, code, reports and a compact SVG bar/line chart.
  * Everything inherits console tokens so light and dark both read.
  */
@@ -10,7 +10,7 @@ import { Code2, LayoutGrid, LineChart, ScrollText, Table2 } from 'lucide-react';
 import type { Artifact } from '@/types/makos';
 import { cn } from '@/lib/utils';
 
-/* ─────────────────────────────── table ──────────────────────────────────── */
+/* table */
 
 function TableArtifact({ a }: { a: Extract<Artifact, { type: 'table' }> }) {
   const MAX = 12;
@@ -33,7 +33,7 @@ function TableArtifact({ a }: { a: Extract<Artifact, { type: 'table' }> }) {
                 const num = typeof v === 'number';
                 return (
                   <td key={c} className={num ? 'text-right tabular-nums' : ''}>
-                    {num ? v.toLocaleString() : String(v ?? '—')}
+                    {num ? v.toLocaleString() : String(v ?? ' - ')}
                   </td>
                 );
               })}
@@ -50,7 +50,7 @@ function TableArtifact({ a }: { a: Extract<Artifact, { type: 'table' }> }) {
   );
 }
 
-/* ─────────────────────────────── metrics ─────────────────────────────────── */
+/* metrics */
 
 function MetricsArtifact({ a }: { a: Extract<Artifact, { type: 'metrics' }> }) {
   return (
@@ -71,7 +71,7 @@ function MetricsArtifact({ a }: { a: Extract<Artifact, { type: 'metrics' }> }) {
   );
 }
 
-/* ──────────────────────────────── code ──────────────────────────────────── */
+/* code */
 
 function CodeArtifact({ a }: { a: Extract<Artifact, { type: 'code' }> }) {
   return (
@@ -87,7 +87,7 @@ function CodeArtifact({ a }: { a: Extract<Artifact, { type: 'code' }> }) {
   );
 }
 
-/* ──────────────────────────────── report ─────────────────────────────────── */
+/* report */
 
 function ReportArtifact({ a }: { a: Extract<Artifact, { type: 'report' }> }) {
   return (
@@ -106,7 +106,7 @@ function ReportArtifact({ a }: { a: Extract<Artifact, { type: 'report' }> }) {
   );
 }
 
-/* ──────────────────────────────── chart ──────────────────────────────────── */
+/* chart */
 
 function ChartArtifact({ a }: { a: Extract<Artifact, { type: 'chart' }> }) {
   const data = a.data ?? [];
@@ -207,7 +207,7 @@ function ChartArtifact({ a }: { a: Extract<Artifact, { type: 'chart' }> }) {
   );
 }
 
-/* ─────────────────────────────── renderer ───────────────────────────────── */
+/* renderer */
 
 export function ArtifactView({ artifact, className }: { artifact: Artifact; className?: string }) {
   if (!artifact || typeof artifact !== 'object' || !('type' in artifact)) return null;

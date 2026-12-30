@@ -1,7 +1,5 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/db.ts — tenant helpers, id generation, the tamper-evident
+// enterprise/db.ts - tenant helpers, id generation, the tamper-evident
 // audit hash chain, and scenario-overlay access.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import crypto from 'crypto';
 import { db } from '../../db';
@@ -32,8 +30,8 @@ export async function requireTenant() {
   return t;
 }
 
-// ── Audit hash chain (PRD §13.5) ────────────────────────────────────────────
-// Append-only, tamper-evident — deliberately NOT called "immutable": a
+// Audit hash chain (PRD §13.5)
+// Append-only, tamper-evident - deliberately NOT called "immutable": a
 // database administrator could rewrite the chain, so the UI offers an
 // external checkpoint anchor (the chain root printed at reset).
 
@@ -97,7 +95,7 @@ export async function verifyAuditChain() {
   return { ok, length: events.length, root: prevHash, firstBad, checkedAt: new Date().toISOString() };
 }
 
-// ── Scenario overlays (PRD §14.2) ───────────────────────────────────────────
+// Scenario overlays (PRD §14.2)
 // Synthetic events live in the overlay table; the immutable BPI import is
 // never mutated. Overlay version is part of the CCL dependency manifest.
 
@@ -133,7 +131,7 @@ export async function syntheticEventsFor(sourceCaseId: string) {
   });
 }
 
-// ── Fingerprint helpers (CCL dependencies) ─────────────────────────────────
+// Fingerprint helpers (CCL dependencies)
 
 export async function eventsFingerprint(sourceCaseId: string): Promise<string> {
   const events = await db.entBpiEvent.findMany({

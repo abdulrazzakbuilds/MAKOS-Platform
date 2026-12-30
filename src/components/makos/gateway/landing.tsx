@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * landing.tsx — the MAKOS site page (v0.18).
+ * landing.tsx - the MAKOS site page (v0.18).
  *
  * The front of the house. A client lands here before the console:
  * the animated MAKOS emblem and its full name, what MAKOS is, the
  * intention, the vision, the problem it solves, and the architecture
- * in business language. One door forward — the gateway — and nothing
+ * in business language. One door forward - the gateway - and nothing
  * else. Calm, credible, premium.
  */
 
@@ -56,14 +56,14 @@ function Reveal({
 }
 
 const OS_MAP: Array<[string, string, string]> = [
-  ['Shell / terminal', 'HUMAIN — natural language is the command line', 'Command Center'],
-  ['Processes', 'Agents — the workforce, on call', 'Agents'],
-  ['Scheduler / jobs', 'Missions — governed objectives with progress', 'Missions'],
-  ['Filesystem', 'Knowledge base — documents with grounded answers', 'Knowledge'],
-  ['Devices / I/O', 'Data sources — live SQL and analytics', 'Data Studio'],
-  ['Services / daemons', 'Actions, Workflows, Skills — automation and capability', 'Work cluster'],
-  ['Driver layer', 'Models — Z.ai GLM through the model gateway', 'Models'],
-  ['System monitor', 'System — health, usage, governance', 'System'],
+  ['Shell / terminal', 'HUMAIN - natural language is the command line', 'Command Center'],
+  ['Processes', 'Agents - the workforce, on call', 'Agents'],
+  ['Scheduler / jobs', 'Missions - governed objectives with progress', 'Missions'],
+  ['Filesystem', 'Knowledge base - documents with grounded answers', 'Knowledge'],
+  ['Devices / I/O', 'Data sources - live SQL and analytics', 'Data Studio'],
+  ['Services / daemons', 'Actions, Workflows, Skills - automation and capability', 'Work cluster'],
+  ['Driver layer', 'Models - Z.ai GLM through the model gateway', 'Models'],
+  ['System monitor', 'System - health, usage, governance', 'System'],
 ];
 
 const CAPABILITIES: Array<{ icon: React.ComponentType<{ className?: string }>; title: string; body: string }> = [
@@ -75,17 +75,17 @@ const CAPABILITIES: Array<{ icon: React.ComponentType<{ className?: string }>; t
   {
     icon: BookOpenText,
     title: 'Grounded knowledge',
-    body: 'Company documents become a governed knowledge base. Every answer is drawn from it and cited back to it — and when the base does not contain the answer, the system says so instead of inventing one.',
+    body: 'Company documents become a governed knowledge base. Every answer is drawn from it and cited back to it - and when the base does not contain the answer, the system says so instead of inventing one.',
   },
   {
     icon: Sparkles,
     title: 'Agent workforce',
-    body: 'Assistants with defined roles, tool permissions and memory policies. They run real work — multi-step pipelines with evidence at every node — and a human can watch, correct and approve.',
+    body: 'Assistants with defined roles, tool permissions and memory policies. They run real work - multi-step pipelines with evidence at every node - and a human can watch, correct and approve.',
   },
   {
     icon: Layers,
     title: 'Governed automation',
-    body: 'Actions and automations that execute, verify and record themselves. Files, reports, browser work and integrations run inside a contained, observable workspace — never quietly in the dark.',
+    body: 'Actions and automations that execute, verify and record themselves. Files, reports, browser work and integrations run inside a contained, observable workspace - never quietly in the dark.',
   },
 ];
 
@@ -93,17 +93,17 @@ const PROBLEMS: Array<{ icon: React.ComponentType<{ className?: string }>; title
   {
     icon: FileSearch,
     title: 'Knowledge is scattered',
-    body: 'The answer exists — in a drive, a chat thread, a database, somebody’s head. Every team re-finds it, re-formats it, re-disagrees about it. Nothing is grounded; nothing is cited.',
+    body: 'The answer exists - in a drive, a chat thread, a database, somebody’s head. Every team re-finds it, re-formats it, re-disagrees about it. Nothing is grounded; nothing is cited.',
   },
   {
     icon: Layers,
     title: 'AI arrives as silos',
-    body: 'A chatbot here, a copilot there — per team, per vendor, no shared memory, no governance, no audit trail. The company cannot see what its AI has done, or who allowed it.',
+    body: 'A chatbot here, a copilot there - per team, per vendor, no shared memory, no governance, no audit trail. The company cannot see what its AI has done, or who allowed it.',
   },
   {
     icon: Users,
     title: 'Work disappears into tools',
-    body: 'Questions, missions, approvals and documents spread across a dozen apps. Nobody — not the employee, not the manager, not the CEO — can see the work as one system.',
+    body: 'Questions, missions, approvals and documents spread across a dozen apps. Nobody - not the employee, not the manager, not the CEO - can see the work as one system.',
   },
 ];
 
@@ -111,22 +111,22 @@ const GOVERNANCE: Array<{ icon: React.ComponentType<{ className?: string }>; tit
   {
     icon: Lock,
     title: 'Access control',
-    body: 'Company → departments → people, each with a real role. The Main Admin governs everything; Department Admins govern their department; employees see their work — enforced by an 8-layer policy engine, not by hiding buttons.',
+    body: 'Company → departments → people, each with a real role. The Main Admin governs everything; Department Admins govern their department; employees see their work - enforced by an 8-layer policy engine, not by hiding buttons.',
   },
   {
     icon: RadioTower,
     title: 'Communication',
-    body: 'Every operator talks inside their department — and across departments through a governed exchange: requests, approvals, scoped packages with masked fields and expiry. Nothing crosses silently.',
+    body: 'Every operator talks inside their department - and across departments through a governed exchange: requests, approvals, scoped packages with masked fields and expiry. Nothing crosses silently.',
   },
   {
     icon: ShieldCheck,
     title: 'Abstraction',
-    body: 'Each operator sees only what the role needs. An employee’s MAKOS is a working surface — not a smaller admin panel. The system surface itself is the security story.',
+    body: 'Each operator sees only what the role needs. An employee’s MAKOS is a working surface - not a smaller admin panel. The system surface itself is the security story.',
   },
   {
     icon: Database,
     title: '24+ data providers',
-    body: 'PostgreSQL, MySQL, MariaDB, MongoDB, Redis, DuckDB and SQLite as live drivers; Django and REST services, Kafka, S3, ClickHouse, Snowflake, vector stores and more through connector packs — all read-only, sealed and policy-gated.',
+    body: 'PostgreSQL, MySQL, MariaDB, MongoDB, Redis, DuckDB and SQLite as live drivers; Django and REST services, Kafka, S3, ClickHouse, Snowflake, vector stores and more through connector packs - all read-only, sealed and policy-gated.',
   },
 ];
 
@@ -139,7 +139,7 @@ const PLANES: Array<{ id: string; label: string; sub: string }> = [
   { id: 'reasoning', label: 'REASONING', sub: 'MDRC · KEV decision model' },
 ];
 
-/** The floating emblem — the animated MAKOS mark, alive on the front page:
+/** The floating emblem - the animated MAKOS mark, alive on the front page:
  *  a slow vertical drift, a breathing halo, and the orbiting satellites
  *  the mark itself carries. Reduced motion → a calm static emblem. */
 function FloatingEmblem({ reduce }: { reduce: boolean | null }) {
@@ -166,7 +166,7 @@ function FloatingEmblem({ reduce }: { reduce: boolean | null }) {
       }
       className="relative mx-auto h-[150px] w-[150px]"
     >
-      {/* the halo — two slow-breathing glows behind the emblem */}
+      {/* the halo - two slow-breathing glows behind the emblem */}
       <motion.span
         aria-hidden
         className="absolute left-1/2 top-1/2 h-[118px] w-[118px] -translate-x-1/2 -translate-y-1/2 rounded-full"
@@ -225,7 +225,7 @@ export function LandingPage() {
       {/* ── nav ─────────────────────────────────────────────── */}
       <header className="sticky top-0 z-50 border-b border-[var(--mk-line)] bg-[var(--mk-void)]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-5">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="MAKOS — home">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="MAKOS - home">
             <MakosMark size={20} />
             <span className="text-[12.5px] font-semibold tracking-[0.26em]">MAKOS</span>
           </Link>
@@ -268,7 +268,7 @@ export function LandingPage() {
         />
         <div className="makos-grid absolute inset-0 opacity-40" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:pt-20">
-          {/* the emblem — animated, floating, alive */}
+          {/* the emblem - animated, floating, alive */}
           <div className="mx-auto max-w-3xl text-center">
             <FloatingEmblem reduce={reduce} />
           </div>
@@ -279,7 +279,7 @@ export function LandingPage() {
             transition={{ duration: 0.8, ease: EASE }}
             className="mx-auto mt-9 max-w-3xl text-center"
           >
-            {/* the name — wordmark and its full meaning */}
+            {/* the name - wordmark and its full meaning */}
             <h2 className="makos-gradient-text text-balance text-5xl font-semibold leading-none tracking-[0.34em] sm:text-[68px]" style={{ textIndent: '0.34em' }}>
               MAKOS
             </h2>
@@ -296,12 +296,12 @@ export function LandingPage() {
 
             <h1 className="mt-6 text-balance text-3xl font-semibold leading-[1.12] tracking-tight sm:text-[44px]">
               The operating system for{' '}
-              <span className="makos-gradient-text">the AI workforce</span> — and the humans who direct it.
+              <span className="makos-gradient-text">the AI workforce</span> - and the humans who direct it.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-[15.5px] leading-relaxed text-[var(--mk-ink-soft)] sm:text-[16.5px]">
               Every previous operating system allocated computing resources for a human at a screen.
-              MAKOS allocates <strong className="font-semibold text-[var(--mk-ink)]">work</strong> — questions,
-              missions, documents, pipelines — across a mesh of AI agents, with humans directing, reviewing
+              MAKOS allocates <strong className="font-semibold text-[var(--mk-ink)]">work</strong> - questions,
+              missions, documents, pipelines - across a mesh of AI agents, with humans directing, reviewing
               and deciding. The machine it operates is the workforce itself. The operator is your business.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -333,7 +333,7 @@ export function LandingPage() {
               ['8', 'workspaces, one console'],
               ['6', 'kernel planes under the deck'],
               ['24+', 'data providers supported'],
-              ['3', 'tiers of access — one system'],
+              ['3', 'tiers of access - one system'],
             ].map(([n, label]) => (
               <div key={label} className="mk-surface rounded-xl p-4 text-center">
                 <div className="makos-gradient-text text-2xl font-semibold tabular-nums">{n}</div>
@@ -356,7 +356,7 @@ export function LandingPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--mk-ink-soft)]">
               What a business buys is not a chat app with extra tabs. It buys an operating system: one
-              place where its teams ask, delegate, verify and govern — while the AI workforce runs
+              place where its teams ask, delegate, verify and govern - while the AI workforce runs
               underneath.
             </p>
           </Reveal>
@@ -428,8 +428,8 @@ export function LandingPage() {
               Humans direct. Agents operate. Everything is grounded.
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--mk-ink-soft)]">
-              Under the deck, six planes do the work; the Decision &amp; Reasoning Core (MDRC) — running the
-              KEV decision model — governs how decisions are formed, verified and logged; Super RAG and
+              Under the deck, six planes do the work; the Decision &amp; Reasoning Core (MDRC) - running the
+              KEV decision model - governs how decisions are formed, verified and logged; Super RAG and
               MCTX extensions keep every answer grounded in the company’s own knowledge. The knowledge base
               is the root filesystem: the OS runs on top of it, and every outcome is auditable inside it.
             </p>
@@ -446,7 +446,7 @@ export function LandingPage() {
                 className="mx-auto max-w-2xl rounded-xl border border-[color-mix(in_oklab,var(--mk-accent)_40%,transparent)] bg-[color-mix(in_oklab,var(--mk-accent)_8%,transparent)] px-5 py-4 text-center"
               >
                 <div className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[var(--mk-accent)]">
-                  The Deck — the human surface
+                  The Deck - the human surface
                 </div>
                 <div className="mt-1 text-[13px] text-[var(--mk-ink-soft)]">
                   Command Center · Missions · Agents · Knowledge · Data · System
@@ -465,7 +465,7 @@ export function LandingPage() {
                   className="mk-surface rounded-xl p-5 text-center"
                 >
                   <MessageSquareText className="mx-auto h-5 w-5 text-[var(--mk-accent)]" />
-                  <div className="mt-2 text-[14px] font-semibold">HUMAIN — the shell</div>
+                  <div className="mt-2 text-[14px] font-semibold">HUMAIN - the shell</div>
                   <div className="mt-1 text-[12.5px] leading-relaxed text-[var(--mk-ink-soft)]">
                     One master agent that routes each question across the planes, shows a live plan while
                     it works, and returns the answer with citations and artifacts.
@@ -479,10 +479,10 @@ export function LandingPage() {
                   className="mk-surface rounded-xl p-5 text-center"
                 >
                   <BrainCircuit className="mx-auto h-5 w-5 text-[#a78bfa]" />
-                  <div className="mt-2 text-[14px] font-semibold">MDRC — the Decision &amp; Reasoning Core</div>
+                  <div className="mt-2 text-[14px] font-semibold">MDRC - the Decision &amp; Reasoning Core</div>
                   <div className="mt-1 text-[12.5px] leading-relaxed text-[var(--mk-ink-soft)]">
                     The KEV decision model as the base architecture of operations: facts, rules, verified
-                    decisions and a decision log — how MAKOS thinks, not just answers.
+                    decisions and a decision log - how MAKOS thinks, not just answers.
                   </div>
                 </motion.div>
               </div>
@@ -521,10 +521,10 @@ export function LandingPage() {
                 }}
               >
                 <div className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[var(--mk-accent)]">
-                  The Knowledge Base — the substrate
+                  The Knowledge Base - the substrate
                 </div>
                 <div className="mt-1 text-[12.5px] leading-relaxed text-[var(--mk-ink-soft)]">
-                  documents · chunks · memory · audit trail · Super RAG fusion · MCTX context extensions —
+                  documents · chunks · memory · audit trail · Super RAG fusion · MCTX context extensions -
                   every answer is grounded in it, every outcome is stored in it
                 </div>
               </motion.div>
@@ -545,7 +545,7 @@ export function LandingPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--mk-ink-soft)]">
               MAKOS is delivered to organizations, not individuals. Access control, communication and
-              abstraction are first-class planes of the system — the reason a CIO can sign off on it.
+              abstraction are first-class planes of the system - the reason a CIO can sign off on it.
             </p>
           </Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -566,7 +566,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── the unification — capability pillars ────────────── */}
+      {/* ── the unification - capability pillars ────────────── */}
       <section className="border-t border-[var(--mk-line)]">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <Reveal>
@@ -578,7 +578,7 @@ export function LandingPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--mk-ink-soft)]">
               These are not separate products stitched together with tabs. Data, knowledge, agents and
-              automation share one database, one runtime and one kernel event bus — analyses flow into
+              automation share one database, one runtime and one kernel event bus - analyses flow into
               knowledge, knowledge enriches live answers, results become automations. Z.ai GLM is the
               primary AI support through the model gateway; local models run privately alongside it.
             </p>
@@ -618,7 +618,7 @@ export function LandingPage() {
               The console is waiting.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--mk-ink-soft)]">
-              Walk in as the Main Admin, a Department Admin, or an employee — and feel exactly what each
+              Walk in as the Main Admin, a Department Admin, or an employee - and feel exactly what each
               role sees. Or provision your own company and connect your data.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">

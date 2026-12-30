@@ -1,4 +1,4 @@
-// MAKOS mercury/sources — Data source registry (the data-plane datasource port).
+// MAKOS mercury/sources - Data source registry (the data-plane datasource port).
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
@@ -6,7 +6,7 @@ import { mercuryEngine } from '@/lib/makos/mercury/engine';
 
 export async function GET(req: NextRequest) {
   return withMakos(req, async () => {
-    // Full registry — the data plane's sources (Meridian ledgers, company
+    // Full registry - the data plane's sources (Meridian ledgers, company
     // universe) plus any workspace-local uploads. One unified catalog.
     const sources = await db.dataSource.findMany({ orderBy: { createdAt: 'asc' } });
     const enriched = await Promise.all(
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
   const contentType = req.headers.get('content-type') ?? '';
   const boot = await import('@/lib/makos/bootstrap').then((m) => m.ensureBooted());
 
-  // ── CSV/JSON file upload lane ──
+  // CSV/JSON file upload lane
   if (contentType.includes('multipart/form-data')) {
     const form = await req.formData();
     const file = form.get('file');
@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, data: result });
   }
 
-  // ── JSON lane ──
+  // JSON lane
   const body = await readJson<{
     name?: string;
     type?: 'sqlite' | 'csv' | 'json';

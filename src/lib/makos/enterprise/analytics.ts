@@ -1,10 +1,8 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/analytics.ts — natural-language analytics over allowlisted
+// enterprise/analytics.ts - natural-language analytics over allowlisted
 // read-only views. The NL planner maps a question to a prepared analytical
-// query; EVERY query — planned or hand-written — passes the SQL guard:
+// query; EVERY query - planned or hand-written - passes the SQL guard:
 // single SELECT, allowlisted tables only, forced LIMIT, read-only
 // transaction, timeout (PRD §6, §13.3).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '../../db';
 import { Prisma } from '@prisma/client';
@@ -98,7 +96,7 @@ const PREPARED: { match: RegExp; sql: string; lineage: string }[] = [
   },
 ];
 
-/** Journey F — the planner picks a prepared analytical query; the guard
+/** Journey F - the planner picks a prepared analytical query; the guard
  *  still validates it; execution runs in a read-only fashion with timeout. */
 export async function answerAnalytics(question: string, forceSql?: string): Promise<AnalyticsAnswer> {
   const prepared = forceSql ? undefined : PREPARED.find((p) => p.match.test(question));
@@ -109,7 +107,7 @@ export async function answerAnalytics(question: string, forceSql?: string): Prom
     return {
       question,
       plannedSql: '',
-      guard: { allowed: false, reason: 'no prepared analytical query matches the question — the planner does not guess', checks: [] },
+      guard: { allowed: false, reason: 'no prepared analytical query matches the question - the planner does not guess', checks: [] },
       rows: [], rowCount: 0, durationMs: 0,
       lineage: 'The NL planner is intentionally deterministic: it maps a question to a reviewed analytical query or refuses. Unmatched questions never fall through to free-form SQL.',
     };

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * WindowFrame.tsx — a MAKOS desktop window.
+ * WindowFrame.tsx - a MAKOS desktop window.
  *
  * OS semantics implemented here:
  *  · drag by title bar (pointer events, position committed to the store)
@@ -11,7 +11,7 @@
  *  · click anywhere to focus; z-order from the store
  *
  * Chrome: macOS-grade glass with Windows-style controls on the right.
- * The frame is a section[role=dialog] — fully keyboard and screen-reader
+ * The frame is a section[role=dialog] - fully keyboard and screen-reader
  * reachable via the dock, launchpad and ⌘K.
  */
 
@@ -73,7 +73,7 @@ export function WindowFrame({
     viewportRef.current = viewport;
   }, [viewport]);
 
-  /* ── drag / resize engine ─────────────────────────────────── */
+  /* drag / resize engine */
   React.useEffect(() => {
     if (!interacting) return;
 
@@ -149,7 +149,7 @@ export function WindowFrame({
 
     let orig = win.bounds;
     if (win.maximized) {
-      // Restore under the cursor — the OS-standard drag-from-maximized.
+      // Restore under the cursor - the OS-standard drag-from-maximized.
       const restore = win.restore ?? win.bounds;
       orig = {
         ...restore,
@@ -169,7 +169,7 @@ export function WindowFrame({
   return (
     <motion.section
       role="dialog"
-      aria-label={`${meta.name} — MAKOS`}
+      aria-label={`${meta.name} - MAKOS`}
       initial={{ opacity: 0, scale: 0.96, y: 24 }}
       animate={{
         opacity: win.minimized ? 0 : 1,
@@ -232,7 +232,7 @@ export function WindowFrame({
           <span className="block truncate text-[10px] text-zinc-500">{meta.tagline}</span>
         </span>
 
-        {/* window controls — Windows placement, quiet hover */}
+        {/* window controls - Windows placement, quiet hover */}
         <div className="flex h-full items-stretch">
           <button
             data-win-control
@@ -267,7 +267,7 @@ export function WindowFrame({
       {/* ── content ────────────────────────────────────────── */}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div className="makos-scroll relative min-h-0 flex-1 overflow-y-auto">{children}</div>
-        {/* dim veil when unfocused — the OS "background window" cue */}
+        {/* dim veil when unfocused - the OS "background window" cue */}
         {!focused && (
           <span aria-hidden className="pointer-events-none absolute inset-0 bg-black/25" />
         )}

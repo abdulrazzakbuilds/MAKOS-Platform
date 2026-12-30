@@ -1,12 +1,11 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Mars — Computer Operator (v0.9, UI-TARS-desktop merger).
+ * MAKOS Mars - Computer Operator (v0.9, UI-TARS-desktop merger).
  *
  * The local-operator half of bytedance/UI-TARS-desktop: precise, real
  * control over the machine MAKOS runs on. Where UI-TARS drives a desktop
  * with screenshots + mouse/keyboard through a VLM, the local operator
  * exposes the same capability set through deterministic system
- * interfaces — which is exactly the TARS "local operator" design:
+ * interfaces - which is exactly the TARS "local operator" design:
  *
  *   - SYSTEM SNAPSHOT  real CPU / memory / disk / load / uptime
  *   - PROCESS LIST     what is running right now (pattern-filtered)
@@ -17,7 +16,6 @@
  * On a host with a display, the GUI lane (screenshot + visual grounding)
  * escalates through the vision gateway; here the deterministic lane runs
  * everything the sandbox exposes. Private + secure: fully local.
- * ═══════════════════════════════════════════════════════════════════════════
  */
 import os from 'node:os';
 import { exec } from 'node:child_process';
@@ -44,7 +42,7 @@ export interface SystemSnapshot {
   timestamp: string;
 }
 
-/** SYSTEM SNAPSHOT — real machine telemetry. */
+/** SYSTEM SNAPSHOT - real machine telemetry. */
 export async function systemSnapshot(): Promise<SystemSnapshot> {
   const load = os.loadavg();
   const total = os.totalmem() / 1024 / 1024;
@@ -96,7 +94,7 @@ export interface ProcessInfo {
   command: string;
 }
 
-/** PROCESS LIST — what is running right now, pattern-filtered. */
+/** PROCESS LIST - what is running right now, pattern-filtered. */
 export function processList(pattern?: string, limit = 25): Promise<ProcessInfo[]> {
   return new Promise((resolve) => {
     exec('ps aux', { timeout: 8000, maxBuffer: 1024 * 1024 }, (err, stdout) => {
@@ -130,7 +128,7 @@ const SIGNAL_BLOCKLIST = [
   /postcss/i,
 ];
 
-/** PROCESS SIGNAL — terminate or signal a process (self-destruction guarded). */
+/** PROCESS SIGNAL - terminate or signal a process (self-destruction guarded). */
 export async function processSignal(pid: string, signal = 'SIGTERM'): Promise<string> {
   if (!/^\d+$/.test(pid)) throw new Error('A numeric pid is required.');
   const procs = await processList(pid);
@@ -149,7 +147,7 @@ export async function processSignal(pid: string, signal = 'SIGTERM'): Promise<st
   });
 }
 
-/** LAUNCH APP — start a detached application with optional args. */
+/** LAUNCH APP - start a detached application with optional args. */
 export async function launchApp(command: string, args: string[] = []): Promise<string> {
   const blocked = [/rm\s+-rf/, /mkfs/, /shutdown|reboot|halt/i, /:\(\)\s*\{\s*:\|:\s*&\s*\};/];
   if (blocked.some((re) => re.test(command))) {
@@ -164,7 +162,7 @@ export async function launchApp(command: string, args: string[] = []): Promise<s
   return `Launched ${command} ${args.join(' ')} (pid ${child.pid}).`;
 }
 
-/** FILE TREE — walk the workspace volume up to a depth. */
+/** FILE TREE - walk the workspace volume up to a depth. */
 export async function fileTree(path = '/', depth = 2): Promise<string[]> {
   const res = await fileOperation('list', path);
   const entries = (res.entries ?? []).map((e) => `${e.type === 'directory' ? '📁' : '📄'} ${e.name}`);

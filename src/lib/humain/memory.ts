@@ -1,5 +1,5 @@
 /**
- * HUMAIN — agent-curated long-term memory.
+ * HUMAIN - agent-curated long-term memory.
  *
  * Two bounded stores, exactly like the design that inspires MAKOS:
  *   target=memory → the agent's own notes (what it learned doing its work)
@@ -88,7 +88,7 @@ export async function applyMemoryBatch(operations: MemoryOperation[]): Promise<M
     if (op.action === 'add') {
       const content = (op.content ?? '').trim();
       if (!content) {
-        lines.push('add: rejected — empty content');
+        lines.push('add: rejected - empty content');
         continue;
       }
       await enforceBound(target);
@@ -99,7 +99,7 @@ export async function applyMemoryBatch(operations: MemoryOperation[]): Promise<M
       const oldText = (op.old_text ?? '').trim();
       const content = (op.content ?? '').trim();
       if (!oldText || !content) {
-        lines.push('replace: rejected — needs old_text locator and complete new content');
+        lines.push('replace: rejected - needs old_text locator and complete new content');
         continue;
       }
       const existing = await db.humainMemory.findFirst({
@@ -119,7 +119,7 @@ export async function applyMemoryBatch(operations: MemoryOperation[]): Promise<M
     } else if (op.action === 'remove') {
       const oldText = (op.old_text ?? op.content ?? '').trim();
       if (!oldText) {
-        lines.push('remove: rejected — needs old_text locator');
+        lines.push('remove: rejected - needs old_text locator');
         continue;
       }
       const existing = await db.humainMemory.findFirst({

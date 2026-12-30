@@ -1,5 +1,5 @@
 /**
- * MDRC backward chainer — goal prover with depth bounds, proof tree and a
+ * MDRC backward chainer - goal prover with depth bounds, proof tree and a
  * missing-evidence list. PRD §7.6: proves targets TRUE/FALSE/UNKNOWN/CONFLICT,
  * triggers no side effects, uses read-only fact resolution.
  */
@@ -116,7 +116,7 @@ export async function proveGoal(opts: {
     }
 
     // 2. Try rules that derive this predicate (matching the target value, if any).
-    //    ALL candidate rules are tried — a single inapplicable rule never
+    //    ALL candidate rules are tried - a single inapplicable rule never
     //    refutes the goal (another rule may derive it).
     const [cls] = predicate.split('.');
     let sawCandidate = false;
@@ -136,7 +136,7 @@ export async function proveGoal(opts: {
       considered.add(`${rule.id}@${rule.version}`);
 
       const frame: Record<string, string> = { [roleForClass]: subject };
-      // Bind join roles (single level — matches forward-chainer frames).
+      // Bind join roles (single level - matches forward-chainer frames).
       for (const binding of rule.bindings ?? []) {
         const [throughRole, ...rest] = binding.through.split('.');
         if (frame[throughRole]) {
@@ -181,13 +181,13 @@ export async function proveGoal(opts: {
         return node;
       }
       if (status === 'FALSE') {
-        // This rule is definitively inapplicable — record and keep trying
+        // This rule is definitively inapplicable - record and keep trying
         // other candidate rules before concluding.
         node.ruleId = `${rule.id}@${rule.version}`;
         node.antecedents = evals;
         continue;
       }
-      // UNKNOWN from this rule — record missing subgoals, keep trying other rules.
+      // UNKNOWN from this rule - record missing subgoals, keep trying other rules.
       for (const e of evals) {
         if (e.status === 'UNKNOWN' && 'condition' in e.detail && 'fact' in e.detail.condition) {
           const cond = e.detail.condition as { fact: string };

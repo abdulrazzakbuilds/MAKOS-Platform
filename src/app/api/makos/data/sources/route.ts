@@ -1,5 +1,5 @@
 /**
- * MAKOS API — /api/makos/data/sources
+ * MAKOS API - /api/makos/data/sources
  * GET → DataSource[] | POST {name, type, config} → DataSource | DELETE ?id= → {ok}
  */
 import type { ConnectorType } from '@/types/makos';
@@ -8,7 +8,7 @@ import { deleteSource, listSources, registerSource } from '@/lib/makos/mercury/c
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** Full connector catalog — the widened registry the Mercury plane supports. */
+/** Full connector catalog - the widened registry the Mercury plane supports. */
 const VALID_TYPES: string[] = [
   'sqlite', 'csv', 'json', 'excel', 'postgres', 'mysql', 'mariadb', 'clickhouse', 'mongodb',
   'duckdb', 'doris', 'starrocks', 'databend', 'hive', 'spark', 'trino', 'oracle', 'sqlserver',

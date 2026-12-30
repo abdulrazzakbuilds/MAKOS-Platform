@@ -1,5 +1,5 @@
 /**
- * Mission state machine — the governed lifecycle control.
+ * Mission state machine - the governed lifecycle control.
  *
  * draft → qualified → authorisation_pending → contracted → planned →
  * approval_pending → scheduled → running → verification → acceptance_pending →
@@ -87,7 +87,7 @@ export async function transition(
     if (updated) {
       return { id: updated.id, state: updated.state, stateVersion: updated.stateVersion };
     }
-    // CAS race — retry with fresh state.
+    // CAS race - retry with fresh state.
   }
   throw new Error(`state transition for mission ${missionId} lost too many races`);
 }

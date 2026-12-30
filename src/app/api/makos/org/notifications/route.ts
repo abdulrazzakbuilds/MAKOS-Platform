@@ -1,5 +1,5 @@
 /**
- * Organization Core API — in-app notifications.
+ * Organization Core API - in-app notifications.
  * GET → list (optionally unread-first)
  */
 import { db } from '@/lib/db';

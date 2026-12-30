@@ -1,4 +1,4 @@
-// MAKOS mars/generate — Document / website / spreadsheet generation.
+// MAKOS mars/generate - Document / website / spreadsheet generation.
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
 import { marsEngine } from '@/lib/makos/mars/engine';

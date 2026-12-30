@@ -1,4 +1,4 @@
-// POST /api/makos/enterprise/work — the governed action surface:
+// POST /api/makos/enterprise/work - the governed action surface:
 //   task.assign | task.accept | task.start | task.complete | task.comment | task.reassign
 //   message.post | propose | decide | challenge | analytics
 //   facilitator.reset | facilitator.inject | facilitator.policy-date | facilitator.health
@@ -119,7 +119,7 @@ export async function POST(req: Request) {
   }
 }
 
-// GET /work?channel=<name> — channel messages (membership-checked)
+// GET /work?channel=<name> - channel messages (membership-checked)
 export async function GET(req: Request) {
   try {
     await ensureEnterpriseBooted();

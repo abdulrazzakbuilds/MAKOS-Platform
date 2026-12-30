@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/agents/runs?agentId= → recent AgentRun[] with steps + artifacts
+ * MAKOS API - GET /api/makos/agents/runs?agentId= → recent AgentRun[] with steps + artifacts
  */
 import { db } from '@/lib/db';
 import type { AgentRunStep, Artifact } from '@/types/makos';

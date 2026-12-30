@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * MissionsView — the governed mission workspace.
+ * MissionsView - the governed mission workspace.
  *
  * The architecture control surface: an operator states an objective; MAKOS
  * compiles the Task Contract and demand graph; a reviewer approves the
@@ -91,7 +91,7 @@ function parse<T>(json: string, fallback: T): T {
 }
 
 function fmtDuration(ms: number | null): string {
-  if (ms == null) return '—';
+  if (ms == null) return ' - ';
   return ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${ms}ms`;
 }
 
@@ -223,7 +223,7 @@ export function MissionsView() {
         <ViewHeader
           icon={ShieldCheck}
           title="Mission control"
-          subtitle="State an objective. MAKOS compiles the Task Contract and demand graph, plans the capability DAG, executes under governance and records evidence — acceptance is a separate human decision."
+          subtitle="State an objective. MAKOS compiles the Task Contract and demand graph, plans the capability DAG, executes under governance and records evidence - acceptance is a separate human decision."
         />
       </div>
 
@@ -454,7 +454,7 @@ export function MissionsView() {
                     className="mt-3 truncate font-mono text-[10.5px] text-zinc-600"
                     title={detail.contractHash}
                   >
-                    hash {detail.contractHash || '—'}
+                    hash {detail.contractHash || ' - '}
                   </p>
                 </Panel>
               )}
@@ -462,7 +462,7 @@ export function MissionsView() {
               {/* demand graph */}
               {demand.length > 0 && (
                 <Panel className="animate-fade-rise p-4">
-                  <KernelLabel>Demand graph — demand beneath demand</KernelLabel>
+                  <KernelLabel>Demand graph - demand beneath demand</KernelLabel>
                   <div className="mt-2.5 grid gap-2.5 md:grid-cols-3">
                     {([2, 1, 3] as const).map((order) => {
                       const tier = demand.filter((n) => n.order === order);
@@ -641,7 +641,7 @@ export function MissionsView() {
                   <div>
                     <KernelLabel>Execute</KernelLabel>
                     <p className="mt-1 text-[12.5px] text-zinc-500">
-                      Plan approved by {detail.approvedBy ?? 'reviewer'} — execution runs the DAG
+                      Plan approved by {detail.approvedBy ?? 'reviewer'} - execution runs the DAG
                       through governed capabilities.
                     </p>
                   </div>
@@ -705,7 +705,7 @@ export function MissionsView() {
                 <Panel className="animate-fade-rise p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <KernelLabel>Acceptance — reviewer decision</KernelLabel>
+                      <KernelLabel>Acceptance - reviewer decision</KernelLabel>
                       <p className="mt-1 text-[12.5px] leading-relaxed text-zinc-500">
                         {detail.summary ||
                           'Execution and verification complete. A reviewer distinct from the creator records the acceptance decision.'}
@@ -751,7 +751,7 @@ export function MissionsView() {
                   <input
                     value={acceptNote}
                     onChange={(e) => setAcceptNote(e.target.value)}
-                    placeholder="Acceptance note (optional) — rationale recorded with the evidence"
+                    placeholder="Acceptance note (optional) - rationale recorded with the evidence"
                     className="mt-3 w-full rounded-lg border border-white/[0.08] bg-[var(--mk-panel)] px-3 py-2 text-[12.5px] text-zinc-200 placeholder:text-zinc-600 focus:border-amber-400/30 focus:outline-none focus:ring-1 focus:ring-amber-400/25"
                   />
                 </Panel>

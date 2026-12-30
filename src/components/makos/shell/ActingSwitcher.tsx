@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * ActingSwitcher.tsx — the demo harness in the bar (v0.17).
+ * ActingSwitcher.tsx - the demo harness in the bar (v0.17).
  *
  * In demo mode the operator needs to feel each role: this chip shows
  * who is acting and switches the seat live. It is an operator control,
- * not a product feature — in a real deployment the seat comes from the
+ * not a product feature - in a real deployment the seat comes from the
  * login, so the chip renders only in demo mode.
  */
 
@@ -62,7 +62,7 @@ export function ActingSwitcher() {
 
   const tier = tierForPersona(persona);
 
-  /* group people by tier — computed before any early return (hooks law) */
+  /* group people by tier - computed before any early return (hooks law) */
   const grouped = React.useMemo(() => {
     if (!employees) return [] as Array<{ tier: RoleTier; people: OrgEmployeeRow[] }>;
     const byTier = new Map<RoleTier, OrgEmployeeRow[]>();
@@ -127,7 +127,7 @@ export function ActingSwitcher() {
             className="makos-scroll absolute right-0 top-9 z-50 max-h-[380px] w-[300px] overflow-y-auto rounded-xl border border-white/10 bg-[var(--mk-overlay)] p-1.5 shadow-2xl backdrop-blur-xl"
           >
             <div className="px-2 pb-1.5 pt-1 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
-              Switch seat — feel each role
+              Switch seat - feel each role
             </div>
             {loading && (
               <div className="flex items-center gap-2 px-2 py-3 text-[12px] text-zinc-500">

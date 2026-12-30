@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — /api/makos/hq/agent-library
+ * MAKOS AI HQ API - /api/makos/hq/agent-library
  *
  * The wshobson/agents Tool/Skill Library (488 entries).
  * GET  ?search=&type=&category=&limit=&offset= → summaries + total

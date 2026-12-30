@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * KnowledgeBase — Venus knowledge plane. Document library, ingestion dialog,
+ * KnowledgeBase - Venus knowledge plane. Document library, ingestion dialog,
  * hybrid (fused) retrieval search with score bars.
  */
 import * as React from 'react';
@@ -68,7 +68,7 @@ function sourceKind(source: unknown): SourceKind {
   return 'other';
 }
 
-/** Typed provenance chip — renders nothing for neutral/missing sources. */
+/** Typed provenance chip - renders nothing for neutral/missing sources. */
 function SourceChip({ source }: { source: unknown }) {
   const kind = sourceKind(source);
   if (kind === 'other') return null;
@@ -160,7 +160,7 @@ export function KnowledgeBase() {
       <ViewHeader
         icon={Library}
         title="Knowledge Base"
-        subtitle="Search every indexed document — hybrid keyword and semantic retrieval"
+        subtitle="Search every indexed document - hybrid keyword and semantic retrieval"
         accentName="emerald"
         right={<PlaneBadge plane="venus" />}
       />
@@ -340,7 +340,7 @@ export function KnowledgeBase() {
                           <span className="max-w-[160px] truncate font-mono text-[10px] text-zinc-600">{doc.source}</span>
                         ) : null}
                         <span className="text-zinc-600">
-                          {doc.createdAt ? new Date(doc.createdAt).toLocaleDateString() : '—'}
+                          {doc.createdAt ? new Date(doc.createdAt).toLocaleDateString() : ' - '}
                         </span>
                       </div>
                     </div>
@@ -370,7 +370,7 @@ export function KnowledgeBase() {
                 <EmptyState
                   icon={BookOpen}
                   title="No documents yet"
-                  description="Add your first document — it will be chunked, embedded and searchable across the knowledge base."
+                  description="Add your first document - it will be chunked, embedded and searchable across the knowledge base."
                   action={
                     <button
                       type="button"
@@ -488,7 +488,7 @@ function AddDocDialog({
             <Textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="Paste knowledge — specs, memos, research notes…"
+              placeholder="Paste knowledge - specs, memos, research notes…"
               rows={8}
               className={cn('resize-y rounded-lg border-white/[0.07] bg-white/[0.02] text-[13px] text-zinc-200 focus-visible:border-amber-400/50 focus-visible:ring-1 focus-visible:ring-amber-400/40')}
             />

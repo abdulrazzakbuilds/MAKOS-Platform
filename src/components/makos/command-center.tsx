@@ -1,10 +1,8 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// command-center.tsx — The unified chat of the merged organism.
+// command-center.tsx - The unified chat of the merged organism.
 // SSE streaming · live plan timeline · plane-annotated answers · inline
 // artifacts (charts/SQL/files) · citations · mesh notifications · follow-ups.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -72,13 +70,13 @@ export function CommandCenter({
   onPendingInsertConsumed,
 }: {
   onNavigate: (view: string) => void;
-  /** Pre-filled message from the ⌘K palette — auto-sent once */
+  /** Pre-filled message from the ⌘K palette - auto-sent once */
   pendingAsk?: string | null;
   onPendingAskConsumed?: () => void;
-  /** Persona hand-off from the Assistant Atelier — pre-selected, not auto-sent */
+  /** Persona hand-off from the Assistant Atelier - pre-selected, not auto-sent */
   pendingPersonaId?: string | null;
   onPendingPersonaConsumed?: () => void;
-  /** Composer pre-fill from cross-plane hand-offs (memory recall) — NOT auto-sent */
+  /** Composer pre-fill from cross-plane hand-offs (memory recall) - NOT auto-sent */
   pendingInsert?: string | null;
   onPendingInsertConsumed?: () => void;
 }) {
@@ -101,7 +99,7 @@ export function CommandCenter({
   const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState('');
   const [editingBusy, setEditingBusy] = useState(false);
-  // Persona binding (assistant pattern) — which persona the NEXT turn channels
+  // Persona binding (assistant pattern) - which persona the NEXT turn channels
   const [assistants, setAssistants] = useState<Array<{ id: string; name: string; icon: string; description: string; enabled: boolean }>>([]);
   const [pendingAssistantId, setPendingAssistantId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -152,7 +150,7 @@ export function CommandCenter({
 
   useEffect(() => {
     if (!activeThreadId) return;
-    // A live turn renders itself — never clobber the streaming transcript
+    // A live turn renders itself - never clobber the streaming transcript
     // with a stale fetch. The turn's own onMeta thread-birth and background
     // thread-list refreshes both change activeThreadId mid-stream; only an
     // explicit user pick may interrupt a running turn.
@@ -184,7 +182,7 @@ export function CommandCenter({
     })();
   }, [activeThreadId]);
 
-  // Persona sync — switching threads adopts that thread's bound persona.
+  // Persona sync - switching threads adopts that thread's bound persona.
   // Guarded by a ref so background thread-list refreshes never clobber an
   // in-progress selection; newThread() opts out to carry the persona forward.
   const personaSyncedThreadRef = useRef<string | null>(null);
@@ -208,7 +206,7 @@ export function CommandCenter({
   const personaDirty =
     (pendingAssistantId ?? null) !== (threadBoundPersona?.id ?? null);
 
-  // Persona cycling (Alt+↑/Alt+↓ in the composer) — walks the persona ring:
+  // Persona cycling (Alt+↑/Alt+↓ in the composer) - walks the persona ring:
   // [Unified Core, ...enabled assistants]. Direction: ↑ = previous, ↓ = next.
   const enabledAssistants = assistants.filter((a) => a.enabled);
   const cyclePersona = useCallback(
@@ -223,7 +221,7 @@ export function CommandCenter({
         ? 'Unified Core ◉'
         : `${enabledAssistants.find((a) => a.id === next)?.icon ?? '✦'} ${enabledAssistants.find((a) => a.id === next)?.name ?? ''}`;
       toast('Persona cycled', {
-        description: `${label} — applies on your next message.`,
+        description: `${label} - applies on your next message.`,
       });
     },
     [enabledAssistants, pendingAssistantId]
@@ -233,7 +231,7 @@ export function CommandCenter({
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, livePlan]);
 
-  // Live-turn guards — the thread-load effect must never clobber a
+  // Live-turn guards - the thread-load effect must never clobber a
   // streaming transcript (auto thread-birth / background refreshes).
   const busyRef = useRef(false);
   const userPickedThreadRef = useRef(false);
@@ -248,7 +246,7 @@ export function CommandCenter({
     }
   }, [pendingAsk]);
 
-  // Persona hand-off from the Assistant Atelier — select + focus composer
+  // Persona hand-off from the Assistant Atelier - select + focus composer
   useEffect(() => {
     if (pendingPersonaId) {
       setPendingAssistantId(pendingPersonaId);
@@ -257,7 +255,7 @@ export function CommandCenter({
     }
   }, [pendingPersonaId, onPendingPersonaConsumed]);
 
-  // Cross-plane recall hand-off (e.g. hippocampus memory) — pre-fill the
+  // Cross-plane recall hand-off (e.g. hippocampus memory) - pre-fill the
   // composer WITHOUT auto-sending, so the commander can edit before launch.
   const pendingInsertRef = useRef<string | null>(null);
   useEffect(() => {
@@ -267,7 +265,7 @@ export function CommandCenter({
       // Defer focus so the composer has painted with the new value.
       requestAnimationFrame(() => textareaRef.current?.focus());
       toast.info('Memory recalled into composer', {
-        description: 'Edit as needed — it has not been sent yet.',
+        description: 'Edit as needed - it has not been sent yet.',
       });
       onPendingInsertConsumed?.();
     }
@@ -453,7 +451,7 @@ export function CommandCenter({
     [refreshThreads, renameValue]
   );
 
-  // ── Message editing (agent-runtime pattern) ────────────────────────────────────
+  // Message editing (agent-runtime pattern)
   // Editing a user turn truncates the thread at that message (server-side)
   // and re-sends the corrected text as a fresh turn.
   const startEditMessage = useCallback((message: ChatMessage) => {
@@ -466,7 +464,7 @@ export function CommandCenter({
     setEditValue('');
   }, []);
 
-  /** Single-message delete (no fork) — removes one message + its artifacts. */
+  /** Single-message delete (no fork) - removes one message + its artifacts. */
   const deleteMessage = useCallback(async (messageId: string) => {
     if (!activeThreadId || busy) return;
     if (!confirm('Delete this message? Its bound artifacts will be removed too.')) return;
@@ -495,7 +493,7 @@ export function CommandCenter({
         // Drop the truncated tail from local state, then re-send the edit.
         const idx = messages.findIndex((m) => m.id === messageId);
         if (idx !== -1) setMessages((prev) => prev.slice(0, idx));
-        toast(`Turn forked — ${result.truncated} message${result.truncated === 1 ? '' : 's'} removed`, {
+        toast(`Turn forked - ${result.truncated} message${result.truncated === 1 ? '' : 's'} removed`, {
           description: 'Re-sending your edited question…',
         });
         setEditingBusy(false);
@@ -610,7 +608,7 @@ export function CommandCenter({
                       <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-zinc-400">
                         <span>{thread.messageCount} msgs · {timeAgo(thread.updatedAt)}</span>
                       </div>
-                      {/* Plane mix — proportional stacked bar of message origins */}
+                      {/* Plane mix - proportional stacked bar of message origins */}
                       {thread.planeMix && thread.planeMix.length > 0 ? (
                         <div
                           className="mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full bg-border/40"
@@ -706,7 +704,7 @@ export function CommandCenter({
             <Sparkles className="h-4 w-4 shrink-0 text-plane-core" />
             <h2 className="shrink-0 text-sm font-semibold">Command Center</h2>
             <span className="hidden text-[11px] text-muted-foreground lg:inline">
-              — one thread, every plane
+              - one thread, every plane
             </span>
             {threadBoundPersona && (
               <span
@@ -734,7 +732,7 @@ export function CommandCenter({
               <EmptyState
                 glyph="◉"
                 title="The organism is listening"
-                hint="Ask anything — questions route automatically to Mercury (data), Venus (knowledge), Mars (action), or flow across the mesh."
+                hint="Ask anything - questions route automatically to Mercury (data), Venus (knowledge), Mars (action), or flow across the mesh."
               />
               <div className="grid gap-2 sm:grid-cols-2">
                 {SUGGESTIONS.map((s, i) => (
@@ -840,7 +838,7 @@ export function CommandCenter({
             )}
           </AnimatePresence>
 
-          {/* Persona bar — the agent runtime assistant binding for this thread */}
+          {/* Persona bar - the agent runtime assistant binding for this thread */}
           <div className="mb-2 flex items-center gap-2">
             <Popover>
               <PopoverTrigger asChild>
@@ -880,7 +878,7 @@ export function CommandCenter({
                   <span className="min-w-0">
                     <span className="block text-xs font-medium text-foreground">Unified Core</span>
                     <span className="block text-[10px] leading-snug text-muted-foreground">
-                      The full organism — automatic routing across all four planes
+                      The full organism - automatic routing across all four planes
                     </span>
                   </span>
                   {!pendingAssistantId && <Check className="ml-auto mt-1 h-3.5 w-3.5 shrink-0 text-plane-core" />}
@@ -894,7 +892,7 @@ export function CommandCenter({
                     )}
                     onClick={() => {
                       setPendingAssistantId(a.id);
-                      toast(`Persona set — ${a.name}`, {
+                      toast(`Persona set - ${a.name}`, {
                         description: 'Applies on your next message in this thread.',
                       });
                     }}
@@ -912,7 +910,7 @@ export function CommandCenter({
                   </button>
                 ))}
                 <div className="mt-1 border-t border-border/50 px-2 pb-1 pt-1.5 text-[9px] leading-snug text-muted-foreground">
-                  Personas layer their prompt, tools &amp; memory strategy on top of the organism — managed in the Assistant Atelier (key 7).
+                  Personas layer their prompt, tools &amp; memory strategy on top of the organism - managed in the Assistant Atelier (key 7).
                 </div>
               </PopoverContent>
             </Popover>
@@ -922,7 +920,7 @@ export function CommandCenter({
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-plane-venus opacity-60" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-plane-venus" />
                 </span>
-                pending — applies next message
+                pending - applies next message
               </span>
             )}
             {threadBoundPersona && !personaDirty && (
@@ -941,7 +939,7 @@ export function CommandCenter({
                 setSlashMenuIndex(0);
               }}
               onKeyDown={(e) => {
-                // Persona cycling — Alt+↑ / Alt+↓ walks the persona ring
+                // Persona cycling - Alt+↑ / Alt+↓ walks the persona ring
                 if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
                   e.preventDefault();
                   cyclePersona(e.key === 'ArrowDown' ? 1 : -1);
@@ -1015,7 +1013,7 @@ export function CommandCenter({
   );
 }
 
-// ── Message bubble ──────────────────────────────────────────────────────────
+// Message bubble
 
 function ChatBubble({
   message,
@@ -1076,7 +1074,7 @@ function ChatBubble({
             />
             <div className="flex items-center justify-end gap-2 px-1 pt-1">
               <span className="mr-auto text-[10px] text-muted-foreground">
-                ✎ Editing — replies from here on will be re-generated
+                ✎ Editing - replies from here on will be re-generated
               </span>
               <button
                 onClick={onEditCancel}
@@ -1109,7 +1107,7 @@ function ChatBubble({
               onClick={() => onEditStart(message)}
               className="rounded-md border border-border/60 p-1 text-muted-foreground transition-colors hover:border-plane-core/50 hover:text-plane-core"
               aria-label="Edit and resend"
-              title="Edit & resend — forks the conversation here"
+              title="Edit & resend - forks the conversation here"
             >
               <Pencil className="h-3 w-3" />
             </button>
@@ -1120,7 +1118,7 @@ function ChatBubble({
               onClick={onDelete}
               className="rounded-md border border-border/60 p-1 text-muted-foreground transition-colors hover:border-destructive/50 hover:text-destructive"
               aria-label="Delete message"
-              title="Delete — removes this message and its artifacts"
+              title="Delete - removes this message and its artifacts"
             >
               <Trash2 className="h-3 w-3" />
             </button>
@@ -1195,7 +1193,7 @@ function ChatBubble({
                   onClick={onDelete}
                   className="flex h-6 w-6 items-center justify-center rounded-lg border border-border/70 bg-[var(--mk-raised)] text-muted-foreground shadow-sm backdrop-blur transition-colors hover:text-destructive"
                   aria-label="Delete message"
-                  title="Delete — removes this message and its artifacts"
+                  title="Delete - removes this message and its artifacts"
                 >
                   <Trash2 className="h-3 w-3" />
                 </button>
@@ -1234,7 +1232,7 @@ function ChatBubble({
           </details>
         )}
 
-        {/* Follow-ups — next-question suggestions from the routed plane */}
+        {/* Follow-ups - next-question suggestions from the routed plane */}
         {message.followUps && message.followUps.length > 0 && !message.streaming && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <span className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">next</span>
@@ -1265,7 +1263,7 @@ function ChatBubble({
   );
 }
 
-// ── Plan execution timeline ─────────────────────────────────────────────────
+// Plan execution timeline
 
 function PlanTimeline({
   plan,
@@ -1314,7 +1312,7 @@ function PlanTimeline({
                   <span className="font-mono text-[10px] text-muted-foreground/70">{formatDuration(step.durationMs)}</span>
                 ) : null}
                 {step.error ? (
-                  <span className="text-[10px] text-destructive" title={step.error}>— {step.error.slice(0, 60)}</span>
+                  <span className="text-[10px] text-destructive" title={step.error}>- {step.error.slice(0, 60)}</span>
                 ) : null}
               </motion.div>
             </div>
@@ -1325,7 +1323,7 @@ function PlanTimeline({
   );
 }
 
-// ── Inline artifact cards ───────────────────────────────────────────────────
+// Inline artifact cards
 
 function InlineArtifacts({
   artifacts,
@@ -1416,7 +1414,7 @@ function InlineArtifacts({
   );
 }
 
-// ── Message hover actions (copy) ────────────────────────────────────────────
+// Message hover actions (copy)
 
 function MessageActions({ content, className }: { content: string; className?: string }) {
   const [copied, setCopied] = useState(false);

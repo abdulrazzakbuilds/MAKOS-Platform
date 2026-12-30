@@ -1,4 +1,4 @@
-// MAKOS admin/keys — Per-plane API key management (SaaS service-account surface).
+// MAKOS admin/keys - Per-plane API key management (SaaS service-account surface).
 // the knowledge-plane `api_keys` + the orchestration-plane `api_keys` DNA: list, mint, revoke.
 // Keys are SHA-256 hashed at rest; the plaintext is shown ONCE on creation.
 import { NextRequest, NextResponse } from 'next/server';
@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
       details: { name, prefix, scopes: requestedScopes },
     });
 
-    // The plaintext is returned EXACTLY ONCE — the user must copy it now.
+    // The plaintext is returned EXACTLY ONCE - the user must copy it now.
     return {
       id: created.id,
       name,

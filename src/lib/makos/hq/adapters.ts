@@ -1,8 +1,8 @@
 /**
- * MAKOS AI HQ — adapter catalog (Paperclip merger).
+ * MAKOS AI HQ - adapter catalog (Paperclip merger).
  *
  * "If it can receive a heartbeat, it's hired." Every adapter is a hiring
- * template: a vendor persona wired through the stitched MAKOS runtime —
+ * template: a vendor persona wired through the stitched MAKOS runtime -
  * the Z.ai GLM gateway executes every employee with the full tool belt,
  * regardless of the brand on the badge.
  */
@@ -13,7 +13,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'zai',
     label: 'Z.ai GLM',
     vendor: 'Z.ai',
-    description: 'The house runtime. GLM models with the full MAKOS tool belt — data, knowledge, web, files.',
+    description: 'The house runtime. GLM models with the full MAKOS tool belt - data, knowledge, web, files.',
     color: '#5eead4',
     glyph: 'Z',
     brand: 'zai',
@@ -134,7 +134,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     label: 'Antigravity',
     vendor: 'Google',
     description:
-      'Agentic IDE persona from Google Antigravity — plans whole projects, edits files, runs code, iterates until green. Connect your local Antigravity install or run the persona through the stitched gateway.',
+      'Agentic IDE persona from Google Antigravity - plans whole projects, edits files, runs code, iterates until green. Connect your local Antigravity install or run the persona through the stitched gateway.',
     color: '#8ab4f8',
     glyph: 'Ag',
     brand: 'gemini',
@@ -148,9 +148,9 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
   {
     id: 'ollama',
     label: 'Ollama (Local)',
-    vendor: 'Local — Ollama',
+    vendor: 'Local - Ollama',
     description:
-      'Your own local models — Gemma, Llama, Qwen, Mistral, DeepSeek — running on your machine through Ollama. Private, offline, zero per-token cost. Falls back to the stitched Z.ai gateway when the local runtime is offline.',
+      'Your own local models - Gemma, Llama, Qwen, Mistral, DeepSeek - running on your machine through Ollama. Private, offline, zero per-token cost. Falls back to the stitched Z.ai gateway when the local runtime is offline.',
     color: '#f0abfc',
     glyph: 'Ol',
     brand: 'ollama',
@@ -164,7 +164,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
   {
     id: 'local-openai',
     label: 'Local Endpoint',
-    vendor: 'Local — OpenAI-compatible',
+    vendor: 'Local - OpenAI-compatible',
     description:
       'Any local OpenAI-compatible runtime: LM Studio, vLLM, llama.cpp server, Jan. Bring the endpoint URL and your small models work as employees. Falls back to the stitched gateway when unreachable.',
     color: '#67e8f9',
@@ -173,16 +173,16 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     model: 'gemma-2b',
     defaultTitle: 'Local Runtime Worker',
     defaultPersona:
-      'You are a local runtime worker on the operator\'s infrastructure. Be efficient and self-sufficient — use tools, verify, and produce clean output.',
+      'You are a local runtime worker on the operator\'s infrastructure. Be efficient and self-sufficient - use tools, verify, and produce clean output.',
     defaultSkills: ['sql_query', 'knowledge_search', 'shell'],
     roles: ['Local Worker', 'Engineer'],
   },
-  /* ── v0.10 — the expanded fleet: every lane an operator can hire ── */
+  /* v0.10 - the expanded fleet: every lane an operator can hire */
   {
     id: 'openai',
     label: 'OpenAI GPT',
     vendor: 'OpenAI',
-    description: 'GPT models through your own OpenAI account — connect it in Models and this persona runs end to end on your key.',
+    description: 'GPT models through your own OpenAI account - connect it in Models and this persona runs end to end on your key.',
     color: '#74d0a8',
     glyph: 'Oa',
     brand: 'openai',
@@ -197,7 +197,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'mistral',
     label: 'Mistral',
     vendor: 'Mistral AI',
-    description: 'European frontier models — fast, multilingual, sharp at structured output.',
+    description: 'European frontier models - fast, multilingual, sharp at structured output.',
     color: '#ff7000',
     glyph: 'Mi',
     brand: 'mistral',
@@ -212,7 +212,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'deepseek',
     label: 'DeepSeek',
     vendor: 'DeepSeek',
-    description: 'V3 and R1 reasoning — strong analysis at low cost.',
+    description: 'V3 and R1 reasoning - strong analysis at low cost.',
     color: '#4d6bfe',
     glyph: 'Ds',
     brand: 'deepseek',
@@ -227,7 +227,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'qwen',
     label: 'Qwen',
     vendor: 'Alibaba',
-    description: 'The Qwen fleet — excellent multilingual coverage and tool use.',
+    description: 'The Qwen fleet - excellent multilingual coverage and tool use.',
     color: '#615ced',
     glyph: 'Qw',
     brand: 'qwen',
@@ -242,7 +242,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'openrouter',
     label: 'OpenRouter',
     vendor: 'OpenRouter',
-    description: 'One key, every major model — the universal lane. Route anywhere.',
+    description: 'One key, every major model - the universal lane. Route anywhere.',
     color: '#818cf8',
     glyph: 'Or',
     brand: 'openrouter',
@@ -257,7 +257,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'groq',
     label: 'Groq',
     vendor: 'Groq',
-    description: 'LPU speed — hundreds of tokens per second for tight execution loops.',
+    description: 'LPU speed - hundreds of tokens per second for tight execution loops.',
     color: '#f55036',
     glyph: 'Gq',
     brand: 'groq',
@@ -272,7 +272,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'perplexity',
     label: 'Perplexity',
     vendor: 'Perplexity',
-    description: 'Online research models with built-in web grounding — always current.',
+    description: 'Online research models with built-in web grounding - always current.',
     color: '#20808d',
     glyph: 'Px',
     brand: 'perplexity',
@@ -287,14 +287,14 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'huggingface',
     label: 'Hugging Face',
     vendor: 'Hugging Face',
-    description: 'The open model hub — run any open-weight model through the router.',
+    description: 'The open model hub - run any open-weight model through the router.',
     color: '#ffd21e',
     glyph: 'Hf',
     brand: 'huggingface',
     model: 'meta-llama/Llama-3.1-8B-Instruct',
     defaultTitle: 'Open Models Worker',
     defaultPersona:
-      'You are an open-model worker. Self-sufficient and adaptable — plan, use tools, verify, deliver.',
+      'You are an open-model worker. Self-sufficient and adaptable - plan, use tools, verify, deliver.',
     defaultSkills: ['sql_query', 'knowledge_search', 'report_write'],
     roles: ['Worker', 'Engineer'],
   },
@@ -302,7 +302,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'copilot',
     label: 'Copilot',
     vendor: 'GitHub',
-    description: 'Copilot persona — pair-programmer energy with the full MAKOS tool belt.',
+    description: 'Copilot persona - pair-programmer energy with the full MAKOS tool belt.',
     color: '#6e7bf2',
     glyph: 'Cp',
     brand: 'copilot',
@@ -317,7 +317,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'minimax',
     label: 'MiniMax',
     vendor: 'MiniMax',
-    description: 'Long-context MiniMax models — big windows, patient synthesis.',
+    description: 'Long-context MiniMax models - big windows, patient synthesis.',
     color: '#f2f0a0',
     glyph: 'Mx',
     brand: 'minimax',
@@ -332,7 +332,7 @@ export const HQ_ADAPTERS: HqAdapterMeta[] = [
     id: 'custom',
     label: 'Custom Endpoint',
     vendor: 'Any OpenAI-compatible runtime',
-    description: 'Bring any OpenAI-compatible endpoint — your own server, your own models, your rules.',
+    description: 'Bring any OpenAI-compatible endpoint - your own server, your own models, your rules.',
     color: '#67e8f9',
     glyph: 'Ce',
     brand: 'custom',

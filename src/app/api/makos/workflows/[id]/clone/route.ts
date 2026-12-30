@@ -1,4 +1,4 @@
-// MAKOS workflows/[id]/clone — the data-plane workflow-template DNA: duplicating an
+// MAKOS workflows/[id]/clone - the data-plane workflow-template DNA: duplicating an
 // existing DAG is the fastest path to a new automation. Clones carry the same
 // graph (nodes, edges, params) at version 1, marked draft, with run history
 // left behind on the original.

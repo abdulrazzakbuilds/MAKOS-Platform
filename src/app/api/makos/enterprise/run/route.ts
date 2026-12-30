@@ -1,4 +1,4 @@
-// POST /api/makos/enterprise/run — the orchestrator entrypoint.
+// POST /api/makos/enterprise/run - the orchestrator entrypoint.
 // body: { actorCode, sourceCaseId, kind?: 'audit'|'explain', note? }
 // The audit runs synchronously (deterministic, no hosted model needed).
 import { NextResponse } from 'next/server';

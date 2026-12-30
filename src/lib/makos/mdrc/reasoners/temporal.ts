@@ -1,5 +1,5 @@
 /**
- * MDRC temporal reasoner — validity windows, policy-version selection, event
+ * MDRC temporal reasoner - validity windows, policy-version selection, event
  * ordering. PRD §8.2: "apply policy version valid on invoice date".
  */
 
@@ -18,7 +18,7 @@ export function executeTemporal(request: ReasoningRequest, t0: number): Reasonin
         const subject = String(request.input.subject ?? '');
         const predicate = String(request.input.predicate ?? '');
         const asOf = new Date(String(request.input.asOf ?? new Date().toISOString()));
-        // Synchronous shape — async handled in wrapper below.
+        // Synchronous shape - async handled in wrapper below.
         return {
           kind: 'temporal',
           status: 'UNKNOWN',

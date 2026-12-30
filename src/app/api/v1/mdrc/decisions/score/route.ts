@@ -1,4 +1,4 @@
-/** MDRC decisions score — POST scores against an ordered scale via the chain. */
+/** MDRC decisions score - POST scores against an ordered scale via the chain. */
 import { kevLocal, deterministicFallback } from '@/lib/makos/mdrc/decisions/kev';
 
 export const dynamic = 'force-dynamic';

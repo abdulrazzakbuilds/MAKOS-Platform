@@ -22,7 +22,7 @@ export async function ensureTestDomain(
   if (!source) throw new Error(`source domain ${sourceDomainKey} missing for bench`);
   const onto = await loadOntologySnapshot(sourceDomainKey);
 
-  // Register the scratch copy (validate again — PRD: definitions validated before activation).
+  // Register the scratch copy (validate again - PRD: definitions validated before activation).
   const def = {
     key,
     label: `${onto.key} (test)`,
@@ -130,7 +130,7 @@ export async function seedFixture(
   }
 }
 
-/** Clear every fact in the scratch domain — clean slate between fixtures. */
+/** Clear every fact in the scratch domain - clean slate between fixtures. */
 export async function clearFixture(
   scratch: ScratchDomain,
   _facts: Array<{ subject: string; predicate: string; value: string }>,

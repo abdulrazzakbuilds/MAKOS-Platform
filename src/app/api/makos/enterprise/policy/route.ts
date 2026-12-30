@@ -1,4 +1,4 @@
-// GET /api/makos/enterprise/policy — the Policy Library: both profiles
+// GET /api/makos/enterprise/policy - the Policy Library: both profiles
 // (A government reference library + B internal demonstration policy) with
 // clauses, edition metadata and jurisdiction caveats. Supports the
 // edition-comparison journey (§5.5).

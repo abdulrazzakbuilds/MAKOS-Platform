@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/fleet
+ * MAKOS API - GET /api/makos/fleet
  * The enterprise AI fleet console payload: 50 tenants + KPIs + sector list.
  */
 import { getFleetOverview } from '@/lib/makos/humain/fleet';

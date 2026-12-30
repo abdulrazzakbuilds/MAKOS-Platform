@@ -1,6 +1,6 @@
 'use client';
 
-// enterprise/company-overview.tsx — the Company Overview (§17.2):
+// enterprise/company-overview.tsx - the Company Overview (§17.2):
 // organisation structure, department workload, real-data process metrics
 // from BPI, the dataset provenance card and the curated demo storyline.
 
@@ -45,7 +45,7 @@ export function CompanyOverview({ state, onOpenCase }: { state: StateResponse; o
           <SectionHead
             eyebrow="Organisation · synthetic demo context"
             title="Departments & live workload"
-            note="Seven departments coordinate through MAKOS. Open work is computed from the live task queue — not a mock."
+            note="Seven departments coordinate through MAKOS. Open work is computed from the live task queue - not a mock."
           />
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {state.departments.map((d, i) => {
@@ -80,7 +80,7 @@ export function CompanyOverview({ state, onOpenCase }: { state: StateResponse; o
             <div className="mt-3 space-y-2.5">
               <div className="flex items-center justify-between gap-2 text-[12px]">
                 <span className="text-[var(--mk-ink-soft)]">Publisher</span>
-                <span className="text-right font-medium text-[var(--mk-ink)]">{manifest?.publisher ?? '—'}</span>
+                <span className="text-right font-medium text-[var(--mk-ink)]">{manifest?.publisher ?? ' - '}</span>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] px-3 py-2">
@@ -114,7 +114,7 @@ export function CompanyOverview({ state, onOpenCase }: { state: StateResponse; o
                 </div>
                 <p className="mt-1.5 font-mono text-[13px] font-semibold text-[var(--mk-ink)]">{demoR3.caseId}</p>
                 <p className="mt-1 text-[12px] leading-relaxed text-[var(--mk-ink-soft)]">
-                  Real source events: invoice recorded {demoR3.detail.firstIr?.slice(0, 10)} — cleared before the goods receipt {demoR3.detail.firstGr?.slice(0, 10)}. Order value {fmtAmount(demoR3.amount)} anonymised units, {demoR3.detail.events} source events, vendor {demoR3.vendor}.
+                  Real source events: invoice recorded {demoR3.detail.firstIr?.slice(0, 10)} - cleared before the goods receipt {demoR3.detail.firstGr?.slice(0, 10)}. Order value {fmtAmount(demoR3.amount)} anonymised units, {demoR3.detail.events} source events, vendor {demoR3.vendor}.
                 </p>
               </button>
             ) : (
@@ -130,7 +130,7 @@ export function CompanyOverview({ state, onOpenCase }: { state: StateResponse; o
           <SectionHead
             eyebrow="Real data · item flow types"
             title="How the purchase items flow"
-            note="Computed from the imported sample with json_extract on the analysis flags — the same allowlisted, read-only path the analytics engine uses."
+            note="Computed from the imported sample with json_extract on the analysis flags - the same allowlisted, read-only path the analytics engine uses."
           />
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {categoryData.categoryCounts.map((c, i) => {

@@ -1,5 +1,5 @@
 /**
- * MDRC reasoner portfolio — PRD §8. Every reasoner implements the same contract
+ * MDRC reasoner portfolio - PRD §8. Every reasoner implements the same contract
  * (supports / estimateCost / execute / verify); the meta-reasoner selects the
  * strategy by task shape, never "because a model is available".
  */
@@ -49,7 +49,7 @@ export interface ReasonerContract {
   verify?(result: ReasoningResult): Promise<VerificationStatus>;
 }
 
-// ─── Meta-reasoner (PRD §8.4) ───
+// Meta-reasoner (PRD §8.4)
 
 export interface MetaPlanStep {
   reasonerId: string;
@@ -99,7 +99,7 @@ export function planReasoning(request: {
   }
 }
 
-// ─── Registry with the four V1 reasoners ───
+// Registry with the four V1 reasoners
 
 import { executeNumeric } from './numeric';
 import { executeTemporal } from './temporal';
@@ -169,7 +169,7 @@ export async function runReasoner(request: ReasoningRequest): Promise<ReasoningR
         kind: 'constraint',
         status: 'UNKNOWN',
         evidenceRefs: [],
-        detail: { note: 'constraint solver not registered in V1 — marked unsupported, never guessed' },
+        detail: { note: 'constraint solver not registered in V1 - marked unsupported, never guessed' },
         durationMs: 0,
         deterministic: false,
       };

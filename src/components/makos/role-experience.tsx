@@ -1,19 +1,19 @@
 'use client';
 
 /**
- * role-experience.tsx — the Role Experience surface (v0.16).
+ * role-experience.tsx - the Role Experience surface (v0.16).
  *
  * The client-demo line for three architecture pillars:
  *
- *   · ACCESS CONTROL  — fire real authorization probes as the acting person
+ *   · ACCESS CONTROL  - fire real authorization probes as the acting person
  *     and watch the 8-layer decision pipeline (principal → ceiling →
  *     delegation → department → deny scan → baseline → grants → decision)
  *     with matched rules and reason codes.
- *   · COMMUNICATION  — the guided cross-department journey: request →
+ *   · COMMUNICATION  - the guided cross-department journey: request →
  *     notification (which is NOT permission) → receiving-side approval with
  *     masking and expiry → package access → revocation kills access.
- *   · ABSTRACTION    — the workspace lens: which surfaces and which governed
- *     data products THIS person sees, with field-level masking — and the
+ *   · ABSTRACTION    - the workspace lens: which surfaces and which governed
+ *     data products THIS person sees, with field-level masking - and the
  *     same record through several pairs of eyes.
  *
  * Selecting a persona switches the globally acting subject (os-store), so
@@ -73,19 +73,19 @@ const ROLE_ARCH: Record<string, { domain: string; summary: string; boundary: str
   company_owner: {
     domain: 'Governance',
     summary: 'Owns the company licence and the highest organisational authority.',
-    boundary: 'Licence ownership is not technical root — the owner does not automatically read every restricted business record.',
+    boundary: 'Licence ownership is not technical root - the owner does not automatically read every restricted business record.',
     fits: 'Sets the envelope: what the company licensed, who administers it, and which boundaries nobody may cross.',
   },
   company_admin: {
     domain: 'Governance',
     summary: 'Configures departments, people, policies, providers and company structure.',
-    boundary: 'Cannot silently bypass document-level restrictions or approval separation — admin power is configuration power, not content power.',
+    boundary: 'Cannot silently bypass document-level restrictions or approval separation - admin power is configuration power, not content power.',
     fits: 'Runs the three-phase onboarding: company → organisation → people, and owns the policy rulebook.',
   },
   system_admin: {
     domain: 'Infrastructure',
     summary: 'Manages local infrastructure, models, providers, updates and health.',
-    boundary: 'Infrastructure privilege is deliberately separate from business-content privilege — the sysadmin runs the platform, not the business data.',
+    boundary: 'Infrastructure privilege is deliberately separate from business-content privilege - the sysadmin runs the platform, not the business data.',
     fits: 'Keeps the deployment healthy; business content access must be granted separately.',
   },
   dept_admin: {
@@ -97,7 +97,7 @@ const ROLE_ARCH: Record<string, { domain: string; summary: string; boundary: str
   dept_manager: {
     domain: 'Department',
     summary: 'Manages departmental work, reviews and approves cross-department requests.',
-    boundary: 'Approval scope is bounded by policy — and a requester can never approve their own request.',
+    boundary: 'Approval scope is bounded by policy - and a requester can never approve their own request.',
     fits: 'The receiving-side authority in every Exchange: decides exactly what leaves the department.',
   },
   team_leader: {
@@ -109,13 +109,13 @@ const ROLE_ARCH: Record<string, { domain: string; summary: string; boundary: str
   employee: {
     domain: 'Team',
     summary: 'Uses authorised departmental tools, information and agents.',
-    boundary: 'No implicit access to other departments — membership is not permission.',
+    boundary: 'No implicit access to other departments - membership is not permission.',
     fits: 'The daily driver: works with governed data products, asks questions, opens Exchange requests.',
   },
   agent: {
     domain: 'Runtime',
     summary: 'A machine identity that executes tasks under delegated permissions.',
-    boundary: 'Never inherits a human session — bounded entirely by the delegated credential scope.',
+    boundary: 'Never inherits a human session - bounded entirely by the delegated credential scope.',
     fits: 'Does precisely what it was scoped to do; the credential IS the permission.',
   },
 };
@@ -165,7 +165,7 @@ function LayerIcon({ status }: { status: RoleProbeLayer['status'] }) {
   return <Eye className="h-3.5 w-3.5 shrink-0 text-sky-400" />;
 }
 
-/* ═════════════════════════════════ ROOT ═════════════════════════════════ */
+/* ROOT */
 
 export function RoleExperienceView() {
   const [tab, setTab] = React.useState<Tab>('brief');
@@ -214,7 +214,7 @@ export function RoleExperienceView() {
             <div>
               <h1 className="text-base font-semibold text-zinc-100">Role Experience</h1>
               <p className="text-[11px] text-zinc-400">
-                Access control · communication · abstraction — felt from inside each role. Every decision below is real.
+                Access control · communication · abstraction - felt from inside each role. Every decision below is real.
               </p>
             </div>
           </div>
@@ -245,7 +245,7 @@ export function RoleExperienceView() {
                     ? 'border-sky-400/50 bg-sky-400/[0.08] shadow-[0_0_0_1px_rgba(56,189,248,0.25)]'
                     : 'border-white/8 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]'
                 )}
-                title={p.status === 'active' ? `${p.title} — ${p.email}` : `Account ${p.status} — lifecycle enforcement demo`}
+                title={p.status === 'active' ? `${p.title} - ${p.email}` : `Account ${p.status} - lifecycle enforcement demo`}
               >
                 <span className={cn(
                   'grid h-8 w-8 place-items-center rounded-full text-[11px] font-semibold',
@@ -303,7 +303,7 @@ export function RoleExperienceView() {
             {lens.employee.status !== 'active' && (
               <div className="mb-3 flex items-center gap-2 rounded-lg border border-rose-400/25 bg-rose-400/[0.07] px-3 py-2 text-[11px] text-rose-200">
                 <Ban className="h-3.5 w-3.5 shrink-0" />
-                This account is <b>{lens.employee.status}</b>. The engine denies every request at the Principal layer — access dies with the account state, not with the password.
+                This account is <b>{lens.employee.status}</b>. The engine denies every request at the Principal layer - access dies with the account state, not with the password.
               </div>
             )}
             {tab === 'brief' && <BriefTab lens={lens} />}
@@ -317,7 +317,7 @@ export function RoleExperienceView() {
   );
 }
 
-/* ═══════════════════════════ THE ROLE (BRIEF) ═══════════════════════════ */
+/* THE ROLE (BRIEF) */
 
 function AuthorityCap({ ok, label, yes, no }: { ok: boolean; label: string; yes: string; no: string }) {
   return (
@@ -336,7 +336,7 @@ function BriefTab({ lens }: { lens: RoleLens }) {
   const cap = lens.capability;
   return (
     <div className="space-y-4">
-      <Section title={arch.domain.toUpperCase()} plane="ORG" subtitle={`${lens.employee.fullName} — ${lens.employee.title || arch.summary}`}>
+      <Section title={arch.domain.toUpperCase()} plane="ORG" subtitle={`${lens.employee.fullName} - ${lens.employee.title || arch.summary}`}>
         <p className="max-w-3xl text-xs leading-relaxed text-zinc-300">{arch.summary}</p>
         <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-400">
           <b className="text-zinc-200">Hard boundary:</b> {arch.boundary}
@@ -349,19 +349,19 @@ function BriefTab({ lens }: { lens: RoleLens }) {
         </div>
       </Section>
 
-      <Section title="LIVE AUTHORITY — computed by the engine right now" plane="ORG" subtitle="Quiet policy probes, no audit noise; the Access tab runs the audited versions">
+      <Section title="LIVE AUTHORITY - computed by the engine right now" plane="ORG" subtitle="Quiet policy probes, no audit noise; the Access tab runs the audited versions">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <AuthorityCap ok={cap.canGovern} label="Govern" yes="Creates policy rules and structure." no="Cannot create company policy — governance is a separate power." />
-          <AuthorityCap ok={cap.canApprove} label="Approve" yes="Can issue exchange grants within delegated authority." no="No approval authority — requests go to the receiving department's manager." />
+          <AuthorityCap ok={cap.canGovern} label="Govern" yes="Creates policy rules and structure." no="Cannot create company policy - governance is a separate power." />
+          <AuthorityCap ok={cap.canApprove} label="Approve" yes="Can issue exchange grants within delegated authority." no="No approval authority - requests go to the receiving department's manager." />
           <AuthorityCap ok={cap.canDelegate} label="Delegate to agents" yes="Issues scoped, expiring agent credentials." no="Cannot delegate machine identities." />
-          <AuthorityCap ok={cap.canReadCrossDept} label="Read across departments" yes="Holds an active grant beyond their department." no="No cross-department reads — department membership is not permission." />
+          <AuthorityCap ok={cap.canReadCrossDept} label="Read across departments" yes="Holds an active grant beyond their department." no="No cross-department reads - department membership is not permission." />
         </div>
       </Section>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Section title={`Active grants (${lens.grants.length})`} plane="ORG">
           <div className="max-h-48 space-y-1.5 overflow-y-auto pr-1">
-            {lens.grants.length === 0 && <div className="py-3 text-center text-[11px] text-zinc-600">No active grants — everything this person can do comes from their role.</div>}
+            {lens.grants.length === 0 && <div className="py-3 text-center text-[11px] text-zinc-600">No active grants - everything this person can do comes from their role.</div>}
             {lens.grants.map((g, i) => (
               <div key={i} className="rounded-md bg-white/[0.02] px-2 py-1.5">
                 <div className="flex items-center gap-2">
@@ -408,13 +408,13 @@ function BriefTab({ lens }: { lens: RoleLens }) {
   );
 }
 
-/* ═══════════════════════════ ACCESS CONTROL ═══════════════════════════ */
+/* ACCESS CONTROL */
 
 function PipelineTrace({ layers }: { layers?: RoleProbeLayer[] }) {
   if (!layers || layers.length === 0) return null;
   return (
     <div className="mt-2 space-y-1 rounded-lg border border-white/5 bg-[var(--mk-sunken)] p-2.5">
-      <div className="mb-1 text-[10px] uppercase tracking-wider text-zinc-500">Decision pipeline — 8 layers, evaluated in order</div>
+      <div className="mb-1 text-[10px] uppercase tracking-wider text-zinc-500">Decision pipeline - 8 layers, evaluated in order</div>
       {layers.map((l, i) => (
         <div key={l.id} className="flex items-start gap-2">
           <div className="mt-0.5 flex w-4 shrink-0 flex-col items-center">
@@ -444,7 +444,7 @@ function ProbeCard({
 }: {
   probe: RoleExperienceOverview['probes'][number];
   actingPersonaId: string | null;
-  /** result produced by a group run (parent state) — used until this card
+  /** result produced by a group run (parent state) - used until this card
    *  runs its own probe, so "Run the whole set" paints every card. */
   shared?: RoleProbeResult;
   onResult: (probeId: string, result: RoleProbeResult) => void;
@@ -519,7 +519,7 @@ function AccessTab({ overview, actingId }: { overview: RoleExperienceOverview; a
         setResults((prev) => ({ ...prev, [p.id]: r }));
       } catch (e) {
         toast.error(`${p.label}: ${(e as Error).message}`);
-        // one failed probe must not kill the set — keep going
+        // one failed probe must not kill the set - keep going
       }
     }
     setRunningAll(null);
@@ -534,9 +534,9 @@ function AccessTab({ overview, actingId }: { overview: RoleExperienceOverview; a
   return (
     <div className="space-y-4">
       <Section
-        title="LIVE PROBES — the real policy engine, no theatre"
+        title="LIVE PROBES - the real policy engine, no theatre"
         plane="ORG"
-        subtitle={`Every run is a genuine, audited authorization decision made as ${actingPersona?.fullName ?? 'the acting person'}. Switch persona above and run the same probe again — the outcome changes with the hat.`}
+        subtitle={`Every run is a genuine, audited authorization decision made as ${actingPersona?.fullName ?? 'the acting person'}. Switch persona above and run the same probe again - the outcome changes with the hat.`}
       >
         <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
           <CircleDot className="h-3 w-3 text-sky-400" />
@@ -547,7 +547,7 @@ function AccessTab({ overview, actingId }: { overview: RoleExperienceOverview; a
       {overview.groups.map((g) => (
         <Section
           key={g.id}
-          title={`${g.label.toUpperCase()} — ${groupTally(g.id)} run`}
+          title={`${g.label.toUpperCase()} - ${groupTally(g.id)} run`}
           plane="ORG"
           subtitle={g.blurb}
           right={
@@ -572,9 +572,9 @@ function AccessTab({ overview, actingId }: { overview: RoleExperienceOverview; a
   );
 }
 
-/* ═══════════════════ COMMUNICATION (JOURNEY) + ABSTRACTION — part 2 ═══════════════════ */
+/* COMMUNICATION (JOURNEY) + ABSTRACTION - part 2 */
 
-/* ═══════════════════════════ COMMUNICATION ═══════════════════════════ */
+/* COMMUNICATION */
 
 const JOURNEY_TITLE = 'GPU supplier options for the training cluster';
 
@@ -585,7 +585,7 @@ const JOURNEY_PACKAGE = {
     { vendor: 'Nordwave Supply AB', gpu: 'A100-PCIE-40G', qty: 24, unit_price_eur: 8200, lead_weeks: 4 },
   ],
   recommendation:
-    'Arctic Components GmbH — best lead time at volume; the H100 premium is not justified for this training batch.',
+    'Arctic Components GmbH - best lead time at volume; the H100 premium is not justified for this training batch.',
   prepared_by: 'Omar Haddad (Procurement)',
   bank_iban: 'DE89 3704 0044 0532 0130 00',
 };
@@ -633,7 +633,7 @@ function CommsTab({
 
   const setBusy = (b: string | null) => setState((s) => ({ ...s, busy: b }));
 
-  /* ── actions ── */
+  /* actions */
   const createRequest = async () => {
     if (!amina || !technical || !procurement) return;
     setBusy('create');
@@ -644,10 +644,10 @@ function CommsTab({
         toDepartmentId: procurement.id,
         requestType: 'question',
         title: JOURNEY_TITLE,
-        purpose: 'Compare GPU suppliers for the Q1 training batch — need approved options with lead times and pricing.',
+        purpose: 'Compare GPU suppliers for the Q1 training batch - need approved options with lead times and pricing.',
         classificationCeiling: 'internal',
       });
-      toast.success('Request created — Procurement was notified. Notified, not opened.');
+      toast.success('Request created - Procurement was notified. Notified, not opened.');
       load();
     } catch (e) {
       toast.error((e as Error).message);
@@ -661,7 +661,7 @@ function CommsTab({
     setBusy('ack');
     onSelectPersona(omar.id);
     try {
-      await makos.orgReviewExchange(journey.id, 'received', 'Seen by Omar — scheduling review.');
+      await makos.orgReviewExchange(journey.id, 'received', 'Seen by Omar - scheduling review.');
       toast.success('Marked received');
       load();
     } catch (e) {
@@ -684,7 +684,7 @@ function CommsTab({
         expiresAt,
         note: 'Sharing approved supplier options for 72 hours. Payment details redacted.',
       });
-      toast.success('Approved — scoped grant issued, expiring in 72 hours.');
+      toast.success('Approved - scoped grant issued, expiring in 72 hours.');
       load();
     } catch (e) {
       toast.error((e as Error).message);
@@ -741,7 +741,7 @@ function CommsTab({
     onSelectPersona(omar.id);
     try {
       await makos.orgRevokePackage(activeGrant.id);
-      toast.success('Grant revoked — every access path it powered is now closed.');
+      toast.success('Grant revoked - every access path it powered is now closed.');
       load();
     } catch (e) {
       toast.error((e as Error).message);
@@ -764,7 +764,7 @@ function CommsTab({
     }
   };
 
-  /* ── step model (derived from live state) ── */
+  /* step model (derived from live state) */
   const exists = Boolean(journey);
   const approved = exists && ['package_prepared', 'requester_review', 'completed'].includes(journey!.status);
   const revoked = exists && journey!.grants.some((g) => g.status === 'revoked');
@@ -802,14 +802,14 @@ function CommsTab({
   return (
     <div className="space-y-4">
       <Section
-        title="THE CROSS-DEPARTMENT JOURNEY — one request, five governance moments"
+        title="THE CROSS-DEPARTMENT JOURNEY - one request, five governance moments"
         plane="ORG"
-        subtitle="Amina (Technical, employee) needs supplier options that live in Procurement. Walk the full lifecycle: every step is a real API call with real enforcement — and the personas actually switch."
+        subtitle="Amina (Technical, employee) needs supplier options that live in Procurement. Walk the full lifecycle: every step is a real API call with real enforcement - and the personas actually switch."
       >
         <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-          <Chip tone="bg-sky-400/15 text-sky-300">Principle 1 — a notification is not a permission</Chip>
-          <Chip tone="bg-teal-400/15 text-teal-300">Principle 2 — the receiving department approves exactly what is shared</Chip>
-          <Chip tone="bg-amber-400/15 text-amber-300">Principle 3 — every grant is scoped, expiring and revocable</Chip>
+          <Chip tone="bg-sky-400/15 text-sky-300">Principle 1 - a notification is not a permission</Chip>
+          <Chip tone="bg-teal-400/15 text-teal-300">Principle 2 - the receiving department approves exactly what is shared</Chip>
+          <Chip tone="bg-amber-400/15 text-amber-300">Principle 3 - every grant is scoped, expiring and revocable</Chip>
         </div>
         {journey && (
           <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-white/6 bg-[var(--mk-sunken)] px-3 py-2 text-[11px] text-zinc-300">
@@ -823,10 +823,10 @@ function CommsTab({
       </Section>
 
       <div className="space-y-2.5">
-        <StepShell n={1} title="Amina opens the request — asking, not accessing" who="amina" done={stepDone(1)}>
+        <StepShell n={1} title="Amina opens the request - asking, not accessing" who="amina" done={stepDone(1)}>
           <p className="text-[11px] leading-relaxed text-zinc-400">
             Any employee may ask another department for help. The request declares a business purpose and a classification ceiling.
-            Procurement gets a notification — nothing more. <b className="text-zinc-300">The notification grants zero data access.</b>
+            Procurement gets a notification - nothing more. <b className="text-zinc-300">The notification grants zero data access.</b>
           </p>
           {!exists || ['rejected', 'completed'].includes(journey?.status ?? '') ? (
             <button onClick={createRequest} disabled={state.busy === 'create' || !amina} className="mk-accent-btn mt-2 flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11px] font-medium disabled:opacity-50">
@@ -834,13 +834,13 @@ function CommsTab({
               Create the request as Amina (Technical → Procurement)
             </button>
           ) : (
-            <div className="text-[11px] text-emerald-300">Request live in state “{journey!.status}” — proceed to step 2.</div>
+            <div className="text-[11px] text-emerald-300">Request live in state “{journey!.status}” - proceed to step 2.</div>
           )}
         </StepShell>
 
         <StepShell n={2} title="Proof: the notification did NOT open any door" who="amina" done={stepDone(2)}>
           <p className="text-[11px] leading-relaxed text-zinc-400">
-            Amina was just told her request arrived. Watch what happens when she tries to read Procurement&apos;s vendor data source anyway —
+            Amina was just told her request arrived. Watch what happens when she tries to read Procurement&apos;s vendor data source anyway -
             the engine decides at the <b className="text-zinc-300">Department Boundary layer</b>: no grant, no access.
           </p>
           <button onClick={runNotificationProbe} disabled={state.busy === 'probe2'} className="mt-2 flex items-center gap-1.5 rounded-md border border-rose-400/30 bg-rose-400/10 px-3 py-1.5 text-[11px] font-medium text-rose-200 hover:bg-rose-400/20 disabled:opacity-50">
@@ -859,10 +859,10 @@ function CommsTab({
           )}
         </StepShell>
 
-        <StepShell n={3} title="Omar reviews and approves — the receiving side decides" who="omar" done={stepDone(3)}>
+        <StepShell n={3} title="Omar reviews and approves - the receiving side decides" who="omar" done={stepDone(3)}>
           <p className="text-[11px] leading-relaxed text-zinc-400">
-            Only Procurement&apos;s manager can approve. Omar shares an <b className="text-zinc-300">information response</b> — three supplier
-            options with pricing and lead times — as a <b className="text-zinc-300">time-boxed grant (72 h)</b>, with the payment IBAN
+            Only Procurement&apos;s manager can approve. Omar shares an <b className="text-zinc-300">information response</b> - three supplier
+            options with pricing and lead times - as a <b className="text-zinc-300">time-boxed grant (72 h)</b>, with the payment IBAN
             <b className="text-zinc-300"> redacted at the source</b>. He never exposes the raw vendor table.
           </p>
           {exists && !approved && journey!.status !== 'rejected' ? (
@@ -878,15 +878,15 @@ function CommsTab({
               </button>
             </div>
           ) : approved ? (
-            <div className="text-[11px] text-emerald-300">Approved — scoped grant issued. Amina can now open the package (step 4).</div>
+            <div className="text-[11px] text-emerald-300">Approved - scoped grant issued. Amina can now open the package (step 4).</div>
           ) : (
             <div className="text-[11px] text-zinc-500">Waiting for the request (complete step 1 first).</div>
           )}
         </StepShell>
 
-        <StepShell n={4} title="Amina opens the package — and the grant finally allows" who="amina" done={stepDone(4)}>
+        <StepShell n={4} title="Amina opens the package - and the grant finally allows" who="amina" done={stepDone(4)}>
           <p className="text-[11px] leading-relaxed text-zinc-400">
-            The package opens with its integrity digest verified on every read. Look closely: the IBAN inside was <b className="text-zinc-300">redacted before storage</b> —
+            The package opens with its integrity digest verified on every read. Look closely: the IBAN inside was <b className="text-zinc-300">redacted before storage</b> -
             even a leak of this package exposes no payment details. Then run the same probe that failed in step 2: it now passes, <b className="text-zinc-300">via the grant</b>.
           </p>
           {activeGrant && activeGrant.status === 'active' ? (
@@ -901,7 +901,7 @@ function CommsTab({
               </button>
             </div>
           ) : (
-            <div className="text-[11px] text-zinc-500">{approved ? 'Grant already revoked or expired — this is exactly the designed end state.' : 'Approve in step 3 first.'}</div>
+            <div className="text-[11px] text-zinc-500">{approved ? 'Grant already revoked or expired - this is exactly the designed end state.' : 'Approve in step 3 first.'}</div>
           )}
           {state.step4 && (
             <div className="mt-2 rounded-lg border border-white/6 bg-[var(--mk-raised)] p-2.5">
@@ -932,9 +932,9 @@ function CommsTab({
           )}
         </StepShell>
 
-        <StepShell n={5} title="Omar revokes — and the access dies with the grant" who="omar" done={stepDone(5)}>
+        <StepShell n={5} title="Omar revokes - and the access dies with the grant" who="omar" done={stepDone(5)}>
           <p className="text-[11px] leading-relaxed text-zinc-400">
-            The training batch decision is made; Omar revokes the grant. No password changed, no account touched — the grant itself was the
+            The training batch decision is made; Omar revokes the grant. No password changed, no account touched - the grant itself was the
             permission, and it is gone. Amina&apos;s next read attempt must fail.
           </p>
           {activeGrant && activeGrant.status === 'active' ? (
@@ -967,11 +967,11 @@ function CommsTab({
 
       <Section title="What just happened, in architecture terms" plane="ORG">
         <ul className="grid gap-1.5 text-[11px] leading-relaxed text-zinc-400 sm:grid-cols-2">
-          <li>· The requester asked — asking is free, and grants nothing.</li>
-          <li>· The receiving department&apos;s manager approved the exact package — not the table.</li>
+          <li>· The requester asked - asking is free, and grants nothing.</li>
+          <li>· The receiving department&apos;s manager approved the exact package - not the table.</li>
           <li>· Sensitive fields were masked before storage; the digest binds what was shared.</li>
           <li>· Access was time-boxed (72 h), scoped (one resource), and logged (every read).</li>
-          <li>· Revocation closed every path the grant powered — instantly.</li>
+          <li>· Revocation closed every path the grant powered - instantly.</li>
           <li>· The same probe flipped DENY → ALLOW → DENY as the grant lifecycle moved.</li>
         </ul>
       </Section>
@@ -979,7 +979,7 @@ function CommsTab({
   );
 }
 
-/* ═══════════════════════════ ABSTRACTION ═══════════════════════════ */
+/* ABSTRACTION */
 
 function FieldValue({ f }: { f: { key: string; value: string | null; masked: boolean; maskedReason?: string; classification: string } }) {
   if (f.masked) {
@@ -1005,7 +1005,7 @@ function ProductCard({ p, compact }: { p: LensProductView; compact?: boolean }) 
         {p.accessible ? (
           <Chip tone="bg-emerald-400/15 text-emerald-300">readable · {p.fields.length - p.hiddenFieldCount}/{p.fields.length} fields</Chip>
         ) : (
-          <Chip tone="bg-rose-400/15 text-rose-300">locked — request via Exchange</Chip>
+          <Chip tone="bg-rose-400/15 text-rose-300">locked - request via Exchange</Chip>
         )}
         {!compact && (
           <button onClick={() => setOpen((o) => !o)} className="ml-auto rounded px-1.5 py-0.5 text-[10px] text-zinc-500 hover:bg-white/5 hover:text-zinc-300">
@@ -1086,7 +1086,7 @@ function AbstractionTab({
         description: pub.description,
         sourceRef: pub.sourceRef,
       });
-      toast.success(`Published “${pub.name}” — it is now a governed business object.`);
+      toast.success(`Published “${pub.name}” - it is now a governed business object.`);
       setPub({ name: '', deptSlug: '', classification: 'internal', description: '', sourceRef: '' });
       onRefresh();
     } catch (e) {
@@ -1102,12 +1102,12 @@ function AbstractionTab({
   return (
     <div className="space-y-4">
       <Section
-        title="THE WORKSPACE LENS — what this person actually sees"
+        title="THE WORKSPACE LENS - what this person actually sees"
         plane="ORG"
         subtitle="Surface entitlements and governed data products, computed live by the policy engine. Abstraction is not decoration: the same platform, seen through different authority."
       >
         {/* surfaces */}
-        <div className="mb-2 text-[10px] uppercase tracking-wider text-zinc-500">Service entitlement — licensed → company-enabled → department-enabled → granted (live)</div>
+        <div className="mb-2 text-[10px] uppercase tracking-wider text-zinc-500">Service entitlement - licensed → company-enabled → department-enabled → granted (live)</div>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4">
           {lens.surfaces.map((s) => (
             <div key={s.surface} title={s.reason} className={cn('rounded-lg border px-2.5 py-2', s.granted ? 'border-emerald-400/20 bg-emerald-400/[0.04]' : 'border-white/8 bg-white/[0.02]')}>
@@ -1125,12 +1125,12 @@ function AbstractionTab({
           ))}
         </div>
         <p className="mt-2 text-[10.5px] text-zinc-500">
-          A surface can be licensed and enabled for the company, yet still closed for THIS person — entitlement and permission are different layers,
+          A surface can be licensed and enabled for the company, yet still closed for THIS person - entitlement and permission are different layers,
           and the engine evaluates all of them on every request.
         </p>
       </Section>
 
-      <Section title={`GOVERNED DATA PRODUCTS (${lens.products.length})`} plane="ORG" subtitle="Business objects with per-field classification — employees never see schemas, credentials or infrastructure">
+      <Section title={`GOVERNED DATA PRODUCTS (${lens.products.length})`} plane="ORG" subtitle="Business objects with per-field classification - employees never see schemas, credentials or infrastructure">
         <div className="grid gap-2.5 lg:grid-cols-2">
           {lens.products.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
@@ -1139,7 +1139,7 @@ function AbstractionTab({
       <Section
         title="THE SAME RECORD, SEVERAL PAIRS OF EYES"
         plane="ORG"
-        subtitle="Pick up to three personas and compare a product field by field — the record never changes; the authority does."
+        subtitle="Pick up to three personas and compare a product field by field - the record never changes; the authority does."
         right={isAdmin ? undefined : <Chip tone="bg-amber-400/15 text-amber-300">acting as a company admin unlocks other people&apos;s lenses</Chip>}
       >
         <div className="flex flex-wrap items-center gap-1.5">
@@ -1165,7 +1165,7 @@ function AbstractionTab({
         </div>
         {compareError && (
           <div className="mt-2 rounded-lg border border-rose-400/25 bg-rose-400/[0.07] p-2.5 text-[11px] text-rose-200">
-            {compareError} — that refusal is the architecture working: only company administrators may inspect other people&apos;s lenses.
+            {compareError} - that refusal is the architecture working: only company administrators may inspect other people&apos;s lenses.
             Switch to {overview.personas.find((p) => p.roleKey === 'company_admin')?.fullName ?? 'the company admin'} to compare freely.
           </div>
         )}

@@ -1,8 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MCTX extractor — Markdown (P0). Exact structural extraction: heading
+// MCTX extractor - Markdown (P0). Exact structural extraction: heading
 // hierarchy, paragraphs, tables, code fences, front matter. Locators are
 // document_section with heading_path + exact line ranges.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { ExtractionOutput, ExtractionOptions, IRUnit, SourceDescriptor } from '../ir';
 import type { Locator } from '../locator';
 import { LineIndex, splitFrontMatter } from './lines';

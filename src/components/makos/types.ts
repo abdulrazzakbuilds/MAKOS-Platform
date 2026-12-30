@@ -1,5 +1,5 @@
 /**
- * MAKOS frontend types — re-export the shared contract + local UI-only types.
+ * MAKOS frontend types - re-export the shared contract + local UI-only types.
  * Never redefine contract types here; import from '@/types/makos'.
  */
 export type {

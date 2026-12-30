@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mars/perception.ts — Visual perception (Action Plane).
+// MAKOS mars/perception.ts - Visual perception (Action Plane).
 // the action-plane / Claude-Computer-Use DNA: feed screenshots or UI images to the
 // vision model, extract interface elements with bounding descriptions,
 // infer the system's suggested next actions (click targets, typing, flows).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import ZAI from 'z-ai-web-dev-sdk';
 import { llmProxy, extractJson } from '../core/llm-proxy';
@@ -15,7 +13,7 @@ async function getZai(): Promise<ZAI> {
   return globalForZai.__makosZai;
 }
 
-const PERCEPTION_PROMPT = `You are MAKOS's visual perception module — a desktop/GUI understanding engine (computer-use agent).
+const PERCEPTION_PROMPT = `You are MAKOS's visual perception module - a desktop/GUI understanding engine (computer-use agent).
 
 Analyze the provided screenshot/interface image and respond in JSON:
 {
@@ -30,7 +28,7 @@ Analyze the provided screenshot/interface image and respond in JSON:
 Rules: up to 12 elements, order by importance, confidences must be calibrated, respond with JSON ONLY.`;
 
 /**
- * Analyze an interface image (base64) — the perception half of the
+ * Analyze an interface image (base64) - the perception half of the
  * perception-action loop. Falls back gracefully when the VLM returns prose.
  */
 export async function perceiveImage(args: {
@@ -68,7 +66,7 @@ export async function perceiveImage(args: {
       text: parsed.text,
     };
   }
-  // Prose fallback — still useful, wrapped into the shape
+  // Prose fallback - still useful, wrapped into the shape
   return {
     description: raw.slice(0, 800) || 'No description produced.',
     elements: [],

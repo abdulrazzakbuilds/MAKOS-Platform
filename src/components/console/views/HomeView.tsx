@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * Home — the command center.
+ * Home - the command center.
  * One question drives everything here: what needs doing?
  * The hero input hands off to the Agent console; the rest of the
- * surface shows the organisation's live operating state — real,
+ * surface shows the organisation's live operating state - real,
  * always, never decorative.
  */
 import * as React from 'react';
@@ -107,7 +107,7 @@ export function HomeView() {
           What needs doing?
         </h1>
         <p className="mt-2.5 max-w-[58ch] text-[14.5px] leading-relaxed text-muted-foreground">
-          Ask anything — the agent plans, queries your data and knowledge, runs the work
+          Ask anything - the agent plans, queries your data and knowledge, runs the work
           and returns the evidence. One mission, end to end.
         </p>
 
@@ -183,7 +183,7 @@ export function HomeView() {
         <Panel>
           <PanelHeader
             title="Recent missions"
-            desc="Governed objectives — contract, plan, execution, evidence."
+            desc="Governed objectives - contract, plan, execution, evidence."
             actions={
               <button
                 onClick={() => setView('missions')}

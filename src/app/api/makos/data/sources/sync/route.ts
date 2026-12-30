@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/data/sources/sync
+ * MAKOS API - POST /api/makos/data/sources/sync
  * Body {id} (or query param ?id=) → SyncResult.
  * Internal sources re-introspect; external sources attempt a real connection
  * and fall back to a schema-faithful bridge mirror when unreachable.
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       const body = (await request.json()) as Record<string, unknown>;
       if (typeof body.id === 'string') id = body.id;
     } catch {
-      // No usable body — the missing-id error below covers it.
+      // No usable body - the missing-id error below covers it.
     }
   }
 

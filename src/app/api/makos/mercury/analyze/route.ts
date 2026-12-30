@@ -1,4 +1,4 @@
-// MAKOS mercury/analyze — Natural-language analytics (the the data-plane flagship).
+// MAKOS mercury/analyze - Natural-language analytics (the the data-plane flagship).
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
 import { mercuryEngine } from '@/lib/makos/mercury/engine';

@@ -1,5 +1,5 @@
 /**
- * Organization Core API — update / delete a policy rule.
+ * Organization Core API - update / delete a policy rule.
  */
 import { db } from '@/lib/db';
 import { getActingEmployee, authzError } from '@/lib/makos/org/acting';

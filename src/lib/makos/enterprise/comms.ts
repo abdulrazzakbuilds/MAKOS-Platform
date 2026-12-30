@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/comms.ts — the Communication Centre + Work services: channels,
+// enterprise/comms.ts - the Communication Centre + Work services: channels,
 // typed messages, case-linked cards and cross-department tasks. Membership
 // and permissions are evaluated server-side on every read and write
 // (PRD §4, §13.4).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db, appendAudit } from './db';
 import { CHANNELS, PERSONAS, personaByCode } from './types';
@@ -16,7 +14,7 @@ export interface MessageCard {
   at?: Date;
 }
 
-// ── Channel resolution ──────────────────────────────────────────────────────
+// Channel resolution
 
 export async function findChannel(name: string) {
   return db.entChannel.findUnique({ where: { tenantId_name: { tenantId: (await requireTenantId()).tenantId, name } } });
@@ -139,7 +137,7 @@ export async function channelMessages(channelName: string, limit = 80) {
   return { channel, messages };
 }
 
-// ── Cross-department tasks (PRD §4.5) ───────────────────────────────────────
+// Cross-department tasks (PRD §4.5)
 
 export async function createTask(params: {
   caseCode: string;
@@ -265,7 +263,7 @@ export async function taskAction(params: {
     senderType: 'system',
     senderName: 'MAKOS Workflow',
     messageType: 'TASK_CARD',
-    body: `${persona.displayName} ${labels[params.action]} the task “${task.title}”${params.note ? ` — “${params.note}”` : ''}.`,
+    body: `${persona.displayName} ${labels[params.action]} the task “${task.title}”${params.note ? ` - “${params.note}”` : ''}.`,
     meta: {
       taskCard: {
         taskId: task.id,

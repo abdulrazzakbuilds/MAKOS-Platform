@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * SystemLine.tsx — the live kernel line at the bottom of the deck.
+ * SystemLine.tsx - the live kernel line at the bottom of the deck.
  *
  * The one always-honest strip: system verdict, live threads, metered
- * tokens, date and clock. It replaces the computer-OS dock — this is
+ * tokens, date and clock. It replaces the computer-OS dock - this is
  * what an agent OS shows at the bottom edge: the state of the work.
  * A soft accent sweep travels the top hairline, in the kernel-line
  * language: the system is alive and watching.
@@ -45,7 +45,7 @@ export function SystemLine({
       aria-label="System status"
       className="relative z-20 flex h-8 shrink-0 items-center gap-3.5 border-t border-white/[0.06] bg-[var(--mk-void)]/85 px-4 font-mono text-[10.5px] text-zinc-500 backdrop-blur-xl"
     >
-      {/* the kernel sweep — one accent pulse travelling the top hairline */}
+      {/* the kernel sweep - one accent pulse travelling the top hairline */}
       <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden">
         {!reduce && (
           <motion.span
@@ -66,7 +66,7 @@ export function SystemLine({
         title={
           allHealthy
             ? 'All systems operational'
-            : healthError || 'Degraded — open System for details'
+            : healthError || 'Degraded - open System for details'
         }
       >
         <span className="relative flex h-1.5 w-1.5" aria-hidden>

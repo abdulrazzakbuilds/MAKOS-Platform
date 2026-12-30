@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Command palette — jump to any workspace or fire a mission.
+ * Command palette - jump to any workspace or fire a mission.
  * ⌘K / Ctrl+K opens. Type to filter views, or press Enter on the
  * "Ask the agent" row to hand the query to the Agent console.
  */
@@ -54,7 +54,7 @@ export function CommandPalette() {
     () =>
       askAgent
         ? [
-            { kind: 'ask' as const, label: `Ask the agent — “${q.trim()}”` },
+            { kind: 'ask' as const, label: `Ask the agent - “${q.trim()}”` },
             ...views.map((v) => ({ kind: 'view' as const, view: v, label: v.label, hint: v.hint })),
           ]
         : views.map((v) => ({ kind: 'view' as const, view: v, label: v.label, hint: v.hint })),
@@ -128,7 +128,7 @@ export function CommandPalette() {
             <ul className="console-scroll max-h-[46vh] overflow-y-auto p-1.5">
               {rows.length === 0 && (
                 <li className="px-3 py-6 text-center text-[12.5px] text-muted-foreground">
-                  No workspace matches “{q.trim()}” — press Enter to ask the agent.
+                  No workspace matches “{q.trim()}” - press Enter to ask the agent.
                 </li>
               )}
               {rows.map((row, i) => {

@@ -1,5 +1,5 @@
 /**
- * MAKOS Mercury (data plane) — natural language → SQL.
+ * MAKOS Mercury (data plane) - natural language → SQL.
  * One model call per request; output is sanitized to a single SELECT.
  */
 import type { TableMeta } from '@/types/makos';
@@ -72,7 +72,7 @@ export async function textToSql(
   if (!sql) {
     throw new Error('Could not generate a valid SQL statement for that question.');
   }
-  // Final gate through the engine guard — generated SQL must obey the same rules.
+  // Final gate through the engine guard - generated SQL must obey the same rules.
   const guarded = guardSql(sql);
 
   const tableNames = tables.map((t) => t.name).join(', ');

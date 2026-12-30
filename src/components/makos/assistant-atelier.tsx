@@ -1,10 +1,8 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// assistant-atelier.tsx — Assistant Atelier (assistant pattern).
+// assistant-atelier.tsx - Assistant Atelier (assistant pattern).
 // First-class agent registry: create / edit / clone / delete / live test
 // the system prompt + memory + tools + retrieval bindings of each assistant.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -27,7 +25,7 @@ import remarkGfm from 'remark-gfm';
 
 const MODELS = ['glm-4.6', 'glm-4.5-air', 'glm-4-plus'];
 const MEMORY_TYPES: Array<{ id: AssistantView['memoryType']; label: string; hint: string }> = [
-  { id: 'naive', label: 'Naive', hint: 'no memory — every turn standalone' },
+  { id: 'naive', label: 'Naive', hint: 'no memory - every turn standalone' },
   { id: 'window', label: 'Window', hint: 'last N messages in context' },
   { id: 'summary', label: 'Summary', hint: 'rolling summary of past turns' },
   { id: 'vector', label: 'Vector', hint: 'semantic recall over history' },
@@ -39,7 +37,7 @@ const AVAILABLE_TOOLS = [
   'makos_action_perceive', 'makos_action_generate',
 ];
 
-/** Prompt library — reusable, insertable prompt snippets organized by
+/** Prompt library - reusable, insertable prompt snippets organized by
  *  category. Click to insert at the cursor position in the system prompt
  *  textarea. Inspired by the prompt library DNA + the data plane prompt
  *  templates. */
@@ -60,7 +58,7 @@ const PROMPT_SNIPPETS: PromptSnippet[] = [
   { id: 'format-bullets', title: 'Bullet summary', category: 'format', body: '\n\nFormat your reply as 3–5 bullets, each ≤ 18 words. End with a one-line "bottom line" in bold.' },
   { id: 'format-table', title: 'Markdown table', category: 'format', body: '\n\nWhen comparing options or listing structured data, render a Markdown table with column headers. Keep cell text ≤ 4 words.' },
   { id: 'format-numbered', title: 'Numbered steps', category: 'format', body: '\n\nWhen describing a procedure, use a numbered list. Each step begins with an imperative verb (e.g. "Open…", "Verify…").' },
-  { id: 'format-json', title: 'Strict JSON', category: 'format', body: '\n\nWhen the user requests structured output, reply with a single JSON object — no prose, no code fence. Use camelCase keys.' },
+  { id: 'format-json', title: 'Strict JSON', category: 'format', body: '\n\nWhen the user requests structured output, reply with a single JSON object - no prose, no code fence. Use camelCase keys.' },
   // Safety
   { id: 'safety-nohallucinate', title: 'No hallucination', category: 'safety', body: '\n\nNever fabricate data, citations, or URLs. If a fact is unknown, say "I don\'t have that information" rather than guessing.' },
   { id: 'safety-pii', title: 'PII guard', category: 'safety', body: '\n\nNever echo back personally identifiable information (emails, phone numbers, addresses) the user shares. Refer to "the contact" or "the address" abstractly.' },
@@ -92,7 +90,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Editor draft state — keyed on selectedId so switching assistants resets cleanly.
+  // Editor draft state - keyed on selectedId so switching assistants resets cleanly.
   const [draft, setDraft] = useState<Partial<AssistantView> | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -124,7 +122,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
   const [newIcon, setNewIcon] = useState('✦');
   const [newDescription, setNewDescription] = useState('');
 
-  // Prompt library state — category filter + ref to the system prompt
+  // Prompt library state - category filter + ref to the system prompt
   // textarea so we can insert snippets at the cursor position.
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [libraryCategory, setLibraryCategory] = useState<PromptSnippet['category'] | 'all'>('all');
@@ -196,11 +194,11 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
         el.setSelectionRange(pos, pos);
       });
     } else {
-      // Fallback — append if the ref is missing (shouldn't happen, but safe).
+      // Fallback - append if the ref is missing (shouldn't happen, but safe).
       update('systemPrompt', current + snippet.body);
     }
     setLibraryOpen(false);
-    toast.success('Snippet inserted', { description: `${snippet.title} — edit as needed.` });
+    toast.success('Snippet inserted', { description: `${snippet.title} - edit as needed.` });
   }, [draft]);
 
   const toggleTool = (slug: string) => {
@@ -367,14 +365,14 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
     toast.success('Adopted B into the draft', { description: 'Review and Save to commit the winning config.' });
   }, [draft, abB]);
 
-  /** Export the latest A/B comparison to a Markdown file — useful for
+  /** Export the latest A/B comparison to a Markdown file - useful for
    *  prompt-iteration review, sharing with teammates, or audit trail. */
   const exportAbMarkdown = useCallback(() => {
     if (!abResult || !draft) return;
     const ts = new Date();
     const stamp = ts.toISOString().slice(0, 19).replace(/[T:]/g, '-');
     const md: string[] = [
-      `# A/B Prompt Comparison — ${stamp}`,
+      `# A/B Prompt Comparison - ${stamp}`,
       ``,
       `> Generated by the MAKOS Assistant Atelier`,
       ``,
@@ -384,7 +382,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
       abMessage.trim() || '_(empty)_',
       '```',
       ``,
-      `## Lane A — Live draft · ${draft.icon} ${draft.name}`,
+      `## Lane A - Live draft · ${draft.icon} ${draft.name}`,
       ``,
       `- **Model**: \`${abResult.a.model}\`${abResult.a.fallbackUsed ? ' (fallback)' : ''}`,
       `- **Temperature**: ${(draft.temperature ?? 0).toFixed(2)}`,
@@ -402,7 +400,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
       ``,
       abResult.a.reply,
       ``,
-      `## Lane B — Challenger`,
+      `## Lane B - Challenger`,
       ``,
       `- **Model**: \`${abResult.b.model}\`${abResult.b.fallbackUsed ? ' (fallback)' : ''}`,
       `- **Temperature**: ${abB.temperature.toFixed(2)}`,
@@ -448,7 +446,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
     <div className="space-y-5">
       <Section
         title="Assistant Atelier"
-        subtitle="Your AI workforce, designed and tested before it starts work. Define the role, the tools and the memory — then take it for a live test run."
+        subtitle="Your AI workforce, designed and tested before it starts work. Define the role, the tools and the memory - then take it for a live test run."
         plane="core"
         actions={
           <Button size="sm" onClick={() => setCreating(true)} className="gap-1.5">
@@ -603,7 +601,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
                   <span className="text-[9px] text-muted-foreground">
                     {(draft.systemPrompt?.length ?? 0)} chars
                   </span>
-                  {/* Prompt library — insertable snippet popover */}
+                  {/* Prompt library - insertable snippet popover */}
                   <Popover open={libraryOpen} onOpenChange={setLibraryOpen}>
                     <PopoverTrigger asChild>
                       <button
@@ -802,7 +800,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
             {/* ── Live test panel ────────────────────────────── */}
             <Section
               title="Live prompt test"
-              subtitle="Send a single message through this assistant's bound config — no thread is persisted."
+              subtitle="Send a single message through this assistant's bound config - no thread is persisted."
               plane="mercury"
               actions={
                 <Button
@@ -827,7 +825,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
                   value={testMessage}
                   onChange={(e) => setTestMessage(e.target.value)}
                   rows={2}
-                  placeholder="Type a test message — e.g. 'Summarize the latest revenue trend.'"
+                  placeholder="Type a test message - e.g. 'Summarize the latest revenue trend.'"
                   className="makos-scroll resize-none border-border/70 bg-[var(--mk-input)] text-sm"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
@@ -896,7 +894,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
                       value={abMessage}
                       onChange={(e) => setAbMessage(e.target.value)}
                       rows={2}
-                      placeholder="The message both lanes will answer — e.g. 'Explain our refund rate to a board member.'"
+                      placeholder="The message both lanes will answer - e.g. 'Explain our refund rate to a board member.'"
                       className="makos-scroll resize-none border-border/70 bg-[var(--mk-input)] text-sm"
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' && !e.shiftKey) {
@@ -907,7 +905,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
                     />
 
                     <div className="mt-4 grid gap-4 lg:grid-cols-2">
-                      {/* Side A — live draft (read-only mirror) */}
+                      {/* Side A - live draft (read-only mirror) */}
                       <div className="rounded-xl border border-plane-venus/30 bg-plane-venus/5 p-3">
                         <div className="mb-2 flex items-center gap-2">
                           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-plane-venus/20 font-mono text-[10px] font-bold text-plane-venus">A</span>
@@ -921,7 +919,7 @@ export function AssistantAtelier({ onChatWithPersona }: { onChatWithPersona?: (a
                         </pre>
                       </div>
 
-                      {/* Side B — challenger (editable) */}
+                      {/* Side B - challenger (editable) */}
                       <div className="rounded-xl border border-plane-core/30 bg-plane-core/5 p-3">
                         <div className="mb-2 flex items-center gap-2">
                           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-plane-core/20 font-mono text-[10px] font-bold text-plane-core">B</span>

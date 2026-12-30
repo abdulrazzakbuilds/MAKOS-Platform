@@ -1,5 +1,5 @@
 /**
- * Organization Core API — provider catalog (guided onboarding).
+ * Organization Core API - provider catalog (guided onboarding).
  * GET → adapter metadata: kinds, fields, brand colors, families
  */
 import { PROVIDER_CATALOG } from '@/lib/makos/org/providers';

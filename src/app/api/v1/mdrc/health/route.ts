@@ -1,5 +1,5 @@
 /**
- * MDRC health — subsystem overview: domains, knowledge counts, rules, methods,
+ * MDRC health - subsystem overview: domains, knowledge counts, rules, methods,
  * capabilities, recent tasks, provider status (PRD §17.1 GET /api/v1/mdrc/health).
  */
 import { db } from '@/lib/db';

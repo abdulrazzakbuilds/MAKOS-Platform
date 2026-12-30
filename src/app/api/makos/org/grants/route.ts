@@ -1,5 +1,5 @@
 /**
- * Organization Core API — resource grants (resource-level ACL).
+ * Organization Core API - resource grants (resource-level ACL).
  * GET  → list grants
  * POST → create a grant (allow/deny, scoped, expiring)
  */

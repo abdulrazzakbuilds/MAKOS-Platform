@@ -1,21 +1,21 @@
 'use client';
 
 /**
- * app-registry.tsx — every MAKOS surface in one business-clean registry.
+ * app-registry.tsx - every MAKOS surface in one business-clean registry.
  *
  * The deck is organized the way work moves, not the way computers move:
  * Direct (talk to the system) → Work (the day: your work, your people,
  * your delegates) → Knowledge (what the system knows) → System (models
  * and governance).
  *
- * v0.19 — one product, one registry. The intelligence modules (Knowledge,
+ * v0.19 - one product, one registry. The intelligence modules (Knowledge,
  * Reasoning Core, Context, Data) are listed separately for the people
  * entitled to govern them, but they run as one base architecture (see
  * role-scope.ts): every role meets the same unified intelligence through
  * the surfaces it can see, and no role sees engineering it does not need.
  *
  * The command rail, the Overview map, the palette and the system bar all
- * read from this single source. Names are product language — no codenames.
+ * read from this single source. Names are product language - no codenames.
  */
 
 import {
@@ -63,12 +63,12 @@ export const CLUSTERS: ClusterMeta[] = [
   {
     id: 'know',
     label: 'Knowledge',
-    caption: 'Everything the system knows, working as one: documents, live data and verified facts joined by the reasoning core — grounded answers, every claim traceable.',
+    caption: 'Everything the system knows, working as one: documents, live data and verified facts joined by the reasoning core - grounded answers, every claim traceable.',
   },
   {
     id: 'system',
     label: 'System',
-    caption: 'Models, health and governance — for the people who run it.',
+    caption: 'Models, health and governance - for the people who run it.',
   },
 ];
 
@@ -79,7 +79,7 @@ export interface AppMeta {
   /** One-line product tagline. */
   tagline: string;
   icon: LucideIcon;
-  /** Surface accent — the icon tile and focus hint. */
+  /** Surface accent - the icon tile and focus hint. */
   accent: string;
   /** Soft tint of the accent for backgrounds. */
   accentSoft: string;
@@ -206,7 +206,7 @@ export const APPS: AppMeta[] = [
   {
     id: 'reasoning',
     name: 'Reasoning Core',
-    tagline: 'The base architecture — facts, rules and the KEV decision model',
+    tagline: 'The base architecture - facts, rules and the KEV decision model',
     icon: BrainCircuit,
     accent: '#a78bfa',
     accentSoft: 'rgba(167, 139, 250, 0.12)',
@@ -239,7 +239,7 @@ export const APPS: AppMeta[] = [
   {
     id: 'company',
     name: 'Company Desk',
-    tagline: 'The company view — workload, data and the audit trail',
+    tagline: 'The company view - workload, data and the audit trail',
     icon: Building2,
     accent: '#2dd4bf',
     accentSoft: 'rgba(45, 212, 191, 0.12)',
@@ -272,7 +272,7 @@ export const APPS: AppMeta[] = [
   {
     id: 'roles',
     name: 'Role Experience',
-    tagline: 'Walk the platform in every role — admin, manager, employee',
+    tagline: 'Walk the platform in every role - admin, manager, employee',
     icon: UserRoundSearch,
     accent: '#38bdf8',
     accentSoft: 'rgba(56, 189, 248, 0.12)',

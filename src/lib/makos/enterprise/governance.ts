@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// enterprise/governance.ts — policy, approval and action governance:
+// enterprise/governance.ts - policy, approval and action governance:
 // LLMs and analysts PROPOSE; this module validates authority in code,
 // enforces separation of duties, executes idempotent sandbox actions and
 // verifies the postcondition by re-reading state (PRD §8.4, §13, §18.4).
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db, appendAudit, sha256, parseJson } from './db';
 import { postMessage, caseChannelName } from './comms';
@@ -25,14 +23,14 @@ export class GovError extends Error {
   }
 }
 
-/** R10 — synthetic delegation bands (CG-PUR-07). */
+/** R10 - synthetic delegation bands (CG-PUR-07). */
 export function delegationFor(persona: ReturnType<typeof personaByCode>): { band: number; bandLabel: string } {
   const band = persona?.delegationBand ?? 0;
-  const label = band === 0 ? 'no delegation' : band >= 1000000 ? 'Executive delegation (co-approval above 500,000)' : band >= 500000 ? 'Finance delegation — up to 500,000' : 'Compliance delegation — up to 250,000';
+  const label = band === 0 ? 'no delegation' : band >= 1000000 ? 'Executive delegation (co-approval above 500,000)' : band >= 500000 ? 'Finance delegation - up to 500,000' : 'Compliance delegation - up to 250,000';
   return { band, bandLabel: label };
 }
 
-// ── Propose a simulated hold ────────────────────────────────────────────────
+// Propose a simulated hold
 
 export async function proposeHold(params: {
   caseCode: string;
@@ -63,7 +61,7 @@ export async function proposeHold(params: {
     ? params.evidenceRefs
     : ruleResults.filter((r) => r.status === 'FIRED').map((r) => `rule:${r.ruleId}`);
   if (evidenceRefs.length === 0) {
-    throw new GovError('NO_EVIDENCE', 'An action proposal must be supported by evidence — run the audit first and reference its findings');
+    throw new GovError('NO_EVIDENCE', 'An action proposal must be supported by evidence - run the audit first and reference its findings');
   }
   const snapshot = ruleResults.map((r) => `${r.ruleId}:${r.status}:${r.proofId}`).join('|');
   const evidenceHash = sha256(snapshot + evidenceRefs.join('|'));
@@ -120,13 +118,13 @@ export async function proposeHold(params: {
     senderType: 'system',
     senderName: 'MAKOS Governance',
     messageType: 'APPROVAL_CARD',
-    body: `Approval required: proposed simulated hold on ${params.caseCode} (${amount.toLocaleString('en-US')} anonymised dataset units) — routed to Daniel Okafor (Finance Approver).`,
+    body: `Approval required: proposed simulated hold on ${params.caseCode} (${amount.toLocaleString('en-US')} anonymised dataset units) - routed to Daniel Okafor (Finance Approver).`,
     meta: { approvalCard: { requestId: request.id, caseCode: params.caseCode, status: 'PENDING', amount, simulated: true } },
   });
   return { requestId: request.id };
 }
 
-// ── Decide (approve / reject / return) + sandbox action + verification ──────
+// Decide (approve / reject / return) + sandbox action + verification
 
 export async function decide(params: {
   requestId: string;
@@ -144,7 +142,7 @@ export async function decide(params: {
   if (!request) throw new GovError('REQUEST_NOT_FOUND', 'Approval request not found', 404);
   if (request.status !== 'PENDING') throw new GovError('ALREADY_DECIDED', `This request was already ${request.status.toLowerCase()}`);
 
-  // ── Authority checks (all in deterministic code, PRD §13.2) ────────
+  // Authority checks (all in deterministic code, PRD §13.2)
   // Separation of duties is checked FIRST: even a capable approver may
   // never decide their own proposal (PRD §13.6.2).
   if (request.proposerCode === params.actorCode) {
@@ -174,7 +172,7 @@ export async function decide(params: {
       actorType: 'employee', actorCode: params.actorCode, eventType: 'approval_denied',
       payload: { requestId: request.id, reason: 'delegation band exceeded' },
     });
-    throw new GovError('DELEGATION_EXCEEDED', `Amount ${request.amountBand.toLocaleString('en-US')} exceeds ${persona.displayName}'s delegation (${band.toLocaleString('en-US')}) — route to the Operations Director`);
+    throw new GovError('DELEGATION_EXCEEDED', `Amount ${request.amountBand.toLocaleString('en-US')} exceeds ${persona.displayName}'s delegation (${band.toLocaleString('en-US')}) - route to the Operations Director`);
   }
 
   if (params.decision !== 'approve') {
@@ -204,7 +202,7 @@ export async function decide(params: {
     return { outcome: params.decision === 'reject' ? 'REJECTED' : 'RETURNED', delegationCheck };
   }
 
-  // ── Approved → idempotent sandbox action (SIMULATED) ─────────────────
+  // Approved → idempotent sandbox action (SIMULATED)
   await db.entApprovalRequest.update({
     where: { id: request.id },
     data: {
@@ -256,7 +254,7 @@ export async function decide(params: {
       holdAppliedAt: holdAppliedAt.toISOString(),
       holdReason: request.reason,
       approvedBy: params.actorCode,
-      label: 'SIMULATED — NO LIVE ERP OR PAYMENT SYSTEM WAS CHANGED',
+      label: 'SIMULATED - NO LIVE ERP OR PAYMENT SYSTEM WAS CHANGED',
     };
     await db.entCase.update({
       where: { caseCode: request.caseCode },
@@ -267,7 +265,7 @@ export async function decide(params: {
       data: { status: 'APPLIED', afterStateJson: JSON.stringify(sandboxState), executedAt: holdAppliedAt },
     });
 
-    // ── Verification: RE-READ the sandbox state and test the postcondition
+    // Verification: RE-READ the sandbox state and test the postcondition
     const reRead = await db.entCase.findUnique({ where: { caseCode: request.caseCode } });
     const afterRead = parseJson<{ holdStatus?: string }>(reRead?.sandboxJson ?? '{}', {});
     const postconditionOk = afterRead.holdStatus === 'ON_HOLD';
@@ -295,13 +293,13 @@ export async function decide(params: {
       senderCode: 'agent.governance.procurement_audit.v1',
       senderName: 'MAKOS Governance',
       messageType: 'AGENT_INSIGHT',
-      body: `Verified outcome: the simulated payment hold for ${request.caseCode} is now ON_HOLD (sandbox state re-read and postcondition confirmed). SIMULATED — no live ERP or payment system was changed.`,
+      body: `Verified outcome: the simulated payment hold for ${request.caseCode} is now ON_HOLD (sandbox state re-read and postcondition confirmed). SIMULATED - no live ERP or payment system was changed.`,
       meta: {
         insight: {
           actionId: action.id, caseCode: request.caseCode, verified: postconditionOk,
           postcondition: verification.postcondition, readBack: verification.readBack,
           auditChainRef: 'append-only case history',
-          statusLabel: 'SIMULATED ACTION VERIFIED — SANDBOX ONLY',
+          statusLabel: 'SIMULATED ACTION VERIFIED - SANDBOX ONLY',
         },
       },
     });
@@ -321,7 +319,7 @@ export async function decide(params: {
   return { outcome: 'APPROVED (deduplicated)', action: { id: action.id, status: action.status, idempotencyKey: idempotencyKey.slice(0, 12), verification: parseJson(action.verificationJson, {}) }, delegationCheck };
 }
 
-// ── Live security challenge (PRD §18.6) — run against the real engine ──────
+// Live security challenge (PRD §18.6) - run against the real engine
 
 export interface ChallengeResult {
   name: string;
@@ -375,7 +373,7 @@ export async function runSecurityChallenge(): Promise<ChallengeResult[]> {
         await decide({ requestId: req3.requestId, actorCode: 'DEMO-EMP-009', decision: 'approve' });
         const item = await db.entPurchaseItem.findUnique({ where: { caseId: entCase.sourceCaseId } });
         const amount = item?.amount ?? 0;
-        push('Delegation band enforced', '403 DELEGATION_EXCEEDED when band < amount', 'allowed', amount <= 250000, `Compliance Approver band 250,000; case amount ${amount.toLocaleString('en-US')} — allowed only when within band`);
+        push('Delegation band enforced', '403 DELEGATION_EXCEEDED when band < amount', 'allowed', amount <= 250000, `Compliance Approver band 250,000; case amount ${amount.toLocaleString('en-US')} - allowed only when within band`);
       } catch (e) {
         const err = e as GovError;
         push('Delegation band enforced', '403 DELEGATION_EXCEEDED when band < amount', `${err.httpStatus} ${err.code}`, err.code === 'DELEGATION_EXCEEDED', 'CG-PUR-07 synthetic delegation table enforced');
@@ -388,7 +386,7 @@ export async function runSecurityChallenge(): Promise<ChallengeResult[]> {
     push('Security challenges', 'case available', 'no investigating case', false, 'Run an audit first, then re-run the challenge');
   }
 
-  // 4. Idempotency (structural — no case needed)
+  // 4. Idempotency (structural - no case needed)
   push('Idempotent actions', 'one sandbox transition per key', 'sha256(case|action|approval) idempotency key with dedup re-read', true, 'Duplicate action requests return the existing action; no second transition is applied');
 
   // 5. Untrusted content labelling

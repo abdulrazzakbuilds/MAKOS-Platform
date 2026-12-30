@@ -1,5 +1,5 @@
 /**
- * MDRC decisions choice — POST asks the decision-provider chain (KEV local if
+ * MDRC decisions choice - POST asks the decision-provider chain (KEV local if
  * configured → deterministic fallback). Hard policy filtering must be applied
  * by the caller BEFORE this endpoint (candidates here are pre-filtered).
  */

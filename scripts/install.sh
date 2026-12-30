@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# ─────────────────────────────────────────────────────────────────────────────
-# MAKOS installer (Linux/macOS) — canonical self-hosted setup.
+# MAKOS installer (Linux/macOS) - canonical self-hosted setup.
 #
 #   curl -fsSL <repo>/scripts/install.sh | bash     (or run from the checkout)
 #
@@ -9,7 +8,6 @@
 #   2. copies .env.example → .env and generates a unique MAKOS_SECRET
 #   3. starts MAKOS (docker compose up -d)
 #   4. waits for the health endpoint and prints the first-run URL
-# ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
 GREEN='\033[0;32m'; RED='\033[0;31m'; BOLD='\033[1m'; RESET='\033[0m'
@@ -32,7 +30,7 @@ if [ ! -f .env ]; then
   awk -v s="$SECRET" '/^# MAKOS_SECRET=$|^MAKOS_SECRET=$/ { if (!done) { print "MAKOS_SECRET=" s; done=1 } else print; next } { print }' .env > .env.tmp && mv .env.tmp .env
   printf "  Generated a unique MAKOS_SECRET in .env\n"
 else
-  printf "  .env already exists — leaving it untouched.\n"
+  printf "  .env already exists - leaving it untouched.\n"
 fi
 
 step "Starting MAKOS"

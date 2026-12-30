@@ -56,7 +56,7 @@ export async function createTask(input: CreateTaskInput): Promise<MdrcTaskView> 
   const id = newTaskId();
   const domain = await db.mdrcDomain.findFirst({ where: { key: input.domainKey, status: 'active' } });
   if (!domain) {
-    throw new MdrcError('NOT_FOUND', `domain "${input.domainKey}" is not active — register it first`);
+    throw new MdrcError('NOT_FOUND', `domain "${input.domainKey}" is not active - register it first`);
   }
 
   await db.mdrcTask.create({
@@ -190,7 +190,7 @@ export interface RunTaskResult {
   memoryProposals: Array<{ proposalId: string; status: string }>;
 }
 
-/** Plan (if needed) + execute + verify — the full governed pipeline. */
+/** Plan (if needed) + execute + verify - the full governed pipeline. */
 export async function runTask(id: string, opts: { skipPlan?: boolean } = {}): Promise<RunTaskResult> {
   let task = await getTaskView(id);
   let plan: CompiledPlan | null = null;
@@ -207,7 +207,7 @@ export async function runTask(id: string, opts: { skipPlan?: boolean } = {}): Pr
 
   const constraints = task.constraints as { autonomyLevel?: AutonomyLevel };
 
-  // Verification contracts per node (PRD §12.1 — every consequential step).
+  // Verification contracts per node (PRD §12.1 - every consequential step).
   const verificationContracts: Record<string, import('./execution/verify').VerificationContract> = {};
   for (const node of nodes) {
     if (node.capabilityKey === 'procurement.compile_audit_report') {
@@ -291,7 +291,7 @@ function summarize(id: string, execution: ExecutionSnapshot): string {
   const compile = Object.values(outputs).find((o) => o && typeof o === 'object' && 'violations' in (o as object)) as
     | { passed?: number; violations?: number; title?: string }
     | undefined;
-  return `MDRC task ${id} completed deterministically: ${compile?.title ?? 'audit'} — ${compile?.passed ?? 0} passed, ${compile?.violations ?? 0} violations, ${execution.stepsDone} steps verified.`;
+  return `MDRC task ${id} completed deterministically: ${compile?.title ?? 'audit'} - ${compile?.passed ?? 0} passed, ${compile?.violations ?? 0} violations, ${execution.stepsDone} steps verified.`;
 }
 
 /** Resume a blocked/interrupted task from its checkpoint. */

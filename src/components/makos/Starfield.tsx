@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Starfield — lightweight canvas starfield (~120 stars, slow twinkle).
+ * Starfield - lightweight canvas starfield (~120 stars, slow twinkle).
  * Absolutely positioned, pointer-events-none, honors prefers-reduced-motion.
  */
 import * as React from 'react';

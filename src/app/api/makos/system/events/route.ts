@@ -1,4 +1,4 @@
-// MAKOS system/events — Recent kernel events (live activity feed).
+// MAKOS system/events - Recent kernel events (live activity feed).
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos } from '@/lib/makos/api-helpers';
 import { kernelBus } from '@/lib/makos/core/events';

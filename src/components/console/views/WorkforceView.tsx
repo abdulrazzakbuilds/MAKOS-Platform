@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Workforce — the agent registry.
+ * Workforce - the agent registry.
  * The agent-workforce foundation: assistants with tools, pipelines and runs.
  * Real status, real models, real capabilities.
  */
@@ -76,7 +76,7 @@ export function WorkforceView() {
       <div className="mb-5">
         <h2 className="text-[20px] font-semibold tracking-tight text-foreground">Workforce</h2>
         <p className="mt-1 text-[13px] text-muted-foreground">
-          The agent registry — specialists with tools, models and pipelines. Dispatch work, watch it run.
+          The agent registry - specialists with tools, models and pipelines. Dispatch work, watch it run.
         </p>
       </div>
 
@@ -200,7 +200,7 @@ export function WorkforceView() {
         <Panel>
           <PanelHeader
             title="Pipelines"
-            desc="Saved analysis pipelines — runnable on any connected dataset."
+            desc="Saved analysis pipelines - runnable on any connected dataset."
           />
           {pipelines.length === 0 ? (
             <Empty icon={<Wrench className="h-4 w-4" />} title="No pipeline runs yet" hint="Dispatch a dataset pipeline to populate this log." />

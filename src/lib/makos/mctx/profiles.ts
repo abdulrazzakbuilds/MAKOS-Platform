@@ -1,7 +1,5 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MCTX context profiles — reusable context recipes (architecture §12).
+// MCTX context profiles - reusable context recipes (architecture §12).
 // Profiles are versioned; a profile change is visible in bundle metadata.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { DetailLevel, TaskType, VisibilityLabel } from './retrieval';
 
 export interface ContextProfile {
@@ -43,7 +41,7 @@ export const PROFILES: ContextProfile[] = [
   {
     profileId: 'architecture',
     version: '1.0',
-    description: 'Modules, boundaries, outlines — low-level implementation only on expansion.',
+    description: 'Modules, boundaries, outlines - low-level implementation only on expansion.',
     taskType: 'analysis',
     detailLevel: 'structure',
     defaultBudget: 4000,
@@ -63,7 +61,7 @@ export const PROFILES: ContextProfile[] = [
   {
     profileId: 'agent_handoff',
     version: '1.0',
-    description: 'Task goal, current state, decisions, relevant files — no conversation replay.',
+    description: 'Task goal, current state, decisions, relevant files - no conversation replay.',
     taskType: 'handoff',
     detailLevel: 'structure',
     defaultBudget: 3000,

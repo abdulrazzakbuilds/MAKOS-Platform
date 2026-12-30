@@ -1,5 +1,5 @@
 /**
- * MAKOS AI HQ API — the org-wide activity trail.
+ * MAKOS AI HQ API - the org-wide activity trail.
  */
 import { db } from '@/lib/db';
 

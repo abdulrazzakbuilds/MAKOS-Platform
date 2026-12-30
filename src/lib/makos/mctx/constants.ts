@@ -1,12 +1,10 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — format constants and the normative `.mctx` v1 DDL.
+// MAKOS MCTX - format constants and the normative `.mctx` v1 DDL.
 //
 // Byte-compatible TypeScript port of the community reference compiler
 // (github.com/abdulrazzakbuilds/MAKOS · src/mctx/schema.py, v0.1.1).
 // A `.mctx` file is a standard SQLite database identified at the binary
 // header level: application_id 1296258136 (ASCII 'MCTX'), user_version
 // 10000 (schema 1.0.0 = major*10000 + minor*100 + patch), WAL journal.
-// ═══════════════════════════════════════════════════════════════════════════
 
 export const APPLICATION_ID = 1296258136; // ASCII 'MCTX' == 0x4D435458
 export const FORMAT_NAME = 'MCTX';
@@ -29,7 +27,7 @@ export function decodeUserVersion(value: number): [number, number, number] {
   return [Math.floor(value / 10000), Math.floor(value / 100) % 100, value % 100];
 }
 
-/** The normative `.mctx` v1 schema — an exact port of the reference DDL. */
+/** The normative `.mctx` v1 schema - an exact port of the reference DDL. */
 export const MCTX_DDL = `
 CREATE TABLE IF NOT EXISTS schema_migrations (
   version     INTEGER PRIMARY KEY,

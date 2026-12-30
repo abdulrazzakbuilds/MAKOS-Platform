@@ -1,9 +1,9 @@
 /**
- * MAKOS Organization Core — acting subject resolution for API routes.
+ * MAKOS Organization Core - acting subject resolution for API routes.
  *
  * The SPA sends the selected acting employee via the `x-makos-employee`
  * header (the Organization app has an "acting as" switcher). When absent,
- * requests run as the company administrator (first company_owner/admin) —
+ * requests run as the company administrator (first company_owner/admin) -
  * the interactive single-tenant default. Every org API call therefore flows
  * through the REAL policy engine with a REAL subject: no bypass path.
  */
@@ -35,7 +35,7 @@ export async function getActingEmployee(req?: Request): Promise<ActingSubject> {
       orderBy: { createdAt: 'asc' },
     })) ??
     (await db.orgEmployee.findFirst({ where: { companyId, status: 'active' }, orderBy: { createdAt: 'asc' } }));
-  if (!admin) throw new Error('No active employee in this company — complete onboarding first.');
+  if (!admin) throw new Error('No active employee in this company - complete onboarding first.');
   return {
     companyId,
     employeeId: admin.id,

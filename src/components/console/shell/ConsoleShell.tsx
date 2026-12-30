@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Console shell — rail + top bar + kernel line + active view + mobile tabs.
+ * Console shell - rail + top bar + kernel line + active view + mobile tabs.
  * Owns the system status poll (30s) so every view reads one snapshot.
  */
 import * as React from 'react';
@@ -13,7 +13,7 @@ import { TopBar, KernelLine } from './TopBar';
 import { MobileTabs } from './MobileTabs';
 import { CommandPalette } from './CommandPalette';
 
-/* Views — lazy so the shell stays light */
+/* Views - lazy so the shell stays light */
 import { HomeView } from '../views/HomeView';
 import { AgentView } from '../views/AgentView';
 import { MissionsView } from '../views/MissionsView';
@@ -51,7 +51,7 @@ export function ConsoleShell() {
     }
   }, []);
 
-  /* System status poll — the console's own heartbeat read */
+  /* System status poll - the console's own heartbeat read */
   React.useEffect(() => {
     let cancelled = false;
     const tick = async () => {

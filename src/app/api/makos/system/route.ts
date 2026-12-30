@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/system → SystemStatus
+ * MAKOS API - GET /api/makos/system → SystemStatus
  */
 import { getSystemStatus } from '@/lib/makos/core/kernel';
 

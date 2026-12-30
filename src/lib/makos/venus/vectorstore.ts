@@ -1,21 +1,19 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS venus/vectorstore.ts — Vector database abstraction.
+// MAKOS venus/vectorstore.ts - Vector database abstraction.
 // Port of the knowledge-plane's `VectorDb` / `vectorDbProviders` architecture:
 // ONE interface, many providers (the embedded vector store, Chroma, Pinecone, Qdrant, Weaviate,
-// Milvus, PGVector, AstraDB — all registered in the provider registry) with
+// Milvus, PGVector, AstraDB - all registered in the provider registry) with
 // the embedded `makos-sqlite` provider acting as the zero-config default
 // (the spiritual equivalent of their the embedded vector store default).
 //
 // The embedded provider implements HYBRID search: cosine similarity over
 // hashed embeddings + BM25 keyword ranking fused with Reciprocal Rank Fusion,
 // then optional cross-attention style reranking of the fused top-K.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { db } from '@/lib/db';
 import type { RetrievalHit } from '../core/types';
 import { cosine, deserializeVector, embedQuery } from './embedder';
 
-// ── Provider registry (the knowledge-plane vectorDbProviders DNA) ───────────────────
+// Provider registry (the knowledge-plane vectorDbProviders DNA)
 
 export const VECTOR_PROVIDERS = [
   { id: 'makos-sqlite', label: 'MAKOS Embedded (SQLite)', embedded: true, default: true },
@@ -30,7 +28,7 @@ export const VECTOR_PROVIDERS = [
 ] as const;
 
 export interface SimilaritySearchArgs {
-  namespace: string; // workspace slug — the knowledge-plane's isolation key
+  namespace: string; // workspace slug - the knowledge-plane's isolation key
   input: string;
   similarityThreshold?: number;
   topN?: number;
@@ -39,7 +37,7 @@ export interface SimilaritySearchArgs {
   rerank?: boolean;
 }
 
-// ── BM25 index (hybrid keyword lane) ────────────────────────────────────────
+// BM25 index (hybrid keyword lane)
 
 interface Bm25Doc {
   chunkId: string;
@@ -101,7 +99,7 @@ function tokenizeForBm25(text: string): string[] {
   );
 }
 
-// ── Reciprocal Rank Fusion ──────────────────────────────────────────────────
+// Reciprocal Rank Fusion
 
 function rrfFuse(
   ...rankings: Array<Map<string, number>>
@@ -118,7 +116,7 @@ function rrfFuse(
 }
 
 /**
- * The embedded vector store — the knowledge-plane `VectorDb.performSimilaritySearch`
+ * The embedded vector store - the knowledge-plane `VectorDb.performSimilaritySearch`
  * port with hybrid lanes. Returns hits enriched with per-lane scores.
  */
 export async function performSimilaritySearch(
@@ -143,7 +141,7 @@ export async function performSimilaritySearch(
     return { hits: [], message: null };
   }
 
-  // Lane 1 — vector similarity (cosine over hashed embeddings)
+  // Lane 1 - vector similarity (cosine over hashed embeddings)
   const queryVec = embedQuery(args.input);
   const vectorScores = new Map<string, number>();
   for (const chunk of chunks) {
@@ -152,7 +150,7 @@ export async function performSimilaritySearch(
     if (sim >= threshold) vectorScores.set(chunk.id, sim);
   }
 
-  // Lane 2 — BM25 keyword lane
+  // Lane 2 - BM25 keyword lane
   const bm25 = new Bm25Index(
     chunks.map((c) => ({ chunkId: c.id, content: c.content }))
   );

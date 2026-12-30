@@ -1,5 +1,5 @@
 /**
- * Mission execute API — POST runs the approved plan and streams progress as
+ * Mission execute API - POST runs the approved plan and streams progress as
  * SSE (mission_state, node_start, node_done, node_fail, summary events).
  * The response closes when the mission reaches verification/acceptance or
  * fails. Evidence is persisted durably as it is produced.
@@ -20,7 +20,7 @@ export async function POST(_request: Request, ctx: { params: Promise<{ id: strin
         try {
           controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
         } catch {
-          // client disconnected — generator ends on next yield
+          // client disconnected - generator ends on next yield
         }
       };
       try {

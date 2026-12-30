@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * organization.tsx — the Organization Core surface (v0.13).
+ * organization.tsx - the Organization Core surface (v0.13).
  *
  * Company registration, the department structure, the access-control engine
  * (roles, policies, grants, delegated agent authority), the Department
- * Exchange and the organization's data providers — the governance plane of
+ * Exchange and the organization's data providers - the governance plane of
  * MAKOS in one panel. Every action here runs through the REAL policy engine:
  * the header switcher selects the acting employee, and the server enforces
  * authorization with that subject.
@@ -136,7 +136,7 @@ export function OrganizationView() {
   const refreshEmployees = React.useCallback(() => {
     makos.orgEmployees().then((rows) => {
       setEmployees(rows);
-      // v0.16: the persona switcher is global — Organisation and Role
+      // v0.16: the persona switcher is global - Organisation and Role
       // Experience act as the same person. Restore from the store first.
       const saved = useOsStore.getState().orgActingId;
       setActingId((prev) => prev || saved || rows.find((r) => r.roleKey === 'company_admin')?.id || rows[0]?.id || '');
@@ -180,7 +180,7 @@ export function OrganizationView() {
           >
             {employees.map((e) => (
               <option key={e.id} value={e.id} className="bg-zinc-900">
-                {e.fullName} — {ROLE_LABEL[e.roleKey] ?? e.roleKey}
+                {e.fullName} - {ROLE_LABEL[e.roleKey] ?? e.roleKey}
               </option>
             ))}
           </select>
@@ -217,7 +217,7 @@ export function OrganizationView() {
   );
 }
 
-/* ════════════════════════ COMPANY / ONBOARDING ════════════════════════ */
+/* COMPANY / ONBOARDING */
 
 function CompanyTab({ company, onChanged }: { company: OrgCompanyState | null; onChanged: () => void }) {
   const [busy, setBusy] = React.useState(false);
@@ -283,7 +283,7 @@ function CompanyTab({ company, onChanged }: { company: OrgCompanyState | null; o
         </div>
       </Section>
 
-      <Section title="Setup Wizard" plane="ORG" subtitle="The company onboarding sequence — every step performs real actions">
+      <Section title="Setup Wizard" plane="ORG" subtitle="The company onboarding sequence - every step performs real actions">
         <ol className="space-y-1.5">
           {company.onboarding.steps.map((step, i) => {
             const done = i < current || company.onboarding.done;
@@ -330,7 +330,7 @@ function CompanyTab({ company, onChanged }: { company: OrgCompanyState | null; o
   );
 }
 
-/* ════════════════════════ STRUCTURE ════════════════════════ */
+/* STRUCTURE */
 
 function StructureTab({ actingHeader, onChanged }: { actingHeader: string; onChanged: () => void }) {
   const [tree, setTree] = React.useState<OrgTreeData | null>(null);
@@ -462,7 +462,7 @@ function StructureTab({ actingHeader, onChanged }: { actingHeader: string; onCha
   );
 }
 
-/* ════════════════════════ ACCESS CONTROL ════════════════════════ */
+/* ACCESS CONTROL */
 
 function AccessTab({ actingHeader, employees, actingId }: { actingHeader: string; employees: OrgEmployeeRow[]; actingId: string }) {
   const [policies, setPolicies] = React.useState<OrgPolicyRow[]>([]);
@@ -511,7 +511,7 @@ function AccessTab({ actingHeader, employees, actingId }: { actingHeader: string
 
   return (
     <div className="space-y-4">
-      <Section title="Policy Simulator" plane="ORG" subtitle="Run a decision through the live policy engine — no side effects beyond the audit log">
+      <Section title="Policy Simulator" plane="ORG" subtitle="Run a decision through the live policy engine - no side effects beyond the audit log">
         <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
           <select value={sim.employeeId} onChange={(e) => setSim({ ...sim, employeeId: e.target.value })}
             className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1.5 text-xs text-zinc-200 outline-none">
@@ -537,7 +537,7 @@ function AccessTab({ actingHeader, employees, actingId }: { actingHeader: string
         )}
       </Section>
 
-      <Section title={`Policy Rules (${policies.length})`} plane="ORG" subtitle="RBAC + ABAC — role baselines and company rules; deny always dominates">
+      <Section title={`Policy Rules (${policies.length})`} plane="ORG" subtitle="RBAC + ABAC - role baselines and company rules; deny always dominates">
         <div className="grid grid-cols-[1fr_1fr_auto_auto_auto] gap-2">
           <input placeholder="Rule name" value={newRule.name} onChange={(e) => setNewRule({ ...newRule, name: e.target.value })}
             className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs text-zinc-100 outline-none focus:border-teal-400/40" />
@@ -576,7 +576,7 @@ function AccessTab({ actingHeader, employees, actingId }: { actingHeader: string
         </div>
       </Section>
 
-      <Section title={`Resource Grants (${grants.filter((g) => !g.revokedAt).length})`} plane="ORG" subtitle="Resource-level ACL — scoped, expiring, revocable">
+      <Section title={`Resource Grants (${grants.filter((g) => !g.revokedAt).length})`} plane="ORG" subtitle="Resource-level ACL - scoped, expiring, revocable">
         <div className="max-h-56 space-y-1 overflow-y-auto pr-1">
           {grants.filter((g) => !g.revokedAt).map((g) => (
             <div key={g.id} className="flex items-center gap-2 rounded-md bg-white/[0.02] px-2 py-1.5">
@@ -601,7 +601,7 @@ function AccessTab({ actingHeader, employees, actingId }: { actingHeader: string
   );
 }
 
-/* ════════════════════════ DEPARTMENT EXCHANGE ════════════════════════ */
+/* DEPARTMENT EXCHANGE */
 
 function ExchangeTab({ actingHeader, actingId }: { actingHeader: string; actingId: string }) {
   const [rows, setRows] = React.useState<OrgExchangeRow[]>([]);
@@ -675,7 +675,7 @@ function ExchangeTab({ actingHeader, actingId }: { actingHeader: string; actingI
           expiresAt: new Date(Date.now() + 48 * 36e5).toISOString(),
         }),
       });
-      toast.success(`Package approved — digest ${String(grant.digest).slice(0, 12)}…`);
+      toast.success(`Package approved - digest ${String(grant.digest).slice(0, 12)}…`);
       load();
     } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
   };
@@ -690,7 +690,7 @@ function ExchangeTab({ actingHeader, actingId }: { actingHeader: string; actingI
 
   return (
     <div className="space-y-4">
-      <Section title="New Cross-Department Request" plane="ORG" subtitle={`From ${myDept?.name ?? '—'} — a notification is not permission; the receiving department approves exactly what is shared`}>
+      <Section title="New Cross-Department Request" plane="ORG" subtitle={`From ${myDept?.name ?? ' - '} - a notification is not permission; the receiving department approves exactly what is shared`}>
         <div className="grid gap-2 md:grid-cols-[1fr_1fr_2fr_auto]">
           <select value={form.toDepartmentId} onChange={(e) => setForm({ ...form, toDepartmentId: e.target.value })}
             className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1.5 text-xs text-zinc-200 outline-none">
@@ -709,7 +709,7 @@ function ExchangeTab({ actingHeader, actingId }: { actingHeader: string; actingI
           className="mt-2 w-full rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs text-zinc-100 outline-none focus:border-teal-400/40" />
       </Section>
 
-      <Section title={`Exchange Inbox (${rows.length})`} plane="ORG" subtitle="Requests between departments — review, approve and share scoped packages">
+      <Section title={`Exchange Inbox (${rows.length})`} plane="ORG" subtitle="Requests between departments - review, approve and share scoped packages">
         <div className="space-y-2">
           {rows.map((r) => (
             <div key={r.id} className={cn('rounded-lg border px-3 py-2', r.toDepartmentId === myDept?.id ? 'border-teal-400/20 bg-teal-400/[0.04]' : 'border-white/5 bg-white/[0.02]')}>
@@ -749,7 +749,7 @@ function ExchangeTab({ actingHeader, actingId }: { actingHeader: string; actingI
               </div>
             </div>
           ))}
-          {rows.length === 0 && <div className="py-4 text-center text-[11px] text-zinc-600">No exchange requests yet — create the first one above.</div>}
+          {rows.length === 0 && <div className="py-4 text-center text-[11px] text-zinc-600">No exchange requests yet - create the first one above.</div>}
         </div>
       </Section>
 
@@ -765,7 +765,7 @@ function ExchangeTab({ actingHeader, actingId }: { actingHeader: string; actingI
   );
 }
 
-/* ════════════════════════ DATA PROVIDERS ════════════════════════ */
+/* DATA PROVIDERS */
 
 function ProvidersTab({ actingHeader }: { actingHeader: string }) {
   const [catalog, setCatalog] = React.useState<OrgProviderCatalogEntry[]>([]);
@@ -826,7 +826,7 @@ function ProvidersTab({ actingHeader }: { actingHeader: string }) {
     setBusy(true);
     try {
       const result = await api(`/providers/connections/${id}/test`, { method: 'POST', body: '{}' }) as OrgProviderTestResult;
-      if (result.ok) toast.success(`${result.message}${result.serverVersion ? ` — ${result.serverVersion}` : ''} (${result.latencyMs}ms)`);
+      if (result.ok) toast.success(`${result.message}${result.serverVersion ? ` - ${result.serverVersion}` : ''} (${result.latencyMs}ms)`);
       else toast.error(result.message);
       load();
     } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
@@ -863,7 +863,7 @@ function ProvidersTab({ actingHeader }: { actingHeader: string }) {
 
   return (
     <div className="space-y-4">
-      <Section title="Connect Business Data" plane="ORG" subtitle="The databases your company already runs on — real drivers, read-only, policy-gated">
+      <Section title="Connect Business Data" plane="ORG" subtitle="The databases your company already runs on - real drivers, read-only, policy-gated">
         <div className="flex flex-wrap gap-2">
           {catalog.map((c) => (
             <button
@@ -924,7 +924,7 @@ function ProvidersTab({ actingHeader }: { actingHeader: string }) {
                 <Chip tone={c.status === 'connected' ? 'bg-emerald-400/15 text-emerald-300' : c.status === 'error' ? 'bg-rose-400/15 text-rose-300' : 'bg-zinc-400/10 text-zinc-400'}>{c.status}</Chip>
                 <Chip>{c.kind}</Chip>
                 <span className="text-[10px] text-zinc-500">
-                  {c.host ? `${c.host}:${c.port}` : c.file ? c.file : c.uri || '—'}{c.database ? ` / ${c.database}` : ''}
+                  {c.host ? `${c.host}:${c.port}` : c.file ? c.file : c.uri || ' - '}{c.database ? ` / ${c.database}` : ''}
                 </span>
                 <span className="ml-auto text-[10px] text-zinc-500">{c.lastMessage || 'never tested'}</span>
               </div>
@@ -955,7 +955,7 @@ function ProvidersTab({ actingHeader }: { actingHeader: string }) {
               </div>
             </div>
           ))}
-          {connections.length === 0 && <div className="py-4 text-center text-[11px] text-zinc-600">No provider connections yet — register your first database above.</div>}
+          {connections.length === 0 && <div className="py-4 text-center text-[11px] text-zinc-600">No provider connections yet - register your first database above.</div>}
         </div>
       </Section>
 
@@ -981,7 +981,7 @@ function ProvidersTab({ actingHeader }: { actingHeader: string }) {
   );
 }
 
-/* ════════════════════════ SECURITY ════════════════════════ */
+/* SECURITY */
 
 function SecurityTab() {
   const [report, setReport] = React.useState<OrgValidationReport | null>(null);
@@ -998,8 +998,8 @@ function SecurityTab() {
     try {
       const data = await makos.orgRunSecurityValidation();
       setReport(data);
-      if (data.verdict === 'PASS') toast.success(`Security validation PASS — ${data.summary.passed}/${data.summary.total} boundaries hold`);
-      else toast.error(`Security validation FAILED — ${data.summary.failed} boundary(ies) broken`);
+      if (data.verdict === 'PASS') toast.success(`Security validation PASS - ${data.summary.passed}/${data.summary.total} boundaries hold`);
+      else toast.error(`Security validation FAILED - ${data.summary.failed} boundary(ies) broken`);
     } catch (e) { toast.error((e as Error).message); } finally { setRunning(false); }
   };
 
@@ -1014,7 +1014,7 @@ function SecurityTab() {
           <div className="mt-3 space-y-1.5">
             <div className={cn('flex items-center gap-2 rounded-lg px-3 py-2', report.verdict === 'PASS' ? 'bg-emerald-400/10 text-emerald-300' : 'bg-rose-400/10 text-rose-300')}>
               {report.verdict === 'PASS' ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
-              <span className="text-xs font-semibold">{report.verdict} — {report.summary.passed}/{report.summary.total} checks · {new Date(report.ranAt).toLocaleString()}</span>
+              <span className="text-xs font-semibold">{report.verdict} - {report.summary.passed}/{report.summary.total} checks · {new Date(report.ranAt).toLocaleString()}</span>
             </div>
             {report.checks.map((c) => (
               <div key={c.id} className="flex items-start gap-2 rounded-md bg-white/[0.02] px-2.5 py-1.5">
@@ -1030,7 +1030,7 @@ function SecurityTab() {
         )}
       </Section>
 
-      <Section title="Decision Log" plane="ORG" subtitle="Every authorization decision — who, what, and why (audit trail)">
+      <Section title="Decision Log" plane="ORG" subtitle="Every authorization decision - who, what, and why (audit trail)">
         <div className="max-h-96 space-y-1 overflow-y-auto pr-1">
           {decisions.map((d) => (
             <div key={d.id} className="flex flex-wrap items-center gap-2 rounded-md bg-white/[0.02] px-2.5 py-1.5">

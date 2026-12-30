@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MAKOS backup — captures the SQLite database (online-safe), the secrets vault
+# MAKOS backup - captures the SQLite database (online-safe), the secrets vault
 # key and the storage tree into a versioned tar.gz next to the project.
 #   scripts/backup.sh [output-dir]
 set -euo pipefail

@@ -1,12 +1,11 @@
 /**
- * ═══════════════════════════════════════════════════════════════════════════
- * MAKOS Super RAG — the retrieval orchestrator + evidence assembler (v0.9).
+ * MAKOS Super RAG - the retrieval orchestrator + evidence assembler (v0.9).
  *
  * The architecture, exactly as specified:
  *
  *   User / Agent / Application
  *        │
- *   Octopus X Adapter — reasoning · intent · retrieval planning · tool calls
+ *   Octopus X Adapter - reasoning · intent · retrieval planning · tool calls
  *        │
  *   MAKOS Super RAG Orchestrator
  *   ├─ Key Map            exact lookup
@@ -21,7 +20,6 @@
  *
  * Spider brings knowledge in. MAKOS organises and retrieves it. Octopus X
  * reasons over it. MAKOS Memory preserves the useful results.
- * ═════════════════════════════════════════════════════════════════════════
  */
 import { db } from '@/lib/db';
 import { search, type RetrievalAudience } from './retrieval';
@@ -58,7 +56,7 @@ export interface EvidenceItem {
   contentHash?: string;
   fetchedAt?: string;
   sourceUrl?: string;
-  /** MCTX bridge linkage (additive, v0.12) — MAKOS corpus ids for direct
+  /** MCTX bridge linkage (additive, v0.12) - MAKOS corpus ids for direct
    *  candidate resolution into compiled context units. */
   chunkId?: string;
   docId?: string;
@@ -77,7 +75,7 @@ export interface EvidencePack {
   fused?: boolean;
 }
 
-/* ─────────────────────── route planning ─────────────────────── */
+/* route planning */
 
 /** Identifier-ish question → exact route beats ranking. */
 function looksExact(query: string): boolean {
@@ -98,30 +96,30 @@ function looksExternal(query: string): boolean {
   );
 }
 
-/** Heuristic route plan (no model call — deterministic + instant). */
+/** Heuristic route plan (no model call - deterministic + instant). */
 export function planRoutes(query: string): RouteDecision {
   const routes: RetrievalRoute[] = [];
   const notes: string[] = [];
   if (looksExact(query)) {
     routes.push('exact');
-    notes.push('identifier-shaped question — exact resolution first');
+    notes.push('identifier-shaped question - exact resolution first');
   }
   if (looksStructured(query)) {
     routes.push('structured');
-    notes.push('data-shaped question — structured lane engaged');
+    notes.push('data-shaped question - structured lane engaged');
   }
   routes.push('keyword');
   routes.push('graph');
   if (looksExternal(query)) {
     routes.push('spider');
-    notes.push('current-affairs signals — external acquisition route');
+    notes.push('current-affairs signals - external acquisition route');
   }
   return { routes: [...new Set(routes)], reason: notes.join('; ') || 'default hybrid retrieval' };
 }
 
-/* ─────────────────────── retrieval lanes ─────────────────────── */
+/* retrieval lanes */
 
-/** KEY MAP lane — exact record resolution. */
+/** KEY MAP lane - exact record resolution. */
 async function exactLane(query: string): Promise<EvidenceItem[]> {
   const hits = await resolveKeys(query);
   return hits.map((h) => ({
@@ -133,7 +131,7 @@ async function exactLane(query: string): Promise<EvidenceItem[]> {
   }));
 }
 
-/** Hybrid keyword lane — BM25 + TF-IDF + RRF over internal chunks. */
+/** Hybrid keyword lane - BM25 + TF-IDF + RRF over internal chunks. */
 async function keywordLane(query: string, k: number, audience: RetrievalAudience = 'operator'): Promise<EvidenceItem[]> {
   const hits = await search(query, k, audience);
   if (hits.length === 0) return [];
@@ -182,7 +180,7 @@ UNION ALL
 SELECT 'open_deals', stage, COUNT(*) FROM ds_mer_deals GROUP BY stage
 LIMIT 24`;
 
-/** Structured lane — read-only SQL over approved Mercury ledgers. */
+/** Structured lane - read-only SQL over approved Mercury ledgers. */
 async function structuredLane(): Promise<EvidenceItem[]> {
   try {
     const result = await runQuery(STRUCTURED_SQL, { log: false });
@@ -203,7 +201,7 @@ async function structuredLane(): Promise<EvidenceItem[]> {
   }
 }
 
-/** Graph lane — typed relationships between knowledge docs. */
+/** Graph lane - typed relationships between knowledge docs. */
 async function graphLaneResult(query: string): Promise<EvidenceItem[]> {
   try {
     const g = await graphLane(query);
@@ -228,7 +226,7 @@ async function graphLaneResult(query: string): Promise<EvidenceItem[]> {
 }
 
 /**
- * SPIDER lane — real external acquisition. Discover the best official URL
+ * SPIDER lane - real external acquisition. Discover the best official URL
  * via the search provider, fetch + hash + index it, then return freshly
  * crawled passages as evidence. Only runs when the plan flags external.
  */
@@ -247,9 +245,9 @@ async function spiderLane(query: string): Promise<EvidenceItem[]> {
     } catch {
       return [
         {
-          source: `Spider (discovery only — ${preferred.url})`,
+          source: `Spider (discovery only - ${preferred.url})`,
           kind: 'web',
-          text: candidates.map((c, i) => `[${i + 1}] ${c.title} — ${c.snippet}`.slice(0, 300)).join('\n'),
+          text: candidates.map((c, i) => `[${i + 1}] ${c.title} - ${c.snippet}`.slice(0, 300)).join('\n'),
           method: 'spider/discovery',
           fetchedAt: new Date().toISOString(),
           sourceUrl: preferred.url,
@@ -289,13 +287,13 @@ async function spiderLane(query: string): Promise<EvidenceItem[]> {
   }
 }
 
-/* ─────────────────────── fusion + reranking ─────────────────────── */
+/* fusion + reranking */
 
 const RRF_K = 60;
 
 /**
  * Reciprocal Rank Fusion ACROSS lanes: raw relevance scores from BM25,
- * vectors, SQL and web crawls are not directly comparable — ranks are.
+ * vectors, SQL and web crawls are not directly comparable - ranks are.
  * RRF is the fusion method the architecture mandates (before any learned
  * reranker is evaluated against a labelled retrieval dataset).
  */
@@ -326,7 +324,7 @@ export function fuseEvidence(items: EvidenceItem[]): EvidenceItem[] {
  * Deterministic reranking pass over the fused list:
  *   + exact/key-map items float to the top (identity beats ranking)
  *   + freshness: web evidence fetched in the last 48h gets a boost
- *   + dedup by content hash — one version of the truth
+ *   + dedup by content hash - one version of the truth
  */
 export function rerankEvidence(items: EvidenceItem[]): EvidenceItem[] {
   const seenHash = new Set<string>();
@@ -349,7 +347,7 @@ export function rerankEvidence(items: EvidenceItem[]): EvidenceItem[] {
   return out.sort((a, b) => b.score - a.score).map((x) => x.it);
 }
 
-/* ─────────────────────── evidence pack assembly ─────────────────────── */
+/* evidence pack assembly */
 
 /** Assemble a full evidence pack for a question (route-transparent). */
 export async function assembleEvidencePack(
@@ -386,12 +384,12 @@ export async function assembleEvidencePack(
     raw.push(...items);
   });
 
-  // Fusion → reranking → dedup — the pack is ordered, provenance-rich.
+  // Fusion → reranking → dedup - the pack is ordered, provenance-rich.
   const fused = rerankEvidence(fuseEvidence(raw));
 
   const notes = [routes.reason];
   if (routes.routes.includes('spider')) {
-    notes.push('external route executed — Spider crawled, hashed and indexed live pages');
+    notes.push('external route executed - Spider crawled, hashed and indexed live pages');
   }
   if (plan?.missingInfo?.length) {
     notes.push(`plan flagged missing info: ${plan.missingInfo.join('; ')}`);
@@ -410,10 +408,10 @@ export async function assembleEvidencePack(
   };
 }
 
-/* ─────────────────────── synthesis ─────────────────────── */
+/* synthesis */
 
 /**
- * Octopus X seam — grounded synthesis over the evidence pack. The reasoning
+ * Octopus X seam - grounded synthesis over the evidence pack. The reasoning
  * adapter is the model gateway; Super RAG supplies the evidence, the model
  * supplies the synthesis, the pack carries the citations.
  */
@@ -437,7 +435,7 @@ export async function synthesizeWithEvidence(
   return { answer, routes: pack.routes, items: pack.items };
 }
 
-/* ─────────────────────── the full pipeline ─────────────────────── */
+/* the full pipeline */
 
 export interface SuperRagResult {
   question: string;
@@ -450,7 +448,7 @@ export interface SuperRagResult {
   memoryProposals: Array<{ id: string; kind: string; content: string; status: string }>;
   durationMs: number;
   freshAsOf: string;
-  /** MCTX shadow bundle (v0.12) — metrics only by default; the answer path
+  /** MCTX shadow bundle (v0.12) - metrics only by default; the answer path
    *  is UNCHANGED (architecture §3.4). Null when MCTX is disabled or the
    *  artifact is not compiled. */
   mctx?: {
@@ -466,12 +464,12 @@ export interface SuperRagResult {
 }
 
 /**
- * The complete Super RAG pipeline — the architecture as one governed call:
+ * The complete Super RAG pipeline - the architecture as one governed call:
  *   plan (Octopus X) → lanes (Key Map / BM25 / SQL / graph / Spider)
  *   → fusion (RRF) → rerank → evidence pack → grounded synthesis
  *   → verify (citation checks) → memory proposals (approval-gated)
  * With MCTX_ENABLED, the evidence pack is additionally compiled into a
- * token-budgeted context bundle in SHADOW MODE (metrics only — Octopus X
+ * token-budgeted context bundle in SHADOW MODE (metrics only - Octopus X
  * still receives the same evidence pack; rollout is a flag change).
  */
 export async function superRagAnswer(args: {

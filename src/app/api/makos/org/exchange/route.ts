@@ -1,5 +1,5 @@
 /**
- * Organization Core API — Department Exchange request list.
+ * Organization Core API - Department Exchange request list.
  * GET → list requests (filters: departmentId, status)
  */
 import { ensureOrgBoot } from '@/lib/makos/org/org-service';

@@ -1,8 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — canonical extraction IR contract (port of ir.py essentials).
+// MAKOS MCTX - canonical extraction IR contract (port of ir.py essentials).
 // Every extractor produces the same high-level IR: units (semantic /
 // structural), chunks (retrievable exact evidence), symbols, edges.
-// ═══════════════════════════════════════════════════════════════════════════
 import type { Locator } from './locator';
 
 export type ProvenanceType =
@@ -68,7 +66,7 @@ export interface ExtractionOutput {
   edges?: IREdge[];
 }
 
-/** A source descriptor handed to extractors — no filesystem access needed. */
+/** A source descriptor handed to extractors - no filesystem access needed. */
 export interface SourceDescriptor {
   logicalUri: string;
   displayName: string;

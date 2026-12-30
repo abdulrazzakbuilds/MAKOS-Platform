@@ -1,5 +1,5 @@
 /**
- * MAKOS API — POST /api/makos/agents/run/stream → SSE stream of AgentStreamEvent
+ * MAKOS API - POST /api/makos/agents/run/stream → SSE stream of AgentStreamEvent
  * meta (runId) → stage (PLAN/EXECUTE/SYNTHESIZE lifecycle) → tool (per completed
  * step) → artifact (as built) → delta (streamed synthesis) → done (durationMs).
  */

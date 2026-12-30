@@ -1,8 +1,6 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS core/registry.ts — Plane registry, health tracking & circuit breaker.
+// MAKOS core/registry.ts - Plane registry, health tracking & circuit breaker.
 // Fuses the orchestration-plane's service supervision with the data-plane's component health model.
 // Every engine call flows through `invokePlane` for retries + breaker gating.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { getMakosConfig } from './config';
 import { kernelBus } from './events';

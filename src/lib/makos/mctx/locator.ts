@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS MCTX — structured, kind-specific source locators (port of locator.py).
+// MAKOS MCTX - structured, kind-specific source locators (port of locator.py).
 // Every locator is validated on creation; chunk array indexes are never used
 // as identity. Kinds: file, text_range, document_section, code_symbol,
 // json_path, yaml_path, toml_path, csv_range.
-// ═══════════════════════════════════════════════════════════════════════════
 import { MctxError } from './constants';
 
 export type Locator =
@@ -38,7 +36,7 @@ function isPositiveInt(v: unknown): v is number {
   return typeof v === 'number' && Number.isInteger(v) && v >= 0;
 }
 
-/** Validate a locator on creation — throws MCTX_INVALID_ARTIFACT on bad shape. */
+/** Validate a locator on creation - throws MCTX_INVALID_ARTIFACT on bad shape. */
 export function validateLocator(loc: Locator): Locator {
   const fail = (why: string) => {
     throw new MctxError('MCTX_INVALID_ARTIFACT', `invalid locator: ${why}`, { locator: loc });

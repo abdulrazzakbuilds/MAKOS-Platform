@@ -1,9 +1,7 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// MAKOS mars/sandbox.ts — Sandboxed code execution (Action Plane).
+// MAKOS mars/sandbox.ts - Sandboxed code execution (Action Plane).
 // Fuses the data-plane's `chat_execution` SandboxExecutor with the the action-plane sandbox
 // mandate: guarded JavaScript execution with an instrumented console, a hard
 // timeout wall, no network globals, no filesystem/process/eval access.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { getMakosConfig } from '../core/config';
 import type { SandboxResult } from '../core/types';
@@ -53,7 +51,7 @@ export async function executeSandboxed(code: string): Promise<SandboxResult> {
     debug: (...args: unknown[]) => push('log', args),
   };
 
-  // Static safety scan — reject obviously dangerous constructs upfront
+  // Static safety scan - reject obviously dangerous constructs upfront
   const dangerous = scanForDanger(code);
   if (dangerous) {
     return {
@@ -78,7 +76,7 @@ export async function executeSandboxed(code: string): Promise<SandboxResult> {
     }
   }
 
-  // Safe stdlib injection — deterministic, side-effect free helpers
+  // Safe stdlib injection - deterministic, side-effect free helpers
   const stdlib = `
     const __range = (a, b, step) => { const out = []; step = step || 1; if (step > 0) { for (let i = a; i < b; i += step) out.push(i); } else { for (let i = a; i > b; i += step) out.push(i); } return out; };
     const __sum = (arr) => arr.reduce((a, b) => a + b, 0);
@@ -93,7 +91,7 @@ export async function executeSandboxed(code: string): Promise<SandboxResult> {
   let result: unknown;
   let error: string | undefined;
 
-  // The guarded function body — `arguments.callee` blocked via strict mode
+  // The guarded function body - `arguments.callee` blocked via strict mode
   const wrapped = `"use strict";\n${stdlib}\nreturn (async () => {\n${code}\n})();`;
 
   try {

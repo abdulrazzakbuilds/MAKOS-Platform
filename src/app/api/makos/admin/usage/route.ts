@@ -1,4 +1,4 @@
-// MAKOS admin/usage — Token usage metering (SaaS billing analytics).
+// MAKOS admin/usage - Token usage metering (SaaS billing analytics).
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos } from '@/lib/makos/api-helpers';

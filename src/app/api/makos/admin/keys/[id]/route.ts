@@ -1,4 +1,4 @@
-// MAKOS admin/keys/[id] — Revoke an API key (soft-delete: marks revoked=true,
+// MAKOS admin/keys/[id] - Revoke an API key (soft-delete: marks revoked=true,
 // keeps the audit ledger intact). Hard delete is reserved for GDPR-style
 // erasure in a future round.
 import { NextRequest, NextResponse } from 'next/server';

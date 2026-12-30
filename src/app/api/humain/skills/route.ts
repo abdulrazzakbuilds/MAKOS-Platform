@@ -1,5 +1,5 @@
 /**
- * HUMAIN API — GET /api/humain/skills → skill inventory with lifecycle status
+ * HUMAIN API - GET /api/humain/skills → skill inventory with lifecycle status
  */
 import { listAllSkills } from '@/lib/humain/skills';
 

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * ChatView — the HUMAIN Command Center. The single front door of the FLEET OS:
+ * ChatView - the HUMAIN Command Center. The single front door of the FLEET OS:
  * the master agent reasons live (thought → action → observation beats streamed
  * over SSE), calls any kernel tool, delegates to ATLAS/NOVA, renders every
  * artifact in-conversation with in-depth expand + data inspection, remembers
@@ -145,7 +145,7 @@ const SLASH_COMMANDS: {
   desc: string;
 }[] = [
   { cmd: '/new', hint: 'start a fresh mission', desc: 'Clear the console and start a new HUMAIN session' },
-  { cmd: '/skills', hint: 'browse the skill library', desc: 'List every skill HUMAIN knows — builtin and self-created' },
+  { cmd: '/skills', hint: 'browse the skill library', desc: 'List every skill HUMAIN knows - builtin and self-created' },
   { cmd: '/memory', hint: 'inspect long-term memory', desc: 'Show what HUMAIN remembers about you, the company and the fleet' },
   { cmd: '/fleet', hint: 'fleet status sweep', desc: 'Prefill a full fleet health sweep prompt' },
   { cmd: '/insights', hint: 'autonomous insights', desc: 'Ask HUMAIN to mine the kernel for anomalies and opportunities' },
@@ -298,7 +298,7 @@ export function ChatView() {
         setActiveSessionId(null);
         setMessages([]);
         setError(null);
-        toast({ title: 'HUMAIN // NEW MISSION', description: 'Console cleared — fresh session armed.' });
+        toast({ title: 'HUMAIN // NEW MISSION', description: 'Console cleared - fresh session armed.' });
         return true;
       }
       if (key === '/fleet') {
@@ -317,14 +317,14 @@ export function ChatView() {
         try {
           const skills: HumainSkillDef[] = await getHumainSkills();
           const body = skills.length
-            ? `SKILL LIBRARY — ${skills.length} procedures\n\n` +
+            ? `SKILL LIBRARY - ${skills.length} procedures\n\n` +
               skills
                 .map(
                   (s) =>
-                    `▸ ${s.name} (/${s.slug}) · ${s.origin} · used ${s.usageCount}×\n  ${s.description}\n  ${s.steps.length} steps · tools: ${s.tools.join(', ') || '—'}`
+                    `▸ ${s.name} (/${s.slug}) · ${s.origin} · used ${s.usageCount}×\n  ${s.description}\n  ${s.steps.length} steps · tools: ${s.tools.join(', ') || ' - '}`
                 )
                 .join('\n\n')
-            : 'No skills yet — give me a complex mission and I will write my first one.';
+            : 'No skills yet - give me a complex mission and I will write my first one.';
           setMessages((m) => [
             ...m,
             {
@@ -344,11 +344,11 @@ export function ChatView() {
         try {
           const memories: HumainMemoryEntry[] = await getHumainMemories();
           const body = memories.length
-            ? `LONG-TERM MEMORY — ${memories.length} entries\n\n` +
+            ? `LONG-TERM MEMORY - ${memories.length} entries\n\n` +
               memories
                 .map((m) => `▸ [${m.scope}/${m.kind}] ${m.content}\n  importance ${m.importance.toFixed(2)} · ${m.tags.join(', ') || 'no tags'}`)
                 .join('\n\n')
-            : 'My long-term memory is empty — tell me to remember something.';
+            : 'My long-term memory is empty - tell me to remember something.';
           setMessages((m) => [
             ...m,
             {
@@ -372,22 +372,22 @@ export function ChatView() {
             role: 'assistant',
             plane: 'humain',
             content:
-              'HUMAIN — MASTER AGENT CAPABILITY BRIEFING\n\n' +
+              'HUMAIN - MASTER AGENT CAPABILITY BRIEFING\n\n' +
               'I am the single front door of this fleet OS. I reason step by step in the open, call any kernel tool, and command two specialist sub-agents:\n' +
-              '▸ ATLAS — PowerBI-class visualization & dashboards\n' +
-              '▸ NOVA — full data mining & data science operations\n\n' +
+              '▸ ATLAS - PowerBI-class visualization & dashboards\n' +
+              '▸ NOVA - full data mining & data science operations\n\n' +
               'WHAT I CAN DO\n' +
               '• Query the Mercury data plane with guarded SQL (finance, HR, inventory, service desk, deals…)\n' +
               '• Search and extend the Venus knowledge base (policies, reports, registry records)\n' +
-              '• Run Mars actions — fetch URLs, summarize, generate reports\n' +
+              '• Run Mars actions - fetch URLs, summarize, generate reports\n' +
               '• Live web search + page reading (real results, cited)\n' +
               '• Full fleet oversight of the 50 enterprise AI company tenants\n' +
-              '• Build and update things — knowledge docs, memories, skills, dashboards\n' +
+              '• Build and update things - knowledge docs, memories, skills, dashboards\n' +
               '• Persist durable memory across sessions and write my own skills after complex missions\n\n' +
               'COMMANDS\n' +
-              '/new — fresh mission · /skills — skill library · /memory — what I remember\n' +
-              '/fleet — fleet sweep · /insights — autonomous mining · /help — this briefing\n\n' +
-              'Just ask in natural language — I handle the orchestration.',
+              '/new - fresh mission · /skills - skill library · /memory - what I remember\n' +
+              '/fleet - fleet sweep · /insights - autonomous mining · /help - this briefing\n\n' +
+              'Just ask in natural language - I handle the orchestration.',
             createdAt: new Date().toISOString(),
           },
         ]);
@@ -585,7 +585,7 @@ export function ChatView() {
           },
           controller.signal
         );
-        // Stream ended — finalize if no done event arrived.
+        // Stream ended - finalize if no done event arrived.
         if (streamRef.current) {
           if (streamError) throw new Error(streamError);
           finalize();
@@ -966,7 +966,7 @@ export function ChatView() {
                 autosize();
               }}
               onKeyDown={onKeyDown}
-              placeholder="Ask HUMAIN anything — it commands every plane, builds, updates, visualizes…  ( / for commands )"
+              placeholder="Ask HUMAIN anything - it commands every plane, builds, updates, visualizes…  ( / for commands )"
               rows={1}
               className="max-h-40 min-h-[36px] flex-1 resize-none border-0 bg-transparent px-1 py-2 text-sm text-white/90 placeholder:text-white/25 focus-visible:ring-0 focus-visible:ring-offset-0"
             />
@@ -1251,7 +1251,7 @@ function SkillChip({
       <Sparkles className="mt-0.5 size-3.5 shrink-0 text-amber-300" />
       <div className="min-w-0">
         <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-amber-300/80">
-          SKILL {chip.action === 'created' ? 'CREATED' : chip.action.toUpperCase()} — SELF-IMPROVEMENT
+          SKILL {chip.action === 'created' ? 'CREATED' : chip.action.toUpperCase()} - SELF-IMPROVEMENT
         </p>
         <p className="mt-0.5 text-[11px] font-medium text-white/75">{chip.name}</p>
         {chip.description && (
@@ -1463,7 +1463,7 @@ function ArtifactCard({
                     <tr key={i} className="odd:bg-white/[0.015]">
                       {dataCols.map((c) => (
                         <td key={c} className="border-b border-white/[0.03] px-2.5 py-1 text-white/70">
-                          {r[c] === null || r[c] === undefined ? '—' : String(r[c])}
+                          {r[c] === null || r[c] === undefined ? ' - ' : String(r[c])}
                         </td>
                       ))}
                     </tr>
@@ -1609,7 +1609,7 @@ function ChatEmpty({ onPick }: { onPick: (prompt: string) => void }) {
       <p className="mt-2 max-w-md text-sm leading-relaxed text-white/45">
         One conversation. Every capability. I reason step by step in the open, command the Mercury ·
         Venus · Mars planes, dispatch ATLAS and NOVA, search the live web, remember across sessions,
-        and write my own skills. Ask anything — or type <span className="font-mono text-rose-300/80">/</span> for commands.
+        and write my own skills. Ask anything - or type <span className="font-mono text-rose-300/80">/</span> for commands.
       </p>
       <div className="mt-6 grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
         {SUGGESTIONS.map((s, i) => (

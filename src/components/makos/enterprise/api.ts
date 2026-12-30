@@ -1,6 +1,6 @@
 'use client';
 
-// enterprise/api.ts — typed client for the Enterprise Demo API surface.
+// enterprise/api.ts - typed client for the Enterprise Demo API surface.
 
 export interface Persona {
   demoCode: string;
@@ -62,7 +62,7 @@ export interface StateResponse {
   demoPicks: DemoPick[];
   manifest: ManifestInfo | null;
   counts: { cases: number; openTasks: number; messages: number; approvalsPending: number; actions: number; cclEntries: number; audit: number; items: number; events: number };
-  /** v0.19 — the company's open cases, so an approver can walk straight in. */
+  /** v0.19 - the company's open cases, so an approver can walk straight in. */
   caseList: Array<{ caseCode: string; title: string; status: string; severity: string; ownerCode: string; updatedAt: string }>;
   deptWorkload: { code: string; name: string; openTasks: number }[];
 }

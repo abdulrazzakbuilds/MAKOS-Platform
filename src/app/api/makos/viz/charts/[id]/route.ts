@@ -1,5 +1,5 @@
 /**
- * MAKOS API — /api/makos/viz/charts/[id]
+ * MAKOS API - /api/makos/viz/charts/[id]
  * GET    → VizChart (single, hydrated with its artifact)
  * DELETE → { ok }
  */

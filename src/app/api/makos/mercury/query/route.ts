@@ -1,4 +1,4 @@
-// MAKOS mercury/query — Guarded SQL execution.
+// MAKOS mercury/query - Guarded SQL execution.
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
 import { mercuryEngine } from '@/lib/makos/mercury/engine';

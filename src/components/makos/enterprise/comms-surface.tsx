@@ -1,15 +1,13 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// comms-surface.tsx — Communication, the OS surface for company channels
+// comms-surface.tsx - Communication, the OS surface for company channels
 // (v0.19).
 //
 // The work runs through conversation: department channels stay private to
 // their departments, cross-department exchange is governed, and every
-// message carries its origin — an employee, the system, or a MAKOS agent.
+// message carries its origin - an employee, the system, or a MAKOS agent.
 // One seat at the system bar decides who is speaking; membership is
 // evaluated server-side on every read and write, so the boundary is real.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import * as React from 'react';
 import { motion } from 'framer-motion';
@@ -46,7 +44,7 @@ export function CommsSurface() {
     return () => { alive = false; };
   }, [demoMode]);
 
-  /* ── fresh setup: channels appear as the company communicates ── */
+  /* fresh setup: channels appear as the company communicates */
   if (!demoMode) {
     return (
       <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6">
@@ -58,7 +56,7 @@ export function CommsSurface() {
               Department channels, ready to open
             </h2>
             <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-[var(--mk-ink-soft)]">
-              Each department gets its own channel the moment it is created. Company announcements and system notices complete the picture — membership is enforced on every message.
+              Each department gets its own channel the moment it is created. Company announcements and system notices complete the picture - membership is enforced on every message.
             </p>
           </div>
         </div>
@@ -82,7 +80,7 @@ export function CommsSurface() {
               Where the work coordinates
             </h2>
             <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-[var(--mk-ink-soft)]">
-              Department channels stay private to their departments; cross-department exchange is governed, never silent. Messages carry their origin — employee, system or MAKOS agent.
+              Department channels stay private to their departments; cross-department exchange is governed, never silent. Messages carry their origin - employee, system or MAKOS agent.
             </p>
           </div>
           {persona && (

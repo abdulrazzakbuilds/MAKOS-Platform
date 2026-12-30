@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * AgentsView — the agent mesh centerpiece. ATLAS (AI Analyst) and NOVA
+ * AgentsView - the agent mesh centerpiece. ATLAS (AI Analyst) and NOVA
  * (AI Scientist) consoles: streaming SSE runs with live stage / step / delta /
  * artifact events, run history, cross-agent hand-offs, and the NOVA science
  * pipeline lab (profiling → cleaning → EDA → mining → evaluation → report).
@@ -375,7 +375,7 @@ function AgentCard({
         <span className="truncate font-mono text-[11px] text-zinc-500">{agent.model}</span>
       </div>
 
-      {/* toolbox disclosure — full tool catalog, grouped by category */}
+      {/* toolbox disclosure - full tool catalog, grouped by category */}
       <button
         type="button"
         onClick={(e) => {
@@ -620,7 +620,7 @@ function AgentConsole({
       }
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') {
-        finalizeLive(); // HALT — keep whatever streamed
+        finalizeLive(); // HALT - keep whatever streamed
       } else {
         // Stream unavailable → fall back to the synchronous agent run.
         liveRef.current = null;
@@ -637,7 +637,7 @@ function AgentConsole({
           setInput('');
           await loadRuns();
           setSyncNote(
-            `stream unavailable — sync mode (${e instanceof Error ? e.message : 'link failure'})`
+            `stream unavailable - sync mode (${e instanceof Error ? e.message : 'link failure'})`
           );
         } catch (e2) {
           const msg = e2 instanceof Error ? e2.message : 'Agent run failed';
@@ -664,7 +664,7 @@ function AgentConsole({
                   className="hidden truncate rounded-full border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 text-[11px] text-zinc-500 sm:block"
                   title={syncNote}
                 >
-                  Stream unavailable — sync mode
+                  Stream unavailable - sync mode
                 </span>
               )}
               <KernelLabel>{agent.model}</KernelLabel>
@@ -707,7 +707,7 @@ function AgentConsole({
                   onClick={() =>
                     onHandoff(
                       'analyst',
-                      'Visualize the latest NOVA mining results — build a chart of the discovered clusters and their key differentiators.'
+                      'Visualize the latest NOVA mining results - build a chart of the discovered clusters and their key differentiators.'
                     )
                   }
                   className="focus-quiet flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-400/[0.05] px-2.5 py-1 text-[12px] text-amber-300/90 transition-colors hover:border-amber-400/40 hover:bg-amber-400/[0.1]"
@@ -899,7 +899,7 @@ function AgentConsole({
             <EmptyState
               icon={Radio}
               title="No runs yet"
-              description={`Send ${agent.codename} a task from the console above — results land here.`}
+              description={`Send ${agent.codename} a task from the console above - results land here.`}
             />
           )}
         </div>
@@ -1234,13 +1234,13 @@ function StepRow({
             <div>
               <KernelLabel>INPUT</KernelLabel>
               <pre className="mt-1 max-h-36 overflow-auto whitespace-pre-wrap rounded border border-white/[0.06] bg-black/40 p-2 font-mono text-[10px] leading-relaxed text-white/55">
-                {step.input || '—'}
+                {step.input || ' - '}
               </pre>
             </div>
             <div>
               <KernelLabel>OUTPUT</KernelLabel>
               <pre className="mt-1 max-h-36 overflow-auto whitespace-pre-wrap rounded border border-white/[0.06] bg-black/40 p-2 font-mono text-[10px] leading-relaxed text-white/55">
-                {step.output || '—'}
+                {step.output || ' - '}
               </pre>
             </div>
           </div>

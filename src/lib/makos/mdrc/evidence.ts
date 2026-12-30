@@ -1,5 +1,5 @@
 /**
- * MDRC evidence — source-backed records that support or challenge claims.
+ * MDRC evidence - source-backed records that support or challenge claims.
  * PRD §6.4: evidence is not the claim; it carries locator, hash, authority class,
  * validation status and origin. Authority is predicate/domain-specific (no single
  * universal ranking).

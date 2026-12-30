@@ -1,10 +1,8 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// action-deck.tsx — Mars · Action Deck.
+// action-deck.tsx - Mars · Action Deck.
 // Jailed file workspace + organizer · guarded JS sandbox · browser lane ·
 // document/website generation · VLM perception.
-// ═══════════════════════════════════════════════════════════════════════════
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -42,7 +40,7 @@ export function ActionDeck() {
     <div className="space-y-5">
       <Section
         title="Action Deck"
-        subtitle="Mars plane — jailed files, guarded execution, browser lane, generation and perception."
+        subtitle="Mars plane - jailed files, guarded execution, browser lane, generation and perception."
         plane="mars"
       >
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -82,7 +80,7 @@ export function ActionDeck() {
   );
 }
 
-// ── Files panel ─────────────────────────────────────────────────────────────
+// Files panel
 
 function FilesPanel() {
   const [entries, setEntries] = useState<FileEntryView[]>([]);
@@ -158,7 +156,7 @@ function FilesPanel() {
     <div className="grid gap-4 xl:grid-cols-2">
       <Section
         title="Mars workspace"
-        subtitle="Every path resolves inside the jail — traversal attempts are structurally rejected."
+        subtitle="Every path resolves inside the jail - traversal attempts are structurally rejected."
         plane="mars"
         actions={
           <Button variant="outline" size="sm" className="gap-2" onClick={() => void organize()} disabled={busy}>
@@ -169,11 +167,11 @@ function FilesPanel() {
       >
         {organizeResult && (
           <div className="mb-3 rounded-lg border border-plane-mars/30 bg-plane-mars/10 px-3 py-2 text-[11px] text-plane-mars">
-            Organizer moved {organizeResult.moved} file(s) into: {organizeResult.folders.join(', ') || '—'}
+            Organizer moved {organizeResult.moved} file(s) into: {organizeResult.folders.join(', ') || ' - '}
           </div>
         )}
         {entries.length === 0 ? (
-          <EmptyState glyph="▲" title="Workspace is empty" hint="Generated reports, datasets and sites land here — or write a file below." />
+          <EmptyState glyph="▲" title="Workspace is empty" hint="Generated reports, datasets and sites land here - or write a file below." />
         ) : (
           <div className="makos-scroll max-h-96 space-y-1 overflow-y-auto pr-1">
             {entries.map((entry) => {
@@ -193,7 +191,7 @@ function FilesPanel() {
                     <span className="rounded-full bg-plane-mars/10 px-2 py-0.5 text-[9px] text-plane-mars">{entry.category}</span>
                   )}
                   <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">
-                    {entry.type === 'directory' ? '—' : formatBytes(entry.size)} · {timeAgo(entry.modifiedAt)}
+                    {entry.type === 'directory' ? ' - ' : formatBytes(entry.size)} · {timeAgo(entry.modifiedAt)}
                   </span>
                   {entry.type === 'file' && (
                     <button
@@ -215,7 +213,7 @@ function FilesPanel() {
       </Section>
 
       <div className="space-y-4">
-        <Section title="Write a file" plane="mars" subtitle="Path is jail-relative — slashes create folders.">
+        <Section title="Write a file" plane="mars" subtitle="Path is jail-relative - slashes create folders.">
           <div className="space-y-2">
             <Input
               value={newPath}
@@ -226,7 +224,7 @@ function FilesPanel() {
             <Textarea
               value={newContent}
               onChange={(e) => setNewContent(e.target.value)}
-              placeholder="Mission log — what happened, what was decided…"
+              placeholder="Mission log - what happened, what was decided…"
               className="min-h-[110px] border-border/70 bg-[var(--mk-input)] font-mono text-xs"
             />
             <Button size="sm" onClick={() => void writeFile()} disabled={!newPath.trim() || busy} className="gap-2">
@@ -255,9 +253,9 @@ function FilesPanel() {
   );
 }
 
-// ── Sandbox panel ───────────────────────────────────────────────────────────
+// Sandbox panel
 
-const DEFAULT_CODE = `// MAKOS sandbox — guarded JavaScript
+const DEFAULT_CODE = `// MAKOS sandbox - guarded JavaScript
 // Safe stdlib: __range, __sum, __avg, __min, __max, __round, __stats
 const orders = [
   { channel: 'web', amount: 1200 },
@@ -310,7 +308,7 @@ function SandboxPanel() {
             {running ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
             Execute guarded
           </Button>
-          <span className="text-[10px] text-muted-foreground">try <Mono>fetch(...)</Mono> — it is denied</span>
+          <span className="text-[10px] text-muted-foreground">try <Mono>fetch(...)</Mono> - it is denied</span>
         </div>
       </Section>
 
@@ -362,7 +360,7 @@ function SandboxPanel() {
   );
 }
 
-// ── Browser panel ───────────────────────────────────────────────────────────
+// Browser panel
 
 function BrowserPanel() {
   const [url, setUrl] = useState('');
@@ -409,7 +407,7 @@ function BrowserPanel() {
               <div>
                 <div className="mb-1.5 text-[10px] uppercase tracking-widest text-muted-foreground">Excerpt</div>
                 <p className="rounded-lg border border-border/60 bg-[var(--mk-sunken)] p-3 text-xs leading-relaxed text-muted-foreground">
-                  {state.excerpt || '—'}
+                  {state.excerpt || ' - '}
                 </p>
                 {state.headings.length > 0 && (
                   <>
@@ -447,7 +445,7 @@ function BrowserPanel() {
   );
 }
 
-// ── Generate panel ──────────────────────────────────────────────────────────
+// Generate panel
 
 function GeneratePanel() {
   const [brief, setBrief] = useState('');
@@ -509,7 +507,7 @@ function GeneratePanel() {
             value={brief}
             onChange={(e) => setBrief(e.target.value)}
             placeholder={kind === 'website'
-              ? 'A landing page for an AI analytics product — hero, features, pricing, footer…'
+              ? 'A landing page for an AI analytics product - hero, features, pricing, footer…'
               : 'A quarterly business review covering revenue, retention and risks…'}
             className="min-h-[130px] border-border/70 bg-[var(--mk-input)]"
           />
@@ -553,7 +551,7 @@ function GeneratePanel() {
   );
 }
 
-// ── Perceive panel ──────────────────────────────────────────────────────────
+// Perceive panel
 
 function PerceivePanel() {
   const [question, setQuestion] = useState('');
@@ -590,7 +588,7 @@ function PerceivePanel() {
 
   return (
     <div className="grid gap-4 xl:grid-cols-2">
-      <Section title="Visual perception" plane="mars" subtitle="Feed a screenshot or UI image — the VLM identifies elements, suggests actions, transcribes text.">
+      <Section title="Visual perception" plane="mars" subtitle="Feed a screenshot or UI image - the VLM identifies elements, suggests actions, transcribes text.">
         <div className="space-y-3">
           <Input
             value={question}

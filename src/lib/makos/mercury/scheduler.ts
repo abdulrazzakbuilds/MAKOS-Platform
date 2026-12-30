@@ -1,12 +1,12 @@
 /**
- * MAKOS Workflow Scheduler — the automation heartbeat.
+ * MAKOS Workflow Scheduler - the automation heartbeat.
  *
  * Stitched from the proven agent-platform scheduler pattern:
  *   · a single in-process 60s tick (guarded by a module-level lock so
  *     hot-reload never double-fires)
  *   · at-most-once semantics: `nextRunAt` is advanced BEFORE the workflow
  *     dispatches, so a crash mid-run never re-fires the same occurrence
- *   · due workflows run through the full AWEL engine with real nodes —
+ *   · due workflows run through the full AWEL engine with real nodes -
  *     including AI employees and governed tools
  *   · every fired occurrence lands in the normal WorkflowRun history
  */
@@ -93,7 +93,7 @@ async function fireWorkflow(workflowId: string): Promise<void> {
 
 /**
  * One scheduler tick: claim every due workflow, advance its nextRunAt first
- * (at-most-once), then dispatch. Never throws — a bad workflow never kills
+ * (at-most-once), then dispatch. Never throws - a bad workflow never kills
  * the heartbeat.
  */
 export async function schedulerTick(): Promise<{ fired: string[] }> {
@@ -108,7 +108,7 @@ export async function schedulerTick(): Promise<{ fired: string[] }> {
     for (const wf of due) {
       const schedule = parseSchedule(wf.scheduleJson);
       if (!schedule) continue;
-      // Claim the occurrence BEFORE dispatching — crash-safe, at-most-once.
+      // Claim the occurrence BEFORE dispatching - crash-safe, at-most-once.
       const next = computeNextRun(schedule.intervalMinutes);
       await db.workflow.update({ where: { id: wf.id }, data: { nextRunAt: next } });
       fired.push(wf.name);
@@ -126,7 +126,7 @@ export async function schedulerTick(): Promise<{ fired: string[] }> {
   return { fired };
 }
 
-/** Start the heartbeat (idempotent — safe to call on every boot). */
+/** Start the heartbeat (idempotent - safe to call on every boot). */
 export function startScheduler(): void {
   if (tickTimer) return;
   tickTimer = setInterval(() => {

@@ -1,4 +1,4 @@
-// MAKOS mars/browser — Browser navigation + link following.
+// MAKOS mars/browser - Browser navigation + link following.
 import { NextRequest, NextResponse } from 'next/server';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
 import { marsEngine } from '@/lib/makos/mars/engine';

@@ -1,5 +1,5 @@
 /**
- * Mission detail API — GET one mission (contract, demand, plan, nodes,
+ * Mission detail API - GET one mission (contract, demand, plan, nodes,
  * evidence), DELETE a mission.
  */
 import { db } from '@/lib/db';

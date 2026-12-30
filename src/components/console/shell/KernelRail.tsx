@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * The Kernel Rail — the console's primary navigation.
+ * The Kernel Rail - the console's primary navigation.
  * Desktop: persistent left rail with grouped views. Mobile: hidden (the
  * MobileTabs strip takes over).
  */

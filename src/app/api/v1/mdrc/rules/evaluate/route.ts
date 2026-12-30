@@ -1,5 +1,5 @@
 /**
- * MDRC rules evaluate — POST runs the deterministic forward chainer over a
+ * MDRC rules evaluate - POST runs the deterministic forward chainer over a
  * domain (optionally proving a target per subject). Zero model calls.
  */
 import { runForwardChain } from '@/lib/makos/mdrc/rules/engine';

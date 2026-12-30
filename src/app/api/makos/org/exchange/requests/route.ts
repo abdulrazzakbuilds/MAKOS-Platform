@@ -1,5 +1,5 @@
 /**
- * Organization Core API — create a cross-department request.
+ * Organization Core API - create a cross-department request.
  * POST → policy-gated (org.exchange.request)
  */
 import { createExchangeRequest, EXCHANGE_TYPES } from '@/lib/makos/org/exchange';

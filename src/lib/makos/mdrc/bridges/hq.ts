@@ -1,7 +1,7 @@
 /**
  * MDRC → AI HQ bridge. PRD §4.5/§15.1: MDRC owns semantic decomposition; the
  * organization layer owns agent assignment/execution. The bridge creates an
- * organizational task, assigns an employee and runs the governed pipeline —
+ * organizational task, assigns an employee and runs the governed pipeline -
  * no dual writers: MDRC records reference the HqRun id.
  */
 
@@ -41,11 +41,11 @@ export async function delegateTask(args: {
   const employee =
     byName ??
     (await db.hqEmployee.findFirst({ where: { status: { not: 'offboarded' } } }));
-  if (!employee) throw new Error('no active AI employee available — hire one in AI HQ first');
+  if (!employee) throw new Error('no active AI employee available - hire one in AI HQ first');
 
   const hqTask = await db.hqTask.create({
     data: {
-      title: `MDRC delegation — ${args.instruction.slice(0, 60)}`,
+      title: `MDRC delegation - ${args.instruction.slice(0, 60)}`,
       description: args.instruction,
       status: 'queued',
       assigneeId: employee.id,

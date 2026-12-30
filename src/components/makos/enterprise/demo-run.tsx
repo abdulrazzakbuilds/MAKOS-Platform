@@ -1,17 +1,15 @@
 'use client';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// demo-run.tsx — the working demo run (v0.19).
+// demo-run.tsx - the working demo run (v0.19).
 //
 // The demo is not a slideshow and not a pre-played showcase: the operator
-// runs the company. This panel is the guided run — every step is a real
+// runs the company. This panel is the guided run - every step is a real
 // action performed as a working person, on the standard surfaces the
 // company uses every day: My Work and Communication. The system itself
 // confirms completion (a case exists, an action executed, a decision was
 // approved, a message was posted). When all four are done the operator
 // has personally taken a flagged purchase from cold start to verified
-// action and told the team — procurement work, felt end to end.
-// ═══════════════════════════════════════════════════════════════════════════
+// action and told the team - procurement work, felt end to end.
 
 import * as React from 'react';
 import { motion } from 'framer-motion';
@@ -43,14 +41,14 @@ const STEPS: StepDef[] = [
     id: 'assess',
     n: 1,
     title: 'Open your work and run the first investigation',
-    hint: 'Enter as Priya Nair, Procurement Analyst. In My Work, take a flagged purchase item and run the MAKOS assessment — watch the reasoning core work over the evidence: facts, rules, verdicts.',
+    hint: 'Enter as Priya Nair, Procurement Analyst. In My Work, take a flagged purchase item and run the MAKOS assessment - watch the reasoning core work over the evidence: facts, rules, verdicts.',
     app: 'work',
   },
   {
     id: 'propose',
     n: 2,
     title: 'Propose the follow-up action',
-    hint: 'With the assessment in hand, propose what should happen next. Separation of duties applies — you cannot approve your own proposal.',
+    hint: 'With the assessment in hand, propose what should happen next. Separation of duties applies - you cannot approve your own proposal.',
     app: 'work',
   },
   {
@@ -64,7 +62,7 @@ const STEPS: StepDef[] = [
     id: 'message',
     n: 4,
     title: 'Tell the department what you found',
-    hint: 'In Communication, post to the procurement channel. Channels stay private to their departments — cross-department communication is governed, never silent.',
+    hint: 'In Communication, post to the procurement channel. Channels stay private to their departments - cross-department communication is governed, never silent.',
     app: 'comms',
   },
 ];
@@ -113,7 +111,7 @@ export function DemoRunPanel({
           </span>
           <div>
             <p className="text-[13px] font-semibold leading-tight text-[var(--mk-ink)]">
-              The working demo — you run the company
+              The working demo - you run the company
             </p>
             <p className="text-[10.5px] leading-tight text-[var(--mk-ink-soft)]">
               Nothing here is pre-played. Each step is a real action by a real person in a real company; the system itself confirms it.
@@ -197,11 +195,11 @@ export function DemoRunPanel({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--mk-border)] px-4 py-2.5 sm:px-5">
         {allDone ? (
           <p className="text-[11.5px] font-medium text-[var(--mk-accent)]">
-            Run complete — you have personally taken a flagged purchase from cold start to verified action, and told the team.
+            Run complete - you have personally taken a flagged purchase from cold start to verified action, and told the team.
           </p>
         ) : (
           <p className="text-[11.5px] text-[var(--mk-ink-soft)]">
-            Completion is read from the live company — a case, a proposal, an executed action, a message.
+            Completion is read from the live company - a case, a proposal, an executed action, a message.
           </p>
         )}
       </div>

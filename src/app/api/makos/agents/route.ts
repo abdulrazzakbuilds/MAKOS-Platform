@@ -1,5 +1,5 @@
 /**
- * MAKOS API — GET /api/makos/agents → AgentDefinition[]
+ * MAKOS API - GET /api/makos/agents → AgentDefinition[]
  */
 import { AGENTS } from '@/lib/makos/agents/registry';
 

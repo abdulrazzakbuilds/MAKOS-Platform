@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * agent-library-panel.tsx — the Tool/Skill Library surface (v0.9.1).
+ * agent-library-panel.tsx - the Tool/Skill Library surface (v0.9.1).
  *
- * The professional library: 488 raw-extracted entries — 199 agent
+ * The professional library: 488 raw-extracted entries - 199 agent
  * personas you can HIRE straight into AI HQ (the original system prompt
  * becomes the job description, permissions and tools mapped from the
  * domain), 186 skill playbooks and 103 command workflows you can ATTACH
@@ -45,7 +45,7 @@ const TYPE_META: Record<string, { label: string; color: string; icon: typeof Lib
 };
 
 export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
-  /* ── library state ── */
+  /* library state */
   const [stats, setStats] = React.useState<{
     total: number;
     agents: number;
@@ -63,7 +63,7 @@ export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
   const [search, setSearch] = React.useState('');
   const [offset, setOffset] = React.useState(0);
 
-  /* ── preview modal ── */
+  /* preview modal */
   const [preview, setPreview] = React.useState<{
     type: string;
     id: string;
@@ -78,7 +78,7 @@ export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
   const [hiring, setHiring] = React.useState(false);
   const [attaching, setAttaching] = React.useState(false);
 
-  /* ── employees for attach ── */
+  /* employees for attach */
   const [employees, setEmployees] = React.useState<Array<{ id: string; name: string }>>([]);
 
   const load = React.useCallback(
@@ -155,7 +155,7 @@ export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
     try {
       const d = await makos.libraryHire(preview.id);
       toast.success(`${d.name} joined the team`, {
-        description: `${d.personaChars.toLocaleString()} chars of raw persona installed — find them in AI HQ.`,
+        description: `${d.personaChars.toLocaleString()} chars of raw persona installed - find them in AI HQ.`,
       });
       setPreview(null);
       onHired?.();
@@ -194,8 +194,8 @@ export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
         title="Tool / Skill Library"
         subtitle={
           stats
-            ? `The professional library — ${stats.total} raw-extracted entries: ${stats.agents} agent personas (hire them), ${stats.skills} skill playbooks and ${stats.commands} command workflows (brief them), across ${stats.categories} domains.`
-            : 'The professional library — the raw agent, skill and command library.'
+            ? `The professional library - ${stats.total} raw-extracted entries: ${stats.agents} agent personas (hire them), ${stats.skills} skill playbooks and ${stats.commands} command workflows (brief them), across ${stats.categories} domains.`
+            : 'The professional library - the raw agent, skill and command library.'
         }
         plane="core"
       >
@@ -230,7 +230,7 @@ export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search the library — try 'typescript', 'security', 'seo'…"
+              placeholder="Search the library - try 'typescript', 'security', 'seo'…"
               className="h-8 w-full rounded-lg border border-white/[0.08] bg-white/[0.02] pl-8 pr-2 text-[12px] text-zinc-200 outline-none placeholder:text-zinc-600 focus:border-teal-300/40"
               aria-label="Search the library"
             />
@@ -298,7 +298,7 @@ export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
                 <span className="truncate text-[10px] text-zinc-500">{e.category}</span>
               </div>
               <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-zinc-400">
-                {e.description || '(no description — open to read the raw prompt)'}
+                {e.description || '(no description - open to read the raw prompt)'}
               </p>
             </button>
           );
@@ -321,7 +321,7 @@ export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
       )}
       {entries.length === 0 && !loading && (
         <p className="py-8 text-center text-[12.5px] text-zinc-500">
-          No entries match — try a different search or clear the domain filter.
+          No entries match - try a different search or clear the domain filter.
         </p>
       )}
 
@@ -379,7 +379,7 @@ export function AgentLibraryPanel({ onHired }: { onHired?: () => void }) {
                 {/* raw prompt */}
                 <div className="makos-scroll flex-1 overflow-y-auto p-4">
                   <h4 className="mb-2 text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
-                    Raw definition — from {preview.plugin}
+                    Raw definition - from {preview.plugin}
                   </h4>
                   <pre className="whitespace-pre-wrap rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 font-mono text-[11px] leading-relaxed text-zinc-300">
                     {preview.content}

@@ -1,4 +1,4 @@
-// MAKOS chat/threads — Thread list + creation (the orchestration-plane chats port).
+// MAKOS chat/threads - Thread list + creation (the orchestration-plane chats port).
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
         assistant: { select: { id: true, name: true, icon: true } },
       },
     });
-    // Plane-origin breakdown per thread (for the rail's plane dots) — one
+    // Plane-origin breakdown per thread (for the rail's plane dots) - one
     // grouped aggregate instead of N+1 per-thread queries.
     const breakdown = await db.message.groupBy({
       by: ['threadId', 'planeOrigin'],
@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
     const planesByThread = new Map<string, string[]>();
     const mixByThread = new Map<string, Array<{ plane: string; count: number }>>();
     for (const row of breakdown) {
-      // groupBy keeps nullability of nullable columns — both keys are
+      // groupBy keeps nullability of nullable columns - both keys are
       // non-null in practice (filtered through the thread relation).
       const planeOrigin = row.planeOrigin;
       const threadId = row.threadId;

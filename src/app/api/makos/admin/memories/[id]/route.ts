@@ -1,4 +1,4 @@
-// MAKOS admin/memories/[id] — Patch (importance boost) + delete.
+// MAKOS admin/memories/[id] - Patch (importance boost) + delete.
 import { NextRequest } from 'next/server';
 import { db } from '@/lib/db';
 import { withMakos, readJson } from '@/lib/makos/api-helpers';
