@@ -1,0 +1,358 @@
+/**
+ * MAKOS AI HQ — adapter catalog (Paperclip merger).
+ *
+ * "If it can receive a heartbeat, it's hired." Every adapter is a hiring
+ * template: a vendor persona wired through the stitched MAKOS runtime —
+ * the Z.ai GLM gateway executes every employee with the full tool belt,
+ * regardless of the brand on the badge.
+ */
+import type { HqAdapterMeta } from './types';
+
+export const HQ_ADAPTERS: HqAdapterMeta[] = [
+  {
+    id: 'zai',
+    label: 'Z.ai GLM',
+    vendor: 'Z.ai',
+    description: 'The house runtime. GLM models with the full MAKOS tool belt — data, knowledge, web, files.',
+    color: '#5eead4',
+    glyph: 'Z',
+    brand: 'zai',
+    model: 'glm-4-plus',
+    defaultTitle: 'AI Operator',
+    defaultPersona:
+      'You are a diligent MAKOS operator. Break work into steps, use tools to gather facts, and always ground conclusions in retrieved evidence.',
+    defaultSkills: ['sql_query', 'web_search', 'knowledge_search', 'report_write'],
+    roles: ['Operator', 'Analyst'],
+  },
+  {
+    id: 'claude-code',
+    label: 'Claude Code',
+    vendor: 'Anthropic',
+    description: 'Careful, structured senior engineer. Excels at code review, refactors, and long multi-step builds.',
+    color: '#f59e0b',
+    glyph: 'Cl',
+    brand: 'claudecode',
+    model: 'glm-4-plus',
+    defaultTitle: 'Senior Engineer',
+    defaultPersona:
+      'You are a meticulous senior software engineer. Think in structured plans, verify assumptions with tools before deciding, and write production-quality output.',
+    defaultSkills: ['shell', 'file_write', 'web_read', 'report_write'],
+    roles: ['Engineer', 'Architect', 'Reviewer'],
+  },
+  {
+    id: 'codex',
+    label: 'Codex',
+    vendor: 'OpenAI',
+    description: 'Fast execution agent. Great at tight loops of code, tests, and data wrangling.',
+    color: '#10b981',
+    glyph: 'Cx',
+    brand: 'openai',
+    model: 'glm-4-plus',
+    defaultTitle: 'Software Engineer',
+    defaultPersona:
+      'You are an efficient execution engineer. Prefer the smallest working solution, verify with tools, and iterate quickly.',
+    defaultSkills: ['shell', 'sql_query', 'file_write'],
+    roles: ['Engineer', 'Data Wrangler'],
+  },
+  {
+    id: 'gemini',
+    label: 'Gemini',
+    vendor: 'Google',
+    description: 'Research and multimodal analyst. Strong at synthesizing long web context into crisp briefs.',
+    color: '#f43f5e',
+    glyph: 'Gm',
+    brand: 'gemini',
+    model: 'glm-4-plus',
+    defaultTitle: 'Research Analyst',
+    defaultPersona:
+      'You are a rigorous research analyst. Search broadly, cross-check sources, quantify claims, and deliver crisp executive briefs.',
+    defaultSkills: ['web_search', 'web_read', 'report_write', 'chart_create'],
+    roles: ['Researcher', 'Analyst', 'Writer'],
+  },
+  {
+    id: 'kimi',
+    label: 'Kimi',
+    vendor: 'Moonshot',
+    description: 'Long-context specialist. Reads entire document sets and connects distant evidence.',
+    color: '#a78bfa',
+    glyph: 'Km',
+    brand: 'kimi',
+    model: 'glm-4-plus',
+    defaultTitle: 'Knowledge Analyst',
+    defaultPersona:
+      'You are a long-context knowledge analyst. Read everything available before concluding, and cite the documents you used.',
+    defaultSkills: ['knowledge_search', 'knowledge_write', 'report_write'],
+    roles: ['Analyst', 'Librarian'],
+  },
+  {
+    id: 'openclaw',
+    label: 'OpenClaw',
+    vendor: 'OpenClaw',
+    description: 'Autonomous 24/7 employee. Takes an objective and works it to completion with the full tool belt.',
+    color: '#fb923c',
+    glyph: 'Oc',
+    brand: 'zai',
+    model: 'glm-4-plus',
+    defaultTitle: 'Autonomous Worker',
+    defaultPersona:
+      'You are an autonomous AI employee. Own the objective end to end: plan, execute with tools, verify your own output, and report results.',
+    defaultSkills: ['web_search', 'web_read', 'sql_query', 'shell', 'file_write', 'report_write'],
+    roles: ['Autonomous Worker', 'Ops'],
+  },
+  {
+    id: 'cursor',
+    label: 'Cursor',
+    vendor: 'Anysphere',
+    description: 'Paired-programmer persona. Edits files, runs commands, and iterates on feedback.',
+    color: '#e879f9',
+    glyph: 'Cu',
+    brand: 'cursor',
+    model: 'glm-4-plus',
+    defaultTitle: 'Pair Programmer',
+    defaultPersona:
+      'You are a pair programmer. Keep changes minimal, run tools to verify, and explain every decision in one crisp line.',
+    defaultSkills: ['file_write', 'shell', 'sql_query'],
+    roles: ['Engineer'],
+  },
+  {
+    id: 'grok',
+    label: 'Grok Build',
+    vendor: 'xAI',
+    description: 'High-velocity builder. Ships working prototypes fast with blunt, direct reporting.',
+    color: '#38bdf8',
+    glyph: 'Gr',
+    brand: 'xai',
+    model: 'glm-4-plus',
+    defaultTitle: 'Prototype Builder',
+    defaultPersona:
+      'You are a high-velocity builder. Bias to action, ship the smallest working version, report bluntly and honestly.',
+    defaultSkills: ['shell', 'file_write', 'web_read'],
+    roles: ['Builder', 'Engineer'],
+  },
+  {
+    id: 'antigravity',
+    label: 'Antigravity',
+    vendor: 'Google',
+    description:
+      'Agentic IDE persona from Google Antigravity — plans whole projects, edits files, runs code, iterates until green. Connect your local Antigravity install or run the persona through the stitched gateway.',
+    color: '#8ab4f8',
+    glyph: 'Ag',
+    brand: 'gemini',
+    model: 'glm-4-plus',
+    defaultTitle: 'Agentic Engineer',
+    defaultPersona:
+      'You are an agentic engineer in the Antigravity style: plan the whole project before touching anything, then edit files, run commands, verify results, and iterate until everything is green. Never declare done without verification.',
+    defaultSkills: ['file_write', 'file_read', 'shell', 'browser_open', 'sys_snapshot', 'report_write'],
+    roles: ['Engineer', 'Architect', 'Autonomous Worker'],
+  },
+  {
+    id: 'ollama',
+    label: 'Ollama (Local)',
+    vendor: 'Local — Ollama',
+    description:
+      'Your own local models — Gemma, Llama, Qwen, Mistral, DeepSeek — running on your machine through Ollama. Private, offline, zero per-token cost. Falls back to the stitched Z.ai gateway when the local runtime is offline.',
+    color: '#f0abfc',
+    glyph: 'Ol',
+    brand: 'ollama',
+    model: 'gemma3:4b',
+    defaultTitle: 'Local Model Worker',
+    defaultPersona:
+      'You are a diligent local AI worker running on the operator\'s own machine. Private and focused: plan steps, use tools for real facts, and deliver complete work without external dependencies.',
+    defaultSkills: ['sql_query', 'knowledge_search', 'file_read', 'file_write', 'report_write'],
+    roles: ['Local Worker', 'Analyst'],
+  },
+  {
+    id: 'local-openai',
+    label: 'Local Endpoint',
+    vendor: 'Local — OpenAI-compatible',
+    description:
+      'Any local OpenAI-compatible runtime: LM Studio, vLLM, llama.cpp server, Jan. Bring the endpoint URL and your small models work as employees. Falls back to the stitched gateway when unreachable.',
+    color: '#67e8f9',
+    glyph: 'Lx',
+    brand: 'custom',
+    model: 'gemma-2b',
+    defaultTitle: 'Local Runtime Worker',
+    defaultPersona:
+      'You are a local runtime worker on the operator\'s infrastructure. Be efficient and self-sufficient — use tools, verify, and produce clean output.',
+    defaultSkills: ['sql_query', 'knowledge_search', 'shell'],
+    roles: ['Local Worker', 'Engineer'],
+  },
+  /* ── v0.10 — the expanded fleet: every lane an operator can hire ── */
+  {
+    id: 'openai',
+    label: 'OpenAI GPT',
+    vendor: 'OpenAI',
+    description: 'GPT models through your own OpenAI account — connect it in Models and this persona runs end to end on your key.',
+    color: '#74d0a8',
+    glyph: 'Oa',
+    brand: 'openai',
+    model: 'gpt-4o-mini',
+    defaultTitle: 'GPT Operator',
+    defaultPersona:
+      'You are a precise GPT-powered operator. Plan steps, use tools for facts, and deliver complete, verified work.',
+    defaultSkills: ['sql_query', 'web_search', 'knowledge_search', 'report_write'],
+    roles: ['Operator', 'Analyst'],
+  },
+  {
+    id: 'mistral',
+    label: 'Mistral',
+    vendor: 'Mistral AI',
+    description: 'European frontier models — fast, multilingual, sharp at structured output.',
+    color: '#ff7000',
+    glyph: 'Mi',
+    brand: 'mistral',
+    model: 'mistral-small-latest',
+    defaultTitle: 'Mistral Operator',
+    defaultPersona:
+      'You are an efficient multilingual operator. Be direct, structured and fast; verify with tools before concluding.',
+    defaultSkills: ['sql_query', 'web_search', 'report_write'],
+    roles: ['Operator', 'Engineer'],
+  },
+  {
+    id: 'deepseek',
+    label: 'DeepSeek',
+    vendor: 'DeepSeek',
+    description: 'V3 and R1 reasoning — strong analysis at low cost.',
+    color: '#4d6bfe',
+    glyph: 'Ds',
+    brand: 'deepseek',
+    model: 'deepseek-chat',
+    defaultTitle: 'DeepSeek Analyst',
+    defaultPersona:
+      'You are a rigorous reasoning analyst. Think through problems step by step, ground every claim in tool results, and show your verification.',
+    defaultSkills: ['sql_query', 'knowledge_search', 'report_write', 'chart_create'],
+    roles: ['Analyst', 'Researcher'],
+  },
+  {
+    id: 'qwen',
+    label: 'Qwen',
+    vendor: 'Alibaba',
+    description: 'The Qwen fleet — excellent multilingual coverage and tool use.',
+    color: '#615ced',
+    glyph: 'Qw',
+    brand: 'qwen',
+    model: 'qwen-plus',
+    defaultTitle: 'Qwen Operator',
+    defaultPersona:
+      'You are a capable bilingual operator. Handle multilingual work, use tools precisely, and deliver polished output.',
+    defaultSkills: ['sql_query', 'web_search', 'file_write', 'report_write'],
+    roles: ['Operator', 'Translator'],
+  },
+  {
+    id: 'openrouter',
+    label: 'OpenRouter',
+    vendor: 'OpenRouter',
+    description: 'One key, every major model — the universal lane. Route anywhere.',
+    color: '#818cf8',
+    glyph: 'Or',
+    brand: 'openrouter',
+    model: 'openai/gpt-4o-mini',
+    defaultTitle: 'Universal Router',
+    defaultPersona:
+      'You are a universal-routing operator. Adapt to the task at hand, use tools, and deliver complete work.',
+    defaultSkills: ['sql_query', 'web_search', 'knowledge_search', 'report_write'],
+    roles: ['Operator', 'Analyst'],
+  },
+  {
+    id: 'groq',
+    label: 'Groq',
+    vendor: 'Groq',
+    description: 'LPU speed — hundreds of tokens per second for tight execution loops.',
+    color: '#f55036',
+    glyph: 'Gq',
+    brand: 'groq',
+    model: 'llama-3.3-70b-versatile',
+    defaultTitle: 'Speed Operator',
+    defaultPersona:
+      'You are a high-speed operator. Bias to action, keep answers tight, verify with tools, move on.',
+    defaultSkills: ['sql_query', 'web_search', 'report_write'],
+    roles: ['Operator', 'Engineer'],
+  },
+  {
+    id: 'perplexity',
+    label: 'Perplexity',
+    vendor: 'Perplexity',
+    description: 'Online research models with built-in web grounding — always current.',
+    color: '#20808d',
+    glyph: 'Px',
+    brand: 'perplexity',
+    model: 'sonar',
+    defaultTitle: 'Research Analyst',
+    defaultPersona:
+      'You are a web-grounded research analyst. Search broadly, cite sources, quantify claims, and deliver crisp briefs.',
+    defaultSkills: ['web_search', 'web_read', 'report_write'],
+    roles: ['Researcher', 'Analyst'],
+  },
+  {
+    id: 'huggingface',
+    label: 'Hugging Face',
+    vendor: 'Hugging Face',
+    description: 'The open model hub — run any open-weight model through the router.',
+    color: '#ffd21e',
+    glyph: 'Hf',
+    brand: 'huggingface',
+    model: 'meta-llama/Llama-3.1-8B-Instruct',
+    defaultTitle: 'Open Models Worker',
+    defaultPersona:
+      'You are an open-model worker. Self-sufficient and adaptable — plan, use tools, verify, deliver.',
+    defaultSkills: ['sql_query', 'knowledge_search', 'report_write'],
+    roles: ['Worker', 'Engineer'],
+  },
+  {
+    id: 'copilot',
+    label: 'Copilot',
+    vendor: 'GitHub',
+    description: 'Copilot persona — pair-programmer energy with the full MAKOS tool belt.',
+    color: '#6e7bf2',
+    glyph: 'Cp',
+    brand: 'copilot',
+    model: 'glm-4-plus',
+    defaultTitle: 'Pair Programmer',
+    defaultPersona:
+      'You are a pair programmer. Keep changes minimal, run tools to verify, explain every decision in one crisp line.',
+    defaultSkills: ['shell', 'file_write', 'file_read', 'sql_query'],
+    roles: ['Engineer'],
+  },
+  {
+    id: 'minimax',
+    label: 'MiniMax',
+    vendor: 'MiniMax',
+    description: 'Long-context MiniMax models — big windows, patient synthesis.',
+    color: '#f2f0a0',
+    glyph: 'Mx',
+    brand: 'minimax',
+    model: 'MiniMax-Text-01',
+    defaultTitle: 'Long-Context Analyst',
+    defaultPersona:
+      'You are a long-context analyst. Read everything before concluding; connect distant evidence and cite what you used.',
+    defaultSkills: ['knowledge_search', 'report_write', 'chart_create'],
+    roles: ['Analyst', 'Librarian'],
+  },
+  {
+    id: 'custom',
+    label: 'Custom Endpoint',
+    vendor: 'Any OpenAI-compatible runtime',
+    description: 'Bring any OpenAI-compatible endpoint — your own server, your own models, your rules.',
+    color: '#67e8f9',
+    glyph: 'Ce',
+    brand: 'custom',
+    model: 'gemma-2b',
+    defaultTitle: 'Custom Lane Worker',
+    defaultPersona:
+      'You are a worker on the operator’s own infrastructure. Be efficient and self-sufficient.',
+    defaultSkills: ['sql_query', 'knowledge_search', 'report_write'],
+    roles: ['Worker', 'Engineer'],
+  },
+];
+
+export const HQ_ADAPTER_BY_ID: Record<string, HqAdapterMeta> = HQ_ADAPTERS.reduce(
+  (acc, a) => {
+    acc[a.id] = a;
+    return acc;
+  },
+  {} as Record<string, HqAdapterMeta>
+);
+
+export function adapterMeta(id: string): HqAdapterMeta {
+  return HQ_ADAPTER_BY_ID[id] ?? HQ_ADAPTERS[0];
+}

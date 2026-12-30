@@ -1,0 +1,2112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// MAKOS persistence layer — the merged organism's unified storage.
+
+// ─── Identity & tenancy ───────────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      String   @default("user") // admin | manager | user | viewer
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  apiKeys        ApiKey[]
+  auditLogs      AuditLog[]
+  workspaceMember WorkspaceMember[]
+}
+
+model Workspace {
+  id                 String   @id @default(cuid())
+  name               String
+  slug               String   @unique
+  description        String   @default("")
+  emoji              String   @default("")
+  systemPrompt       String   @default("")
+  chunkStrategy      String   @default("default")
+  chunkSize          Int      @default(1000)
+  chunkOverlap       Int      @default(200)
+  topK               Int      @default(6)
+  reranking          String   @default("none")
+  embeddingModel     String   @default("native")
+  vectorStoreProvider String  @default("embedded")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  members       WorkspaceMember[]
+  threads       Thread[]
+  assistants    Assistant[]
+  documents     Document[]
+  memories      MemoryEntry[]
+  dataSources   DataSource[]
+  savedQueries  SavedQuery[]
+  workflows     Workflow[]
+}
+
+model WorkspaceMember {
+  id          String    @id @default(cuid())
+  userId      String
+  workspaceId String
+  role        String    @default("admin") // admin | manager | default
+  createdAt   DateTime  @default(now())
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+}
+
+model ApiKey {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  keyHash   String   @unique
+  prefix    String
+  scopes    String   @default("[]")
+  revoked   Boolean  @default(false)
+  lastUsedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  workspaceId  String?
+  plane        String   @default("core")
+  action       String
+  user         User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  resourceType String   @default("")
+  resourceId   String   @default("")
+  status       String   @default("ok")
+  detailsJson  String   @default("{}")
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([plane, createdAt])
+}
+
+// ─── Conversations (dual DNA: session conversations + assistant threads) ─────
+
+model Conversation {
+  id        String    @id @default(cuid())
+  sessionId String
+  title     String    @default("New session")
+  plane     String?
+  agentId   String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String?
+  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  threadId       String?
+  thread         Thread?      @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  role           String
+  content        String
+  plane          String?
+  planeOrigin    String?
+  agentId        String?
+  toolCallsJson  String?
+  planJson       String?
+  citations      String?
+  followUps      String?
+  latencyMs      Int?
+  createdAt      DateTime     @default(now())
+
+  artifacts Artifact[]
+
+  @@index([conversationId, createdAt])
+  @@index([threadId, createdAt])
+}
+
+model Thread {
+  id          String   @id @default(cuid())
+  workspaceId String
+  assistantId String?
+  title       String   @default("New Conversation")
+  summary     String   @default("")
+  isArchived  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  assistant   Assistant?  @relation(fields: [assistantId], references: [id], onDelete: SetNull)
+  messages    Message[]
+  artifacts   Artifact[]
+  workflowRuns WorkflowRun[]
+}
+
+// ─── Assistants (orchestration-plane persona system) ─────────────────────────
+
+model Assistant {
+  id             String   @id @default(cuid())
+  workspaceId    String
+  name           String
+  description    String   @default("")
+  model          String   @default("glm-4-plus")
+  systemPrompt   String   @default("")
+  memoryType     String   @default("window") // naive | window | summary
+  memoryWindow   Int      @default(12)
+  temperature    Float    @default(0.7)
+  toolsJson      String   @default("[]")
+  retrievalsJson String   @default("[]")
+  icon           String   @default("sparkles")
+  enabled        Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  threads   Thread[]
+}
+
+// ─── Cross-plane memory & artifacts ──────────────────────────────────────────
+
+model MemoryEntry {
+  id          String   @id @default(cuid())
+  threadId    String?
+  workspaceId String
+  plane       String
+  entryType   String // sql_result | document_chunk | screenshot | chart | file | note
+  content     String
+  vector      String   @default("[]")
+  importance  Float    @default(0.5)
+  metadata    String   @default("{}")
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+  @@index([workspaceId, plane])
+}
+
+model Artifact {
+  id          String   @id @default(cuid())
+  workspaceId String?
+  threadId    String?
+  messageId   String?
+  plane       String   @default("core")
+  type        String // chart | table | metrics | code | report | file | webpage
+  title       String   @default("")
+  format      String   @default("json")
+  content     String   @default("")
+  specJson    String   @default("{}")
+  tags        String   @default("[]")
+  sizeBytes   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  message Message? @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  thread  Thread?  @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+  @@index([plane, createdAt])
+}
+
+// ─── Mercury (data plane) ────────────────────────────────────────────────────
+
+model DataSource {
+  id          String    @id @default(cuid())
+  workspaceId String?
+  name        String
+  type        String
+  status      String
+  engine      String
+  configJson  String
+  tablesJson  String?
+  rowCount    Int       @default(0)
+  sizeKb      Float     @default(0)
+  message         String?
+  description     String   @default("")
+  config          String   @default("{}")
+  lastSyncAt      DateTime?
+  lastConnectedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now())
+
+  workspace    Workspace?    @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  savedQueries SavedQuery[]
+  syncLogs     SyncLog[]
+}
+
+model QueryHistory {
+  id         String   @id @default(cuid())
+  sql        String
+  sourceId   String?
+  sourceName String?
+  rowCount   Int      @default(0)
+  durationMs Int      @default(0)
+  ok         Boolean  @default(true)
+  error      String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model SavedQuery {
+  id           String   @id @default(cuid())
+  workspaceId  String
+  dataSourceId String?
+  name         String
+  description  String   @default("")
+  sqlText      String
+  tags         String   @default("[]")
+  pinned       Boolean  @default(false)
+  paramSchema  String   @default("[]")
+  runCount     Int      @default(0)
+  lastRunAt    DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  workspace  Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  dataSource DataSource? @relation(fields: [dataSourceId], references: [id], onDelete: SetNull)
+}
+
+model SyncLog {
+  id         String   @id @default(cuid())
+  sourceId   String
+  sourceName String
+  status     String
+  message    String
+  tablesJson String   @default("[]")
+  durationMs Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  dataSource DataSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([sourceId, createdAt])
+}
+
+// ─── Venus (knowledge plane) ─────────────────────────────────────────────────
+
+model Document {
+  id          String   @id @default(cuid())
+  workspaceId String
+  title       String
+  extension   String   @default("txt")
+  mimeType    String   @default("text/plain")
+  sourceType  String   @default("upload")
+  sourceUrl   String?
+  status      String   @default("processing") // processing | ready | error
+  error       String?
+  chunkCount  Int      @default(0)
+  charCount   Int      @default(0)
+  sizeBytes   Int      @default(0)
+  metadata    String   @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  chunks    DocumentChunk[]
+}
+
+model DocumentChunk {
+  id         String   @id @default(cuid())
+  documentId String
+  workspaceId String
+  ordinal    Int
+  content    String
+  tokenCount Int      @default(0)
+  vector     String   @default("[]")
+  metadata   String   @default("{}")
+  createdAt  DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, ordinal])
+  @@index([workspaceId])
+}
+
+// Legacy simple knowledge index (unified chat path)
+model KnowledgeDoc {
+  id           String    @id @default(cuid())
+  title        String
+  source       String    @default("manual")
+  status       String    @default("indexed")
+  metaJson     String?
+  // ── Super RAG v0.9 — Spider acquisition provenance + Hash Registry ──
+  sourceUrl    String?   // original URL the content was acquired from
+  canonicalUrl String?   // canonical URL after redirect resolution
+  contentHash  String?   // SHA-256 of normalized content — identity & versioning
+  version      Int       @default(1)  // bumped when hash changes (new version)
+  fetchedAt    DateTime? // when Spider last acquired this page
+  visibility   String    @default("public") // public | team | private (native merger: per-node sharing)
+  liveQuery    String?   // native merger: bound SQL — the doc reads live from the workspace
+  createdAt    DateTime  @default(now())
+  chunks       KnowledgeChunk[]
+}
+
+// ─── Super RAG v0.9 — Key Map (exact identifier resolution) ────────────────
+// Resolves aliases and identifiers to canonical records BEFORE ranking runs.
+
+model KeyMapEntry {
+  id             String   @id @default(cuid())
+  canonicalKey   String   @unique // e.g. "acme-api"
+  displayName    String
+  kind           String   @default("entity") // entity | dataset | integration | doc | person
+  aliasesJson    String   @default("[]") // ["Acme", "Acme API", "acme_api"]
+  resolutionJson String   @default("{}") // canonical record payload (value, refs, notes)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// ─── Super RAG v0.9 — Graph retrieval (typed knowledge relationships) ──────
+// The native merger's directed context graph, fused into retrieval.
+
+model KnowledgeEdge {
+  id        String   @id @default(cuid())
+  fromDocId String
+  toDocId   String
+  relation  String   @default("related") // related | cites | supersedes | contradicts | part-of
+  weight    Float    @default(1)
+  createdAt DateTime @default(now())
+
+  @@index([fromDocId])
+  @@index([toDocId])
+}
+
+// ─── Super RAG v0.9 — Spider approved external sources ─────────────────────
+// Only approved seeds get crawled; every acquisition is hashed + versioned.
+
+model SpiderSource {
+  id             String    @id @default(cuid())
+  label          String
+  url            String    @unique
+  kind           String    @default("reference") // docs | api | reference | news | repo
+  status         String    @default("approved") // approved | paused | error
+  lastCrawledAt  DateTime?
+  lastHash       String?
+  lastVersion    Int       @default(0)
+  notes          String    @default("")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+// ─── Super RAG v0.9 — Memory Service proposals (approval gate) ─────────────
+// Octopus X proposes; the operator (or policy) approves; MAKOS owns memory.
+
+model MemoryProposal {
+  id             String    @id @default(cuid())
+  kind           String    @default("semantic") // semantic | decision | fact | checkpoint
+  scope          String    @default("workspace:makos")
+  content        String
+  sourceRefsJson String    @default("[]") // ["E2", "decision_001", "doc:xxx"]
+  status         String    @default("pending") // pending | approved | rejected
+  originRunId    String?
+  decidedAt      DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([status, createdAt])
+}
+
+// ─── MCTX (Context Intelligence Core) — control-plane artifact registry ────
+// The .mctx artifact itself is a self-contained SQLite file (application_id
+// 1296258136); this row registers it with the MAKOS control plane.
+
+model MctxArtifact {
+  id            String    @id @default(cuid())
+  artifactId    String    @unique // mctx_<uuid> from the artifact meta
+  path          String // storage/mctx/makos.mctx
+  workspaceName String    @default("MAKOS")
+  generationId  String?
+  sourceCount   Int       @default(0)
+  unitCount     Int       @default(0)
+  chunkCount    Int       @default(0)
+  formatVersion String    @default("1.0.0")
+  lastSyncedAt  DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model KnowledgeChunk {
+  id       String       @id @default(cuid())
+  docId    String
+  doc      KnowledgeDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+  idx      Int
+  text     String
+  tokens   Int @default(0)
+  tfJson   String
+
+  @@index([docId])
+}
+
+// ─── Mars (action plane) ─────────────────────────────────────────────────────
+
+model TaskRun {
+  id            String   @id @default(cuid())
+  type          String
+  title         String
+  status        String   @default("queued")
+  input         String
+  output        String?
+  artifactsJson String   @default("[]")
+  durationMs    Int?
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model ActionRecord {
+  id          String   @id @default(cuid())
+  workspaceId String?
+  threadId    String?
+  actionType  String
+  status      String   @default("ok")
+  inputJson   String   @default("{}")
+  outputJson  String   @default("{}")
+  durationMs  Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([threadId, createdAt])
+}
+
+// ─── Agents layer ────────────────────────────────────────────────────────────
+
+model AgentRun {
+  id            String        @id @default(cuid())
+  agentId       String
+  sessionId     String        @default("default")
+  message       String
+  answer        String        @default("")
+  status        String        @default("done")
+  artifactsJson String        @default("[]")
+  durationMs    Int           @default(0)
+  steps         AgentRunStep[]
+  createdAt     DateTime      @default(now())
+
+  @@index([agentId, createdAt])
+}
+
+model AgentRunStep {
+  id         String    @id @default(cuid())
+  runId      String
+  run        AgentRun  @relation(fields: [runId], references: [id], onDelete: Cascade)
+  idx        Int
+  tool       String
+  input      String
+  output     String
+  durationMs Int       @default(0)
+  status     String    @default("ok")
+
+  @@index([runId, idx])
+}
+
+// ─── Skills, tools & MCP host ────────────────────────────────────────────────
+
+model Skill {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  name           String
+  description    String   @default("")
+  category       String   @default("analysis")
+  plane          String   @default("mercury")
+  icon           String   @default("wrench")
+  definitionJson String   @default("{}")
+  version        Int      @default(1)
+  isBuiltin      Boolean  @default(false)
+  enabled        Boolean  @default(true)
+  usageCount     Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Tool {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String   @default("")
+  plane       String   @default("core")
+  kind        String   @default("mcp") // mcp | builtin | custom
+  schemaJson  String   @default("{}")
+  isBuiltin   Boolean  @default(false)
+  enabled     Boolean  @default(true)
+  usageCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ─── Workflow engine (DAG) ───────────────────────────────────────────────────
+
+model Workflow {
+  id          String    @id @default(cuid())
+  workspaceId String
+  name        String
+  description String    @default("")
+  dagJson     String    @default("{}")
+  status      String    @default("draft") // draft | active | archived
+  version     Int       @default(1)
+  // Automation schedule: {"enabled":true,"intervalMinutes":30} — null = manual only.
+  scheduleJson String?
+  nextRunAt    DateTime?
+  lastRunAt    DateTime?
+  lastRunStatus String   @default("") // "" | succeeded | failed
+  createdAt   DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  workspace Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  runs      WorkflowRun[]
+}
+
+model WorkflowRun {
+  id         String    @id @default(cuid())
+  workflowId String
+  threadId   String?
+  status     String    @default("running")
+  error      String?
+  durationMs Int?
+  stateJson  String    @default("{}")
+  stepsLog   String    @default("[]")
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  thread   Thread?  @relation(fields: [threadId], references: [id], onDelete: SetNull)
+
+  @@index([workflowId, startedAt])
+}
+
+// ─── LLM metering ────────────────────────────────────────────────────────────
+
+model TokenUsage {
+  id               String   @id @default(cuid())
+  plane            String
+  model            String
+  threadId         String?
+  promptTokens     Int      @default(0)
+  completionTokens Int      @default(0)
+  totalTokens      Int      @default(0)
+  costMicroUsd     Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([plane, createdAt])
+}
+
+// ─── Viz Studio (analyst-grade visualization) ────────────────────────────────
+
+model ChartSpec {
+  id           String   @id @default(cuid())
+  name         String
+  chartType    String
+  dataset      String   @default("ds_sales")
+  measuresJson String   @default("[]")
+  groupByJson  String   @default("[]")
+  filtersJson  String   @default("[]")
+  sortJson     String   @default("{}")
+  limit        Int      @default(500)
+  calcJson     String?
+  trendline    Boolean  @default(false)
+  forecast     Int      @default(0)
+  specJson     String   @default("{}")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model Dashboard {
+  id           String   @id @default(cuid())
+  name         String
+  description  String   @default("")
+  layoutJson   String   @default("[]")
+  filtersJson  String   @default("[]")
+  agentId      String   @default("analyst")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+// ─── Data science operations ─────────────────────────────────────────────────
+
+model MiningModel {
+  id            String   @id @default(cuid())
+  name          String
+  algorithm     String
+  dataset       String
+  paramsJson    String   @default("{}")
+  metricsJson   String   @default("{}")
+  artifactsJson String   @default("[]")
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model PipelineRun {
+  id            String   @id @default(cuid())
+  goal          String
+  dataset       String
+  status        String   @default("queued")
+  stagesJson    String   @default("[]")
+  artifactsJson String   @default("[]")
+  report        String?
+  durationMs    Int?
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// ─── Telemetry ───────────────────────────────────────────────────────────────
+
+model MetricSample {
+  id    String   @id @default(cuid())
+  key   String
+  value Float
+  at    DateTime @default(now())
+
+  @@index([key, at])
+}
+
+// ─── HUMAIN master agent (self-improving agent layer) ────────────────────────
+
+/* ───────────────────────── HUMAIN agent core (hermes-faithful) ─────────────────────────
+ * The master agent: turn loop, curated memory, skills, delegation. */
+
+model HumainSession {
+  id        String   @id @default(cuid())
+  title     String   @default("New session")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages    HumainMessage[]
+  delegations HumainDelegation[]
+
+  @@index([updatedAt])
+}
+
+model HumainMessage {
+  id            String        @id @default(cuid())
+  sessionId     String
+  session       HumainSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role          String // user | assistant
+  content       String
+  eventsJson    String        @default("[]") // tool calls/results, todos, memory ops, delegations
+  artifactsJson String        @default("[]")
+  llmCalls      Int           @default(0)
+  toolCalls     Int           @default(0)
+  durationMs    Int           @default(0)
+  createdAt     DateTime      @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+/** Agent-curated long-term memory. target=memory → agent notes; target=user → operator profile. */
+model HumainMemory {
+  id        String   @id @default(cuid())
+  target    String   @default("memory") // memory | user
+  content   String
+  tags      String   @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([target, createdAt])
+}
+
+/** Skills the agent writes from experience and reuses (SKILL.md analog). */
+model HumainSkill {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  description  String   @default("")
+  stepsJson    String   @default("[]") // ordered procedure steps
+  toolsJson    String   @default("[]") // tool ids involved
+  origin       String   @default("self") // self | operator | builtin
+  viewCount    Int      @default(0)
+  usageCount   Int      @default(0)
+  status       String   @default("active") // active | stale | archived
+  pinned       Boolean  @default(false)
+  version      Int      @default(1)
+  lastActivity DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([status])
+}
+
+/** Subagent delegations spawned by delegate_task. */
+model HumainDelegation {
+  id         String   @id @default(cuid())
+  sessionId  String
+  session    HumainSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  goal       String
+  status     String   @default("running") // running | succeeded | failed
+  result     String   @default("")
+  iterations Int      @default(0)
+  durationMs Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+// ─── Kernel B-plane: governed mission lifecycle (Task Contract control) ──────
+// Canonical architecture control ported from the vertical-slice reference:
+// Intent → versioned Task Contract → typed Plan DAG → approval → governed
+// execution through registered capabilities → independent verification →
+// separate human acceptance. State transitions are guarded by state machine
+// in src/lib/makos/mission/state.ts with optimistic stateVersion CAS.
+
+model MakosMission {
+  id            String   @id @default(cuid())
+  intent        String
+  contractJson  String   @default("{}")
+  contractHash  String   @default("")
+  state         String   @default("draft")
+  stateVersion  Int      @default(1)
+  riskTier      String   @default("R1")
+  demandJson    String   @default("{}")
+  planJson      String   @default("{}")
+  summary       String   @default("")
+  createdBy     String   @default("operator")
+  approvedBy    String?
+  acceptedBy    String?
+  acceptNote    String?
+  verdict       String   @default("pending") // pending | accepted | rejected
+  durationMs    Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  nodes    MissionNode[]
+  evidence MissionEvidence[]
+
+  @@index([state, updatedAt])
+  @@index([createdAt])
+}
+
+model MissionNode {
+  id           String    @id @default(cuid())
+  missionId    String
+  mission      MakosMission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  key          String
+  idx          Int       @default(0)
+  capabilityId String
+  title        String    @default("")
+  description  String    @default("")
+  dependsOnJson String   @default("[]")
+  inputJson    String    @default("{}")
+  riskTier     String    @default("R1")
+  status       String    @default("pending")
+  resultJson   String    @default("{}")
+  durationMs   Int?
+  startedAt    DateTime?
+  finishedAt   DateTime?
+
+  @@unique([missionId, key])
+  @@index([missionId, idx])
+}
+
+model MissionEvidence {
+  id        String   @id @default(cuid())
+  missionId String
+  mission   MakosMission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  nodeKey   String   @default("")
+  kind      String // tool_call | artifact | verification | acceptance | claim
+  content   String
+  refsJson  String   @default("[]")
+  createdAt DateTime @default(now())
+
+  @@index([missionId, createdAt])
+}
+
+// ─── Runtime plane (v0.4): model gateway registry ──────────────────────────
+// Local/self-hosted model endpoints (Z.ai collab: local models + agentic hosting)
+model ModelEndpoint {
+  id            String    @id @default(cuid())
+  name          String
+  provider      String    @default("local") // zai | local
+  baseUrl       String
+  model         String
+  status        String    @default("unknown") // online | offline | unknown
+  lastCheckAt   DateTime?
+  lastLatencyMs Int?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// ─── AI HQ (v0.8): the AI company — Paperclip merger ───────────────────────
+// Org chart of AI employees, connected providers, task tickets with atomic
+// checkout, heartbeat execution runs, company goals, budgets and a durable
+// activity trail. "If it can receive a heartbeat, it's hired."
+
+model HqConnection {
+  id          String   @id @default(cuid())
+  kind        String   // zai | openai | anthropic | google | moonshot | mcp | webhook | custom
+  label       String
+  detail      String   @default("")
+  status      String   @default("connected") // connected | pending | error | off
+  scopesJson  String   @default("[]") // granted capability scopes
+  callsCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  employees HqEmployee[]
+}
+
+model HqEmployee {
+  id               String    @id @default(cuid())
+  name             String
+  title            String    @default("AI Worker")
+  adapter          String    @default("zai") // zai | claude-code | codex | gemini | kimi | openclaw | opencode | grok | cursor
+  model            String    @default("glm-4-plus")
+  persona          String    @default("") // job description / system prompt
+  avatarColor      String    @default("#5eead4")
+  status           String    @default("active") // active | idle | paused | offboarded
+  managerId        String?
+  manager          HqEmployee? @relation("org", fields: [managerId], references: [id], onDelete: SetNull)
+  reports          HqEmployee[] @relation("org")
+  skillsJson       String    @default("[]")
+  permissionsJson  String    @default("{}")
+  budgetCents      Int       @default(10000)
+  spentCents       Int       @default(0)
+  tokensUsed       Int       @default(0)
+  tasksDone        Int       @default(0)
+  tasksFailed      Int       @default(0)
+  connectionId     String?
+  connection       HqConnection? @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  tasks HqTask[]
+  runs  HqRun[]
+
+  @@index([status])
+}
+
+model HqGoal {
+  id          String   @id @default(cuid())
+  title       String
+  description String    @default("")
+  metric      String    @default("")
+  target      Int       @default(100)
+  current     Int       @default(0)
+  status      String    @default("active") // active | achieved | retired
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tasks HqTask[]
+}
+
+model HqTask {
+  id          String    @id @default(cuid())
+  title       String
+  description String    @default("")
+  status      String    @default("backlog") // backlog | queued | active | review | done | blocked | interrupted
+  priority    String    @default("medium") // low | medium | high | urgent
+  assigneeId  String?
+  assignee    HqEmployee? @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
+  goalId      String?
+  goal        HqGoal?   @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  tagsJson    String    @default("[]")
+  costCents   Int       @default(0)
+  tokensUsed  Int       @default(0)
+  lockedAt    DateTime?  // atomic checkout: heartbeat owner timestamp
+  dueAt       DateTime?
+  completedAt DateTime?
+  // ── Memory Core v0.9 — long-term task resilience (checkpoint/resume) ──
+  totalSteps      Int       @default(0)   // 0 = short task; >0 = long-running mission (e.g. 50)
+  progressStep    Int       @default(0)   // the Nth completed step (e.g. 44 of 50)
+  stateJson       String    @default("{}") // persisted working state: transcript, findings, artifacts
+  resumeCount     Int       @default(0)   // how many times a new AI picked the task up
+  lastCheckpointAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  runs HqRun[]
+
+  @@index([status, updatedAt])
+  @@index([assigneeId])
+}
+
+model HqRun {
+  id          String    @id @default(cuid())
+  taskId      String
+  task        HqTask    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  employeeId  String
+  employee    HqEmployee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  status      String    @default("running") // running | succeeded | failed | interrupted
+  trigger     String    @default("manual") // manual | heartbeat | routine | delegation | resume
+  stepsJson   String    @default("[]") // tool trace: [{tool, args, summary, ok, ms, artifactId?}]
+  result      String    @default("")
+  model       String    @default("glm-4-plus")
+  costCents   Int       @default(0)
+  tokensUsed  Int       @default(0)
+  fromStep   Int       @default(0) // Memory Core: which task step this run resumed from
+  startedAt   DateTime  @default(now())
+  finishedAt  DateTime?
+
+  @@index([taskId, startedAt])
+  @@index([employeeId, startedAt])
+}
+
+model HqActivity {
+  id        String   @id @default(cuid())
+  kind      String   // hire | task | run | artifact | goal | connection | budget | comment | delegate
+  actor     String   @default("system") // employee name or "operator"
+  color     String   @default("#5eead4")
+  message   String
+  taskId    String?
+  runId     String?
+  metaJson  String   @default("{}")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// ── Model Connections ────────────────────────────────────────────────────────
+// Real provider endpoints the operator connects (API key + base URL). A live
+// connection becomes the default lane for its provider: HQ employees hired
+// under that provider execute on the operator's own account, end to end.
+
+model ModelConnection {
+  id            String   @id @default(cuid())
+  providerId    String   // zai | openai | anthropic | gemini | mistral | ollama | ...
+  label         String
+  apiKey        String   @default("") // empty for local runtimes
+  baseUrl       String   @default("")
+  status        String   @default("unverified") // unverified | live | down
+  latencyMs     Int      @default(0)
+  modelsJson    String   @default("[]") // discovered model ids
+  defaultModel  String   @default("")
+  lastProbeAt   DateTime?
+  lastError     String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([providerId])
+  @@index([providerId, status])
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// MDRC — MAKOS Decision & Reasoning Core (PRD v1.0)
+// Knowledge layer: domains, ontology, entities, facts, evidence
+// ═══════════════════════════════════════════════════════════════════════
+
+model MdrcDomain {
+  id                    String   @id // domain:procurement
+  workspaceId           String
+  key                   String
+  label                 String
+  description           String   @default("")
+  status                String   @default("draft") // draft | active | archived
+  version               Int      @default(1) // ontology version counter
+  closedWorldJson       String   @default("[]") // predicates with explicit CWA
+  ownerScope            String   @default("operator")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([workspaceId, key])
+}
+
+model MdrcOntologyClass {
+  id            String   @id // cls:procurement:Invoice
+  domainId      String
+  key           String
+  label         String
+  parentKey     String   @default("") // subclass hierarchy
+  disjointJson  String   @default("[]")
+  abstractClass Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@unique([domainId, key])
+}
+
+model MdrcOntologyProperty {
+  id           String   @id // prop:procurement:invoice.amount_minor
+  domainId     String
+  key          String
+  label        String   @default("")
+  kind         String // object | data
+  domainClass  String   @default("") // subject class key
+  rangeClass   String   @default("") // object property range
+  datatype     String   @default("") // string | integer | decimal | boolean | date | enum
+  unit         String   @default("")
+  cardinality  String   @default("0..n") // 1 | 0..1 | 0..n
+  enumJson     String   @default("[]")
+  inverseOf    String   @default("")
+  transitive   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@unique([domainId, key])
+}
+
+model MdrcEntity {
+  id            String   @id // entity:procurement:invoice:INV-1004
+  domainId      String
+  classKey      String
+  label         String
+  externalRef   String   @default("") // native/workspace/hq reference preserved
+  createdAt     DateTime @default(now())
+
+  @@unique([domainId, label])
+  @@index([domainId, classKey])
+}
+
+model MdrcFact {
+  id               String    @id // fact:ULID
+  domainId         String
+  subject          String // entity URI
+  predicate        String // domain predicate key
+  objectJson       String // {datatype,value,unit}
+  truthStatus      String    @default("ASSERTED") // ASSERTED | DERIVED | RETRACTED | SUPERSEDED | CONFLICT
+  sourceType       String    @default("USER") // DATA_ENGINE | USER | SUPER_RAG | RULE | SYSTEM
+  sourceRef        String    @default("")
+  evidenceJson     String    @default("[]") // evidence ids
+  validFrom        DateTime?
+  validTo          DateTime?
+  transactionTime  DateTime  @default(now())
+  knowledgeVersion String    @default("") // pinned snapshot
+  accessScope      String    @default("*")
+  integrityHash    String    @default("")
+  derivedByRule    String    @default("") // ruleId@version
+  derivationJson   String    @default("[]") // supporting fact ids
+  supersededById   String    @default("")
+  createdAt        DateTime  @default(now())
+
+  @@index([domainId, subject, predicate])
+  @@index([domainId, predicate])
+  @@index([domainId, truthStatus])
+}
+
+model MdrcEvidence {
+  id               String   @id // evidence:ULID
+  claimRef         String   @default("") // fact id supported
+  sourceId         String
+  sourceVersion    String   @default("")
+  locatorJson      String   @default("{}")
+  contentHash      String   @default("")
+  observedAt       DateTime @default(now())
+  authorityClass   String   @default("INTERNAL_DOCUMENT") // APPROVED_POLICY | CONTRACT | DB_ROW | USER_ASSERTION | OFFICIAL | INTERNAL_DOCUMENT | AGENT_ARTIFACT | TELEMETRY | SYSTEM_OBSERVATION | DERIVED
+  validationStatus String   @default("VALIDATED") // VALIDATED | PENDING | REJECTED
+  permissionLabel  String   @default("")
+  origin           String   @default("USER") // SUPER_RAG | USER | DATA | AGENT | SYSTEM
+  createdAt        DateTime @default(now())
+
+  @@index([claimRef])
+  @@index([sourceId])
+}
+
+// ── Expert system: rules, derivations, inference runs ──
+
+model MdrcRule {
+  id                  String   @id // rule:procurement.within_po_balance
+  domainId            String
+  version             String   @default("1.0.0")
+  name                String
+  owner               String   @default("")
+  status              String   @default("draft") // draft | active | retired
+  priority            Int      @default(100)
+  specificity         Int      @default(0)
+  effectiveFrom       DateTime?
+  effectiveTo         DateTime?
+  whenJson            String // compiled condition AST
+  thenJson            String // derive/emit action
+  otherwise           String   @default("INSUFFICIENT_EVIDENCE")
+  requiresEvidenceJson String  @default("[]")
+  explanation          String  @default("")
+  verificationJson    String  @default("[]")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@unique([domainId, id, version])
+  @@index([domainId, status])
+}
+
+model MdrcDerivation {
+  id             String   @id // deriv:ULID
+  runId          String
+  ruleId         String
+  ruleVersion    String
+  derivedFactId  String
+  inputFactIdsJson String @default("[]")
+  proofJson      String   @default("{}")
+  firedAt        DateTime @default(now())
+  stale          Boolean  @default(false)
+
+  @@index([runId])
+  @@index([derivedFactId])
+}
+
+model MdrcInferenceRun {
+  id               String   @id // infer:ULID
+  domainId         String
+  mode             String // forward | backward
+  targetJson       String   @default("{}")
+  snapshotVersion  String
+  resultJson       String   @default("{}")
+  firedRules       Int      @default(0)
+  derivedFacts     Int      @default(0)
+  durationMs      Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  @@index([domainId])
+}
+
+// ── Task/planning layer ──
+
+model MdrcTaskMethod {
+  id                 String   @id // method:procurement.monthly_audit
+  domainId           String
+  version            String   @default("1.0.0")
+  goalPredicate      String
+  goalArgsJson       String   @default("[]")
+  preconditionsJson  String   @default("{}")
+  subtasksJson       String   @default("[]")
+  postconditionsJson String   @default("{}")
+  failurePolicyJson  String   @default("{}")
+  status             String   @default("active")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([domainId, id, version])
+  @@index([domainId, goalPredicate])
+}
+
+model MdrcTask {
+  id                 String    @id // task:ULID (logical goal id separate: goalRef)
+  workspaceId        String
+  domainId           String
+  goalRef            String    @default("") // makos:// task URI or operator label
+  title              String
+  goalPredicate      String
+  goalArgsJson       String    @default("{}")
+  constraintsJson    String    @default("{}") // residency, cost, deadline, autonomy
+  origin             String    @default("WORKSPACE_UI")
+  requestedBy        String    @default("operator")
+  taskClass          String    @default("KNOWN_PROCEDURE")
+  status             String    @default("DRAFT") // DRAFT | PLANNED | AWAITING_APPROVAL | RUNNING | BLOCKED | SUCCEEDED | FAILED | CANCELLED | NEEDS_DOMAIN_KNOWLEDGE
+  knowledgeSnapshot  String    @default("")
+  policySnapshot     String    @default("")
+  capabilitySnapshot String    @default("")
+  requiredVerificationJson String @default("[]")
+  planId             String    @default("")
+  decisionJson       String    @default("{}") // last decision summary
+  resultJson         String    @default("{}")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([workspaceId, status])
+  @@index([domainId])
+}
+
+model MdrcPlan {
+  id               String   @id // plan:ULID
+  taskId           String
+  version          Int      @default(1)
+  nodesJson        String   @default("[]")
+  edgesJson        String   @default("[]")
+  valid            Boolean  @default(false)
+  validationJson   String   @default("{}")
+  methodId         String   @default("")
+  estimatedCost    Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  @@index([taskId])
+}
+
+model MdrcExecution {
+  id             String    @id // exec:ULID
+  taskId         String
+  planId         String    @default("")
+  status         String    @default("PENDING") // PENDING | RUNNING | SUCCEEDED | FAILED | INTERRUPTED | CANCELLED
+  currentNodeKey String    @default("")
+  stepsTotal     Int       @default(0)
+  stepsDone      Int       @default(0)
+  startedAt      DateTime  @default(now())
+  finishedAt     DateTime?
+  lastError      String    @default("")
+  attempt        Int       @default(1)
+  resumeCount    Int       @default(0)
+
+  @@index([taskId])
+  @@index([status])
+}
+
+model MdrcExecutionStep {
+  id              String    @id // step:ULID
+  executionId     String
+  nodeKey         String
+  capabilityId    String
+  status          String    @default("PENDING") // PENDING | RUNNING | SUCCEEDED | FAILED | SKIPPED
+  attempt         Int       @default(0)
+  inputJson       String    @default("{}")
+  outputJson      String    @default("{}")
+  idempotencyKey  String    @unique
+  verified        String    @default("PENDING") // PENDING | PASS | FAIL | INCONCLUSIVE
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  error           String    @default("")
+
+  @@index([executionId])
+}
+
+model MdrcCheckpoint {
+  id          String   @id // ckpt:ULID
+  executionId String
+  stepNumber  Int
+  stateJson   String   @default("{}")
+  createdAt   DateTime @default(now())
+
+  @@index([executionId, stepNumber])
+}
+
+model MdrcVerification {
+  id           String   @id // verify:ULID
+  executionId  String   @default("")
+  taskId       String   @default("")
+  nodeKey      String   @default("")
+  contractJson String
+  status       String   @default("PENDING") // PENDING | PASS | FAIL | INCONCLUSIVE
+  detailJson   String   @default("{}")
+  verifiedAt    DateTime @default(now())
+
+  @@index([executionId])
+  @@index([taskId])
+}
+
+model MdrcDecisionRequest {
+  id                String   @id // decision:ULID
+  taskId            String   @default("")
+  providerId        String
+  decisionType      String // choice | noul | score
+  question          String
+  candidatesJson    String   @default("[]")
+  stateJson         String   @default("{}")
+  resultJson        String   @default("{}")
+  status            String   @default("PENDING") // PENDING | ACCEPTED | ABSTAIN | TIMEOUT | PROVIDER_UNAVAILABLE | OUT_OF_DOMAIN | INVALID_RESPONSE | NEEDS_HUMAN
+  probabilitiesJson String   @default("{}")
+  thresholdPolicy   String   @default("")
+  candidateSetHash  String   @default("")
+  createdAt         DateTime @default(now())
+
+  @@index([taskId])
+}
+
+model MdrcCapability {
+  id                 String   @id // cap:procurement.collect_invoices
+  key                String
+  label              String
+  kind               String   @default("INTERNAL") // INTERNAL | TOOL | AGENT | MODEL | OPERATOR
+  description        String   @default("")
+  inputSchemaJson    String   @default("{}")
+  outputSchemaJson   String   @default("{}")
+  preconditionsJson  String   @default("{}")
+  postconditionsJson String   @default("{}")
+  permissionsJson    String   @default("[]")
+  riskClass          String   @default("READ_ONLY") // READ_ONLY | REVERSIBLE_LOCAL_WRITE | REVERSIBLE_EXTERNAL_WRITE | IRREVERSIBLE_OR_HIGH_IMPACT | PRIVILEGED_SYSTEM_OPERATION
+  autonomyLevel      String   @default("A2")
+  sideEffects        Boolean  @default(false)
+  deterministic      Boolean  @default(true)
+  enabled            Boolean  @default(true)
+  health             String   @default("healthy")
+  version            String   @default("1.0.0")
+  createdAt          DateTime @default(now())
+
+  @@unique([key])
+}
+
+model MdrcPolicyRule {
+  id              String   @id // policy:default-deny-irreversible
+  priority        Int      @default(100)
+  subjectPattern  String   @default("*")
+  action          String   @default("*")
+  resourcePattern String   @default("*")
+  effect          String // ALLOW | DENY | REQUIRES_APPROVAL
+  conditionsJson  String   @default("{}")
+  scope           String   @default("*")
+  version         String   @default("1.0.0")
+  status          String   @default("active")
+  explanation     String   @default("")
+  createdAt       DateTime @default(now())
+
+  @@index([status])
+}
+
+// ── Trace ledger: append-only, hash-chained ──
+
+model MdrcTraceEvent {
+  id             String   @id // evt:ULID
+  taskId         String   @default("")
+  workspaceId    String
+  layer          String // intake | knowledge | expert | reasoner | planner | policy | capability | execution | verification | recovery | decision | memory
+  eventType      String
+  payloadJson    String   @default("{}")
+  payloadHash    String
+  prevEventHash  String   @default("")
+  correlationId  String   @default("")
+  causationId    String   @default("")
+  createdAt      DateTime @default(now())
+
+  @@index([taskId, createdAt])
+  @@index([workspaceId, layer])
+}
+
+// ╔══════════════════════════════════════════════════════════════════════╗
+// ║  ORGANIZATION CORE v0.13.0 — Company structure, Access Control,      ║
+// ║  Department Exchange, Data Providers (Blueprint §2, §6, §13, §14)    ║
+// ╚══════════════════════════════════════════════════════════════════════╝
+
+// ── Company / tenancy (§2.1) ──
+
+model OrgCompany {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  legalName     String   @default("")
+  industry      String   @default("")
+  deploymentId  String   @default("")     // on-prem installation identity
+  licenseTier   String   @default("enterprise")
+  licenseKey    String   @default("")     // masked at rest in API responses
+  licenseSeats  Int      @default(50)
+  licenseValidUntil DateTime?
+  onboardingStep String  @default("company") // company|org|access|providers|policies|validation|complete
+  onboardingDone Boolean @default(false)
+  securityPosture String @default("default-deny-egress")
+  settingsJson  String   @default("{}")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  departments   OrgDepartment[]
+  employees     OrgEmployee[]
+  policies      OrgPolicyRule[]
+  grants        OrgResourceGrant[]
+  exchangeOut   ExchangeRequest[] @relation("ExchangeFromCompany")
+  delegatedCredentials OrgDelegatedCredential[]
+  providerConnections  ProviderConnection[]
+  dataProducts   OrgDataProduct[]
+}
+
+// Governed business-level data products (Blueprint §8.4 of the Provisioning
+// architecture): employees consume business objects — never raw schemas,
+// credentials or infrastructure. Field-level classification drives masking.
+
+model OrgDepartment {
+  id          String   @id @default(cuid())
+  companyId   String
+  slug        String
+  name        String
+  moduleKind  String   @default("custom")  // procurement|technical|sales|hr|finance|custom
+  description String   @default("")
+  color       String   @default("teal")
+  managerEmployeeId String?
+  parentDepartmentId String?
+  status      String   @default("active") // active|archived
+  settingsJson String   @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company    OrgCompany    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  teams      OrgTeam[]
+  employees  OrgEmployee[]
+  connections ProviderConnection[]
+  exchangeFrom ExchangeRequest[] @relation("ExchangeFromDept")
+  exchangeTo   ExchangeRequest[] @relation("ExchangeToDept")
+
+  @@unique([companyId, slug])
+  @@index([companyId])
+}
+
+model OrgTeam {
+  id           String   @id @default(cuid())
+  departmentId String
+  name         String
+  leadEmployeeId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  department OrgDepartment @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  employees  OrgEmployee[]
+
+  @@unique([departmentId, name])
+}
+
+// ── People & identity (§2.2 platform roles) ──
+
+model OrgEmployee {
+  id           String   @id @default(cuid())
+  companyId    String
+  departmentId String?
+  teamId       String?
+  email        String
+  fullName     String
+  title        String   @default("")
+  // platform role: company_owner|company_admin|system_admin|dept_admin|dept_manager|team_leader|employee|agent
+  roleKey      String   @default("employee")
+  status       String   @default("active") // active|suspended|offboarded
+  authStrength String   @default("password") // password|mfa
+  classificationCeiling String @default("confidential") // public|internal|confidential|restricted
+  phone        String   @default("")
+  avatarSeed   String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company    OrgCompany   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  department OrgDepartment? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  team       OrgTeam?     @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  delegatedCredentials OrgDelegatedCredential[]
+  exchangeRequests ExchangeRequest[] @relation("ExchangeRequester")
+
+  @@unique([companyId, email])
+  @@index([departmentId])
+}
+
+// ── Access control: RBAC + ABAC + resource grants + delegation (§6) ──
+
+model OrgPolicyRule {
+  id          String   @id @default(cuid())
+  companyId   String
+  name        String
+  description String   @default("")
+  // matchers; "*" wildcard. subjectRole / subjectDept constrain who
+  subjectRole   String @default("*")
+  subjectDeptId String @default("*")
+  action        String @default("*")   // e.g. data.source.read, doc.read, exchange.request.create
+  resourceType  String @default("*")   // document|datasource|tool|exchange|knowledge|department
+  resourceKey   String @default("*")   // datasource id / doc id / "*"
+  classification String @default("*") // public|internal|confidential|restricted|*
+  effect        String // allow|deny|require_approval
+  priority      Int    @default(100)  // lower evaluated first; deny always dominates
+  scope         String @default("company") // company|department
+  conditionsJson String @default("{}")  // ABAC: timeWindow, device, networkZone, custom
+  status        String @default("active") // active|disabled
+  expiresAt     DateTime?
+  createdByEmployeeId String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company OrgCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, status])
+  @@index([companyId, action])
+}
+
+model OrgResourceGrant {
+  id           String   @id @default(cuid())
+  companyId    String
+  employeeId  String   @default("*")   // "*" = all employees in scope
+  departmentId String   @default("*")
+  resourceType String   // document|datasource|tool|knowledge_space|provider
+  resourceKey  String   @default("*")
+  actions      String   @default("read")  // CSV: read|write|use|request|execute
+  effect       String   @default("allow") // allow|deny
+  grantedByEmployeeId String?
+  purpose      String   @default("")
+  exchangeId   String   @default("")  // originating exchange request, if any
+  expiresAt    DateTime?
+  revokedAt    DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company OrgCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, resourceType, resourceKey])
+  @@index([employeeId])
+}
+
+// Delegated agent authority (§6.5): agents never inherit human sessions.
+model OrgDelegatedCredential {
+  id            String   @id @default(cuid())
+  companyId    String
+  employeeId  String    // delegating human
+  agentName    String
+  taskRef      String   @default("")
+  allowedToolsJson   String @default("[]")  // tool ids
+  allowedActionsJson String @default("[]")  // action strings
+  resourceScopesJson  String @default("[]")  // [{type,key}]
+  classificationCeiling String @default("internal")
+  maxRuntimeSec Int     @default(600)
+  status        String  @default("active") // active|expired|revoked|completed
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  lastValidatedAt DateTime?
+  usageCount    Int     @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company  OrgCompany  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employee OrgEmployee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, status])
+}
+
+// Every authorization decision is logged (§6.3 + audit).
+model OrgPolicyDecision {
+  id          String   @id @default(cuid())
+  companyId  String
+  employeeId String?
+  agentName  String   @default("")
+  action     String
+  resourceType String
+  resourceKey  String
+  decision   String   // allow|deny|require_approval|allow_with_obligations
+  reason     String
+  policyIds  String   @default("[]")  // JSON array of contributing rules
+  obligationsJson String @default("[]")
+  contextJson String  @default("{}")
+  createdAt  DateTime @default(now())
+
+  @@index([companyId, createdAt])
+  @@index([employeeId, createdAt])
+}
+
+// ── Department Exchange (§13) ──
+
+model ExchangeRequest {
+  id            String   @id @default(cuid())
+  companyId    String
+  fromDepartmentId String
+  toDepartmentId   String
+  requesterEmployeeId String
+  // request_type: question|document_package|scoped_record_package|task_delegation|controlled_operation
+  requestType   String
+  title         String
+  purpose       String   @default("")
+  payloadJson   String   @default("{}")   // structured requirements (specs, qty, project, deadline)
+  requestedResourcesJson String @default("[]")
+  requestedFieldsJson    String @default("[]")
+  classificationCeiling String @default("confidential")
+  // status: draft|submitted|received|assigned|needs_clarification|approved|rejected|
+  //         in_progress|package_prepared|requester_review|completed|revoked|expired
+  status        String   @default("submitted")
+  priority      String   @default("normal")
+  responseJson  String   @default("{}")  // receiving department's resolution
+  requiredBy    DateTime?
+  decidedByEmployeeId String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company  OrgCompany    @relation("ExchangeFromCompany", fields: [companyId], references: [id], onDelete: Cascade)
+  fromDept OrgDepartment @relation("ExchangeFromDept", fields: [fromDepartmentId], references: [id], onDelete: Cascade)
+  toDept   OrgDepartment @relation("ExchangeToDept",   fields: [toDepartmentId],   references: [id], onDelete: Cascade)
+  requester OrgEmployee  @relation("ExchangeRequester", fields: [requesterEmployeeId], references: [id], onDelete: Cascade)
+  grants   ExchangeGrant[]
+
+  @@index([companyId, status])
+  @@index([toDepartmentId, status])
+}
+
+model ExchangeGrant {
+  id          String   @id @default(cuid())
+  exchangeId String
+  // sharing mode: information_response|document_sharing|temporary_data_access|controlled_task_execution
+  mode        String
+  // resource scope granted: {type,key,fields[],masking[]}
+  scopeJson   String   @default("{}")
+  packageJson String   @default("{}")   // delivered package (report, documents, records)
+  digest      String   @default("")    // integrity digest of package content
+  grantedByEmployeeId String?
+  grantedToEmployeeId String  // requester or specific employee
+  status      String   @default("active") // active|expired|revoked|consumed
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  accessCount Int     @default(0)
+  lastAccessedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  exchange ExchangeRequest @relation(fields: [exchangeId], references: [id], onDelete: Cascade)
+
+  @@index([exchangeId])
+  @@index([status, expiresAt])
+}
+
+model OrgNotification {
+  id          String   @id @default(cuid())
+  companyId  String
+  departmentId String?
+  employeeId String?
+  kind        String   // exchange_received|exchange_decision|exchange_package|grant_expiry|security
+  title       String
+  body        String   @default("")
+  deepLink    String   @default("")
+  readAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([companyId, createdAt])
+  @@index([employeeId, readAt])
+}
+
+// ── Organization Data Providers (DB-GPT-style real connections) ──
+
+model ProviderConnection {
+  id           String   @id @default(cuid())
+  companyId   String
+  departmentId String?
+  // provider kind: postgres|mysql|mariadb|mongodb|redis|duckdb|sqlite
+  kind         String
+  name         String
+  description  String   @default("")
+  host         String   @default("")
+  port         Int      @default(0)
+  database     String   @default("")
+  username     String   @default("")
+  secretEnc    String   @default("")  // AES-256-GCM encrypted credentials blob
+  extraJson    String   @default("{}") // uri / file path / options
+  status       String   @default("draft") // draft|connected|error|disabled
+  lastMessage  String   @default("")
+  lastTestedAt DateTime?
+  lastSyncedAt DateTime?
+  schemaJson   String   @default("[]")  // discovered tables/collections/keys
+  rowCount     Int      @default(0)
+  sizeKb       Float    @default(0)
+  // governance: who may use this connection (policy engine enforces)
+  classification String @default("internal")
+  readOnly     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company    OrgCompany    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  department OrgDepartment? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, kind])
+  @@unique([companyId, name])
+}
+
+// Onboarding / setup wizard progress records (§5.4 installation sequence)
+model OrgDataProduct {
+  id            String   @id @default(cuid())
+  companyId     String
+  slug          String
+  name          String
+  description   String   @default("")
+  sourceRef     String   @default("")   // raw substrate, e.g. "PostgreSQL · erp · public.vendors" — never shown to employees
+  departmentId  String?                // owning department
+  classification String   @default("internal")
+  fieldsJson    String   @default("[]")  // [{key,label,kind,classification,sample,sensitive}]
+  publishedBy  String   @default("")
+  status        String   @default("published") // draft|published
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company       OrgCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, slug])
+  @@index([companyId, departmentId])
+}
+
+model OrgSetupEvent {
+  id         String   @id @default(cuid())
+  companyId String
+  step       String
+  detailJson String  @default("{}")
+  createdAt  DateTime @default(now())
+
+  @@index([companyId, createdAt])
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// ENTERPRISE DEMO — MAKOS Procurement Intelligence (BPI 2019 workload)
+// Tenant, company simulation, real source data, KRN proofs, CCL,
+// governance, sandbox actions and the tamper-evident audit chain.
+// ══════════════════════════════════════════════════════════════════════
+
+// ── Company simulation (all SYNTHETIC_DEMO unless noted) ──
+
+model EntTenant {
+  id             String  @id @default(cuid())
+  key            String  @unique // "coatings-group"
+  name           String  // "Coatings Group"
+  subtitle       String  @default("")
+  provenanceNote String  @default("")
+  profileVersion String  @default("1.0.0")
+  createdAt      DateTime @default(now())
+}
+
+model EntDepartment {
+  id          String  @id @default(cuid())
+  tenantId    String
+  code        String  // exec | procurement | finance | receiving | supplier | compliance | it
+  name        String
+  description String  @default("")
+  mission     String  @default("")
+  sortOrder   Int     @default(0)
+  originType  String  @default("SYNTHETIC_DEMO")
+
+  @@unique([tenantId, code])
+}
+
+model EntEmployee {
+  id            String  @id @default(cuid())
+  tenantId      String
+  demoCode      String  // DEMO-EMP-001 …
+  displayName   String
+  title         String
+  role          String  // analyst|dept_manager|contributor|reviewer|approver|executive|admin|facilitator
+  departmentCode String
+  permissions   String  @default("[]") // JSON array of capability keys
+  syntheticBadge String @default("SYNTHETIC DEMO EMPLOYEE")
+  avatarHue     Int     @default(160)
+  delegationBand Float   @default(0) // synthetic approval ceiling (dataset units, 0 = none)
+  status        String  @default("active")
+
+  @@unique([tenantId, demoCode])
+}
+
+model EntChannel {
+  id             String  @id @default(cuid())
+  tenantId       String
+  name           String  // #company-announcements …
+  channelType    String  // company|department|case|system
+  description    String  @default("")
+  departmentCode String?
+  linkedCaseId   String?
+  visibility     String  @default("members") // members|open
+  originType     String  @default("SYNTHETIC_DEMO")
+  sortOrder      Int     @default(0)
+  createdAt      DateTime @default(now())
+
+  @@unique([tenantId, name])
+}
+
+model EntChannelMember {
+  id         String @id @default(cuid())
+  channelId  String
+  employeeCode String
+  memberRole String  @default("member") // owner|member|observer
+
+  @@unique([channelId, employeeCode])
+}
+
+model EntMessage {
+  id          String   @id @default(cuid())
+  channelId   String
+  senderType  String   // employee|system|agent
+  senderCode  String?  // DEMO-EMP-xxx or agent key
+  senderName  String   @default("")
+  messageType String   // TEXT|SYSTEM_EVENT|AGENT_INSIGHT|TASK_CARD|APPROVAL_CARD|EVIDENCE_CARD|SCENARIO_EVENT
+  body        String
+  metaJson    String   @default("{}") // cards, refs, evidence, links
+  originType  String   @default("SYNTHETIC_DEMO")
+  createdAt   DateTime @default(now())
+
+  @@index([channelId, createdAt])
+}
+
+// ── Real source data (BPI Challenge 2019) — immutable after import ──
+
+model EntDatasetManifest {
+  id            String   @id @default(cuid())
+  name          String   // "BPI Challenge 2019"
+  publisher     String
+  sourceUrl     String
+  doi           String
+  licence       String
+  downloadedAt  DateTime
+  fileSha256    String
+  fileBytes     Int
+  sourceCountsJson String @default("{}") // published counts from the source documentation
+  loadedCountsJson  String @default("{}") // measured counts of what this instance imported
+  notes         String   @default("")
+  importVersion String   @default("bpi2019-1.0.0")
+  createdAt     DateTime @default(now())
+}
+
+model EntBpiSubsidiary {
+  id        String @id @default(cuid())
+  code      String // COMPANY_0001 (anonymised source code)
+  label     String @default("")
+  originType String @default("REAL_SOURCE")
+
+  @@unique([code])
+}
+
+model EntBpiVendor {
+  id        String @id @default(cuid())
+  code      String // VENDOR_00001 (anonymised source code)
+  originType String @default("REAL_SOURCE")
+
+  @@unique([code])
+}
+
+model EntPurchaseDocument {
+  id        String @id @default(cuid())
+  docCode   String // anonymised purchasing document id
+  vendorCode String @default("")
+  companyCode String @default("")
+  originType String @default("REAL_SOURCE")
+
+  @@unique([docCode])
+}
+
+model EntPurchaseItem {
+  id           String   @id @default(cuid())
+  caseId       String   // anonymised purchase-item case id (source key)
+  docCode      String   @default("")
+  itemCategory String   @default("") // 3-way match, invoice after GR | … before GR | 2-way match | consignment
+  spendParent  String   @default("")
+  spendChild   String   @default("")
+  vendorCode   String   @default("")
+  companyCode  String   @default("")
+  requesterCode String  @default("") // anonymised source user
+  amount       Float    @default(0) // anonymised dataset units
+  flagsJson    String   @default("{}")
+  sourceVersion String  @default("bpi2019-1.0.0")
+  originType   String   @default("REAL_SOURCE")
+  isDemoStar   Boolean  @default(false) // one of the curated demo cases
+  analysisJson String   @default("{}") // derived exception analysis (DERIVED)
+
+  @@unique([caseId])
+  @@index([itemCategory])
+  @@index([vendorCode])
+}
+
+model EntBpiEvent {
+  id          String   @id @default(cuid())
+  caseId      String   // → EntPurchaseItem.caseId
+  seq         Int      // order inside the case
+  activity    String   // one of the 42 source activities
+  eventTime   DateTime
+  actorCode   String   @default("") // anonymised source resource id
+  actorKind   String   @default("human") // human|batch|none
+  cumNet      Float?   // CumulativeNetValue where the source records it
+  attrsJson   String   @default("{}")
+  originType  String   @default("REAL_SOURCE")
+
+  @@unique([caseId, seq])
+  @@index([caseId, eventTime])
+  @@index([activity])
+}
+
+// Scenario overlay: injected synthetic events, kept strictly separate
+// from the immutable source rows (PRD §5.2 / §14.2).
+model EntScenarioOverlay {
+  id             String   @id @default(cuid())
+  caseId         String
+  overlayType    String   // synthetic_goods_receipt | policy_date_shift | provider_outage
+  payloadJson    String   @default("{}")
+  scenarioVersion Int     @default(1)
+  createdBy      String   @default("DEMO-EMP-012")
+  originType     String   @default("SIMULATED_ACTION")
+  createdAt      DateTime @default(now())
+
+  @@index([caseId])
+}
+
+// ── Policy corpus ──
+
+model EntPolicyDocument {
+  id             String   @id @default(cuid())
+  profile        String   // A = government reference library | B = coatings-group internal demo
+  title          String
+  edition        String
+  jurisdiction   String   @default("")
+  publicationDate String @default("")
+  effectiveFrom  String   @default("")
+  sourceUrl      String   @default("")
+  documentHash   String   @default("")
+  caveat         String   @default("")
+  originType     String   @default("REAL_SOURCE") // A real / B SYNTHETIC_DEMO
+  sortOrder      Int      @default(0)
+
+  @@unique([profile, edition])
+}
+
+model EntPolicyClause {
+  id          String @id @default(cuid())
+  documentEdition String
+  clauseCode  String // CG-PUR-01 …
+  heading     String
+  text        String
+  pageNo      Int    @default(1)
+  sectionPath String @default("")
+  originType  String @default("SYNTHETIC_DEMO")
+
+  @@unique([documentEdition, clauseCode])
+}
+
+// ── Cases, tasks, communications-as-work ──
+
+model EntCase {
+  id            String   @id @default(cuid())
+  tenantId      String
+  caseCode      String   @unique // CASE-2019-xxx (demo case identity)
+  caseType      String   @default("procurement_audit")
+  sourceCaseId  String   // the real BPI purchase-item case id
+  title         String
+  status        String   @default("OPEN") // OPEN|INVESTIGATING|AWAITING_APPROVAL|ACTION_EXECUTED|CLOSED
+  severity      String   @default("none") // none|info|low|medium|high|critical
+  ownerCode     String   @default("") // DEMO-EMP-001
+  departmentCode String  @default("procurement")
+  summaryText   String   @default("")
+  sandboxJson   String   @default("{}") // simulated invoice state (hold status etc.) — SIMULATED_ACTION
+  originType    String   @default("DERIVED")
+  openedAt      DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([status])
+}
+
+model EntTask {
+  id            String   @id @default(cuid())
+  caseCode      String
+  stepKey       String   @default("")
+  title         String
+  description   String   @default("")
+  requesterCode String
+  requestDeptCode String
+  targetDeptCode String
+  assigneeCode  String?
+  requiredRole  String   @default("contributor")
+  status        String   @default("OPEN") // OPEN|ASSIGNED|ACCEPTED|IN_PROGRESS|WAITING_FOR_INFORMATION|COMPLETED|REJECTED|CANCELLED|BLOCKED
+  priority      String   @default("normal") // low|normal|high|urgent
+  dueAt         DateTime?
+  acceptanceCriteria String @default("")
+  completionNote String   @default("")
+  evidenceJson  String   @default("[]")
+  originType    String   @default("SYNTHETIC_DEMO")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([caseCode])
+  @@index([assigneeCode, status])
+}
+
+model EntTaskEvent {
+  id        String   @id @default(cuid())
+  taskId    String
+  eventType String   // created|assigned|accepted|comment|completed|…
+  actorCode String   @default("")
+  payloadJson String @default("{}")
+  createdAt DateTime @default(now())
+
+  @@index([taskId, createdAt])
+}
+
+// ── Reasoning: facts, rule results, proofs, orchestrator runs ──
+
+model EntEvidence {
+  id        String   @id @default(cuid())
+  caseCode  String
+  kind      String   // source_event|policy_clause|derived_fact|overlay|actor
+  refId     String   // event id / clause code / fact id
+  label     String
+  detailJson String  @default("{}")
+  originType String   @default("REAL_SOURCE")
+  createdAt DateTime @default(now())
+
+  @@index([caseCode])
+}
+
+model EntRuleResult {
+  id           String   @id @default(cuid())
+  runId        String
+  caseCode     String
+  ruleId       String   // R1…R10
+  ruleVersion  String   @default("1.0.0")
+  status       String   // FIRED|NOT_FIRED|NOT_APPLICABLE|INSUFFICIENT_DATA
+  severity     String   @default("info")
+  factsJson    String   @default("[]")
+  evidenceJson String   @default("[]")
+  proofId      String   @default("")
+  proofJson    String   @default("[]")
+  explanation  String   @default("")
+  limitations  String   @default("[]")
+  createdAt    DateTime @default(now())
+
+  @@index([runId])
+  @@index([caseCode, ruleId])
+}
+
+model EntOrchestratorRun {
+  id            String   @id @default(cuid())
+  caseCode      String
+  requestText   String
+  requestKind   String   @default("audit") // audit|explain|analytics
+  actorCode     String
+  status        String   @default("RUNNING") // RUNNING|COMPLETED|BLOCKED
+  planJson      String   @default("[]")   // typed subtask plan
+  stepsJson     String   @default("[]")   // executed steps w/ agent ids, tools, io
+  cclJson       String   @default("[]")   // per-subtask freshness verdicts
+  resultJson    String   @default("{}")  // final assembled assessment
+  reusedFromRun String?  // set when the whole result was served from CCL
+  engineVersion String   @default("makos-orchestrator-1.0.0")
+  latencyMs     Int      @default(0)
+  startedAt     DateTime @default(now())
+  endedAt       DateTime?
+
+  @@index([caseCode, startedAt])
+}
+
+model EntCclEntry {
+  id            String   @id @default(cuid())
+  caseCode      String
+  requestKey    String   // canonical intent + entity + params hash
+  subtaskKey    String   // db_facts|policy_evidence|krn_eval|assessment
+  accessScope   String   @default("procurement.analyst")
+  status        String   @default("FRESH") // FRESH|STALE|MISSING|COMPUTING|FAILED
+  dependenciesJson String @default("{}")  // versioned dependency manifest
+  resultRef     String   @default("")     // pointer to the reusable result
+  reuseCount    Int      @default(0)
+  createdAt     DateTime @default(now())
+  invalidatedAt  DateTime?
+
+  @@unique([requestKey, subtaskKey])
+  @@index([caseCode])
+}
+
+// ── Governance: approvals, sandbox actions, audit chain ──
+
+model EntApprovalRequest {
+  id            String   @id @default(cuid())
+  caseCode      String
+  actionType    String   @default("hold_invoice_sandbox")
+  proposerCode  String
+  requiredRole  String   @default("approver")
+  status        String   @default("PENDING") // PENDING|APPROVED|REJECTED|RETURNED
+  reason        String
+  evidenceRefs  String   @default("[]")
+  evidenceHash  String   @default("")
+  amountBand    Float    @default(0)
+  decisionNote  String   @default("")
+  decidedBy     String?
+  decidedAt     DateTime?
+  delegationCheckJson String @default("{}")
+  createdAt     DateTime @default(now())
+
+  @@index([caseCode])
+  @@index([status])
+}
+
+model EntSandboxAction {
+  id             String   @id @default(cuid())
+  idempotencyKey String   @unique
+  approvalId     String?
+  caseCode       String
+  actionType     String   @default("hold_invoice_sandbox")
+  targetRef      String
+  payloadJson    String   @default("{}")
+  status         String   @default("PENDING") // PENDING|EXECUTING|APPLIED|FAILED
+  beforeStateJson String  @default("{}")
+  afterStateJson String   @default("{}")
+  verificationJson String @default("{}")
+  createdAt      DateTime @default(now())
+  executedAt     DateTime?
+
+  @@index([caseCode])
+}
+
+model EntAuditEvent {
+  id         String   @id @default(cuid())
+  seq        Int
+  tenantKey  String   @default("coatings-group")
+  actorType  String   // employee|agent|system|facilitator
+  actorCode  String
+  eventType  String   // case_opened|audit_run|task_assigned|message_posted|approval_requested|approval_decided|action_executed|action_verified|scenario_injected|demo_reset|role_switch
+  payloadJson String  @default("{}")
+  originType String   @default("DERIVED")
+  prevHash   String   @default("")
+  hash       String
+  createdAt  DateTime @default(now())
+
+  @@unique([tenantKey, seq])
+}

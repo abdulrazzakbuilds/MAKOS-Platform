@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 48 48" fill="none" role="img" aria-label="MAKOS orbital mark">
+  <defs>
+    <radialGradient id="mk-core" cx="0.42" cy="0.38" r="0.72">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="34%" stop-color="#eafff9"/>
+      <stop offset="72%" stop-color="#8ff0dd"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </radialGradient>
+    <linearGradient id="mk-orbit-outer" x1="4" y1="16" x2="44" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.38"/>
+      <stop offset="34%" stop-color="#14b8a6" stop-opacity="0.95"/>
+      <stop offset="66%" stop-color="#14b8a6" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="mk-orbit-inner" x1="36" y1="20" x2="12" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="mk-bloom" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="24" cy="24" r="13.5" fill="url(#mk-bloom)"/>
+  <ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(-22 24 24)" stroke="url(#mk-orbit-outer)" stroke-width="1.5"/>
+  <ellipse cx="24" cy="24" rx="13" ry="5" transform="rotate(38 24 24)" stroke="url(#mk-orbit-inner)" stroke-width="1.1"/>
+  <g transform="rotate(-22 24 24)">
+    <circle cx="9.5" cy="28.6" r="2" fill="#14b8a6"/>
+    <circle cx="9.5" cy="28.6" r="4.6" fill="#14b8a6" opacity="0.14"/>
+  </g>
+  <g transform="rotate(38 24 24)">
+    <circle cx="34.5" cy="21.8" r="1.4" fill="#f59e0b"/>
+  </g>
+  <circle cx="24" cy="24" r="4.4" fill="url(#mk-core)"/>
+  <circle cx="22.6" cy="22.7" r="1.5" fill="#ffffff" opacity="0.85"/>
+</svg>

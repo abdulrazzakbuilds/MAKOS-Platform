@@ -1,0 +1,767 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --color-sunken: var(--surface-sunken);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── MAKOS deck theme engine (v0.9) ──────────────────────────────────
+     white + alpha utilities compile to color-mix over var(--mk-white-base),
+     so the ENTIRE deck's white/zinc language flips at runtime between
+     the deep-space deck and the bright daylight deck — zero rewrites.
+     The teal brand scale is remapped onto the custom accent lever, so
+     every teal utility in the deck follows the operator's color. */
+  --color-white: var(--mk-white-base);
+  --color-teal-200: color-mix(in oklab, var(--mk-accent) 70%, white);
+  --color-teal-300: var(--mk-accent);
+  --color-teal-400: color-mix(in oklab, var(--mk-accent) 88%, black);
+  --color-teal-700: color-mix(in oklab, var(--mk-accent) 55%, black);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   MAKOS Deck — runtime theme tokens (v0.14).
+   Daylight (bright) is the DEFAULT build for business legibility;
+   [data-makos-theme='dark'] restores the deep-space deck.
+   --mk-accent-user is the operator's custom color.
+   The <html> element always carries the attribute plus a matching
+   .dark class so the console token set (.text-foreground etc.)
+   stays in sync with the deck.
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --mk-void: #02040a;            /* the deck canvas */
+  --mk-panel: #0b0d15;           /* raised panels */
+  --mk-panel-2: #0f111a;         /* sunken panels */
+  --mk-white-base: #ffffff;      /* every white utility resolves here */
+  --mk-accent-user: #5eead4;     /* aurora mint — the custom color lever */
+  --mk-accent: var(--mk-accent-user);
+  --mk-accent-2: #fbbf24;        /* starlight amber */
+  --mk-grid-line: rgba(255, 255, 255, 0.035);
+  --mk-ambience-a: rgba(94, 234, 212, 0.05);
+  --mk-ambience-b: rgba(251, 191, 36, 0.04);
+
+  /* ── semantic deck surfaces (v0.14) ─────────────────────────────
+     Every internal surface resolves through these, so the whole
+     deck flips between Deep Space and Daylight with one attribute.
+     Do NOT hardcode oklch/hex surfaces in components. */
+  --mk-input: oklch(0.13 0.011 168 / 0.85);      /* input fields, search bars */
+  --mk-input-soft: oklch(0.12 0.01 168 / 0.5);  /* quiet wells, hover fills */
+  --mk-sunken: oklch(0.13 0.012 168 / 0.95);    /* sunken panels, code wells */
+  --mk-raised: oklch(0.16 0.014 168 / 0.98);    /* raised cards, popovers */
+  --mk-overlay: oklch(0.21 0.014 168);         /* overlays, modals, toasts */
+  --mk-ink-soft: oklch(0.42 0.02 168);          /* secondary ink — lifted from 0.32 for dark-mode legibility (VLM audit) */
+}
+
+[data-makos-theme='bright'] {
+  /* The inversion — white utilities become ink, zinc text scale flips. */
+  --mk-void: #f4f6f8;
+  --mk-panel: #ffffff;
+  --mk-panel-2: #eef0f4;
+  --mk-white-base: #0d1117;
+  /* accent auto-darkens for daylight legibility */
+  --mk-accent: color-mix(in oklab, var(--mk-accent-user) 62%, #06231f);
+  --mk-accent-2: #b45309;
+  --mk-grid-line: rgba(13, 17, 23, 0.05);
+  --mk-ambience-a: rgba(20, 184, 166, 0.08);
+  --mk-ambience-b: rgba(245, 158, 11, 0.06);
+
+  /* semantic deck surfaces — daylight build */
+  --mk-input: #ffffff;
+  --mk-input-soft: #f3f5f8;
+  --mk-sunken: #f4f6f9;
+  --mk-raised: #ffffff;
+  --mk-overlay: #ffffff;
+  --mk-ink-soft: #64748b; /* secondary ink — must stay readable as text in Daylight (VLM contrast audit) */
+
+  /* badge text steps — daylight-legible */
+  --color-violet-200: #6d28d9;
+  --color-violet-300: #7c3aed;
+  --color-violet-400: #6d28d9;
+  /* status chip text steps — daylight-legible (v0.16 Role Experience + org chips) */
+  --color-emerald-300: #047857;
+  --color-teal-200: #0d9488;
+  --color-teal-300: #0f766e;
+  --color-rose-300: #be123c;
+  --color-amber-300: #b45309;
+  --color-sky-300: #0369a1;
+  --color-sky-200: #0284c7;
+  --color-sky-100: #075985;
+
+  /* zinc text scale, inverted for paper: light text steps → ink steps. */
+  --color-zinc-50: #090c11;
+  --color-zinc-100: #10141b;
+  --color-zinc-200: #1a222c;
+  --color-zinc-300: #2a3441;
+  --color-zinc-400: #46525f;
+  --color-zinc-500: #525e6d;
+  --color-zinc-600: #64717f;
+  --color-zinc-700: #7c8896;
+  --color-zinc-800: #a5b0bc;
+  --color-zinc-900: #c9d0d9;
+  --color-zinc-950: #e8ecf1;
+}
+
+/* ── deck ambience (replaces inline gradients) ── */
+.mk-ambience {
+  background:
+    radial-gradient(1100px 520px at 82% -12%, var(--mk-ambience-a), transparent 62%),
+    radial-gradient(900px 480px at 8% 112%, var(--mk-ambience-b), transparent 60%);
+}
+
+/* ── deck background grid ── */
+.makos-grid {
+  background-image:
+    linear-gradient(to right, var(--mk-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mk-grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ── deck scrollbars ── */
+.makos-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--mk-white-base) 18%, transparent) transparent;
+}
+.makos-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.makos-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--mk-white-base) 18%, transparent);
+  border-radius: 4px;
+}
+.makos-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── the gradient wordmark ── */
+.makos-gradient-text {
+  background: linear-gradient(120deg, var(--mk-accent), var(--mk-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── deck-scoped shadcn restyle: outline buttons join the deck language ── */
+.makos-deck button.bg-background {
+  background-color: transparent;
+  border-color: color-mix(in oklab, var(--mk-white-base) 14%, transparent);
+  color: color-mix(in oklab, var(--mk-white-base) 80%, transparent);
+}
+.makos-deck button.bg-background:hover {
+  background-color: color-mix(in oklab, var(--mk-white-base) 6%, transparent);
+  color: color-mix(in oklab, var(--mk-white-base) 92%, transparent);
+}
+
+/* ── HQ hero band — theme-aware aurora gradient ──
+   One banner language: violet→amber glow over the deck panel.
+   Daylight build reads as a soft-tinted white band; the deep-space
+   build keeps the observatory gradient. */
+.mk-hero-band {
+  background:
+    radial-gradient(640px 320px at 88% -18%, rgba(139, 92, 246, 0.14), transparent 62%),
+    radial-gradient(520px 280px at 10% 118%, rgba(245, 158, 11, 0.10), transparent 60%),
+    var(--mk-panel);
+}
+[data-makos-theme='dark'] .mk-hero-band {
+  background:
+    radial-gradient(640px 320px at 88% -18%, rgba(139, 92, 246, 0.22), transparent 62%),
+    radial-gradient(520px 280px at 10% 118%, rgba(245, 158, 11, 0.13), transparent 60%),
+    linear-gradient(135deg, #0d0e16 0%, #12121a 55%, #101019 100%);
+}
+
+/* ── accent button — theme-aware (SystemBar Ask HUMAIN etc.) ── */
+.mk-accent-btn {
+  color: #99f6e4;
+  background: color-mix(in oklab, var(--mk-accent) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--mk-accent) 25%, transparent);
+}
+.mk-accent-btn:hover {
+  background: color-mix(in oklab, var(--mk-accent) 20%, transparent);
+}
+[data-makos-theme='bright'] .mk-accent-btn {
+  color: #115e59;
+}
+
+/* ── bright deck hides the starfield (dark-canvas ambience) ── */
+[data-makos-theme='bright'] .makos-starfield {
+  opacity: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   MAKOS Deck v0.10 — the unified surface system.
+   One visual language across every internal surface: glass panels,
+   motion with intent, live indicators, one accent.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── the unified surface: every card in the deck shares this DNA ── */
+.mk-surface {
+  position: relative;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--mk-panel) 92%, var(--mk-white-base) 2%), var(--mk-panel));
+  border: 1px solid color-mix(in oklab, var(--mk-white-base) 9%, transparent);
+  border-radius: 16px;
+  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+.mk-surface-hover:hover {
+  border-color: color-mix(in oklab, var(--mk-white-base) 18%, transparent);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.55);
+}
+[data-makos-theme='bright'] .mk-surface {
+  box-shadow: 0 1px 2px rgba(13, 17, 23, 0.05);
+}
+[data-makos-theme='bright'] .mk-surface-hover:hover {
+  box-shadow: 0 10px 30px -14px rgba(13, 17, 23, 0.18);
+}
+
+/* accent hairline along the top edge of key surfaces */
+.mk-surface-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0 14% auto 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--mk-accent) 55%, transparent), transparent);
+  opacity: 0.7;
+}
+
+/* ── motion with intent: stagger reveal ── */
+.mk-reveal {
+  animation: mk-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--mk-i, 0) * 45ms);
+}
+@keyframes mk-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── the live indicator: a heartbeat dot for anything running ── */
+.mk-live-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--mk-accent);
+  flex: none;
+}
+.mk-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid var(--mk-accent);
+  animation: mk-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes mk-ping {
+  0% { transform: scale(0.5); opacity: 0.9; }
+  75%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ── deck skeleton shimmer ── */
+.mk-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--mk-white-base) 6%, transparent);
+}
+.mk-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--mk-white-base) 9%, transparent), transparent);
+  animation: mk-sweep 1.5s ease-in-out infinite;
+}
+@keyframes mk-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ── smooth interaction defaults across the deck ── */
+.makos-deck button, .makos-deck a, .makos-deck [role='button'] {
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
+    opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.makos-deck button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* ── the brand orbit for empty states ── */
+.mk-orbit {
+  animation: mk-spin 14s linear infinite;
+  transform-origin: center;
+}
+@keyframes mk-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── company report paper: system reports render as clean white documents ── */
+.mk-doc {
+  background: #ffffff;
+  color: #14181f;
+  border: 1px solid #e3e7ec;
+  border-radius: 12px;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 12px 36px -18px rgba(16, 24, 40, 0.22);
+}
+.mk-doc .mk-doc-head {
+  border-bottom: 2px solid #101623;
+}
+.mk-doc .mk-doc-meta {
+  font-family: var(--font-mono-stack);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #66707d;
+}
+.mk-doc h1, .mk-doc h2, .mk-doc h3 {
+  color: #0d1420;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.mk-doc h1 { font-size: 22px; margin: 4px 0 2px; }
+.mk-doc h2 { font-size: 15px; margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #e6e9ee; }
+.mk-doc h3 { font-size: 13.5px; margin: 14px 0 6px; }
+.mk-doc p { font-size: 13.5px; line-height: 1.65; color: #232a35; margin: 0 0 10px; }
+.mk-doc ul, .mk-doc ol { font-size: 13.5px; line-height: 1.65; color: #232a35; margin: 0 0 10px; padding-left: 22px; }
+.mk-doc li { margin-bottom: 4px; }
+.mk-doc table { width: 100%; border-collapse: collapse; font-family: var(--font-sans-stack); font-size: 12.5px; margin: 10px 0; }
+.mk-doc th {
+  background: #f3f5f8; color: #2a3342; text-align: left;
+  padding: 7px 10px; border: 1px solid #e3e7ec;
+  font-family: var(--font-mono-stack); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.mk-doc td { padding: 6px 10px; border: 1px solid #e6e9ee; color: #2a3342; }
+.mk-doc .mk-doc-footer {
+  border-top: 1px solid #e3e7ec;
+  color: #8a93a0;
+  font-family: var(--font-mono-stack);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mk-doc code { font-family: var(--font-mono-stack); font-size: 12px; background: #f4f6f8; padding: 1px 5px; border-radius: 4px; }
+.mk-doc strong { color: #0d1420; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-reveal, .mk-live-dot::after, .mk-shimmer::after, .mk-orbit {
+    animation: none !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   MAKOS Console — design tokens.
+
+   Warm paper neutrals (stone). One controlled accent: Kernel Teal.
+   Light-first, honest dark. Hairlines over shadows. Small radii.
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --radius: 0.375rem;
+
+  /* Canvas & ink — warm paper */
+  --background: oklch(0.985 0.002 90);
+  --foreground: oklch(0.216 0.006 90);
+
+  /* Surfaces */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.216 0.006 90);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.216 0.006 90);
+
+  /* Primary — Kernel Teal (deep, AA on paper) */
+  --primary: oklch(0.44 0.093 173);
+  --primary-foreground: oklch(0.99 0.002 90);
+  --secondary: oklch(0.968 0.004 90);
+  --secondary-foreground: oklch(0.321 0.008 90);
+
+  /* Muted */
+  --muted: oklch(0.968 0.004 90);
+  --muted-foreground: oklch(0.553 0.01 90);
+  --accent: oklch(0.951 0.023 172.5);
+  --accent-foreground: oklch(0.388 0.07 172.5);
+
+  --destructive: oklch(0.577 0.215 27.3);
+  --border: oklch(0.922 0.004 90);
+  --input: oklch(0.922 0.004 90);
+  --ring: oklch(0.44 0.093 173);
+
+  /* Charts — teal-led categorical set */
+  --chart-1: oklch(0.513 0.096 172.5);
+  --chart-2: oklch(0.646 0.146 79.4);
+  --chart-3: oklch(0.424 0.18 27.3);
+  --chart-4: oklch(0.664 0.128 200.4);
+  --chart-5: oklch(0.561 0.107 150.9);
+
+  /* Sidebar — slightly recessed paper */
+  --sidebar: oklch(0.978 0.003 90);
+  --sidebar-foreground: oklch(0.216 0.006 90);
+  --sidebar-primary: oklch(0.44 0.093 173);
+  --sidebar-primary-foreground: oklch(0.985 0.002 90);
+  --sidebar-accent: oklch(0.945 0.012 90);
+  --sidebar-accent-foreground: oklch(0.216 0.006 90);
+  --sidebar-border: oklch(0.912 0.004 90);
+  --sidebar-ring: oklch(0.44 0.093 173);
+
+  /* Console extras */
+  --kernel-line: oklch(0.44 0.093 173);
+  --surface-sunken: oklch(0.968 0.004 90);
+  --hairline-strong: oklch(0.882 0.005 90);
+}
+
+.dark {
+  --background: oklch(0.185 0.005 90);
+  --foreground: oklch(0.941 0.004 90);
+
+  --card: oklch(0.226 0.005 90);
+  --card-foreground: oklch(0.941 0.004 90);
+  --popover: oklch(0.226 0.005 90);
+  --popover-foreground: oklch(0.941 0.004 90);
+
+  --primary: oklch(0.72 0.11 172.5);
+  --primary-foreground: oklch(0.185 0.005 90);
+  --secondary: oklch(0.272 0.006 90);
+  --secondary-foreground: oklch(0.941 0.004 90);
+
+  --muted: oklch(0.272 0.006 90);
+  --muted-foreground: oklch(0.683 0.008 90);
+  --accent: oklch(0.29 0.03 172.5);
+  --accent-foreground: oklch(0.848 0.075 172.5);
+
+  --destructive: oklch(0.664 0.184 27.3);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.11 172.5);
+
+  --chart-1: oklch(0.72 0.11 172.5);
+  --chart-2: oklch(0.769 0.155 79.4);
+  --chart-3: oklch(0.664 0.18 27.3);
+  --chart-4: oklch(0.707 0.122 200.4);
+  --chart-5: oklch(0.677 0.11 150.9);
+
+  --sidebar: oklch(0.208 0.005 90);
+  --sidebar-foreground: oklch(0.941 0.004 90);
+  --sidebar-primary: oklch(0.72 0.11 172.5);
+  --sidebar-primary-foreground: oklch(0.185 0.005 90);
+  --sidebar-accent: oklch(0.266 0.008 90);
+  --sidebar-accent-foreground: oklch(0.941 0.004 90);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.72 0.11 172.5);
+
+  --kernel-line: oklch(0.72 0.11 172.5);
+  --surface-sunken: oklch(0.208 0.005 90);
+  --hairline-strong: oklch(1 0 0 / 18%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: oklch(0.513 0.096 172.5 / 22%);
+  }
+}
+
+/* ─── Font stacks (no external downloads — system-native) ─── */
+
+:root {
+  --font-sans-stack: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono-stack: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.font-mono,
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono-stack);
+}
+
+/* ─── Console primitives ─────────────────────────────────────────────────── */
+
+/* Hairline panel — the standard console surface. */
+.panel {
+  @apply rounded-md border border-border bg-card;
+}
+
+/* One-step recessed panel interior. */
+.panel-sunken {
+  @apply rounded-md border border-border bg-sunken;
+}
+
+.bg-sunken {
+  background: var(--surface-sunken);
+}
+
+/* Keybinding chip. */
+.kbd {
+  @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-sunken px-1.5
+    font-mono text-[10px] font-medium tracking-wide text-muted-foreground;
+}
+
+/* Dotted underline for citation links — knowledge answers. */
+.cite {
+  @apply cursor-pointer border-b border-dotted border-primary/50 text-foreground/80
+    no-underline transition-colors hover:border-primary hover:text-primary;
+}
+
+/* Data tables — dense, ruled, professional. */
+.datatable {
+  @apply w-full border-collapse text-[13px];
+}
+.datatable thead th {
+  @apply sticky top-0 z-10 border-b border-border bg-sunken/95 px-3 py-2 text-left
+    font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground
+    backdrop-blur;
+}
+.datatable tbody td {
+  @apply border-b border-border/60 px-3 py-2 align-top;
+}
+.datatable tbody tr {
+  @apply transition-colors hover:bg-accent/40;
+}
+
+/* Answer prose — assistant output. */
+.prose-answer {
+  @apply text-[14px] leading-relaxed;
+}
+.prose-answer p {
+  @apply mb-3;
+}
+.prose-answer p:last-child {
+  @apply mb-0;
+}
+.prose-answer h1, .prose-answer h2, .prose-answer h3 {
+  @apply mb-2 mt-4 font-semibold tracking-tight;
+}
+.prose-answer h1 { @apply text-[16px]; }
+.prose-answer h2 { @apply text-[15px]; }
+.prose-answer h3 { @apply text-[14px]; }
+.prose-answer ul { @apply mb-3 list-disc space-y-1 pl-5; }
+.prose-answer ol { @apply mb-3 list-decimal space-y-1 pl-5; }
+.prose-answer code {
+  @apply rounded bg-sunken px-1 py-0.5 font-mono text-[12.5px];
+}
+.prose-answer pre {
+  @apply mb-3 overflow-x-auto rounded-md border border-border bg-sunken p-3 font-mono text-[12.5px];
+}
+.prose-answer pre code {
+  @apply bg-transparent p-0;
+}
+.prose-answer table {
+  @apply mb-3 w-full border-collapse text-[13px];
+}
+.prose-answer th {
+  @apply border border-border bg-sunken px-2 py-1 text-left font-medium;
+}
+.prose-answer td {
+  @apply border border-border px-2 py-1;
+}
+.prose-answer a {
+  @apply text-primary underline underline-offset-2;
+}
+
+/* Markdown content blocks inside cards. */
+.md-block {
+  @apply text-[13.5px] leading-relaxed;
+}
+.md-block h1, .md-block h2, .md-block h3 {
+  @apply mb-1.5 font-semibold tracking-tight;
+}
+.md-block p { @apply mb-2.5; }
+.md-block p:last-child { @apply mb-0; }
+.md-block ul { @apply mb-2.5 list-disc space-y-1 pl-4; }
+.md-block ol { @apply mb-2.5 list-decimal space-y-1 pl-4; }
+.md-block code { @apply rounded bg-sunken px-1 py-0.5 font-mono text-[12px]; }
+.md-block pre { @apply mb-2.5 overflow-x-auto rounded border border-border bg-sunken p-2.5 font-mono text-[12px]; }
+.md-block pre code { @apply bg-transparent p-0; }
+
+/* ─── Kernel line — the live heartbeat under the top bar ─── */
+
+.kernel-line {
+  position: relative;
+  height: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.kernel-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--kernel-line),
+    transparent
+  );
+}
+.kernel-line[data-active="true"]::after {
+  animation: kernel-sweep 1.4s ease-in-out infinite;
+}
+@keyframes kernel-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Subtle state pulse for live indicators. */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  opacity: 0.5;
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.6; }
+  80%, 100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Caret blink for streaming answers. */
+.caret::after {
+  content: "▍";
+  margin-left: 1px;
+  color: var(--primary);
+  animation: caret-blink 1s step-end infinite;
+}
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ─── Scrollbars — thin, unobtrusive ─── */
+
+.console-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
+}
+.console-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.console-scroll::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 4px;
+}
+.console-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Horizontal fade mask for horizontal scroll strips. */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20px,
+    black calc(100% - 20px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20px,
+    black calc(100% - 20px),
+    transparent
+  );
+}
+
+/* Focus visibility — the console keeps crisp focus. */
+.console-focus:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+/* Loading skeleton — subtle shimmer, never a dead dot. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-sunken);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0.513 0.096 172.5 / 7%),
+    transparent
+  );
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Screen-reader only. */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Reduced motion — respect the operator's preference. */
+@media (prefers-reduced-motion: reduce) {
+  .kernel-line::after,
+  .pulse-dot::after,
+  .caret::after {
+    animation: none !important;
+  }
+}
