@@ -35,13 +35,19 @@ jobs:
           NEXT_TELEMETRY_DISABLED: 1
 
       - name: Organization Core engine suite
-        run: npx tsx scripts/org-test.ts
+        run: |
+          mkdir -p db
+          bunx --bun prisma db push --skip-generate --accept-data-loss
+          npx tsx scripts/org-test.ts
         env:
           DATABASE_URL: file:${{ github.workspace }}/db/ci-verify.db
         continue-on-error: false
 
       - name: Validate compose configuration
-        run: docker compose config --quiet
+        run: |
+          cp .env.example .env
+          sed -i 's/^# MAKOS_SECRET=$/MAKOS_SECRET=ci-test-secret-not-for-production/' .env
+          docker compose config --quiet
 
   container:
     name: container build · smoke
@@ -57,7 +63,8 @@ jobs:
         run: |
           cp .env.example .env
           sed -i 's/^# MAKOS_SECRET=$/MAKOS_SECRET=ci-test-secret-not-for-production/' .env
-          docker compose up -d --wait
+          docker tag makos:ci ghcr.io/abdulrazzakbuilds/makos-platform:latest
+          docker compose up -d --no-build --wait
           for i in $(seq 1 30); do
             if curl -fsS http://localhost:3000/api/makos/system/health > /dev/null 2>&1; then
               echo "health endpoint OK"; exit 0

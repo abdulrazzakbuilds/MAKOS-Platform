@@ -32,10 +32,16 @@ jobs:
       - run: bun run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
-      - run: npx tsx scripts/org-test.ts
+      - run: |
+          mkdir -p db
+          bunx --bun prisma db push --skip-generate --accept-data-loss
+          npx tsx scripts/org-test.ts
         env:
           DATABASE_URL: file:${{ github.workspace }}/db/release-verify.db
-      - run: docker compose config --quiet
+      - run: |
+          cp .env.example .env
+          sed -i 's/^# MAKOS_SECRET=$/MAKOS_SECRET=ci-test-secret-not-for-production/' .env
+          docker compose config --quiet
 
   publish:
     name: build · push · release
