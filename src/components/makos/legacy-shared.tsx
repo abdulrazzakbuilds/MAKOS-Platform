@@ -199,10 +199,9 @@ export function ViewHeader({
   );
 }
 
-   Legacy instrument primitives (Section · Stat · Mono · PlaneBadge ·
+/* Legacy instrument primitives (Section · Stat · Mono · PlaneBadge ·
    ChartRenderer · DataTable · LoadingRows) - reconstructed for the
-   makos-app shell from the Round-9 QA reference build.
-   ─────────────────────────────────────────────────────────────────────────── */
+   makos-app shell from the Round-9 QA reference build. */
 
 import { useId } from 'react';
 import {

@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils';
  * outer orbit  : ellipse rx 20 ry 7.5 rotated -22°  (accent)
  * inner orbit  : ellipse rx 13 ry 5  rotated  38°  (amber)
  * satellites   : two riders, outer clockwise 14s, inner counter 19s
+ */
 
 function useReducedMotion(ref: React.RefObject<SVGSVGElement | null>) {
   React.useEffect(() => {
