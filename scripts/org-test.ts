@@ -304,8 +304,9 @@ async function main() {
   let duckWriteBlocked = false;
   try { await duckdbAdapter.query({ file: duckFile }, "INSERT INTO metrics VALUES ('x', 1)", 10); } catch { duckWriteBlocked = true; }
   check('duckdb: write statement BLOCKED', duckWriteBlocked);
-  // SQLite adapter
-  const sqliteTest = await duckdbAdapter === duckdbAdapter ? await (await import('../src/lib/makos/org/providers/duckdb')).sqliteAdapter.test({ file: 'db/custom.db' }) : null;
+  // SQLite adapter (derive file path from DATABASE_URL when set)
+  const dbPath = (process.env.DATABASE_URL ?? 'file:db/custom.db').replace(/^file:/, '');
+  const sqliteTest = await (await import('../src/lib/makos/org/providers/duckdb')).sqliteAdapter.test({ file: dbPath });
   check('sqlite: test connection to MAKOS db', Boolean(sqliteTest?.ok), sqliteTest?.message ?? '');
   // PostgreSQL
   if (await portOpen(5433)) {
@@ -361,20 +362,24 @@ async function main() {
   });
   check('connection created by system admin', Boolean(pgConn.id));
   check('secret sealed at rest', !(await db.providerConnection.findUnique({ where: { id: pgConn.id } }))!.secretEnc.includes('password'));
-  const testRes = await providers.testConnection(company!.id, sysAdmin.id, pgConn.id);
-  check('policy-gated test → live postgres', testRes.ok, testRes.message);
-  const disc = await providers.discoverSchema(company!.id, sysAdmin.id, pgConn.id);
-  check('schema discovery stored', disc.assets.some((a) => a.name === 'vendors'));
-  const q = await providers.runProviderQuery(company!.id, sysAdmin.id, pgConn.id, 'SELECT name, rating FROM vendors ORDER BY rating DESC', 5);
-  check('policy-gated real query', q.rows[0]?.[0] === 'Vendor C', `${q.connectionName}: ${q.rows.length} rows in ${q.ms}ms`);
-  let deptBoundaryBlocked = false;
-  try { await providers.runProviderQuery(company!.id, engineer.id, pgConn.id, 'SELECT * FROM vendors', 5); } catch (e) { deptBoundaryBlocked = (e as Error).message.includes('another department'); }
-  check('cross-department provider query DENIED', deptBoundaryBlocked);
-  const sameDeptQuery = await providers.runProviderQuery(company!.id, hrAnalyst.id, pgConn.id, 'SELECT name FROM vendors LIMIT 2', 5);
-  check('same-department employee CAN query (positive path)', sameDeptQuery.rows.length === 2, `${sameDeptQuery.rowCount} rows for the owning department`);
-  let employeeWriteBlocked = false;
-  try { await providers.runProviderQuery(company!.id, sysAdmin.id, pgConn.id, "UPDATE vendors SET rating = 1", 5); } catch { employeeWriteBlocked = true; }
-  check('write via provider service BLOCKED', employeeWriteBlocked);
+  if (await portOpen(5433)) {
+    const testRes = await providers.testConnection(company!.id, sysAdmin.id, pgConn.id);
+    check('policy-gated test → live postgres', testRes.ok, testRes.message);
+    const disc = await providers.discoverSchema(company!.id, sysAdmin.id, pgConn.id);
+    check('schema discovery stored', disc.assets.some((a) => a.name === 'vendors'));
+    const q = await providers.runProviderQuery(company!.id, sysAdmin.id, pgConn.id, 'SELECT name, rating FROM vendors ORDER BY rating DESC', 5);
+    check('policy-gated real query', q.rows[0]?.[0] === 'Vendor C', `${q.connectionName}: ${q.rows.length} rows in ${q.ms}ms`);
+    let deptBoundaryBlocked = false;
+    try { await providers.runProviderQuery(company!.id, engineer.id, pgConn.id, 'SELECT * FROM vendors', 5); } catch (e) { deptBoundaryBlocked = (e as Error).message.includes('another department'); }
+    check('cross-department provider query DENIED', deptBoundaryBlocked);
+    const sameDeptQuery = await providers.runProviderQuery(company!.id, hrAnalyst.id, pgConn.id, 'SELECT name FROM vendors LIMIT 2', 5);
+    check('same-department employee CAN query (positive path)', sameDeptQuery.rows.length === 2, `${sameDeptQuery.rowCount} rows for the owning department`);
+    let employeeWriteBlocked = false;
+    try { await providers.runProviderQuery(company!.id, sysAdmin.id, pgConn.id, "UPDATE vendors SET rating = 1", 5); } catch { employeeWriteBlocked = true; }
+    check('write via provider service BLOCKED', employeeWriteBlocked);
+  } else {
+    console.log('  SKIP  live postgres provider-service checks (server not listening on :5433 — run scripts/dev-db-servers.sh)');
+  }
 
   // ═══════════ 10. SECURITY VALIDATION SUITE ═══════════
   section('10 · Security validation suite (negative tests)');
