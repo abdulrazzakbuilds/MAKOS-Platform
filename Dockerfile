@@ -10,6 +10,9 @@
 
 FROM oven/bun:1.3-slim AS deps
 WORKDIR /app
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 make g++ \
+ && rm -rf /var/lib/apt/lists/*
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
@@ -27,6 +30,9 @@ RUN bunx --bun prisma generate && bun run build
 #  the standalone server loads them from node_modules at runtime)
 FROM oven/bun:1.3-slim AS proddeps
 WORKDIR /app
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 make g++ \
+ && rm -rf /var/lib/apt/lists/*
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
 
@@ -52,10 +58,9 @@ COPY --from=proddeps --chown=makos:makos /app/node_modules ./node_modules
 COPY --from=builder --chown=makos:makos /app/public ./public
 COPY --from=builder --chown=makos:makos /app/.next/static ./.next/static
 COPY --from=builder --chown=makos:makos /app/prisma ./prisma
-COPY --from=builder --chown=makos:makos /app/src/db.ts ./src-placeholder-ignore.ts
 
 # runtime data volume: SQLite database, secrets vault key, storage
-RUN rm -f src-placeholder-ignore.ts && mkdir -p /app/data /app/storage /app/db && chown -R makos:makos /app
+RUN mkdir -p /app/data /app/storage /app/db && chown -R makos:makos /app
 VOLUME ["/app/data", "/app/storage"]
 
 COPY --chown=makos:makos scripts/docker-entrypoint.sh /usr/local/bin/entrypoint.sh
