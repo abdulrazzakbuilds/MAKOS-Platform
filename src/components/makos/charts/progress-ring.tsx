@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ProgressRingProps {
@@ -12,18 +12,27 @@ export interface ProgressRingProps {
   className?: string;
 }
 
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+function subscribeReducedMotion(onChange: () => void): () => void {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+}
+
+function getReducedMotionSnapshot(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
 /** Watches the operator's motion preference so charts arrive instantly when asked. */
 function usePrefersReducedMotion(): boolean {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduce(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduce(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  return reduce;
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false,
+  );
 }
 
 export function ProgressRing({
@@ -39,10 +48,7 @@ export function ProgressRing({
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (reduce) {
-      setProgress(clamped);
-      return;
-    }
+    if (reduce) return;
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => setProgress(clamped));
@@ -53,10 +59,11 @@ export function ProgressRing({
     };
   }, [clamped, reduce]);
 
+  const displayProgress = reduce ? clamped : progress;
   const t = Math.max(2, Math.min(thickness, size / 2 - 1));
   const r = Math.max(1, size / 2 - t);
   const c = 2 * Math.PI * r;
-  const offset = c * (1 - progress / 100);
+  const offset = c * (1 - displayProgress / 100);
   const transition = reduce
     ? 'none'
     : 'stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1)';

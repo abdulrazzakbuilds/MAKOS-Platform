@@ -319,10 +319,8 @@ export function RoleExperienceView() {
 
 /* ═══════════════════════════ THE ROLE (BRIEF) ═══════════════════════════ */
 
-function BriefTab({ lens }: { lens: RoleLens }) {
-  const arch = ROLE_ARCH[lens.employee.roleKey] ?? ROLE_ARCH.employee;
-  const cap = lens.capability;
-  const Cap = ({ ok, label, yes, no }: { ok: boolean; label: string; yes: string; no: string }) => (
+function AuthorityCap({ ok, label, yes, no }: { ok: boolean; label: string; yes: string; no: string }) {
+  return (
     <div className={cn('flex items-start gap-2 rounded-lg border px-3 py-2', ok ? 'border-emerald-400/25 bg-emerald-400/[0.06]' : 'border-rose-400/20 bg-rose-400/[0.04]')}>
       {ok ? <BadgeCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" /> : <Ban className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />}
       <div className="leading-tight">
@@ -331,6 +329,11 @@ function BriefTab({ lens }: { lens: RoleLens }) {
       </div>
     </div>
   );
+}
+
+function BriefTab({ lens }: { lens: RoleLens }) {
+  const arch = ROLE_ARCH[lens.employee.roleKey] ?? ROLE_ARCH.employee;
+  const cap = lens.capability;
   return (
     <div className="space-y-4">
       <Section title={arch.domain.toUpperCase()} plane="ORG" subtitle={`${lens.employee.fullName} — ${lens.employee.title || arch.summary}`}>
@@ -348,10 +351,10 @@ function BriefTab({ lens }: { lens: RoleLens }) {
 
       <Section title="LIVE AUTHORITY — computed by the engine right now" plane="ORG" subtitle="Quiet policy probes, no audit noise; the Access tab runs the audited versions">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <Cap ok={cap.canGovern} label="Govern" yes="Creates policy rules and structure." no="Cannot create company policy — governance is a separate power." />
-          <Cap ok={cap.canApprove} label="Approve" yes="Can issue exchange grants within delegated authority." no="No approval authority — requests go to the receiving department's manager." />
-          <Cap ok={cap.canDelegate} label="Delegate to agents" yes="Issues scoped, expiring agent credentials." no="Cannot delegate machine identities." />
-          <Cap ok={cap.canReadCrossDept} label="Read across departments" yes="Holds an active grant beyond their department." no="No cross-department reads — department membership is not permission." />
+          <AuthorityCap ok={cap.canGovern} label="Govern" yes="Creates policy rules and structure." no="Cannot create company policy — governance is a separate power." />
+          <AuthorityCap ok={cap.canApprove} label="Approve" yes="Can issue exchange grants within delegated authority." no="No approval authority — requests go to the receiving department's manager." />
+          <AuthorityCap ok={cap.canDelegate} label="Delegate to agents" yes="Issues scoped, expiring agent credentials." no="Cannot delegate machine identities." />
+          <AuthorityCap ok={cap.canReadCrossDept} label="Read across departments" yes="Holds an active grant beyond their department." no="No cross-department reads — department membership is not permission." />
         </div>
       </Section>
 
