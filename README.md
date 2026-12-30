@@ -12,6 +12,11 @@ The operating system for the AI workforce - and the humans who direct it.
 
 Local-first · On-premise capable · Every answer grounded · Every action auditable
 
+> [!IMPORTANT]
+> **Installation On Hold - Windows `.exe` Release Coming Soon**
+>
+> Public end-user installation instructions for `MAKOS-Platform` are currently **on hold** while we package a standalone **Windows `.exe` desktop version**. All source code is preserved in this repository, and the `dev` / `build` / `start` scripts have been updated for cross-platform Windows/Linux/macOS compatibility via `scripts/run.mjs`. Developers and Docker users can still run from source using the [Setup](#setup) section below.
+
 > **MAKOS Final-Year Major Project** (MGIT - Mahatma Gandhi Institute of Science and Technology).  
 > Companion repositories in the MAKOS ecosystem:
 > - **[`MAKOS`](https://github.com/abdulrazzakbuilds/MAKOS)** - the `.mctx` file extension, compiler & token-budgeted context engine (`v0.1.1`)

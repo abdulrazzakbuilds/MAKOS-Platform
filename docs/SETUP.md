@@ -1,5 +1,8 @@
 # MAKOS - Setup Guide
 
+> [!IMPORTANT]
+> **Installation Notice:** Direct end-user installation for Windows is currently **on hold** while a standalone **Windows `.exe` package** is being prepared. The source code remains fully available below for developers, Linux/macOS users, and Docker deployments.
+
 Everything needed to run MAKOS locally, connect it to company data, and put it into production.
 
 ## Contents
