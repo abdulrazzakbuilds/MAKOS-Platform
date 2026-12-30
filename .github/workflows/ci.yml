@@ -64,14 +64,17 @@ jobs:
           cp .env.example .env
           sed -i 's/^# MAKOS_SECRET=$/MAKOS_SECRET=ci-test-secret-not-for-production/' .env
           docker tag makos:ci ghcr.io/abdulrazzakbuilds/makos-platform:latest
-          docker compose up -d --no-build --wait
-          for i in $(seq 1 30); do
-            if curl -fsS http://localhost:3000/api/makos/system/health > /dev/null 2>&1; then
-              echo "health endpoint OK"; exit 0
-            fi
-            sleep 3
-          done
-          docker compose logs makos; exit 1
+          docker compose up -d --no-build --wait || {
+            echo "=== CONTAINER STATUS ==="
+            docker compose ps
+            echo "=== CONTAINER LOGS ==="
+            docker compose logs makos
+            echo "=== HEALTH PROBE ==="
+            curl -v http://localhost:3000/api/makos/system/health || true
+            exit 1
+          }
+          curl -fsS http://localhost:3000/api/makos/system/health > /dev/null
+          echo "health endpoint OK"
 
       - name: Persist state across recreation
         run: |
