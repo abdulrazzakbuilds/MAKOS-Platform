@@ -5,6 +5,8 @@
 // the `MAKOS_` environment prefix convention.
 // ═══════════════════════════════════════════════════════════════════════════
 
+import path from 'node:path';
+
 export interface MakosConfig {
   /** Kernel identity */
   appName: string;
@@ -94,11 +96,11 @@ export function getMakosConfig(): MakosConfig {
     mercury: {
       maxRows: num(process.env.MAKOS_SQL_MAX_ROWS, 500),
       readOnly: (process.env.MAKOS_SQL_READONLY ?? 'true') !== 'false',
-      demoDbPath: process.env.MAKOS_DEMO_DB ?? '/home/z/my-project/db/analytics.db',
+      demoDbPath: process.env.MAKOS_DEMO_DB ?? path.join(process.cwd(), 'db', 'analytics.db'),
       poolMax: 20,
     },
     mars: {
-      workspaceRoot: process.env.MAKOS_MARS_ROOT ?? '/home/z/my-project/storage/mars-workspace',
+      workspaceRoot: process.env.MAKOS_MARS_ROOT ?? path.join(process.cwd(), 'storage', 'mars-workspace'),
       sandboxTimeoutMs: num(process.env.MAKOS_SANDBOX_TIMEOUT, 5000),
       maxUploadBytes: num(process.env.MAKOS_MAX_UPLOAD, 50 * 1024 * 1024),
     },

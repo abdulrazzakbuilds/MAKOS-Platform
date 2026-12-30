@@ -24,7 +24,7 @@ import { exec } from 'node:child_process';
 import { spawn } from 'node:child_process';
 import { fileOperation } from '../filesystem';
 
-const HOME = '/home/z/my-project';
+const HOME = process.env.MAKOS_HOME ?? process.cwd();
 
 export interface SystemSnapshot {
   host: string;

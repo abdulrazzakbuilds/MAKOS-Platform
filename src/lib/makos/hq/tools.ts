@@ -95,7 +95,7 @@ async function runShell(cmd: string, timeoutMs = 20_000): Promise<HqToolResult> 
   return new Promise((resolve) => {
     exec(
       cmd,
-      { cwd: '/home/z/my-project', timeout: timeoutMs, maxBuffer: 512 * 1024 },
+      { cwd: process.cwd(), timeout: timeoutMs, maxBuffer: 512 * 1024 },
       (err, stdout, stderr) => {
         const out = (stdout || '').toString().trim();
         const errOut = (stderr || '').toString().trim();
